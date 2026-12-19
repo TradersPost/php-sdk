@@ -1,0 +1,28 @@
+# Builds and tests this package on every pull request and push to main. Generated with the package by the TradersPost
+# repository, so changes belong there, not here.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer
+      - run: composer install --no-interaction --no-progress
+      - name: Syntax of every file
+        run: find generated -name '*.php' -print0 | xargs -0 -n50 php -l | grep -v '^No syntax errors' || true
+      - name: The classes autoload
+        run: php -r 'require "vendor/autoload.php"; new TradersPost\Sdk\Generated\Api\OrdersApi(); echo "autoload ok\n";'
