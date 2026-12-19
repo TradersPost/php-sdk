@@ -14,7 +14,7 @@
     },
     "autoload": {
         "psr-4": {
-            "TradersPost\\": "generated/src/"
+            "TradersPost\\": ["src/", "generated/src/"]
         }
     },
     "autoload-dev": {

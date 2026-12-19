@@ -1,6 +1,6 @@
 <?php
 /**
- * StrategiesApi
+ * ConnectionAccounts
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * StrategiesApi Class Doc Comment
+ * ConnectionAccounts Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class StrategiesApi
+class ConnectionAccounts
 {
     /**
      * @var ClientInterface
@@ -73,49 +73,43 @@ class StrategiesApi
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'strategiesAccessDeleteMany' => [
+        'connectionAccountsBrokerAccountGet' => [
             'application/json',
         ],
-        'strategiesAccessGrant' => [
+        'connectionAccountsDelete' => [
             'application/json',
         ],
-        'strategiesAccessList' => [
+        'connectionAccountsDeleteMany' => [
             'application/json',
         ],
-        'strategiesCreate' => [
+        'connectionAccountsDisable' => [
             'application/json',
         ],
-        'strategiesDelete' => [
+        'connectionAccountsDisableMany' => [
             'application/json',
         ],
-        'strategiesDeleteMany' => [
+        'connectionAccountsEnable' => [
             'application/json',
         ],
-        'strategiesDisable' => [
+        'connectionAccountsEnableMany' => [
             'application/json',
         ],
-        'strategiesDisableMany' => [
+        'connectionAccountsGet' => [
             'application/json',
         ],
-        'strategiesEnable' => [
+        'connectionAccountsList' => [
             'application/json',
         ],
-        'strategiesEnableMany' => [
+        'connectionAccountsLock' => [
             'application/json',
         ],
-        'strategiesGet' => [
+        'connectionAccountsLockMany' => [
             'application/json',
         ],
-        'strategiesList' => [
+        'connectionAccountsReset' => [
             'application/json',
         ],
-        'strategiesUpdate' => [
-            'application/json',
-        ],
-        'strategiesWebhookGet' => [
-            'application/json',
-        ],
-        'strategiesWebhookRotate' => [
+        'connectionAccountsVerify' => [
             'application/json',
         ],
     ];
@@ -167,56 +161,48 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesAccessDeleteMany
+     * Operation connectionAccountsBrokerAccountGet
      *
-     * Remove access to a strategy
+     * Get the broker account
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem
      */
-    public function strategiesAccessDeleteMany(
+    public function connectionAccountsBrokerAccountGet(
         string $id,
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
-    ): \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
+    ): \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesAccessDeleteManyWithHttpInfo($id, $ids_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->connectionAccountsBrokerAccountGetWithHttpInfo($id, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesAccessDeleteManyWithHttpInfo
+     * Operation connectionAccountsBrokerAccountGetWithHttpInfo
      *
-     * Remove access to a strategy
+     * Get the broker account
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesAccessDeleteManyWithHttpInfo(
+    public function connectionAccountsBrokerAccountGetWithHttpInfo(
         string $id,
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): array
     {
-        $request = $this->strategiesAccessDeleteManyRequest($id, $ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->connectionAccountsBrokerAccountGetRequest($id, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -244,13 +230,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesAccessDeleteManyOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
+                        '\TradersPost\Model\BrokerAccount',
                         $request,
                         $response,
                     );
@@ -284,18 +264,6 @@ class StrategiesApi
                         $request,
                         $response,
                     );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 415:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
@@ -314,7 +282,19 @@ class StrategiesApi
                         $request,
                         $response,
                     );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
                 case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 504:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -336,7 +316,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesAccessDeleteManyOutcome',
+                '\TradersPost\Model\BrokerAccount',
                 $request,
                 $response,
             );
@@ -345,15 +325,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesAccessDeleteManyOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
+                        '\TradersPost\Model\BrokerAccount',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -398,22 +370,6 @@ class StrategiesApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 415:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -438,7 +394,23 @@ class StrategiesApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -453,28 +425,24 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesAccessDeleteManyAsync
+     * Operation connectionAccountsBrokerAccountGetAsync
      *
-     * Remove access to a strategy
+     * Get the broker account
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesAccessDeleteManyAsync(
+    public function connectionAccountsBrokerAccountGetAsync(
         string $id,
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): PromiseInterface
     {
-        return $this->strategiesAccessDeleteManyAsyncWithHttpInfo($id, $ids_input, $idempotency_key, $dry_run, $contentType)
+        return $this->connectionAccountsBrokerAccountGetAsyncWithHttpInfo($id, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -483,29 +451,25 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesAccessDeleteManyAsyncWithHttpInfo
+     * Operation connectionAccountsBrokerAccountGetAsyncWithHttpInfo
      *
-     * Remove access to a strategy
+     * Get the broker account
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesAccessDeleteManyAsyncWithHttpInfo(
+    public function connectionAccountsBrokerAccountGetAsyncWithHttpInfo(
         string $id,
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategiesAccessDeleteManyOutcome';
-        $request = $this->strategiesAccessDeleteManyRequest($id, $ids_input, $idempotency_key, $dry_run, $contentType);
+        $returnType = '\TradersPost\Model\BrokerAccount';
+        $request = $this->connectionAccountsBrokerAccountGetRequest($id, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -552,43 +516,29 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesAccessDeleteMany'
+     * Create request for operation 'connectionAccountsBrokerAccountGet'
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesAccessDeleteManyRequest(
+    public function connectionAccountsBrokerAccountGetRequest(
         string $id,
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesAccessDeleteMany'
+                'Missing the required parameter $id when calling connectionAccountsBrokerAccountGet'
             );
-        }
-        // verify the required parameter 'ids_input' is set
-        if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling strategiesAccessDeleteMany'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesAccessDeleteMany, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies/{id}/access/delete';
-        $formParams = [];
+        $resourcePath = '/v1/connection-accounts/{id}/broker-account';
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
@@ -596,1028 +546,9 @@ class StrategiesApi
 
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($ids_input)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ids_input), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $ids_input;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation strategiesAccessGrant
-     *
-     * Give accounts access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input grant_strategy_access_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem
-     */
-    public function strategiesAccessGrant(
-        string $id,
-        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessGrant'][0]
-    ): \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem
-    {
-        list($response) = $this->strategiesAccessGrantWithHttpInfo($id, $grant_strategy_access_input, $idempotency_key, $dry_run, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation strategiesAccessGrantWithHttpInfo
-     *
-     * Give accounts access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function strategiesAccessGrantWithHttpInfo(
-        string $id,
-        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessGrant'][0]
-    ): array
-    {
-        $request = $this->strategiesAccessGrantRequest($id, $grant_strategy_access_input, $idempotency_key, $dry_run, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesAccessGrantOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 415:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesAccessGrantOutcome',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesAccessGrantOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 415:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation strategiesAccessGrantAsync
-     *
-     * Give accounts access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesAccessGrantAsync(
-        string $id,
-        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessGrant'][0]
-    ): PromiseInterface
-    {
-        return $this->strategiesAccessGrantAsyncWithHttpInfo($id, $grant_strategy_access_input, $idempotency_key, $dry_run, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation strategiesAccessGrantAsyncWithHttpInfo
-     *
-     * Give accounts access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesAccessGrantAsyncWithHttpInfo(
-        string $id,
-        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessGrant'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\StrategiesAccessGrantOutcome';
-        $request = $this->strategiesAccessGrantRequest($id, $grant_strategy_access_input, $idempotency_key, $dry_run, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'strategiesAccessGrant'
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function strategiesAccessGrantRequest(
-        string $id,
-        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesAccessGrant'][0]
-    ): Request
-    {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesAccessGrant'
-            );
-        }
-        // verify the required parameter 'grant_strategy_access_input' is set
-        if ($grant_strategy_access_input === null || (is_array($grant_strategy_access_input) && count($grant_strategy_access_input) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $grant_strategy_access_input when calling strategiesAccessGrant'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesAccessGrant, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/strategies/{id}/access';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($grant_strategy_access_input)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($grant_strategy_access_input), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $grant_strategy_access_input;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation strategiesAccessList
-     *
-     * List the accounts that have access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessList'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem
-     */
-    public function strategiesAccessList(
-        string $id,
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesAccessList'][0]
-    ): \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem
-    {
-        list($response) = $this->strategiesAccessListWithHttpInfo($id, $limit, $cursor, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation strategiesAccessListWithHttpInfo
-     *
-     * List the accounts that have access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessList'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function strategiesAccessListWithHttpInfo(
-        string $id,
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesAccessList'][0]
-    ): array
-    {
-        $request = $this->strategiesAccessListRequest($id, $limit, $cursor, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategyAccessList',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategyAccessList',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategyAccessList',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation strategiesAccessListAsync
-     *
-     * List the accounts that have access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessList'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesAccessListAsync(
-        string $id,
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesAccessList'][0]
-    ): PromiseInterface
-    {
-        return $this->strategiesAccessListAsyncWithHttpInfo($id, $limit, $cursor, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation strategiesAccessListAsyncWithHttpInfo
-     *
-     * List the accounts that have access to a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessList'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesAccessListAsyncWithHttpInfo(
-        string $id,
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesAccessList'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\StrategyAccessList';
-        $request = $this->strategiesAccessListRequest($id, $limit, $cursor, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'strategiesAccessList'
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessList'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function strategiesAccessListRequest(
-        string $id,
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesAccessList'][0]
-    ): Request
-    {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesAccessList'
-            );
-        }
-        if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling StrategiesApi.strategiesAccessList, must be smaller than or equal to 100.');
-        }
-        if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling StrategiesApi.strategiesAccessList, must be bigger than or equal to 1.');
-        }
-        if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling StrategiesApi.strategiesAccessList, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/strategies/{id}/access';
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $limit,
-            'limit', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
             'form', // style
             true, // explode
             false, // required
@@ -1674,52 +605,56 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesCreate
+     * Operation connectionAccountsDelete
      *
-     * Create a strategy
+     * Delete a connection account
      *
-     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input create_strategy_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesCreate(
-        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
+    public function connectionAccountsDelete(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesCreate'][0]
-    ): \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem
+        string $contentType = self::contentTypes['connectionAccountsDelete'][0]
+    ): \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesCreateWithHttpInfo($create_strategy_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->connectionAccountsDeleteWithHttpInfo($id, $mode, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesCreateWithHttpInfo
+     * Operation connectionAccountsDeleteWithHttpInfo
      *
-     * Create a strategy
+     * Delete a connection account
      *
-     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesCreateWithHttpInfo(
-        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
+    public function connectionAccountsDeleteWithHttpInfo(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesCreate'][0]
+        string $contentType = self::contentTypes['connectionAccountsDelete'][0]
     ): array
     {
-        $request = $this->strategiesCreateRequest($create_strategy_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->connectionAccountsDeleteRequest($id, $mode, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1747,13 +682,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesCreatePreviewed',
-                        $request,
-                        $response,
-                    );
-                case 201:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesCreateWritten',
+                        '\TradersPost\Model\ConnectionAccountsDeleteOutcome',
                         $request,
                         $response,
                     );
@@ -1781,19 +710,13 @@ class StrategiesApi
                         $request,
                         $response,
                     );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
                 case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 415:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -1839,7 +762,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesCreatePreviewed',
+                '\TradersPost\Model\ConnectionAccountsDeleteOutcome',
                 $request,
                 $response,
             );
@@ -1848,15 +771,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesCreatePreviewed',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 201:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesCreateWritten',
+                        '\TradersPost\Model\ConnectionAccountsDeleteOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1893,23 +808,15 @@ class StrategiesApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -1956,26 +863,28 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesCreateAsync
+     * Operation connectionAccountsDeleteAsync
      *
-     * Create a strategy
+     * Delete a connection account
      *
-     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesCreateAsync(
-        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
+    public function connectionAccountsDeleteAsync(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesCreate'][0]
+        string $contentType = self::contentTypes['connectionAccountsDelete'][0]
     ): PromiseInterface
     {
-        return $this->strategiesCreateAsyncWithHttpInfo($create_strategy_input, $idempotency_key, $dry_run, $contentType)
+        return $this->connectionAccountsDeleteAsyncWithHttpInfo($id, $mode, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1984,27 +893,29 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesCreateAsyncWithHttpInfo
+     * Operation connectionAccountsDeleteAsyncWithHttpInfo
      *
-     * Create a strategy
+     * Delete a connection account
      *
-     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesCreateAsyncWithHttpInfo(
-        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
+    public function connectionAccountsDeleteAsyncWithHttpInfo(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesCreate'][0]
+        string $contentType = self::contentTypes['connectionAccountsDelete'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategiesCreatePreviewed';
-        $request = $this->strategiesCreateRequest($create_strategy_input, $idempotency_key, $dry_run, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsDeleteOutcome';
+        $request = $this->connectionAccountsDeleteRequest($id, $mode, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2051,35 +962,36 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesCreate'
+     * Create request for operation 'connectionAccountsDelete'
      *
-     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesCreateRequest(
-        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
+    public function connectionAccountsDeleteRequest(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesCreate'][0]
+        string $contentType = self::contentTypes['connectionAccountsDelete'][0]
     ): Request
     {
-        // verify the required parameter 'create_strategy_input' is set
-        if ($create_strategy_input === null || (is_array($create_strategy_input) && count($create_strategy_input) === 0)) {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $create_strategy_input when calling strategiesCreate'
+                'Missing the required parameter $id when calling connectionAccountsDelete'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesCreate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsDelete, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies';
-        $formParams = [];
+        $resourcePath = '/v1/connection-accounts/{id}';
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
@@ -2087,482 +999,14 @@ class StrategiesApi
 
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
             'form', // style
             true, // explode
             false, // required
             $this->config
         ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-        // for model (json/xml)
-        if (isset($create_strategy_input)) {
-            if (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the body
-                try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($create_strategy_input), JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                $httpBody = $create_strategy_input;
-            }
-        } elseif (count($formParams) > 0) {
-            if ($multipart) {
-                $multipartContents = [];
-                foreach ($formParams as $formParamName => $formParamValue) {
-                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
-                    foreach ($formParamValueItems as $formParamValueItem) {
-                        $multipartContents[] = [
-                            'name' => $formParamName,
-                            'contents' => $formParamValueItem
-                        ];
-                    }
-                }
-                // for HTTP post (form)
-                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
-
-            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
-                # if Content-Type contains "application/json", json_encode the form parameters
-                try {
-                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
-                } catch (\JsonException $e) {
-                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
-                }
-            } else {
-                // for HTTP post (form)
-                $httpBody = ObjectSerializer::buildQuery($formParams);
-            }
-        }
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation strategiesDelete
-     *
-     * Delete a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDelete'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem
-     */
-    public function strategiesDelete(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDelete'][0]
-    ): \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem
-    {
-        list($response) = $this->strategiesDeleteWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation strategiesDeleteWithHttpInfo
-     *
-     * Delete a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDelete'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function strategiesDeleteWithHttpInfo(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDelete'][0]
-    ): array
-    {
-        $request = $this->strategiesDeleteRequest($id, $idempotency_key, $dry_run, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesDeleteOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesDeleteOutcome',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesDeleteOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation strategiesDeleteAsync
-     *
-     * Delete a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDelete'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesDeleteAsync(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDelete'][0]
-    ): PromiseInterface
-    {
-        return $this->strategiesDeleteAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation strategiesDeleteAsyncWithHttpInfo
-     *
-     * Delete a strategy
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDelete'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesDeleteAsyncWithHttpInfo(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDelete'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\StrategiesDeleteOutcome';
-        $request = $this->strategiesDeleteRequest($id, $idempotency_key, $dry_run, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'strategiesDelete'
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDelete'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function strategiesDeleteRequest(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDelete'][0]
-    ): Request
-    {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesDelete'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesDelete, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/strategies/{id}';
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $dry_run,
@@ -2628,52 +1072,52 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesDeleteMany
+     * Operation connectionAccountsDeleteMany
      *
-     * Delete several strategies
+     * Delete several connection accounts
      *
-     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesDeleteMany(
-        \TradersPost\Model\IdsInput $ids_input,
+    public function connectionAccountsDeleteMany(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDeleteMany'][0]
-    ): \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem
+        string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
+    ): \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesDeleteManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->connectionAccountsDeleteManyWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesDeleteManyWithHttpInfo
+     * Operation connectionAccountsDeleteManyWithHttpInfo
      *
-     * Delete several strategies
+     * Delete several connection accounts
      *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesDeleteManyWithHttpInfo(
-        \TradersPost\Model\IdsInput $ids_input,
+    public function connectionAccountsDeleteManyWithHttpInfo(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDeleteMany'][0]
+        string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
     ): array
     {
-        $request = $this->strategiesDeleteManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->connectionAccountsDeleteManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2701,7 +1145,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesDeleteManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome',
                         $request,
                         $response,
                     );
@@ -2793,7 +1237,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesDeleteManyOutcome',
+                '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome',
                 $request,
                 $response,
             );
@@ -2802,7 +1246,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesDeleteManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2910,26 +1354,26 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesDeleteManyAsync
+     * Operation connectionAccountsDeleteManyAsync
      *
-     * Delete several strategies
+     * Delete several connection accounts
      *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesDeleteManyAsync(
-        \TradersPost\Model\IdsInput $ids_input,
+    public function connectionAccountsDeleteManyAsync(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDeleteMany'][0]
+        string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
     ): PromiseInterface
     {
-        return $this->strategiesDeleteManyAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
+        return $this->connectionAccountsDeleteManyAsyncWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2938,27 +1382,27 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesDeleteManyAsyncWithHttpInfo
+     * Operation connectionAccountsDeleteManyAsyncWithHttpInfo
      *
-     * Delete several strategies
+     * Delete several connection accounts
      *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesDeleteManyAsyncWithHttpInfo(
-        \TradersPost\Model\IdsInput $ids_input,
+    public function connectionAccountsDeleteManyAsyncWithHttpInfo(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDeleteMany'][0]
+        string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategiesDeleteManyOutcome';
-        $request = $this->strategiesDeleteManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome';
+        $request = $this->connectionAccountsDeleteManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3005,34 +1449,34 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesDeleteMany'
+     * Create request for operation 'connectionAccountsDeleteMany'
      *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesDeleteManyRequest(
-        \TradersPost\Model\IdsInput $ids_input,
+    public function connectionAccountsDeleteManyRequest(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDeleteMany'][0]
+        string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
     ): Request
     {
-        // verify the required parameter 'ids_input' is set
-        if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
+        // verify the required parameter 'connection_accounts_input' is set
+        if ($connection_accounts_input === null || (is_array($connection_accounts_input) && count($connection_accounts_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling strategiesDeleteMany'
+                'Missing the required parameter $connection_accounts_input when calling connectionAccountsDeleteMany'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesDeleteMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsDeleteMany, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies/delete';
+        $resourcePath = '/v1/connection-accounts/delete';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -3064,16 +1508,16 @@ class StrategiesApi
         );
 
         // for model (json/xml)
-        if (isset($ids_input)) {
+        if (isset($connection_accounts_input)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
                 try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ids_input), JSON_THROW_ON_ERROR);
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($connection_accounts_input), JSON_THROW_ON_ERROR);
                 } catch (\JsonException $e) {
                     throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
                 }
             } else {
-                $httpBody = $ids_input;
+                $httpBody = $connection_accounts_input;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -3135,52 +1579,56 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesDisable
+     * Operation connectionAccountsDisable
      *
-     * Disable a strategy
+     * Disable a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisable'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesDisable(
+    public function connectionAccountsDisable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisable'][0]
-    ): \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsDisable'][0]
+    ): \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesDisableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->connectionAccountsDisableWithHttpInfo($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesDisableWithHttpInfo
+     * Operation connectionAccountsDisableWithHttpInfo
      *
-     * Disable a strategy
+     * Disable a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisable'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesDisableWithHttpInfo(
+    public function connectionAccountsDisableWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisable'][0]
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): array
     {
-        $request = $this->strategiesDisableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->connectionAccountsDisableRequest($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3208,7 +1656,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesDisableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableOutcome',
                         $request,
                         $response,
                     );
@@ -3243,6 +1691,18 @@ class StrategiesApi
                         $response,
                     );
                 case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -3288,7 +1748,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesDisableOutcome',
+                '\TradersPost\Model\ConnectionAccountsDisableOutcome',
                 $request,
                 $response,
             );
@@ -3297,7 +1757,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesDisableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3343,6 +1803,22 @@ class StrategiesApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -3389,26 +1865,28 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesDisableAsync
+     * Operation connectionAccountsDisableAsync
      *
-     * Disable a strategy
+     * Disable a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisable'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesDisableAsync(
+    public function connectionAccountsDisableAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisable'][0]
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): PromiseInterface
     {
-        return $this->strategiesDisableAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->connectionAccountsDisableAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3417,27 +1895,29 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesDisableAsyncWithHttpInfo
+     * Operation connectionAccountsDisableAsyncWithHttpInfo
      *
-     * Disable a strategy
+     * Disable a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisable'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesDisableAsyncWithHttpInfo(
+    public function connectionAccountsDisableAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisable'][0]
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategiesDisableOutcome';
-        $request = $this->strategiesDisableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsDisableOutcome';
+        $request = $this->connectionAccountsDisableRequest($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3484,34 +1964,37 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesDisable'
+     * Create request for operation 'connectionAccountsDisable'
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisable'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesDisableRequest(
+    public function connectionAccountsDisableRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisable'][0]
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesDisable'
+                'Missing the required parameter $id when calling connectionAccountsDisable'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesDisable, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsDisable, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies/{id}/disable';
+        $resourcePath = '/v1/connection-accounts/{id}/disable';
+        $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
@@ -3549,485 +2032,17 @@ class StrategiesApi
             $multipart
         );
 
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation strategiesDisableMany
-     *
-     * Disable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem
-     */
-    public function strategiesDisableMany(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisableMany'][0]
-    ): \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem
-    {
-        list($response) = $this->strategiesDisableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation strategiesDisableManyWithHttpInfo
-     *
-     * Disable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function strategiesDisableManyWithHttpInfo(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisableMany'][0]
-    ): array
-    {
-        $request = $this->strategiesDisableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesDisableManyOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 415:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesDisableManyOutcome',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesDisableManyOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 415:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation strategiesDisableManyAsync
-     *
-     * Disable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesDisableManyAsync(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisableMany'][0]
-    ): PromiseInterface
-    {
-        return $this->strategiesDisableManyAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation strategiesDisableManyAsyncWithHttpInfo
-     *
-     * Disable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesDisableManyAsyncWithHttpInfo(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisableMany'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\StrategiesDisableManyOutcome';
-        $request = $this->strategiesDisableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'strategiesDisableMany'
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function strategiesDisableManyRequest(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesDisableMany'][0]
-    ): Request
-    {
-        // verify the required parameter 'ids_input' is set
-        if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling strategiesDisableMany'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesDisableMany, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/strategies/disable';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
         // for model (json/xml)
-        if (isset($ids_input)) {
+        if (isset($connection_account_mode_body_input)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
                 try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ids_input), JSON_THROW_ON_ERROR);
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($connection_account_mode_body_input), JSON_THROW_ON_ERROR);
                 } catch (\JsonException $e) {
                     throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
                 }
             } else {
-                $httpBody = $ids_input;
+                $httpBody = $connection_account_mode_body_input;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -4089,52 +2104,52 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesEnable
+     * Operation connectionAccountsDisableMany
      *
-     * Enable a strategy
+     * Disable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesEnable(
-        string $id,
+    public function connectionAccountsDisableMany(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnable'][0]
-    ): \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem
+        string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
+    ): \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesEnableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->connectionAccountsDisableManyWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesEnableWithHttpInfo
+     * Operation connectionAccountsDisableManyWithHttpInfo
      *
-     * Enable a strategy
+     * Disable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesEnableWithHttpInfo(
-        string $id,
+    public function connectionAccountsDisableManyWithHttpInfo(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnable'][0]
+        string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
     ): array
     {
-        $request = $this->strategiesEnableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->connectionAccountsDisableManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4162,7 +2177,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesEnableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableManyOutcome',
                         $request,
                         $response,
                     );
@@ -4197,6 +2212,18 @@ class StrategiesApi
                         $response,
                     );
                 case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -4242,7 +2269,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesEnableOutcome',
+                '\TradersPost\Model\ConnectionAccountsDisableManyOutcome',
                 $request,
                 $response,
             );
@@ -4251,7 +2278,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesEnableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4297,6 +2324,22 @@ class StrategiesApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -4343,26 +2386,26 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesEnableAsync
+     * Operation connectionAccountsDisableManyAsync
      *
-     * Enable a strategy
+     * Disable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesEnableAsync(
-        string $id,
+    public function connectionAccountsDisableManyAsync(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnable'][0]
+        string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
     ): PromiseInterface
     {
-        return $this->strategiesEnableAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->connectionAccountsDisableManyAsyncWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4371,27 +2414,27 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesEnableAsyncWithHttpInfo
+     * Operation connectionAccountsDisableManyAsyncWithHttpInfo
      *
-     * Enable a strategy
+     * Disable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesEnableAsyncWithHttpInfo(
-        string $id,
+    public function connectionAccountsDisableManyAsyncWithHttpInfo(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnable'][0]
+        string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategiesEnableOutcome';
-        $request = $this->strategiesEnableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsDisableManyOutcome';
+        $request = $this->connectionAccountsDisableManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4438,34 +2481,552 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesEnable'
+     * Create request for operation 'connectionAccountsDisableMany'
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesEnableRequest(
+    public function connectionAccountsDisableManyRequest(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
+    ): Request
+    {
+        // verify the required parameter 'connection_accounts_input' is set
+        if ($connection_accounts_input === null || (is_array($connection_accounts_input) && count($connection_accounts_input) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $connection_accounts_input when calling connectionAccountsDisableMany'
+            );
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsDisableMany, must be smaller than or equal to 255.');
+        }
+
+        $resourcePath = '/v1/connection-accounts/disable';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($connection_accounts_input)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($connection_accounts_input), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $connection_accounts_input;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation connectionAccountsEnable
+     *
+     * Enable a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem
+     */
+    public function connectionAccountsEnable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnable'][0]
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsEnable'][0]
+    ): \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem
+    {
+        list($response) = $this->connectionAccountsEnableWithHttpInfo($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation connectionAccountsEnableWithHttpInfo
+     *
+     * Enable a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function connectionAccountsEnableWithHttpInfo(
+        string $id,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsEnable'][0]
+    ): array
+    {
+        $request = $this->connectionAccountsEnableRequest($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\ConnectionAccountsEnableOutcome',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TradersPost\Model\ConnectionAccountsEnableOutcome',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\ConnectionAccountsEnableOutcome',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation connectionAccountsEnableAsync
+     *
+     * Enable a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsEnableAsync(
+        string $id,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsEnable'][0]
+    ): PromiseInterface
+    {
+        return $this->connectionAccountsEnableAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation connectionAccountsEnableAsyncWithHttpInfo
+     *
+     * Enable a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsEnableAsyncWithHttpInfo(
+        string $id,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsEnable'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\TradersPost\Model\ConnectionAccountsEnableOutcome';
+        $request = $this->connectionAccountsEnableRequest($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'connectionAccountsEnable'
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function connectionAccountsEnableRequest(
+        string $id,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        string $contentType = self::contentTypes['connectionAccountsEnable'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesEnable'
+                'Missing the required parameter $id when calling connectionAccountsEnable'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesEnable, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsEnable, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies/{id}/enable';
+        $resourcePath = '/v1/connection-accounts/{id}/enable';
+        $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
@@ -4503,485 +3064,17 @@ class StrategiesApi
             $multipart
         );
 
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'POST',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation strategiesEnableMany
-     *
-     * Enable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem
-     */
-    public function strategiesEnableMany(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnableMany'][0]
-    ): \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem
-    {
-        list($response) = $this->strategiesEnableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation strategiesEnableManyWithHttpInfo
-     *
-     * Enable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function strategiesEnableManyWithHttpInfo(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnableMany'][0]
-    ): array
-    {
-        $request = $this->strategiesEnableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesEnableManyOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 413:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 415:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesEnableManyOutcome',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesEnableManyOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 413:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 415:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation strategiesEnableManyAsync
-     *
-     * Enable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesEnableManyAsync(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnableMany'][0]
-    ): PromiseInterface
-    {
-        return $this->strategiesEnableManyAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation strategiesEnableManyAsyncWithHttpInfo
-     *
-     * Enable several strategies
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesEnableManyAsyncWithHttpInfo(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnableMany'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\StrategiesEnableManyOutcome';
-        $request = $this->strategiesEnableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'strategiesEnableMany'
-     *
-     * @param  \TradersPost\Model\IdsInput $ids_input (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function strategiesEnableManyRequest(
-        \TradersPost\Model\IdsInput $ids_input,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesEnableMany'][0]
-    ): Request
-    {
-        // verify the required parameter 'ids_input' is set
-        if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling strategiesEnableMany'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesEnableMany, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/strategies/enable';
-        $formParams = [];
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
         // for model (json/xml)
-        if (isset($ids_input)) {
+        if (isset($connection_account_mode_body_input)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
                 try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($ids_input), JSON_THROW_ON_ERROR);
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($connection_account_mode_body_input), JSON_THROW_ON_ERROR);
                 } catch (\JsonException $e) {
                     throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
                 }
             } else {
-                $httpBody = $ids_input;
+                $httpBody = $connection_account_mode_body_input;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -5043,44 +3136,52 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesGet
+     * Operation connectionAccountsEnableMany
      *
-     * Get a strategy
+     * Enable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\Strategy|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesGet(
-        string $id,
-        string $contentType = self::contentTypes['strategiesGet'][0]
-    ): \TradersPost\Model\Strategy|\TradersPost\Model\Problem
+    public function connectionAccountsEnableMany(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
+    ): \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesGetWithHttpInfo($id, $contentType);
+        list($response) = $this->connectionAccountsEnableManyWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesGetWithHttpInfo
+     * Operation connectionAccountsEnableManyWithHttpInfo
      *
-     * Get a strategy
+     * Enable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\Strategy|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesGetWithHttpInfo(
-        string $id,
-        string $contentType = self::contentTypes['strategiesGet'][0]
+    public function connectionAccountsEnableManyWithHttpInfo(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
     ): array
     {
-        $request = $this->strategiesGetRequest($id, $contentType);
+        $request = $this->connectionAccountsEnableManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5108,7 +3209,13 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Strategy',
+                        '\TradersPost\Model\ConnectionAccountsEnableManyOutcome',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5131,6 +3238,30 @@ class StrategiesApi
                         $response,
                     );
                 case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -5170,7 +3301,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\Strategy',
+                '\TradersPost\Model\ConnectionAccountsEnableManyOutcome',
                 $request,
                 $response,
             );
@@ -5179,7 +3310,15 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\Strategy',
+                        '\TradersPost\Model\ConnectionAccountsEnableManyOutcome',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5209,6 +3348,38 @@ class StrategiesApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -5247,22 +3418,26 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesGetAsync
+     * Operation connectionAccountsEnableManyAsync
      *
-     * Get a strategy
+     * Enable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesGetAsync(
-        string $id,
-        string $contentType = self::contentTypes['strategiesGet'][0]
+    public function connectionAccountsEnableManyAsync(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
     ): PromiseInterface
     {
-        return $this->strategiesGetAsyncWithHttpInfo($id, $contentType)
+        return $this->connectionAccountsEnableManyAsyncWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5271,23 +3446,27 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesGetAsyncWithHttpInfo
+     * Operation connectionAccountsEnableManyAsyncWithHttpInfo
      *
-     * Get a strategy
+     * Enable several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesGetAsyncWithHttpInfo(
-        string $id,
-        string $contentType = self::contentTypes['strategiesGet'][0]
+    public function connectionAccountsEnableManyAsyncWithHttpInfo(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\Strategy';
-        $request = $this->strategiesGetRequest($id, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsEnableManyOutcome';
+        $request = $this->connectionAccountsEnableManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5334,32 +3513,487 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesGet'
+     * Create request for operation 'connectionAccountsEnableMany'
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesGetRequest(
-        string $id,
-        string $contentType = self::contentTypes['strategiesGet'][0]
+    public function connectionAccountsEnableManyRequest(
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
     ): Request
     {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
+        // verify the required parameter 'connection_accounts_input' is set
+        if ($connection_accounts_input === null || (is_array($connection_accounts_input) && count($connection_accounts_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesGet'
+                'Missing the required parameter $connection_accounts_input when calling connectionAccountsEnableMany'
             );
         }
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsEnableMany, must be smaller than or equal to 255.');
+        }
 
-        $resourcePath = '/v1/strategies/{id}';
+        $resourcePath = '/v1/connection-accounts/enable';
+        $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($connection_accounts_input)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($connection_accounts_input), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $connection_accounts_input;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation connectionAccountsGet
+     *
+     * Get a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem
+     */
+    public function connectionAccountsGet(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsGet'][0]
+    ): \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem
+    {
+        list($response) = $this->connectionAccountsGetWithHttpInfo($id, $mode, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation connectionAccountsGetWithHttpInfo
+     *
+     * Get a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function connectionAccountsGetWithHttpInfo(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsGet'][0]
+    ): array
+    {
+        $request = $this->connectionAccountsGetRequest($id, $mode, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\ConnectionAccount',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TradersPost\Model\ConnectionAccount',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\ConnectionAccount',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation connectionAccountsGetAsync
+     *
+     * Get a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsGetAsync(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsGet'][0]
+    ): PromiseInterface
+    {
+        return $this->connectionAccountsGetAsyncWithHttpInfo($id, $mode, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation connectionAccountsGetAsyncWithHttpInfo
+     *
+     * Get a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsGetAsyncWithHttpInfo(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsGet'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\TradersPost\Model\ConnectionAccount';
+        $request = $this->connectionAccountsGetRequest($id, $mode, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'connectionAccountsGet'
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function connectionAccountsGetRequest(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsGet'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling connectionAccountsGet'
+            );
+        }
+
+        $resourcePath = '/v1/connection-accounts/{id}';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
 
 
         // path params
@@ -5411,88 +4045,64 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesList
+     * Operation connectionAccountsList
      *
-     * List strategies
+     * List connection accounts
      *
-     * @param  bool|null $owned True (the default) for your own strategies. False for the strategies of other accounts that you may subscribe to (public ones, and ones whose owner gave you access): they have the same shape, with the owner&#39;s setup null, and only &#x60;name&#x60;, &#x60;asset_class&#x60; and &#x60;enabled&#x60; narrow them (any other filter is a 422), newest first. (optional)
-     * @param  string|null $name Only strategies whose name contains this, whatever the case. (optional)
-     * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
-     * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
-     * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
-     * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
+     * @param  string|null $connection_id Only the accounts of this connection. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
+     * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategyList|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem
      */
-    public function strategiesList(
-        ?bool $owned = null,
+    public function connectionAccountsList(
+        ?string $connection_id = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
-        ?string $symbol = null,
-        ?string $webhook_id = null,
-        ?bool $allow_any_ticker = null,
-        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
-        ?bool $enabled = null,
-        ?string $visibility = null,
-        ?\TradersPost\Model\ListOrder $order_by = null,
-        ?string $fields = null,
+        ?string $broker = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesList'][0]
-    ): \TradersPost\Model\StrategyList|\TradersPost\Model\Problem
+        string $contentType = self::contentTypes['connectionAccountsList'][0]
+    ): \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesListWithHttpInfo($owned, $name, $symbol, $webhook_id, $allow_any_ticker, $asset_class, $enabled, $visibility, $order_by, $fields, $limit, $cursor, $contentType);
+        list($response) = $this->connectionAccountsListWithHttpInfo($connection_id, $mode, $name, $broker, $limit, $cursor, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesListWithHttpInfo
+     * Operation connectionAccountsListWithHttpInfo
      *
-     * List strategies
+     * List connection accounts
      *
-     * @param  bool|null $owned True (the default) for your own strategies. False for the strategies of other accounts that you may subscribe to (public ones, and ones whose owner gave you access): they have the same shape, with the owner&#39;s setup null, and only &#x60;name&#x60;, &#x60;asset_class&#x60; and &#x60;enabled&#x60; narrow them (any other filter is a 422), newest first. (optional)
-     * @param  string|null $name Only strategies whose name contains this, whatever the case. (optional)
-     * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
-     * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
-     * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
-     * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
+     * @param  string|null $connection_id Only the accounts of this connection. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
+     * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategyList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesListWithHttpInfo(
-        ?bool $owned = null,
+    public function connectionAccountsListWithHttpInfo(
+        ?string $connection_id = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
-        ?string $symbol = null,
-        ?string $webhook_id = null,
-        ?bool $allow_any_ticker = null,
-        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
-        ?bool $enabled = null,
-        ?string $visibility = null,
-        ?\TradersPost\Model\ListOrder $order_by = null,
-        ?string $fields = null,
+        ?string $broker = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesList'][0]
+        string $contentType = self::contentTypes['connectionAccountsList'][0]
     ): array
     {
-        $request = $this->strategiesListRequest($owned, $name, $symbol, $webhook_id, $allow_any_ticker, $asset_class, $enabled, $visibility, $order_by, $fields, $limit, $cursor, $contentType);
+        $request = $this->connectionAccountsListRequest($connection_id, $mode, $name, $broker, $limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5520,7 +4130,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategyList',
+                        '\TradersPost\Model\ConnectionAccountList',
                         $request,
                         $response,
                     );
@@ -5594,7 +4204,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategyList',
+                '\TradersPost\Model\ConnectionAccountList',
                 $request,
                 $response,
             );
@@ -5603,7 +4213,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategyList',
+                        '\TradersPost\Model\ConnectionAccountList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5687,44 +4297,32 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesListAsync
+     * Operation connectionAccountsListAsync
      *
-     * List strategies
+     * List connection accounts
      *
-     * @param  bool|null $owned True (the default) for your own strategies. False for the strategies of other accounts that you may subscribe to (public ones, and ones whose owner gave you access): they have the same shape, with the owner&#39;s setup null, and only &#x60;name&#x60;, &#x60;asset_class&#x60; and &#x60;enabled&#x60; narrow them (any other filter is a 422), newest first. (optional)
-     * @param  string|null $name Only strategies whose name contains this, whatever the case. (optional)
-     * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
-     * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
-     * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
-     * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
+     * @param  string|null $connection_id Only the accounts of this connection. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
+     * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesListAsync(
-        ?bool $owned = null,
+    public function connectionAccountsListAsync(
+        ?string $connection_id = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
-        ?string $symbol = null,
-        ?string $webhook_id = null,
-        ?bool $allow_any_ticker = null,
-        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
-        ?bool $enabled = null,
-        ?string $visibility = null,
-        ?\TradersPost\Model\ListOrder $order_by = null,
-        ?string $fields = null,
+        ?string $broker = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesList'][0]
+        string $contentType = self::contentTypes['connectionAccountsList'][0]
     ): PromiseInterface
     {
-        return $this->strategiesListAsyncWithHttpInfo($owned, $name, $symbol, $webhook_id, $allow_any_ticker, $asset_class, $enabled, $visibility, $order_by, $fields, $limit, $cursor, $contentType)
+        return $this->connectionAccountsListAsyncWithHttpInfo($connection_id, $mode, $name, $broker, $limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5733,45 +4331,33 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesListAsyncWithHttpInfo
+     * Operation connectionAccountsListAsyncWithHttpInfo
      *
-     * List strategies
+     * List connection accounts
      *
-     * @param  bool|null $owned True (the default) for your own strategies. False for the strategies of other accounts that you may subscribe to (public ones, and ones whose owner gave you access): they have the same shape, with the owner&#39;s setup null, and only &#x60;name&#x60;, &#x60;asset_class&#x60; and &#x60;enabled&#x60; narrow them (any other filter is a 422), newest first. (optional)
-     * @param  string|null $name Only strategies whose name contains this, whatever the case. (optional)
-     * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
-     * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
-     * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
-     * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
+     * @param  string|null $connection_id Only the accounts of this connection. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
+     * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesListAsyncWithHttpInfo(
-        ?bool $owned = null,
+    public function connectionAccountsListAsyncWithHttpInfo(
+        ?string $connection_id = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
-        ?string $symbol = null,
-        ?string $webhook_id = null,
-        ?bool $allow_any_ticker = null,
-        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
-        ?bool $enabled = null,
-        ?string $visibility = null,
-        ?\TradersPost\Model\ListOrder $order_by = null,
-        ?string $fields = null,
+        ?string $broker = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesList'][0]
+        string $contentType = self::contentTypes['connectionAccountsList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategyList';
-        $request = $this->strategiesListRequest($owned, $name, $symbol, $webhook_id, $allow_any_ticker, $asset_class, $enabled, $visibility, $order_by, $fields, $limit, $cursor, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountList';
+        $request = $this->connectionAccountsListRequest($connection_id, $mode, $name, $broker, $limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5818,73 +4404,55 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesList'
+     * Create request for operation 'connectionAccountsList'
      *
-     * @param  bool|null $owned True (the default) for your own strategies. False for the strategies of other accounts that you may subscribe to (public ones, and ones whose owner gave you access): they have the same shape, with the owner&#39;s setup null, and only &#x60;name&#x60;, &#x60;asset_class&#x60; and &#x60;enabled&#x60; narrow them (any other filter is a 422), newest first. (optional)
-     * @param  string|null $name Only strategies whose name contains this, whatever the case. (optional)
-     * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
-     * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
-     * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
-     * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
+     * @param  string|null $connection_id Only the accounts of this connection. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
+     * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesListRequest(
-        ?bool $owned = null,
+    public function connectionAccountsListRequest(
+        ?string $connection_id = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
-        ?string $symbol = null,
-        ?string $webhook_id = null,
-        ?bool $allow_any_ticker = null,
-        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
-        ?bool $enabled = null,
-        ?string $visibility = null,
-        ?\TradersPost\Model\ListOrder $order_by = null,
-        ?string $fields = null,
+        ?string $broker = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['strategiesList'][0]
+        string $contentType = self::contentTypes['connectionAccountsList'][0]
     ): Request
     {
+        if ($connection_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $connection_id)) {
+            throw new InvalidArgumentException("invalid value for \"connection_id\" when calling ConnectionAccounts.connectionAccountsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+        }
         if ($name !== null && strlen($name) > 100) {
-            throw new InvalidArgumentException('invalid length for "$name" when calling StrategiesApi.strategiesList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid length for "$name" when calling ConnectionAccounts.connectionAccountsList, must be smaller than or equal to 100.');
         }
         if ($name !== null && !preg_match("/\\S/", $name)) {
-            throw new InvalidArgumentException("invalid value for \"name\" when calling StrategiesApi.strategiesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"name\" when calling ConnectionAccounts.connectionAccountsList, must conform to the pattern /\\S/.");
         }
-        if ($symbol !== null && strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling StrategiesApi.strategiesList, must be smaller than or equal to 64.');
+        if ($broker !== null && strlen($broker) > 100) {
+            throw new InvalidArgumentException('invalid length for "$broker" when calling ConnectionAccounts.connectionAccountsList, must be smaller than or equal to 100.');
         }
-        if ($symbol !== null && !preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling StrategiesApi.strategiesList, must conform to the pattern /\\S/.");
-        }
-        if ($webhook_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $webhook_id)) {
-            throw new InvalidArgumentException("invalid value for \"webhook_id\" when calling StrategiesApi.strategiesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
-        }
-        if ($fields !== null && strlen($fields) > 1000) {
-            throw new InvalidArgumentException('invalid length for "$fields" when calling StrategiesApi.strategiesList, must be smaller than or equal to 1000.');
-        }
-        if ($fields !== null && !preg_match("/\\S/", $fields)) {
-            throw new InvalidArgumentException("invalid value for \"fields\" when calling StrategiesApi.strategiesList, must conform to the pattern /\\S/.");
+        if ($broker !== null && !preg_match("/\\S/", $broker)) {
+            throw new InvalidArgumentException("invalid value for \"broker\" when calling ConnectionAccounts.connectionAccountsList, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling StrategiesApi.strategiesList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling ConnectionAccounts.connectionAccountsList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling StrategiesApi.strategiesList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling ConnectionAccounts.connectionAccountsList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling StrategiesApi.strategiesList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling ConnectionAccounts.connectionAccountsList, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies';
+        $resourcePath = '/v1/connection-accounts';
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
@@ -5892,9 +4460,19 @@ class StrategiesApi
 
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $owned,
-            'owned', // param base name
-            'boolean', // openApiType
+            $connection_id,
+            'connection_id', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
             'form', // style
             true, // explode
             false, // required
@@ -5912,78 +4490,8 @@ class StrategiesApi
         ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $symbol,
-            'symbol', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $webhook_id,
-            'webhook_id', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $allow_any_ticker,
-            'allow_any_ticker', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $asset_class?->value,
-            'asset_class', // param base name
-            'TickerAssetClass', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $enabled,
-            'enabled', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $visibility,
-            'visibility', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $order_by?->value,
-            'order_by', // param base name
-            'ListOrder', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $fields,
-            'fields', // param base name
+            $broker,
+            'broker', // param base name
             'string', // openApiType
             'form', // style
             true, // explode
@@ -6053,56 +4561,56 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesUpdate
+     * Operation connectionAccountsLock
      *
-     * Update a strategy
+     * Lock the entries of a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input update_strategy_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input lock_connection_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesUpdate(
+    public function connectionAccountsLock(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
-        string $contentType = self::contentTypes['strategiesUpdate'][0]
-    ): \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
+        string $contentType = self::contentTypes['connectionAccountsLock'][0]
+    ): \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesUpdateWithHttpInfo($id, $idempotency_key, $dry_run, $update_strategy_input, $contentType);
+        list($response) = $this->connectionAccountsLockWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesUpdateWithHttpInfo
+     * Operation connectionAccountsLockWithHttpInfo
      *
-     * Update a strategy
+     * Lock the entries of a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesUpdateWithHttpInfo(
+    public function connectionAccountsLockWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
-        string $contentType = self::contentTypes['strategiesUpdate'][0]
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
+        string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): array
     {
-        $request = $this->strategiesUpdateRequest($id, $idempotency_key, $dry_run, $update_strategy_input, $contentType);
+        $request = $this->connectionAccountsLockRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6130,7 +4638,7 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesUpdateOutcome',
+                        '\TradersPost\Model\ConnectionAccountsLockOutcome',
                         $request,
                         $response,
                     );
@@ -6222,7 +4730,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesUpdateOutcome',
+                '\TradersPost\Model\ConnectionAccountsLockOutcome',
                 $request,
                 $response,
             );
@@ -6231,7 +4739,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesUpdateOutcome',
+                        '\TradersPost\Model\ConnectionAccountsLockOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6339,28 +4847,28 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesUpdateAsync
+     * Operation connectionAccountsLockAsync
      *
-     * Update a strategy
+     * Lock the entries of a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesUpdateAsync(
+    public function connectionAccountsLockAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
-        string $contentType = self::contentTypes['strategiesUpdate'][0]
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
+        string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): PromiseInterface
     {
-        return $this->strategiesUpdateAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $update_strategy_input, $contentType)
+        return $this->connectionAccountsLockAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6369,29 +4877,29 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesUpdateAsyncWithHttpInfo
+     * Operation connectionAccountsLockAsyncWithHttpInfo
      *
-     * Update a strategy
+     * Lock the entries of a connection account
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesUpdateAsyncWithHttpInfo(
+    public function connectionAccountsLockAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
-        string $contentType = self::contentTypes['strategiesUpdate'][0]
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
+        string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\StrategiesUpdateOutcome';
-        $request = $this->strategiesUpdateRequest($id, $idempotency_key, $dry_run, $update_strategy_input, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsLockOutcome';
+        $request = $this->connectionAccountsLockRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6438,36 +4946,36 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesUpdate'
+     * Create request for operation 'connectionAccountsLock'
      *
-     * @param  string $id The id of the strategy. (required)
+     * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesUpdateRequest(
+    public function connectionAccountsLockRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
-        string $contentType = self::contentTypes['strategiesUpdate'][0]
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
+        string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesUpdate'
+                'Missing the required parameter $id when calling connectionAccountsLock'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesUpdate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsLock, must be smaller than or equal to 255.');
         }
 
-        $resourcePath = '/v1/strategies/{id}';
+        $resourcePath = '/v1/connection-accounts/{id}/lock';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -6507,16 +5015,16 @@ class StrategiesApi
         );
 
         // for model (json/xml)
-        if (isset($update_strategy_input)) {
+        if (isset($lock_connection_input)) {
             if (stripos($headers['Content-Type'], 'application/json') !== false) {
                 # if Content-Type contains "application/json", json_encode the body
                 try {
-                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($update_strategy_input), JSON_THROW_ON_ERROR);
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($lock_connection_input), JSON_THROW_ON_ERROR);
                 } catch (\JsonException $e) {
                     throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
                 }
             } else {
-                $httpBody = $update_strategy_input;
+                $httpBody = $lock_connection_input;
             }
         } elseif (count($formParams) > 0) {
             if ($multipart) {
@@ -6570,7 +5078,7 @@ class StrategiesApi
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
-            'PATCH',
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody
@@ -6578,44 +5086,52 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesWebhookGet
+     * Operation connectionAccountsLockMany
      *
-     * Get a strategy webhook address
+     * Lock the entries of several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input lock_connections_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem
      */
-    public function strategiesWebhookGet(
-        string $id,
-        string $contentType = self::contentTypes['strategiesWebhookGet'][0]
-    ): \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem
+    public function connectionAccountsLockMany(
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
+    ): \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->strategiesWebhookGetWithHttpInfo($id, $contentType);
+        list($response) = $this->connectionAccountsLockManyWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation strategiesWebhookGetWithHttpInfo
+     * Operation connectionAccountsLockManyWithHttpInfo
      *
-     * Get a strategy webhook address
+     * Lock the entries of several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function strategiesWebhookGetWithHttpInfo(
-        string $id,
-        string $contentType = self::contentTypes['strategiesWebhookGet'][0]
+    public function connectionAccountsLockManyWithHttpInfo(
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
     ): array
     {
-        $request = $this->strategiesWebhookGetRequest($id, $contentType);
+        $request = $this->connectionAccountsLockManyRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -6643,7 +5159,13 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\WebhookUrl',
+                        '\TradersPost\Model\ConnectionAccountsLockManyOutcome',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -6672,6 +5194,24 @@ class StrategiesApi
                         $response,
                     );
                 case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -6711,7 +5251,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\WebhookUrl',
+                '\TradersPost\Model\ConnectionAccountsLockManyOutcome',
                 $request,
                 $response,
             );
@@ -6720,7 +5260,15 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\WebhookUrl',
+                        '\TradersPost\Model\ConnectionAccountsLockManyOutcome',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6765,6 +5313,30 @@ class StrategiesApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -6796,22 +5368,26 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesWebhookGetAsync
+     * Operation connectionAccountsLockManyAsync
      *
-     * Get a strategy webhook address
+     * Lock the entries of several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesWebhookGetAsync(
-        string $id,
-        string $contentType = self::contentTypes['strategiesWebhookGet'][0]
+    public function connectionAccountsLockManyAsync(
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
     ): PromiseInterface
     {
-        return $this->strategiesWebhookGetAsyncWithHttpInfo($id, $contentType)
+        return $this->connectionAccountsLockManyAsyncWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -6820,23 +5396,27 @@ class StrategiesApi
     }
 
     /**
-     * Operation strategiesWebhookGetAsyncWithHttpInfo
+     * Operation connectionAccountsLockManyAsyncWithHttpInfo
      *
-     * Get a strategy webhook address
+     * Lock the entries of several connection accounts
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function strategiesWebhookGetAsyncWithHttpInfo(
-        string $id,
-        string $contentType = self::contentTypes['strategiesWebhookGet'][0]
+    public function connectionAccountsLockManyAsyncWithHttpInfo(
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\WebhookUrl';
-        $request = $this->strategiesWebhookGetRequest($id, $contentType);
+        $returnType = '\TradersPost\Model\ConnectionAccountsLockManyOutcome';
+        $request = $this->connectionAccountsLockManyRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -6883,32 +5463,1038 @@ class StrategiesApi
     }
 
     /**
-     * Create request for operation 'strategiesWebhookGet'
+     * Create request for operation 'connectionAccountsLockMany'
      *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function strategiesWebhookGetRequest(
-        string $id,
-        string $contentType = self::contentTypes['strategiesWebhookGet'][0]
+    public function connectionAccountsLockManyRequest(
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
     ): Request
     {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
+        // verify the required parameter 'lock_connections_input' is set
+        if ($lock_connections_input === null || (is_array($lock_connections_input) && count($lock_connections_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesWebhookGet'
+                'Missing the required parameter $lock_connections_input when calling connectionAccountsLockMany'
             );
         }
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsLockMany, must be smaller than or equal to 255.');
+        }
 
-        $resourcePath = '/v1/strategies/{id}/webhook';
+        $resourcePath = '/v1/connection-accounts/lock';
+        $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($lock_connections_input)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($lock_connections_input), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $lock_connections_input;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation connectionAccountsReset
+     *
+     * Reset a TradersPost paper account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input reset_connection_account_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem
+     */
+    public function connectionAccountsReset(
+        string $id,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsReset'][0]
+    ): \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem
+    {
+        list($response) = $this->connectionAccountsResetWithHttpInfo($id, $reset_connection_account_input, $idempotency_key, $dry_run, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation connectionAccountsResetWithHttpInfo
+     *
+     * Reset a TradersPost paper account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function connectionAccountsResetWithHttpInfo(
+        string $id,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsReset'][0]
+    ): array
+    {
+        $request = $this->connectionAccountsResetRequest($id, $reset_connection_account_input, $idempotency_key, $dry_run, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\ConnectionAccountsResetOutcome',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TradersPost\Model\ConnectionAccountsResetOutcome',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\ConnectionAccountsResetOutcome',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation connectionAccountsResetAsync
+     *
+     * Reset a TradersPost paper account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsResetAsync(
+        string $id,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsReset'][0]
+    ): PromiseInterface
+    {
+        return $this->connectionAccountsResetAsyncWithHttpInfo($id, $reset_connection_account_input, $idempotency_key, $dry_run, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation connectionAccountsResetAsyncWithHttpInfo
+     *
+     * Reset a TradersPost paper account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsResetAsyncWithHttpInfo(
+        string $id,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsReset'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\TradersPost\Model\ConnectionAccountsResetOutcome';
+        $request = $this->connectionAccountsResetRequest($id, $reset_connection_account_input, $idempotency_key, $dry_run, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'connectionAccountsReset'
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function connectionAccountsResetRequest(
+        string $id,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['connectionAccountsReset'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling connectionAccountsReset'
+            );
+        }
+        // verify the required parameter 'reset_connection_account_input' is set
+        if ($reset_connection_account_input === null || (is_array($reset_connection_account_input) && count($reset_connection_account_input) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $reset_connection_account_input when calling connectionAccountsReset'
+            );
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionAccounts.connectionAccountsReset, must be smaller than or equal to 255.');
+        }
+
+        $resourcePath = '/v1/connection-accounts/{id}/reset';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+        // for model (json/xml)
+        if (isset($reset_connection_account_input)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($reset_connection_account_input), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $reset_connection_account_input;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'POST',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation connectionAccountsVerify
+     *
+     * Verify a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem
+     */
+    public function connectionAccountsVerify(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?bool $probe = null,
+        string $contentType = self::contentTypes['connectionAccountsVerify'][0]
+    ): \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem
+    {
+        list($response) = $this->connectionAccountsVerifyWithHttpInfo($id, $mode, $probe, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation connectionAccountsVerifyWithHttpInfo
+     *
+     * Verify a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function connectionAccountsVerifyWithHttpInfo(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?bool $probe = null,
+        string $contentType = self::contentTypes['connectionAccountsVerify'][0]
+    ): array
+    {
+        $request = $this->connectionAccountsVerifyRequest($id, $mode, $probe, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\ConnectionVerification',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TradersPost\Model\ConnectionVerification',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\ConnectionVerification',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation connectionAccountsVerifyAsync
+     *
+     * Verify a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsVerifyAsync(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?bool $probe = null,
+        string $contentType = self::contentTypes['connectionAccountsVerify'][0]
+    ): PromiseInterface
+    {
+        return $this->connectionAccountsVerifyAsyncWithHttpInfo($id, $mode, $probe, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation connectionAccountsVerifyAsyncWithHttpInfo
+     *
+     * Verify a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function connectionAccountsVerifyAsyncWithHttpInfo(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?bool $probe = null,
+        string $contentType = self::contentTypes['connectionAccountsVerify'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\TradersPost\Model\ConnectionVerification';
+        $request = $this->connectionAccountsVerifyRequest($id, $mode, $probe, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'connectionAccountsVerify'
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function connectionAccountsVerifyRequest(
+        string $id,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?bool $probe = null,
+        string $contentType = self::contentTypes['connectionAccountsVerify'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling connectionAccountsVerify'
+            );
+        }
+
+        $resourcePath = '/v1/connection-accounts/{id}/verification';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $probe,
+            'probe', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
 
 
         // path params
@@ -6953,453 +6539,6 @@ class StrategiesApi
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
             'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation strategiesWebhookRotate
-     *
-     * Rotate a strategy webhook address
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. The answer holds a secret, so a replay says the change was applied and does not repeat the secret. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookRotate'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem
-     */
-    public function strategiesWebhookRotate(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
-    ): \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem
-    {
-        list($response) = $this->strategiesWebhookRotateWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation strategiesWebhookRotateWithHttpInfo
-     *
-     * Rotate a strategy webhook address
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. The answer holds a secret, so a replay says the change was applied and does not repeat the secret. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookRotate'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function strategiesWebhookRotateWithHttpInfo(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
-    ): array
-    {
-        $request = $this->strategiesWebhookRotateRequest($id, $idempotency_key, $dry_run, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\StrategiesWebhookRotateOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\StrategiesWebhookRotateOutcome',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\StrategiesWebhookRotateOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation strategiesWebhookRotateAsync
-     *
-     * Rotate a strategy webhook address
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. The answer holds a secret, so a replay says the change was applied and does not repeat the secret. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookRotate'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesWebhookRotateAsync(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
-    ): PromiseInterface
-    {
-        return $this->strategiesWebhookRotateAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation strategiesWebhookRotateAsyncWithHttpInfo
-     *
-     * Rotate a strategy webhook address
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. The answer holds a secret, so a replay says the change was applied and does not repeat the secret. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookRotate'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function strategiesWebhookRotateAsyncWithHttpInfo(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\StrategiesWebhookRotateOutcome';
-        $request = $this->strategiesWebhookRotateRequest($id, $idempotency_key, $dry_run, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'strategiesWebhookRotate'
-     *
-     * @param  string $id The id of the strategy. (required)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. The answer holds a secret, so a replay says the change was applied and does not repeat the secret. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesWebhookRotate'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function strategiesWebhookRotateRequest(
-        string $id,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
-    ): Request
-    {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling strategiesWebhookRotate'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling StrategiesApi.strategiesWebhookRotate, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/strategies/{id}/rotate-webhook';
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

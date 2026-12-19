@@ -2,12 +2,11 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use TradersPost\Api\StrategiesApi;
-use TradersPost\Configuration;
+use TradersPost\Client;
 
-$configuration = Configuration::getDefaultConfiguration()->setAccessToken(getenv('TRADERSPOST_TOKEN'));
+$client = new Client(getenv('TRADERSPOST_TOKEN'));
 
-$strategies = (new StrategiesApi(config: $configuration))->strategiesList(owned: true);
+$strategies = $client->strategies->list(owned: true);
 
 foreach ($strategies->getData() as $strategy) {
     echo $strategy->getId(), ' ', $strategy->getName(), "\n";

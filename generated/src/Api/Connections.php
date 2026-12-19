@@ -1,6 +1,6 @@
 <?php
 /**
- * ConnectionsApi
+ * Connections
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * ConnectionsApi Class Doc Comment
+ * Connections Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class ConnectionsApi
+class Connections
 {
     /**
      * @var ClientInterface
@@ -584,7 +584,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsCreate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsCreate, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections';
@@ -1063,7 +1063,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsDelete, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDelete, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}';
@@ -1538,7 +1538,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsDeleteMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDeleteMany, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/delete';
@@ -2017,7 +2017,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsDisable, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDisable, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}/disable';
@@ -2492,7 +2492,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsDisableMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDisableMany, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/disable';
@@ -2971,7 +2971,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsEnable, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsEnable, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}/enable';
@@ -3446,7 +3446,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsEnableMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsEnableMany, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/enable';
@@ -4293,25 +4293,25 @@ class ConnectionsApi
     ): Request
     {
         if ($name !== null && strlen($name) > 100) {
-            throw new InvalidArgumentException('invalid length for "$name" when calling ConnectionsApi.connectionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid length for "$name" when calling Connections.connectionsList, must be smaller than or equal to 100.');
         }
         if ($name !== null && !preg_match("/\\S/", $name)) {
-            throw new InvalidArgumentException("invalid value for \"name\" when calling ConnectionsApi.connectionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"name\" when calling Connections.connectionsList, must conform to the pattern /\\S/.");
         }
         if ($broker !== null && strlen($broker) > 100) {
-            throw new InvalidArgumentException('invalid length for "$broker" when calling ConnectionsApi.connectionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid length for "$broker" when calling Connections.connectionsList, must be smaller than or equal to 100.');
         }
         if ($broker !== null && !preg_match("/\\S/", $broker)) {
-            throw new InvalidArgumentException("invalid value for \"broker\" when calling ConnectionsApi.connectionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"broker\" when calling Connections.connectionsList, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling ConnectionsApi.connectionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Connections.connectionsList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling ConnectionsApi.connectionsList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Connections.connectionsList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling ConnectionsApi.connectionsList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Connections.connectionsList, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections';
@@ -4824,7 +4824,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsLock, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsLock, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}/lock';
@@ -5339,7 +5339,7 @@ class ConnectionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling ConnectionsApi.connectionsLockMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsLockMany, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/lock';

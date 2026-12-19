@@ -1,6 +1,6 @@
 <?php
 /**
- * AccountApi
+ * Streaming
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * AccountApi Class Doc Comment
+ * Streaming Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class AccountApi
+class Streaming
 {
     /**
      * @var ClientInterface
@@ -73,7 +73,7 @@ class AccountApi
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'accountGet' => [
+        'streamingSessionsCreate' => [
             'application/json',
         ],
     ];
@@ -125,40 +125,44 @@ class AccountApi
     }
 
     /**
-     * Operation accountGet
+     * Operation streamingSessionsCreate
      *
-     * Get the account
+     * Open a streaming session
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input create_streaming_session_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\Account|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
      */
-    public function accountGet(
-        string $contentType = self::contentTypes['accountGet'][0]
-    ): \TradersPost\Model\Account|\TradersPost\Model\Problem
+    public function streamingSessionsCreate(
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
+    ): \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
     {
-        list($response) = $this->accountGetWithHttpInfo($contentType);
+        list($response) = $this->streamingSessionsCreateWithHttpInfo($create_streaming_session_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation accountGetWithHttpInfo
+     * Operation streamingSessionsCreateWithHttpInfo
      *
-     * Get the account
+     * Open a streaming session
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\Account|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function accountGetWithHttpInfo(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function streamingSessionsCreateWithHttpInfo(
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): array
     {
-        $request = $this->accountGetRequest($contentType);
+        $request = $this->streamingSessionsCreateRequest($create_streaming_session_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -184,9 +188,15 @@ class AccountApi
             $statusCode = $response->getStatusCode();
 
             switch($statusCode) {
-                case 200:
+                case 201:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Account',
+                        '\TradersPost\Model\StreamingSession',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -203,6 +213,30 @@ class AccountApi
                         $response,
                     );
                 case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 413:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 415:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -242,16 +276,24 @@ class AccountApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\Account',
+                '\TradersPost\Model\StreamingSession',
                 $request,
                 $response,
             );
         } catch (ApiException $e) {
             switch ($e->getCode()) {
-                case 200:
+                case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\Account',
+                        '\TradersPost\Model\StreamingSession',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -273,6 +315,38 @@ class AccountApi
                     $e->setResponseObject($data);
                     throw $e;
                 case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 413:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 415:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -311,20 +385,22 @@ class AccountApi
     }
 
     /**
-     * Operation accountGetAsync
+     * Operation streamingSessionsCreateAsync
      *
-     * Get the account
+     * Open a streaming session
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function accountGetAsync(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function streamingSessionsCreateAsync(
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): PromiseInterface
     {
-        return $this->accountGetAsyncWithHttpInfo($contentType)
+        return $this->streamingSessionsCreateAsyncWithHttpInfo($create_streaming_session_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -333,21 +409,23 @@ class AccountApi
     }
 
     /**
-     * Operation accountGetAsyncWithHttpInfo
+     * Operation streamingSessionsCreateAsyncWithHttpInfo
      *
-     * Get the account
+     * Open a streaming session
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function accountGetAsyncWithHttpInfo(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function streamingSessionsCreateAsyncWithHttpInfo(
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\Account';
-        $request = $this->accountGetRequest($contentType);
+        $returnType = '\TradersPost\Model\StreamingSession';
+        $request = $this->streamingSessionsCreateRequest($create_streaming_session_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -394,19 +472,22 @@ class AccountApi
     }
 
     /**
-     * Create request for operation 'accountGet'
+     * Create request for operation 'streamingSessionsCreate'
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function accountGetRequest(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function streamingSessionsCreateRequest(
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): Request
     {
 
-        $resourcePath = '/v1/account';
+        $resourcePath = '/v1/streaming/sessions';
+        $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
@@ -422,6 +503,45 @@ class AccountApi
             $multipart
         );
 
+        // for model (json/xml)
+        if (isset($create_streaming_session_input)) {
+            if (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the body
+                try {
+                    $httpBody = json_encode(ObjectSerializer::sanitizeForSerialization($create_streaming_session_input), JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                $httpBody = $create_streaming_session_input;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $formParamValueItems = is_array($formParamValue) ? $formParamValue : [$formParamValue];
+                    foreach ($formParamValueItems as $formParamValueItem) {
+                        $multipartContents[] = [
+                            'name' => $formParamName,
+                            'contents' => $formParamValueItem
+                        ];
+                    }
+                }
+                // for HTTP post (form)
+                $httpBody = new \GuzzleHttp\Psr7\MultipartStream($multipartContents);
+
+            } elseif (stripos($headers['Content-Type'], 'application/json') !== false) {
+                # if Content-Type contains "application/json", json_encode the form parameters
+                try {
+                    $httpBody = json_encode($formParams, JSON_THROW_ON_ERROR);
+                } catch (\JsonException $e) {
+                    throw new \InvalidArgumentException('json_encode error: ' . $e->getMessage(), 0, $e);
+                }
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
 
         // this endpoint requires OAuth (access token)
         if (!empty($this->config->getAccessToken())) {
@@ -447,7 +567,7 @@ class AccountApi
         $operationHost = $this->config->getHost();
         $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
         return new Request(
-            'GET',
+            'POST',
             $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
             $headers,
             $httpBody

@@ -43,12 +43,11 @@ cover reading, configuration and paper trading. Keep tokens out of source contro
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use TradersPost\Api\StrategiesApi;
-use TradersPost\Configuration;
+use TradersPost\Client;
 
-$configuration = Configuration::getDefaultConfiguration()->setAccessToken(getenv('TRADERSPOST_TOKEN'));
+$client = new Client(getenv('TRADERSPOST_TOKEN'));
 
-$strategies = (new StrategiesApi(config: $configuration))->strategiesList(owned: true);
+$strategies = $client->strategies->list(owned: true);
 
 foreach ($strategies->getData() as $strategy) {
     echo $strategy->getId(), ' ', $strategy->getName(), "\n";
@@ -59,7 +58,15 @@ foreach ($strategies->getData() as $strategy) {
 
 ## The client
 
-This SDK is the code OpenAPI Generator writes from the API description, as it is: one class or module per tag of the API (`strategies`, `orders`, `connection-accounts`) with one method per operation. It does not retry, paginate or add an `Idempotency-Key` for you: send the header on a write you may repeat (see the API's idempotency rules) and pass `next_cursor` back as `cursor` to read the next page.
+`new TradersPost\Client($token)` is the entry point (a second argument, `$baseUrl`, points it at another host). It has one property per group of the API (`account`, `strategies`, `orders`, `connectionAccounts`, ...) with one method per operation, named for what it does:
+
+```php
+$account = $client->account->get();
+$order = $client->orders->create(...);
+$enabled = $client->strategies->enable('strategy-id', dry_run: true);
+```
+
+Requests and responses are the models of `TradersPost\Model` (`StrategyList`, ...), and a failed call throws a `TradersPost\ApiException` (`getCode()` is the HTTP status, `getResponseBody()` the `application/problem+json` body). The SDK does not retry, paginate or add an `Idempotency-Key` for you: send the header on a write you may repeat (see the API's idempotency rules) and pass `next_cursor` back as `cursor` to read the next page.
 
 ## Safe trading
 

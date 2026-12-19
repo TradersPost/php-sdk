@@ -1,6 +1,6 @@
 <?php
 /**
- * SignalsApi
+ * Signals
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * SignalsApi Class Doc Comment
+ * Signals Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class SignalsApi
+class Signals
 {
     /**
      * @var ClientInterface
@@ -1381,37 +1381,37 @@ class SignalsApi
     ): Request
     {
         if ($strategy_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $strategy_id)) {
-            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling SignalsApi.signalsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling Signals.signalsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($webhook_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $webhook_id)) {
-            throw new InvalidArgumentException("invalid value for \"webhook_id\" when calling SignalsApi.signalsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"webhook_id\" when calling Signals.signalsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($symbol !== null && strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling SignalsApi.signalsList, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Signals.signalsList, must be smaller than or equal to 64.');
         }
         if ($symbol !== null && !preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling SignalsApi.signalsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Signals.signalsList, must conform to the pattern /\\S/.");
         }
         if ($start !== null && strlen($start) > 40) {
-            throw new InvalidArgumentException('invalid length for "$start" when calling SignalsApi.signalsList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$start" when calling Signals.signalsList, must be smaller than or equal to 40.');
         }
         if ($start !== null && !preg_match("/\\S/", $start)) {
-            throw new InvalidArgumentException("invalid value for \"start\" when calling SignalsApi.signalsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"start\" when calling Signals.signalsList, must conform to the pattern /\\S/.");
         }
         if ($end !== null && strlen($end) > 40) {
-            throw new InvalidArgumentException('invalid length for "$end" when calling SignalsApi.signalsList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$end" when calling Signals.signalsList, must be smaller than or equal to 40.');
         }
         if ($end !== null && !preg_match("/\\S/", $end)) {
-            throw new InvalidArgumentException("invalid value for \"end\" when calling SignalsApi.signalsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"end\" when calling Signals.signalsList, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling SignalsApi.signalsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Signals.signalsList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling SignalsApi.signalsList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Signals.signalsList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling SignalsApi.signalsList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Signals.signalsList, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/signals';
@@ -1978,7 +1978,7 @@ class SignalsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling SignalsApi.signalsSubmit, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Signals.signalsSubmit, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/signals';

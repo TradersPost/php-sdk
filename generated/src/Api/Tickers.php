@@ -1,6 +1,6 @@
 <?php
 /**
- * TickersApi
+ * Tickers
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * TickersApi Class Doc Comment
+ * Tickers Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class TickersApi
+class Tickers
 {
     /**
      * @var ClientInterface
@@ -899,22 +899,22 @@ class TickersApi
     ): Request
     {
         if ($query !== null && strlen($query) > 40) {
-            throw new InvalidArgumentException('invalid length for "$query" when calling TickersApi.tickersList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$query" when calling Tickers.tickersList, must be smaller than or equal to 40.');
         }
         if ($query !== null && !preg_match("/\\S/", $query)) {
-            throw new InvalidArgumentException("invalid value for \"query\" when calling TickersApi.tickersList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"query\" when calling Tickers.tickersList, must conform to the pattern /\\S/.");
         }
         if ($connection_account_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $connection_account_id)) {
-            throw new InvalidArgumentException("invalid value for \"connection_account_id\" when calling TickersApi.tickersList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"connection_account_id\" when calling Tickers.tickersList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling TickersApi.tickersList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Tickers.tickersList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling TickersApi.tickersList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Tickers.tickersList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling TickersApi.tickersList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Tickers.tickersList, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/tickers';

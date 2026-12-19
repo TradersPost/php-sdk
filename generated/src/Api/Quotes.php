@@ -1,6 +1,6 @@
 <?php
 /**
- * BrokersApi
+ * Quotes
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * BrokersApi Class Doc Comment
+ * Quotes Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class BrokersApi
+class Quotes
 {
     /**
      * @var ClientInterface
@@ -73,13 +73,10 @@ class BrokersApi
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'brokersCapabilitiesGet' => [
+        'connectionAccountsQuotesGet' => [
             'application/json',
         ],
-        'brokersGet' => [
-            'application/json',
-        ],
-        'brokersList' => [
+        'connectionAccountsQuotesList' => [
             'application/json',
         ],
     ];
@@ -131,48 +128,56 @@ class BrokersApi
     }
 
     /**
-     * Operation brokersCapabilitiesGet
+     * Operation connectionAccountsQuotesGet
      *
-     * Get what a broker supports
+     * Get a quote
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\Quote|\TradersPost\Model\Problem
      */
-    public function brokersCapabilitiesGet(
+    public function connectionAccountsQuotesGet(
         string $id,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
-    ): \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem
+        string $symbol,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
+    ): \TradersPost\Model\Quote|\TradersPost\Model\Problem
     {
-        list($response) = $this->brokersCapabilitiesGetWithHttpInfo($id, $asset_class, $contentType);
+        list($response) = $this->connectionAccountsQuotesGetWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation brokersCapabilitiesGetWithHttpInfo
+     * Operation connectionAccountsQuotesGetWithHttpInfo
      *
-     * Get what a broker supports
+     * Get a quote
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Quote|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function brokersCapabilitiesGetWithHttpInfo(
+    public function connectionAccountsQuotesGetWithHttpInfo(
         string $id,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $symbol,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): array
     {
-        $request = $this->brokersCapabilitiesGetRequest($id, $asset_class, $contentType);
+        $request = $this->connectionAccountsQuotesGetRequest($id, $symbol, $asset_class, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -200,7 +205,7 @@ class BrokersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\BrokerCapabilities',
+                        '\TradersPost\Model\Quote',
                         $request,
                         $response,
                     );
@@ -228,6 +233,12 @@ class BrokersApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
                 case 422:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
@@ -246,7 +257,19 @@ class BrokersApi
                         $request,
                         $response,
                     );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
                 case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 504:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -268,7 +291,7 @@ class BrokersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\BrokerCapabilities',
+                '\TradersPost\Model\Quote',
                 $request,
                 $response,
             );
@@ -277,7 +300,7 @@ class BrokersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\BrokerCapabilities',
+                        '\TradersPost\Model\Quote',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -314,6 +337,14 @@ class BrokersApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -338,7 +369,23 @@ class BrokersApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -353,24 +400,28 @@ class BrokersApi
     }
 
     /**
-     * Operation brokersCapabilitiesGetAsync
+     * Operation connectionAccountsQuotesGetAsync
      *
-     * Get what a broker supports
+     * Get a quote
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersCapabilitiesGetAsync(
+    public function connectionAccountsQuotesGetAsync(
         string $id,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $symbol,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): PromiseInterface
     {
-        return $this->brokersCapabilitiesGetAsyncWithHttpInfo($id, $asset_class, $contentType)
+        return $this->connectionAccountsQuotesGetAsyncWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -379,25 +430,29 @@ class BrokersApi
     }
 
     /**
-     * Operation brokersCapabilitiesGetAsyncWithHttpInfo
+     * Operation connectionAccountsQuotesGetAsyncWithHttpInfo
      *
-     * Get what a broker supports
+     * Get a quote
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersCapabilitiesGetAsyncWithHttpInfo(
+    public function connectionAccountsQuotesGetAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $symbol,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\BrokerCapabilities';
-        $request = $this->brokersCapabilitiesGetRequest($id, $asset_class, $contentType);
+        $returnType = '\TradersPost\Model\Quote';
+        $request = $this->connectionAccountsQuotesGetRequest($id, $symbol, $asset_class, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -444,39 +499,75 @@ class BrokersApi
     }
 
     /**
-     * Create request for operation 'brokersCapabilitiesGet'
+     * Create request for operation 'connectionAccountsQuotesGet'
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function brokersCapabilitiesGetRequest(
+    public function connectionAccountsQuotesGetRequest(
         string $id,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $symbol,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling brokersCapabilitiesGet'
+                'Missing the required parameter $id when calling connectionAccountsQuotesGet'
             );
         }
+        // verify the required parameter 'symbol' is set
+        if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $symbol when calling connectionAccountsQuotesGet'
+            );
+        }
+        if (strlen($symbol) > 64) {
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Quotes.connectionAccountsQuotesGet, must be smaller than or equal to 64.');
+        }
+        if (!preg_match("/\\S/", $symbol)) {
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Quotes.connectionAccountsQuotesGet, must conform to the pattern /\\S/.");
+        }
 
-        $resourcePath = '/v1/brokers/{id}/capabilities';
+        $resourcePath = '/v1/connection-accounts/{id}/quote';
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $symbol,
+            'symbol', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            $this->config
+        ) ?? []);
         // query params
         $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
             $asset_class?->value,
             'asset_class', // param base name
-            'AssetClass', // openApiType
+            'TickerAssetClass', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
             'form', // style
             true, // explode
             false, // required
@@ -533,44 +624,56 @@ class BrokersApi
     }
 
     /**
-     * Operation brokersGet
+     * Operation connectionAccountsQuotesList
      *
-     * Get a broker
+     * Get quotes
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Model\Broker|\TradersPost\Model\Problem
+     * @return \TradersPost\Model\QuoteList|\TradersPost\Model\Problem
      */
-    public function brokersGet(
+    public function connectionAccountsQuotesList(
         string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
-    ): \TradersPost\Model\Broker|\TradersPost\Model\Problem
+        string $symbols,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
+    ): \TradersPost\Model\QuoteList|\TradersPost\Model\Problem
     {
-        list($response) = $this->brokersGetWithHttpInfo($id, $contentType);
+        list($response) = $this->connectionAccountsQuotesListWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation brokersGetWithHttpInfo
+     * Operation connectionAccountsQuotesListWithHttpInfo
      *
-     * Get a broker
+     * Get quotes
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\Broker|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\QuoteList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function brokersGetWithHttpInfo(
+    public function connectionAccountsQuotesListWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
+        string $symbols,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): array
     {
-        $request = $this->brokersGetRequest($id, $contentType);
+        $request = $this->connectionAccountsQuotesListRequest($id, $symbols, $asset_class, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -598,7 +701,7 @@ class BrokersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Broker',
+                        '\TradersPost\Model\QuoteList',
                         $request,
                         $response,
                     );
@@ -626,6 +729,18 @@ class BrokersApi
                         $request,
                         $response,
                     );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
                 case 429:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
@@ -638,7 +753,19 @@ class BrokersApi
                         $request,
                         $response,
                     );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
                 case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 504:
                     return $this->handleResponseWithDataType(
                         '\TradersPost\Model\Problem',
                         $request,
@@ -660,7 +787,7 @@ class BrokersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Model\Broker',
+                '\TradersPost\Model\QuoteList',
                 $request,
                 $response,
             );
@@ -669,7 +796,7 @@ class BrokersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Model\Broker',
+                        '\TradersPost\Model\QuoteList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -706,6 +833,22 @@ class BrokersApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
@@ -722,7 +865,23 @@ class BrokersApi
                     );
                     $e->setResponseObject($data);
                     throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
                 case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
                         '\TradersPost\Model\Problem',
@@ -737,22 +896,28 @@ class BrokersApi
     }
 
     /**
-     * Operation brokersGetAsync
+     * Operation connectionAccountsQuotesListAsync
      *
-     * Get a broker
+     * Get quotes
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersGetAsync(
+    public function connectionAccountsQuotesListAsync(
         string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
+        string $symbols,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): PromiseInterface
     {
-        return $this->brokersGetAsyncWithHttpInfo($id, $contentType)
+        return $this->connectionAccountsQuotesListAsyncWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -761,23 +926,29 @@ class BrokersApi
     }
 
     /**
-     * Operation brokersGetAsyncWithHttpInfo
+     * Operation connectionAccountsQuotesListAsyncWithHttpInfo
      *
-     * Get a broker
+     * Get quotes
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersGetAsyncWithHttpInfo(
+    public function connectionAccountsQuotesListAsyncWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
+        string $symbols,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Model\Broker';
-        $request = $this->brokersGetRequest($id, $contentType);
+        $returnType = '\TradersPost\Model\QuoteList';
+        $request = $this->connectionAccountsQuotesListRequest($id, $symbols, $asset_class, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -824,32 +995,80 @@ class BrokersApi
     }
 
     /**
-     * Create request for operation 'brokersGet'
+     * Create request for operation 'connectionAccountsQuotesList'
      *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function brokersGetRequest(
+    public function connectionAccountsQuotesListRequest(
         string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
+        string $symbols,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling brokersGet'
+                'Missing the required parameter $id when calling connectionAccountsQuotesList'
             );
         }
+        // verify the required parameter 'symbols' is set
+        if ($symbols === null || (is_array($symbols) && count($symbols) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $symbols when calling connectionAccountsQuotesList'
+            );
+        }
+        if (strlen($symbols) > 4000) {
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Quotes.connectionAccountsQuotesList, must be smaller than or equal to 4000.');
+        }
+        if (!preg_match("/\\S/", $symbols)) {
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Quotes.connectionAccountsQuotesList, must conform to the pattern /\\S/.");
+        }
 
-        $resourcePath = '/v1/brokers/{id}';
+        $resourcePath = '/v1/connection-accounts/{id}/quotes';
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $symbols,
+            'symbols', // param base name
+            'string', // openApiType
+            'form', // style
+            true, // explode
+            true, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $asset_class?->value,
+            'asset_class', // param base name
+            'TickerAssetClass', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
 
 
         // path params
@@ -860,413 +1079,6 @@ class BrokersApi
                 $resourcePath
             );
         }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation brokersList
-     *
-     * List brokers
-     *
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\BrokerList|\TradersPost\Model\Problem
-     */
-    public function brokersList(
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
-    ): \TradersPost\Model\BrokerList|\TradersPost\Model\Problem
-    {
-        list($response) = $this->brokersListWithHttpInfo($limit, $cursor, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation brokersListWithHttpInfo
-     *
-     * List brokers
-     *
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\BrokerList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function brokersListWithHttpInfo(
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
-    ): array
-    {
-        $request = $this->brokersListRequest($limit, $cursor, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\BrokerList',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\BrokerList',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\BrokerList',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation brokersListAsync
-     *
-     * List brokers
-     *
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function brokersListAsync(
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
-    ): PromiseInterface
-    {
-        return $this->brokersListAsyncWithHttpInfo($limit, $cursor, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation brokersListAsyncWithHttpInfo
-     *
-     * List brokers
-     *
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function brokersListAsyncWithHttpInfo(
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\BrokerList';
-        $request = $this->brokersListRequest($limit, $cursor, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'brokersList'
-     *
-     * @param  int|null $limit How many items one page holds. (optional, default to 25)
-     * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function brokersListRequest(
-        ?int $limit = 25,
-        ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
-    ): Request
-    {
-        if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling BrokersApi.brokersList, must be smaller than or equal to 100.');
-        }
-        if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling BrokersApi.brokersList, must be bigger than or equal to 1.');
-        }
-        if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling BrokersApi.brokersList, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/brokers';
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $limit,
-            'limit', // param base name
-            'integer', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $cursor,
-            'cursor', // param base name
-            'string', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-
 
 
         $headers = $this->headerSelector->selectHeaders(

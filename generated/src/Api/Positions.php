@@ -1,6 +1,6 @@
 <?php
 /**
- * PositionsApi
+ * Positions
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * PositionsApi Class Doc Comment
+ * Positions Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class PositionsApi
+class Positions
 {
     /**
      * @var ClientInterface
@@ -571,7 +571,7 @@ class PositionsApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling PositionsApi.connectionAccountsPositionsClose, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Positions.connectionAccountsPositionsClose, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/positions/{symbol}';
@@ -1104,19 +1104,19 @@ class PositionsApi
             );
         }
         if ($symbols !== null && strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling PositionsApi.connectionAccountsPositionsCloseAll, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Positions.connectionAccountsPositionsCloseAll, must be smaller than or equal to 4000.');
         }
         if ($symbols !== null && !preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling PositionsApi.connectionAccountsPositionsCloseAll, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Positions.connectionAccountsPositionsCloseAll, must conform to the pattern /\\S/.");
         }
         if ($asset_classes !== null && strlen($asset_classes) > 200) {
-            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling PositionsApi.connectionAccountsPositionsCloseAll, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Positions.connectionAccountsPositionsCloseAll, must be smaller than or equal to 200.');
         }
         if ($asset_classes !== null && !preg_match("/\\S/", $asset_classes)) {
-            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling PositionsApi.connectionAccountsPositionsCloseAll, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Positions.connectionAccountsPositionsCloseAll, must conform to the pattern /\\S/.");
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling PositionsApi.connectionAccountsPositionsCloseAll, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Positions.connectionAccountsPositionsCloseAll, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/positions';
@@ -2149,25 +2149,25 @@ class PositionsApi
             );
         }
         if ($symbols !== null && strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling PositionsApi.connectionAccountsPositionsList, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 4000.');
         }
         if ($symbols !== null && !preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling PositionsApi.connectionAccountsPositionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Positions.connectionAccountsPositionsList, must conform to the pattern /\\S/.");
         }
         if ($asset_classes !== null && strlen($asset_classes) > 200) {
-            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling PositionsApi.connectionAccountsPositionsList, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 200.');
         }
         if ($asset_classes !== null && !preg_match("/\\S/", $asset_classes)) {
-            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling PositionsApi.connectionAccountsPositionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Positions.connectionAccountsPositionsList, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling PositionsApi.connectionAccountsPositionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling PositionsApi.connectionAccountsPositionsList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Positions.connectionAccountsPositionsList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling PositionsApi.connectionAccountsPositionsList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/positions';

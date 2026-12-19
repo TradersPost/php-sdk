@@ -1,6 +1,6 @@
 <?php
 /**
- * Quotes
+ * QuoteList
  *
  * PHP version 8.1
  *
@@ -35,7 +35,7 @@ use ReturnTypeWillChange;
 use TradersPost\ObjectSerializer;
 
 /**
- * Quotes Class Doc Comment
+ * QuoteList Class Doc Comment
  *
  * @description The broker&#39;s own current quotes of many symbols, read live in one call. A symbol the broker has no quote for is listed in &#x60;missing&#x60; and the quotes it did return still come back, in the order asked. A symbol asked twice is quoted once.
  * @package  TradersPost
@@ -43,7 +43,7 @@ use TradersPost\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class Quotes implements ModelInterface, ArrayAccess, JsonSerializable
+class QuoteList implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -52,7 +52,7 @@ class Quotes implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'Quotes';
+    protected static string $openAPIModelName = 'QuoteList';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

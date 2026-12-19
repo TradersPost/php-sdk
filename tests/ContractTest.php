@@ -5,15 +5,13 @@ declare(strict_types=1);
 namespace TradersPost\Tests;
 
 use PHPUnit\Framework\TestCase;
-use TradersPost\Api\AccountApi;
-use TradersPost\Api\StrategiesApi;
 use TradersPost\ApiException;
-use TradersPost\Configuration;
+use TradersPost\Client;
 use TradersPost\Model\StrategiesEnablePreviewed;
 use TradersPost\Model\StrategiesEnableWritten;
 
 /**
- * Contract tests: the generated client against the shared mock of the API (contract/server.js).
+ * Contract tests: the client against the shared mock of the API (contract/server.js).
  * Set CONTRACT_BASE_URL (CI sets http://127.0.0.1:8089); without it they are skipped.
  */
 final class ContractTest extends TestCase
@@ -36,7 +34,7 @@ final class ContractTest extends TestCase
 
     public function testAccountGetSendsTheBearerTokenAndParsesTheAccount(): void
     {
-        $account = (new AccountApi(null, $this->configuration(self::TOKEN)))->accountGet();
+        $account = $this->client(self::TOKEN)->account->get();
 
         $this->assertSame('9a4c2e17-3d58-4b60-a1f9-7c0e5d8b3a26', $account->getId());
         $this->assertSame('Wage Capital', $account->getName());
@@ -51,7 +49,7 @@ final class ContractTest extends TestCase
 
     public function testRequestsIdentifyThemselvesWithTheTraderspostPhpUserAgent(): void
     {
-        (new AccountApi(null, $this->configuration(self::TOKEN)))->accountGet();
+        $this->client(self::TOKEN)->account->get();
 
         $seen = $this->mock('/__requests');
         $this->assertStringStartsWith('traderspost-php/', $seen[0]['headers']['user-agent']);
@@ -60,7 +58,7 @@ final class ContractTest extends TestCase
     public function testAccountGetWithAWrongTokenRaisesAnApiExceptionWithStatus401(): void
     {
         try {
-            (new AccountApi(null, $this->configuration('wrong-token')))->accountGet();
+            $this->client('wrong-token')->account->get();
             $this->fail('the call should have been refused');
         } catch (ApiException $e) {
             $this->assertSame(401, $e->getCode());
@@ -71,7 +69,7 @@ final class ContractTest extends TestCase
 
     public function testStrategiesEnablePassesTheIdempotencyKey(): void
     {
-        $outcome = (new StrategiesApi(null, $this->configuration(self::TOKEN)))->strategiesEnable('strat-1', 'key-123');
+        $outcome = $this->client(self::TOKEN)->strategies->enable('strat-1', 'key-123');
 
         $this->assertInstanceOf(StrategiesEnableWritten::class, $outcome);
         $this->assertTrue($outcome->getResult()->getEnabled());
@@ -86,7 +84,7 @@ final class ContractTest extends TestCase
 
     public function testStrategiesEnableWithDryRunAnswersThePreviewedBranch(): void
     {
-        $outcome = (new StrategiesApi(null, $this->configuration(self::TOKEN)))->strategiesEnable('strat-1', null, true);
+        $outcome = $this->client(self::TOKEN)->strategies->enable('strat-1', dry_run: true);
 
         $this->assertInstanceOf(StrategiesEnablePreviewed::class, $outcome);
         $this->assertTrue($outcome->getDryRun());
@@ -102,9 +100,9 @@ final class ContractTest extends TestCase
         $this->assertSame(['dry_run' => 'true'], $seen[0]['query']);
     }
 
-    private function configuration(string $token): Configuration
+    private function client(string $token): Client
     {
-        return (new Configuration())->setHost($this->baseUrl)->setAccessToken($token);
+        return new Client($token, $this->baseUrl);
     }
 
     /** @return array<mixed> */

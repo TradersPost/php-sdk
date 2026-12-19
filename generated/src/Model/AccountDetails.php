@@ -1,6 +1,6 @@
 <?php
 /**
- * Account
+ * AccountDetails
  *
  * PHP version 8.1
  *
@@ -35,7 +35,7 @@ use ReturnTypeWillChange;
 use TradersPost\ObjectSerializer;
 
 /**
- * Account Class Doc Comment
+ * AccountDetails Class Doc Comment
  *
  * @description The account a credential was granted for.
  * @package  TradersPost
@@ -43,7 +43,7 @@ use TradersPost\ObjectSerializer;
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
  */
-class Account implements ModelInterface, ArrayAccess, JsonSerializable
+class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
 {
     public const DISCRIMINATOR = null;
 
@@ -52,7 +52,7 @@ class Account implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @var string
      */
-    protected static string $openAPIModelName = 'Account';
+    protected static string $openAPIModelName = 'AccountDetails';
 
     /**
      * Array of property to type mappings. Used for (de)serialization

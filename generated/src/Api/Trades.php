@@ -1,6 +1,6 @@
 <?php
 /**
- * TradesApi
+ * Trades
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * TradesApi Class Doc Comment
+ * Trades Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class TradesApi
+class Trades
 {
     /**
      * @var ClientInterface
@@ -519,7 +519,7 @@ class TradesApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling TradesApi.tradesApprove, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesApprove, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/approve';
@@ -1434,52 +1434,52 @@ class TradesApi
     ): Request
     {
         if ($id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $id)) {
-            throw new InvalidArgumentException("invalid value for \"id\" when calling TradesApi.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($connection_account_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $connection_account_id)) {
-            throw new InvalidArgumentException("invalid value for \"connection_account_id\" when calling TradesApi.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"connection_account_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($strategy_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $strategy_id)) {
-            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling TradesApi.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($subscription_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $subscription_id)) {
-            throw new InvalidArgumentException("invalid value for \"subscription_id\" when calling TradesApi.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"subscription_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($signal_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $signal_id)) {
-            throw new InvalidArgumentException("invalid value for \"signal_id\" when calling TradesApi.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"signal_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($symbol !== null && strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling TradesApi.tradesList, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Trades.tradesList, must be smaller than or equal to 64.');
         }
         if ($symbol !== null && !preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling TradesApi.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
         }
         if ($start !== null && strlen($start) > 40) {
-            throw new InvalidArgumentException('invalid length for "$start" when calling TradesApi.tradesList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$start" when calling Trades.tradesList, must be smaller than or equal to 40.');
         }
         if ($start !== null && !preg_match("/\\S/", $start)) {
-            throw new InvalidArgumentException("invalid value for \"start\" when calling TradesApi.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"start\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
         }
         if ($end !== null && strlen($end) > 40) {
-            throw new InvalidArgumentException('invalid length for "$end" when calling TradesApi.tradesList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$end" when calling Trades.tradesList, must be smaller than or equal to 40.');
         }
         if ($end !== null && !preg_match("/\\S/", $end)) {
-            throw new InvalidArgumentException("invalid value for \"end\" when calling TradesApi.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"end\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
         }
         if ($fields !== null && strlen($fields) > 1000) {
-            throw new InvalidArgumentException('invalid length for "$fields" when calling TradesApi.tradesList, must be smaller than or equal to 1000.');
+            throw new InvalidArgumentException('invalid length for "$fields" when calling Trades.tradesList, must be smaller than or equal to 1000.');
         }
         if ($fields !== null && !preg_match("/\\S/", $fields)) {
-            throw new InvalidArgumentException("invalid value for \"fields\" when calling TradesApi.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"fields\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling TradesApi.tradesList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Trades.tradesList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling TradesApi.tradesList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Trades.tradesList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling TradesApi.tradesList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Trades.tradesList, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades';
@@ -2054,7 +2054,7 @@ class TradesApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling TradesApi.tradesMarkRead, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesMarkRead, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/mark-read';
@@ -2501,7 +2501,7 @@ class TradesApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling TradesApi.tradesReject, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesReject, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/reject';
@@ -2948,7 +2948,7 @@ class TradesApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling TradesApi.tradesRetry, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesRetry, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/retry';
@@ -3395,7 +3395,7 @@ class TradesApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling TradesApi.tradesUnqueue, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesUnqueue, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/unqueue';
@@ -3880,7 +3880,7 @@ class TradesApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling TradesApi.tradesUpdate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesUpdate, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}';

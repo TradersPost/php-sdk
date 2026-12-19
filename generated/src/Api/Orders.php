@@ -1,6 +1,6 @@
 <?php
 /**
- * OrdersApi
+ * Orders
  * PHP version 8.1
  *
  * @package  TradersPost
@@ -43,13 +43,13 @@ use TradersPost\HeaderSelector;
 use TradersPost\ObjectSerializer;
 
 /**
- * OrdersApi Class Doc Comment
+ * Orders Class Doc Comment
  *
  * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
-class OrdersApi
+class Orders
 {
     /**
      * @var ClientInterface
@@ -567,7 +567,7 @@ class OrdersApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.connectionAccountsOrdersCancel, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Orders.connectionAccountsOrdersCancel, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/orders/{order_id}';
@@ -1090,19 +1090,19 @@ class OrdersApi
             );
         }
         if ($symbols !== null && strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling OrdersApi.connectionAccountsOrdersCancelAll, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Orders.connectionAccountsOrdersCancelAll, must be smaller than or equal to 4000.');
         }
         if ($symbols !== null && !preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling OrdersApi.connectionAccountsOrdersCancelAll, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Orders.connectionAccountsOrdersCancelAll, must conform to the pattern /\\S/.");
         }
         if ($asset_classes !== null && strlen($asset_classes) > 200) {
-            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling OrdersApi.connectionAccountsOrdersCancelAll, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Orders.connectionAccountsOrdersCancelAll, must be smaller than or equal to 200.');
         }
         if ($asset_classes !== null && !preg_match("/\\S/", $asset_classes)) {
-            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling OrdersApi.connectionAccountsOrdersCancelAll, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Orders.connectionAccountsOrdersCancelAll, must conform to the pattern /\\S/.");
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.connectionAccountsOrdersCancelAll, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Orders.connectionAccountsOrdersCancelAll, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/orders';
@@ -1665,7 +1665,7 @@ class OrdersApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.connectionAccountsOrdersCreate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Orders.connectionAccountsOrdersCreate, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/orders';
@@ -2688,25 +2688,25 @@ class OrdersApi
             );
         }
         if ($symbols !== null && strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling OrdersApi.connectionAccountsOrdersList, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Orders.connectionAccountsOrdersList, must be smaller than or equal to 4000.');
         }
         if ($symbols !== null && !preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling OrdersApi.connectionAccountsOrdersList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Orders.connectionAccountsOrdersList, must conform to the pattern /\\S/.");
         }
         if ($asset_classes !== null && strlen($asset_classes) > 200) {
-            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling OrdersApi.connectionAccountsOrdersList, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Orders.connectionAccountsOrdersList, must be smaller than or equal to 200.');
         }
         if ($asset_classes !== null && !preg_match("/\\S/", $asset_classes)) {
-            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling OrdersApi.connectionAccountsOrdersList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Orders.connectionAccountsOrdersList, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling OrdersApi.connectionAccountsOrdersList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Orders.connectionAccountsOrdersList, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling OrdersApi.connectionAccountsOrdersList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Orders.connectionAccountsOrdersList, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling OrdersApi.connectionAccountsOrdersList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Orders.connectionAccountsOrdersList, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/orders';
@@ -3281,7 +3281,7 @@ class OrdersApi
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling OrdersApi.connectionAccountsOrdersModify, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Orders.connectionAccountsOrdersModify, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/orders/{order_id}';
