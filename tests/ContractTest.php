@@ -9,6 +9,7 @@ use TradersPost\Sdk\Generated\Api\AccountApi;
 use TradersPost\Sdk\Generated\Api\StrategiesApi;
 use TradersPost\Sdk\Generated\ApiException;
 use TradersPost\Sdk\Generated\Configuration;
+use TradersPost\Sdk\Generated\Model\StrategiesEnablePreviewed;
 use TradersPost\Sdk\Generated\Model\StrategiesEnableWritten;
 
 /**
@@ -73,6 +74,24 @@ final class ContractTest extends TestCase
         $this->assertSame('/v1/strategies/strat-1/enable', $seen[0]['path']);
         $this->assertSame('key-123', $seen[0]['headers']['idempotency-key']);
         $this->assertSame('Bearer ' . self::TOKEN, $seen[0]['headers']['authorization']);
+    }
+
+    public function testStrategiesEnableWithDryRunAnswersThePreviewedBranch(): void
+    {
+        $outcome = (new StrategiesApi(null, $this->configuration(self::TOKEN)))->strategiesEnable('strat-1', null, true);
+
+        $this->assertInstanceOf(StrategiesEnablePreviewed::class, $outcome);
+        $this->assertTrue($outcome->getDryRun());
+        $this->assertNull($outcome->getResult());
+        $changes = $outcome->getPreview()->getWouldChange();
+        $this->assertCount(1, $changes);
+        $this->assertSame('b80bb774-0288-4fda-81f2-01890375a60c', $changes[0]->getId());
+        $this->assertSame('Momentum', $changes[0]->getName());
+        $seen = $this->mock('/__requests');
+        $this->assertCount(1, $seen);
+        $this->assertSame('POST', $seen[0]['method']);
+        $this->assertSame('/v1/strategies/strat-1/enable', $seen[0]['path']);
+        $this->assertSame(['dry_run' => 'true'], $seen[0]['query']);
     }
 
     private function configuration(string $token): Configuration

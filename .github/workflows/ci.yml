@@ -53,3 +53,7 @@ jobs:
           test ! -s syntax.txt
       - name: The classes autoload
         run: php -r 'require "vendor/autoload.php"; new TradersPost\Sdk\Generated\Api\OrdersApi(); echo "autoload ok\n";'
+      - name: The README quick start is the example, and the example is valid PHP
+        run: |
+          node contract/check-readme.js README.md examples/quickstart.php php
+          php -l examples/quickstart.php
