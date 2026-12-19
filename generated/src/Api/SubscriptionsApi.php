@@ -3,7 +3,7 @@
  * SubscriptionsApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionsApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -162,21 +162,21 @@ class SubscriptionsApi
      *
      * Create a subscription
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input create_subscription_input (required)
+     * @param  \TradersPost\Model\CreateSubscriptionInput $create_subscription_input create_subscription_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed|\TradersPost\Sdk\Generated\Model\SubscriptionsCreateWritten|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsCreatePreviewed|\TradersPost\Model\SubscriptionsCreateWritten|\TradersPost\Model\Problem
      */
     public function subscriptionsCreate(
-        \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input,
+        \TradersPost\Model\CreateSubscriptionInput $create_subscription_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsCreate'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed|\TradersPost\Sdk\Generated\Model\SubscriptionsCreateWritten|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsCreatePreviewed|\TradersPost\Model\SubscriptionsCreateWritten|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsCreateWithHttpInfo($create_subscription_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -187,17 +187,17 @@ class SubscriptionsApi
      *
      * Create a subscription
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input (required)
+     * @param  \TradersPost\Model\CreateSubscriptionInput $create_subscription_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed|\TradersPost\Sdk\Generated\Model\SubscriptionsCreateWritten|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsCreatePreviewed|\TradersPost\Model\SubscriptionsCreateWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsCreateWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input,
+        \TradersPost\Model\CreateSubscriptionInput $create_subscription_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsCreate'][0]
@@ -231,79 +231,79 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed',
+                        '\TradersPost\Model\SubscriptionsCreatePreviewed',
                         $request,
                         $response,
                     );
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsCreateWritten',
+                        '\TradersPost\Model\SubscriptionsCreateWritten',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -323,7 +323,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed',
+                '\TradersPost\Model\SubscriptionsCreatePreviewed',
                 $request,
                 $response,
             );
@@ -332,7 +332,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed',
+                        '\TradersPost\Model\SubscriptionsCreatePreviewed',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -340,7 +340,7 @@ class SubscriptionsApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsCreateWritten',
+                        '\TradersPost\Model\SubscriptionsCreateWritten',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,7 +348,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -356,7 +356,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -364,7 +364,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -372,7 +372,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -380,7 +380,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -388,7 +388,7 @@ class SubscriptionsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -396,7 +396,7 @@ class SubscriptionsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -404,7 +404,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -412,7 +412,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -420,7 +420,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -428,7 +428,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -444,7 +444,7 @@ class SubscriptionsApi
      *
      * Create a subscription
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input (required)
+     * @param  \TradersPost\Model\CreateSubscriptionInput $create_subscription_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsCreate'] to see the possible values for this operation
@@ -453,7 +453,7 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsCreateAsync(
-        \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input,
+        \TradersPost\Model\CreateSubscriptionInput $create_subscription_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsCreate'][0]
@@ -472,7 +472,7 @@ class SubscriptionsApi
      *
      * Create a subscription
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input (required)
+     * @param  \TradersPost\Model\CreateSubscriptionInput $create_subscription_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsCreate'] to see the possible values for this operation
@@ -481,13 +481,13 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsCreateAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input,
+        \TradersPost\Model\CreateSubscriptionInput $create_subscription_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsCreate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsCreatePreviewed';
+        $returnType = '\TradersPost\Model\SubscriptionsCreatePreviewed';
         $request = $this->subscriptionsCreateRequest($create_subscription_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -537,7 +537,7 @@ class SubscriptionsApi
     /**
      * Create request for operation 'subscriptionsCreate'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input (required)
+     * @param  \TradersPost\Model\CreateSubscriptionInput $create_subscription_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsCreate'] to see the possible values for this operation
@@ -546,7 +546,7 @@ class SubscriptionsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function subscriptionsCreateRequest(
-        \TradersPost\Sdk\Generated\Model\CreateSubscriptionInput $create_subscription_input,
+        \TradersPost\Model\CreateSubscriptionInput $create_subscription_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsCreate'][0]
@@ -676,14 +676,14 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsDeleteWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsDeleteWritten|\TradersPost\Model\SubscriptionsDeletePreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsDelete(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDelete'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsDeleteWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsDeleteWritten|\TradersPost\Model\SubscriptionsDeletePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsDeleteWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -701,7 +701,7 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsDeleteWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsDeleteWritten|\TradersPost\Model\SubscriptionsDeletePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsDeleteWithHttpInfo(
         string $id,
@@ -738,67 +738,67 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteOutcome',
+                        '\TradersPost\Model\SubscriptionsDeleteOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -818,7 +818,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteOutcome',
+                '\TradersPost\Model\SubscriptionsDeleteOutcome',
                 $request,
                 $response,
             );
@@ -827,7 +827,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteOutcome',
+                        '\TradersPost\Model\SubscriptionsDeleteOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -835,7 +835,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -843,7 +843,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -851,7 +851,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -859,7 +859,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -867,7 +867,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -875,7 +875,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -883,7 +883,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -891,7 +891,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -899,7 +899,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -907,7 +907,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -966,7 +966,7 @@ class SubscriptionsApi
         string $contentType = self::contentTypes['subscriptionsDelete'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsDeleteOutcome';
         $request = $this->subscriptionsDeleteRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1116,21 +1116,21 @@ class SubscriptionsApi
      *
      * Delete several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsDeleteManyWritten|\TradersPost\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsDeleteMany(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDeleteMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsDeleteManyWritten|\TradersPost\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsDeleteManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1141,17 +1141,17 @@ class SubscriptionsApi
      *
      * Delete several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsDeleteManyWritten|\TradersPost\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsDeleteManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDeleteMany'][0]
@@ -1185,79 +1185,79 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyOutcome',
+                        '\TradersPost\Model\SubscriptionsDeleteManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1277,7 +1277,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyOutcome',
+                '\TradersPost\Model\SubscriptionsDeleteManyOutcome',
                 $request,
                 $response,
             );
@@ -1286,7 +1286,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyOutcome',
+                        '\TradersPost\Model\SubscriptionsDeleteManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1294,7 +1294,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1302,7 +1302,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1310,7 +1310,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1318,7 +1318,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1326,7 +1326,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1334,7 +1334,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1342,7 +1342,7 @@ class SubscriptionsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1350,7 +1350,7 @@ class SubscriptionsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1358,7 +1358,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1366,7 +1366,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1374,7 +1374,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1382,7 +1382,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1398,7 +1398,7 @@ class SubscriptionsApi
      *
      * Delete several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDeleteMany'] to see the possible values for this operation
@@ -1407,7 +1407,7 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsDeleteManyAsync(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDeleteMany'][0]
@@ -1426,7 +1426,7 @@ class SubscriptionsApi
      *
      * Delete several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDeleteMany'] to see the possible values for this operation
@@ -1435,13 +1435,13 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsDeleteManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDeleteMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsDeleteManyOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsDeleteManyOutcome';
         $request = $this->subscriptionsDeleteManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1491,7 +1491,7 @@ class SubscriptionsApi
     /**
      * Create request for operation 'subscriptionsDeleteMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDeleteMany'] to see the possible values for this operation
@@ -1500,7 +1500,7 @@ class SubscriptionsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function subscriptionsDeleteManyRequest(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDeleteMany'][0]
@@ -1630,14 +1630,14 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsDisableWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsDisableWritten|\TradersPost\Model\SubscriptionsDisablePreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsDisable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDisable'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsDisableWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsDisableWritten|\TradersPost\Model\SubscriptionsDisablePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsDisableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1655,7 +1655,7 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsDisableWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsDisableWritten|\TradersPost\Model\SubscriptionsDisablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsDisableWithHttpInfo(
         string $id,
@@ -1692,67 +1692,67 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableOutcome',
+                        '\TradersPost\Model\SubscriptionsDisableOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1772,7 +1772,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableOutcome',
+                '\TradersPost\Model\SubscriptionsDisableOutcome',
                 $request,
                 $response,
             );
@@ -1781,7 +1781,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableOutcome',
+                        '\TradersPost\Model\SubscriptionsDisableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1789,7 +1789,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1797,7 +1797,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1805,7 +1805,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1813,7 +1813,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1821,7 +1821,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1829,7 +1829,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1837,7 +1837,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1845,7 +1845,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1853,7 +1853,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1861,7 +1861,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1920,7 +1920,7 @@ class SubscriptionsApi
         string $contentType = self::contentTypes['subscriptionsDisable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsDisableOutcome';
         $request = $this->subscriptionsDisableRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2070,21 +2070,21 @@ class SubscriptionsApi
      *
      * Disable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsDisableManyWritten|\TradersPost\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsDisableMany(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDisableMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsDisableManyWritten|\TradersPost\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsDisableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2095,17 +2095,17 @@ class SubscriptionsApi
      *
      * Disable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsDisableManyWritten|\TradersPost\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsDisableManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDisableMany'][0]
@@ -2139,79 +2139,79 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyOutcome',
+                        '\TradersPost\Model\SubscriptionsDisableManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2231,7 +2231,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyOutcome',
+                '\TradersPost\Model\SubscriptionsDisableManyOutcome',
                 $request,
                 $response,
             );
@@ -2240,7 +2240,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyOutcome',
+                        '\TradersPost\Model\SubscriptionsDisableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2248,7 +2248,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2256,7 +2256,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2264,7 +2264,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2272,7 +2272,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2280,7 +2280,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2288,7 +2288,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2296,7 +2296,7 @@ class SubscriptionsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2304,7 +2304,7 @@ class SubscriptionsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2312,7 +2312,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2320,7 +2320,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2328,7 +2328,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2336,7 +2336,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2352,7 +2352,7 @@ class SubscriptionsApi
      *
      * Disable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDisableMany'] to see the possible values for this operation
@@ -2361,7 +2361,7 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsDisableManyAsync(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDisableMany'][0]
@@ -2380,7 +2380,7 @@ class SubscriptionsApi
      *
      * Disable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDisableMany'] to see the possible values for this operation
@@ -2389,13 +2389,13 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsDisableManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDisableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsDisableManyOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsDisableManyOutcome';
         $request = $this->subscriptionsDisableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2445,7 +2445,7 @@ class SubscriptionsApi
     /**
      * Create request for operation 'subscriptionsDisableMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsDisableMany'] to see the possible values for this operation
@@ -2454,7 +2454,7 @@ class SubscriptionsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function subscriptionsDisableManyRequest(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsDisableMany'][0]
@@ -2584,14 +2584,14 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsEnableWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsEnableWritten|\TradersPost\Model\SubscriptionsEnablePreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsEnable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsEnable'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsEnableWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsEnableWritten|\TradersPost\Model\SubscriptionsEnablePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsEnableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2609,7 +2609,7 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsEnableWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsEnableWritten|\TradersPost\Model\SubscriptionsEnablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsEnableWithHttpInfo(
         string $id,
@@ -2646,67 +2646,67 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableOutcome',
+                        '\TradersPost\Model\SubscriptionsEnableOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2726,7 +2726,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableOutcome',
+                '\TradersPost\Model\SubscriptionsEnableOutcome',
                 $request,
                 $response,
             );
@@ -2735,7 +2735,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableOutcome',
+                        '\TradersPost\Model\SubscriptionsEnableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2743,7 +2743,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2751,7 +2751,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2759,7 +2759,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2767,7 +2767,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2775,7 +2775,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2783,7 +2783,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2791,7 +2791,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2799,7 +2799,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2807,7 +2807,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2815,7 +2815,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2874,7 +2874,7 @@ class SubscriptionsApi
         string $contentType = self::contentTypes['subscriptionsEnable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsEnableOutcome';
         $request = $this->subscriptionsEnableRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3024,21 +3024,21 @@ class SubscriptionsApi
      *
      * Enable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsEnableManyWritten|\TradersPost\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsEnableMany(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsEnableMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsEnableManyWritten|\TradersPost\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsEnableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -3049,17 +3049,17 @@ class SubscriptionsApi
      *
      * Enable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsEnableManyWritten|\TradersPost\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsEnableManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsEnableMany'][0]
@@ -3093,79 +3093,79 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyOutcome',
+                        '\TradersPost\Model\SubscriptionsEnableManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3185,7 +3185,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyOutcome',
+                '\TradersPost\Model\SubscriptionsEnableManyOutcome',
                 $request,
                 $response,
             );
@@ -3194,7 +3194,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyOutcome',
+                        '\TradersPost\Model\SubscriptionsEnableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3202,7 +3202,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3210,7 +3210,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3218,7 +3218,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3226,7 +3226,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3234,7 +3234,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3242,7 +3242,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3250,7 +3250,7 @@ class SubscriptionsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3258,7 +3258,7 @@ class SubscriptionsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3266,7 +3266,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3274,7 +3274,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3282,7 +3282,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3290,7 +3290,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3306,7 +3306,7 @@ class SubscriptionsApi
      *
      * Enable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsEnableMany'] to see the possible values for this operation
@@ -3315,7 +3315,7 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsEnableManyAsync(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsEnableMany'][0]
@@ -3334,7 +3334,7 @@ class SubscriptionsApi
      *
      * Enable several subscriptions
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsEnableMany'] to see the possible values for this operation
@@ -3343,13 +3343,13 @@ class SubscriptionsApi
      * @return PromiseInterface
      */
     public function subscriptionsEnableManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsEnableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsEnableManyOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsEnableManyOutcome';
         $request = $this->subscriptionsEnableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3399,7 +3399,7 @@ class SubscriptionsApi
     /**
      * Create request for operation 'subscriptionsEnableMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsEnableMany'] to see the possible values for this operation
@@ -3408,7 +3408,7 @@ class SubscriptionsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function subscriptionsEnableManyRequest(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['subscriptionsEnableMany'][0]
@@ -3536,12 +3536,12 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Subscription|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Subscription|\TradersPost\Model\Problem
      */
     public function subscriptionsGet(
         string $id,
         string $contentType = self::contentTypes['subscriptionsGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Subscription|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Subscription|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsGetWithHttpInfo($id, $contentType);
         return $response;
@@ -3557,7 +3557,7 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Subscription|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Subscription|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsGetWithHttpInfo(
         string $id,
@@ -3592,49 +3592,49 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Subscription',
+                        '\TradersPost\Model\Subscription',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3654,7 +3654,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Subscription',
+                '\TradersPost\Model\Subscription',
                 $request,
                 $response,
             );
@@ -3663,7 +3663,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Subscription',
+                        '\TradersPost\Model\Subscription',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3671,7 +3671,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3679,7 +3679,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3687,7 +3687,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3695,7 +3695,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3703,7 +3703,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3711,7 +3711,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3719,7 +3719,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3770,7 +3770,7 @@ class SubscriptionsApi
         string $contentType = self::contentTypes['subscriptionsGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Subscription';
+        $returnType = '\TradersPost\Model\Subscription';
         $request = $this->subscriptionsGetRequest($id, $contentType);
 
         return $this->client
@@ -3901,14 +3901,14 @@ class SubscriptionsApi
      *
      * @param  string|null $name Only subscriptions whose name contains this, whatever the case. (optional)
      * @param  string|null $connection_account_id Only the subscriptions that trade on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
      * @param  string|null $strategy_id Only the subscriptions to this strategy. (optional)
      * @param  string|null $symbol Only the subscriptions that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  bool|null $owned True (the default) for the subscriptions to your own strategies. False for the subscriptions to strategies of other accounts. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $allow_any_ticker True for the subscriptions that accept a signal for any ticker, false for the ones that keep to their own. (optional)
      * @param  bool|null $enabled True for the subscriptions that are enabled, false for the ones that are not. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the subscriptions: a comma separated list of top-level member names (id, name, strategy_id, connection_account_id, enabled, paused, auto_submit, entry_locked, entry_lock_until, mode, allow_any_ticker, tickers, asset_class, trade_configuration, dropped_exit_legs, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -3916,24 +3916,24 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionList|\TradersPost\Model\Problem
      */
     public function subscriptionsList(
         ?string $name = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $symbol = null,
         ?bool $owned = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $allow_any_ticker = null,
         ?bool $enabled = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['subscriptionsList'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionList|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsListWithHttpInfo($name, $connection_account_id, $mode, $strategy_id, $symbol, $owned, $asset_class, $allow_any_ticker, $enabled, $order_by, $fields, $limit, $cursor, $contentType);
         return $response;
@@ -3946,14 +3946,14 @@ class SubscriptionsApi
      *
      * @param  string|null $name Only subscriptions whose name contains this, whatever the case. (optional)
      * @param  string|null $connection_account_id Only the subscriptions that trade on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
      * @param  string|null $strategy_id Only the subscriptions to this strategy. (optional)
      * @param  string|null $symbol Only the subscriptions that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  bool|null $owned True (the default) for the subscriptions to your own strategies. False for the subscriptions to strategies of other accounts. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $allow_any_ticker True for the subscriptions that accept a signal for any ticker, false for the ones that keep to their own. (optional)
      * @param  bool|null $enabled True for the subscriptions that are enabled, false for the ones that are not. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the subscriptions: a comma separated list of top-level member names (id, name, strategy_id, connection_account_id, enabled, paused, auto_submit, entry_locked, entry_lock_until, mode, allow_any_ticker, tickers, asset_class, trade_configuration, dropped_exit_legs, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -3961,19 +3961,19 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsListWithHttpInfo(
         ?string $name = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $symbol = null,
         ?bool $owned = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $allow_any_ticker = null,
         ?bool $enabled = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -4008,61 +4008,61 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionList',
+                        '\TradersPost\Model\SubscriptionList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -4082,7 +4082,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionList',
+                '\TradersPost\Model\SubscriptionList',
                 $request,
                 $response,
             );
@@ -4091,7 +4091,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionList',
+                        '\TradersPost\Model\SubscriptionList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4099,7 +4099,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4107,7 +4107,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4115,7 +4115,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4123,7 +4123,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4131,7 +4131,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4139,7 +4139,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4147,7 +4147,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4155,7 +4155,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4163,7 +4163,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4181,14 +4181,14 @@ class SubscriptionsApi
      *
      * @param  string|null $name Only subscriptions whose name contains this, whatever the case. (optional)
      * @param  string|null $connection_account_id Only the subscriptions that trade on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
      * @param  string|null $strategy_id Only the subscriptions to this strategy. (optional)
      * @param  string|null $symbol Only the subscriptions that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  bool|null $owned True (the default) for the subscriptions to your own strategies. False for the subscriptions to strategies of other accounts. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $allow_any_ticker True for the subscriptions that accept a signal for any ticker, false for the ones that keep to their own. (optional)
      * @param  bool|null $enabled True for the subscriptions that are enabled, false for the ones that are not. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the subscriptions: a comma separated list of top-level member names (id, name, strategy_id, connection_account_id, enabled, paused, auto_submit, entry_locked, entry_lock_until, mode, allow_any_ticker, tickers, asset_class, trade_configuration, dropped_exit_legs, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -4200,14 +4200,14 @@ class SubscriptionsApi
     public function subscriptionsListAsync(
         ?string $name = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $symbol = null,
         ?bool $owned = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $allow_any_ticker = null,
         ?bool $enabled = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -4229,14 +4229,14 @@ class SubscriptionsApi
      *
      * @param  string|null $name Only subscriptions whose name contains this, whatever the case. (optional)
      * @param  string|null $connection_account_id Only the subscriptions that trade on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
      * @param  string|null $strategy_id Only the subscriptions to this strategy. (optional)
      * @param  string|null $symbol Only the subscriptions that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  bool|null $owned True (the default) for the subscriptions to your own strategies. False for the subscriptions to strategies of other accounts. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $allow_any_ticker True for the subscriptions that accept a signal for any ticker, false for the ones that keep to their own. (optional)
      * @param  bool|null $enabled True for the subscriptions that are enabled, false for the ones that are not. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the subscriptions: a comma separated list of top-level member names (id, name, strategy_id, connection_account_id, enabled, paused, auto_submit, entry_locked, entry_lock_until, mode, allow_any_ticker, tickers, asset_class, trade_configuration, dropped_exit_legs, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -4248,21 +4248,21 @@ class SubscriptionsApi
     public function subscriptionsListAsyncWithHttpInfo(
         ?string $name = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $symbol = null,
         ?bool $owned = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $allow_any_ticker = null,
         ?bool $enabled = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['subscriptionsList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionList';
+        $returnType = '\TradersPost\Model\SubscriptionList';
         $request = $this->subscriptionsListRequest($name, $connection_account_id, $mode, $strategy_id, $symbol, $owned, $asset_class, $allow_any_ticker, $enabled, $order_by, $fields, $limit, $cursor, $contentType);
 
         return $this->client
@@ -4314,14 +4314,14 @@ class SubscriptionsApi
      *
      * @param  string|null $name Only subscriptions whose name contains this, whatever the case. (optional)
      * @param  string|null $connection_account_id Only the subscriptions that trade on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the subscriptions that trade in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. With &#x60;connection_account_id&#x60; it picks the side of a connection that holds both; alone it keeps the subscriptions that trade in that mode. (optional)
      * @param  string|null $strategy_id Only the subscriptions to this strategy. (optional)
      * @param  string|null $symbol Only the subscriptions that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  bool|null $owned True (the default) for the subscriptions to your own strategies. False for the subscriptions to strategies of other accounts. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only subscriptions of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $allow_any_ticker True for the subscriptions that accept a signal for any ticker, false for the ones that keep to their own. (optional)
      * @param  bool|null $enabled True for the subscriptions that are enabled, false for the ones that are not. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the subscriptions: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the subscriptions: a comma separated list of top-level member names (id, name, strategy_id, connection_account_id, enabled, paused, auto_submit, entry_locked, entry_lock_until, mode, allow_any_ticker, tickers, asset_class, trade_configuration, dropped_exit_legs, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -4333,14 +4333,14 @@ class SubscriptionsApi
     public function subscriptionsListRequest(
         ?string $name = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $symbol = null,
         ?bool $owned = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $allow_any_ticker = null,
         ?bool $enabled = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -4565,18 +4565,18 @@ class SubscriptionsApi
      * Check a subscription before it goes live
      *
      * @param  string $id The id of the subscription. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput|null $check_live_readiness_input check_live_readiness_input (optional)
+     * @param  \TradersPost\Model\CheckLiveReadinessInput|null $check_live_readiness_input check_live_readiness_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsLiveReadinessCheck'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\LiveReadiness|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\LiveReadiness|\TradersPost\Model\Problem
      */
     public function subscriptionsLiveReadinessCheck(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
+        ?\TradersPost\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
         string $contentType = self::contentTypes['subscriptionsLiveReadinessCheck'][0]
-    ): \TradersPost\Sdk\Generated\Model\LiveReadiness|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\LiveReadiness|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsLiveReadinessCheckWithHttpInfo($id, $check_live_readiness_input, $contentType);
         return $response;
@@ -4588,16 +4588,16 @@ class SubscriptionsApi
      * Check a subscription before it goes live
      *
      * @param  string $id The id of the subscription. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
+     * @param  \TradersPost\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsLiveReadinessCheck'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\LiveReadiness|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\LiveReadiness|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsLiveReadinessCheckWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
+        ?\TradersPost\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
         string $contentType = self::contentTypes['subscriptionsLiveReadinessCheck'][0]
     ): array
     {
@@ -4629,73 +4629,73 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\LiveReadiness',
+                        '\TradersPost\Model\LiveReadiness',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -4715,7 +4715,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\LiveReadiness',
+                '\TradersPost\Model\LiveReadiness',
                 $request,
                 $response,
             );
@@ -4724,7 +4724,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\LiveReadiness',
+                        '\TradersPost\Model\LiveReadiness',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4732,7 +4732,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4740,7 +4740,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4748,7 +4748,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4756,7 +4756,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4764,7 +4764,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4772,7 +4772,7 @@ class SubscriptionsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4780,7 +4780,7 @@ class SubscriptionsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4788,7 +4788,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4796,7 +4796,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4804,7 +4804,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4812,7 +4812,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4829,7 +4829,7 @@ class SubscriptionsApi
      * Check a subscription before it goes live
      *
      * @param  string $id The id of the subscription. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
+     * @param  \TradersPost\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsLiveReadinessCheck'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4837,7 +4837,7 @@ class SubscriptionsApi
      */
     public function subscriptionsLiveReadinessCheckAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
+        ?\TradersPost\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
         string $contentType = self::contentTypes['subscriptionsLiveReadinessCheck'][0]
     ): PromiseInterface
     {
@@ -4855,7 +4855,7 @@ class SubscriptionsApi
      * Check a subscription before it goes live
      *
      * @param  string $id The id of the subscription. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
+     * @param  \TradersPost\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsLiveReadinessCheck'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4863,11 +4863,11 @@ class SubscriptionsApi
      */
     public function subscriptionsLiveReadinessCheckAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
+        ?\TradersPost\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
         string $contentType = self::contentTypes['subscriptionsLiveReadinessCheck'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\LiveReadiness';
+        $returnType = '\TradersPost\Model\LiveReadiness';
         $request = $this->subscriptionsLiveReadinessCheckRequest($id, $check_live_readiness_input, $contentType);
 
         return $this->client
@@ -4918,7 +4918,7 @@ class SubscriptionsApi
      * Create request for operation 'subscriptionsLiveReadinessCheck'
      *
      * @param  string $id The id of the subscription. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
+     * @param  \TradersPost\Model\CheckLiveReadinessInput|null $check_live_readiness_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsLiveReadinessCheck'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4926,7 +4926,7 @@ class SubscriptionsApi
      */
     public function subscriptionsLiveReadinessCheckRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
+        ?\TradersPost\Model\CheckLiveReadinessInput $check_live_readiness_input = null,
         string $contentType = self::contentTypes['subscriptionsLiveReadinessCheck'][0]
     ): Request
     {
@@ -5043,12 +5043,12 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TickerRolloverCheck|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TickerRolloverCheck|\TradersPost\Model\Problem
      */
     public function subscriptionsTickerRolloverCheck(
         ?string $subscription_id = null,
         string $contentType = self::contentTypes['subscriptionsTickerRolloverCheck'][0]
-    ): \TradersPost\Sdk\Generated\Model\TickerRolloverCheck|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TickerRolloverCheck|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsTickerRolloverCheckWithHttpInfo($subscription_id, $contentType);
         return $response;
@@ -5064,7 +5064,7 @@ class SubscriptionsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TickerRolloverCheck|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TickerRolloverCheck|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsTickerRolloverCheckWithHttpInfo(
         ?string $subscription_id = null,
@@ -5099,55 +5099,55 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TickerRolloverCheck',
+                        '\TradersPost\Model\TickerRolloverCheck',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5167,7 +5167,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TickerRolloverCheck',
+                '\TradersPost\Model\TickerRolloverCheck',
                 $request,
                 $response,
             );
@@ -5176,7 +5176,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TickerRolloverCheck',
+                        '\TradersPost\Model\TickerRolloverCheck',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5184,7 +5184,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5192,7 +5192,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5200,7 +5200,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5208,7 +5208,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5216,7 +5216,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5224,7 +5224,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5232,7 +5232,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5240,7 +5240,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5291,7 +5291,7 @@ class SubscriptionsApi
         string $contentType = self::contentTypes['subscriptionsTickerRolloverCheck'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TickerRolloverCheck';
+        $returnType = '\TradersPost\Model\TickerRolloverCheck';
         $request = $this->subscriptionsTickerRolloverCheckRequest($subscription_id, $contentType);
 
         return $this->client
@@ -5422,20 +5422,20 @@ class SubscriptionsApi
      * @param  string $id The id of the subscription. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput|null $update_subscription_input update_subscription_input (optional)
+     * @param  \TradersPost\Model\UpdateSubscriptionInput|null $update_subscription_input update_subscription_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsUpdate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsUpdateWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SubscriptionsUpdateWritten|\TradersPost\Model\SubscriptionsUpdatePreviewed|\TradersPost\Model\Problem
      */
     public function subscriptionsUpdate(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput $update_subscription_input = null,
+        ?\TradersPost\Model\UpdateSubscriptionInput $update_subscription_input = null,
         string $contentType = self::contentTypes['subscriptionsUpdate'][0]
-    ): \TradersPost\Sdk\Generated\Model\SubscriptionsUpdateWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SubscriptionsUpdateWritten|\TradersPost\Model\SubscriptionsUpdatePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->subscriptionsUpdateWithHttpInfo($id, $idempotency_key, $dry_run, $update_subscription_input, $contentType);
         return $response;
@@ -5449,18 +5449,18 @@ class SubscriptionsApi
      * @param  string $id The id of the subscription. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
+     * @param  \TradersPost\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsUpdate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SubscriptionsUpdateWritten|\TradersPost\Sdk\Generated\Model\SubscriptionsUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SubscriptionsUpdateWritten|\TradersPost\Model\SubscriptionsUpdatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function subscriptionsUpdateWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput $update_subscription_input = null,
+        ?\TradersPost\Model\UpdateSubscriptionInput $update_subscription_input = null,
         string $contentType = self::contentTypes['subscriptionsUpdate'][0]
     ): array
     {
@@ -5492,79 +5492,79 @@ class SubscriptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsUpdateOutcome',
+                        '\TradersPost\Model\SubscriptionsUpdateOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5584,7 +5584,7 @@ class SubscriptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SubscriptionsUpdateOutcome',
+                '\TradersPost\Model\SubscriptionsUpdateOutcome',
                 $request,
                 $response,
             );
@@ -5593,7 +5593,7 @@ class SubscriptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SubscriptionsUpdateOutcome',
+                        '\TradersPost\Model\SubscriptionsUpdateOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5601,7 +5601,7 @@ class SubscriptionsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5609,7 +5609,7 @@ class SubscriptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5617,7 +5617,7 @@ class SubscriptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5625,7 +5625,7 @@ class SubscriptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5633,7 +5633,7 @@ class SubscriptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5641,7 +5641,7 @@ class SubscriptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5649,7 +5649,7 @@ class SubscriptionsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5657,7 +5657,7 @@ class SubscriptionsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5665,7 +5665,7 @@ class SubscriptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5673,7 +5673,7 @@ class SubscriptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5681,7 +5681,7 @@ class SubscriptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5689,7 +5689,7 @@ class SubscriptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5708,7 +5708,7 @@ class SubscriptionsApi
      * @param  string $id The id of the subscription. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
+     * @param  \TradersPost\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -5718,7 +5718,7 @@ class SubscriptionsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput $update_subscription_input = null,
+        ?\TradersPost\Model\UpdateSubscriptionInput $update_subscription_input = null,
         string $contentType = self::contentTypes['subscriptionsUpdate'][0]
     ): PromiseInterface
     {
@@ -5738,7 +5738,7 @@ class SubscriptionsApi
      * @param  string $id The id of the subscription. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
+     * @param  \TradersPost\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -5748,11 +5748,11 @@ class SubscriptionsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput $update_subscription_input = null,
+        ?\TradersPost\Model\UpdateSubscriptionInput $update_subscription_input = null,
         string $contentType = self::contentTypes['subscriptionsUpdate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SubscriptionsUpdateOutcome';
+        $returnType = '\TradersPost\Model\SubscriptionsUpdateOutcome';
         $request = $this->subscriptionsUpdateRequest($id, $idempotency_key, $dry_run, $update_subscription_input, $contentType);
 
         return $this->client
@@ -5805,7 +5805,7 @@ class SubscriptionsApi
      * @param  string $id The id of the subscription. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
+     * @param  \TradersPost\Model\UpdateSubscriptionInput|null $update_subscription_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['subscriptionsUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -5815,7 +5815,7 @@ class SubscriptionsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateSubscriptionInput $update_subscription_input = null,
+        ?\TradersPost\Model\UpdateSubscriptionInput $update_subscription_input = null,
         string $contentType = self::contentTypes['subscriptionsUpdate'][0]
     ): Request
     {

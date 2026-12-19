@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionPermissions Class Doc Comment
  *
  * @description What a connection account may trade. What the connection saved for this mode and what the broker said about the account can differ, so they are kept apart. What the broker integration supports is &#x60;GET /v1/brokers/{id}/capabilities&#x60;.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class ConnectionPermissions implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $openAPITypes = [
         'connection_asset_classes' => 'string[]',
-        'account' => '\TradersPost\Sdk\Generated\Model\BrokerAccountPermissions'
+        'account' => '\TradersPost\Model\BrokerAccountPermissions'
     ];
 
     /**
@@ -308,9 +308,9 @@ class ConnectionPermissions implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets account
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerAccountPermissions|null
+     * @return \TradersPost\Model\BrokerAccountPermissions|null
      */
-    public function getAccount(): ?\TradersPost\Sdk\Generated\Model\BrokerAccountPermissions
+    public function getAccount(): ?\TradersPost\Model\BrokerAccountPermissions
     {
         return $this->container['account'];
     }
@@ -318,11 +318,11 @@ class ConnectionPermissions implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets account
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerAccountPermissions|null $account Null when the broker was not probed or could not be reached.
+     * @param \TradersPost\Model\BrokerAccountPermissions|null $account Null when the broker was not probed or could not be reached.
      *
      * @return $this
      */
-    public function setAccount(?\TradersPost\Sdk\Generated\Model\BrokerAccountPermissions $account): static
+    public function setAccount(?\TradersPost\Model\BrokerAccountPermissions $account): static
     {
         if (is_null($account)) {
             array_push($this->openAPINullablesSetToNull, 'account');

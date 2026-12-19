@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * Scope Class Doc Comment
  *
  * @description A permission of a token.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

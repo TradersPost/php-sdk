@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalPayloadBreakevenOffset Class Doc Comment
  *
  * @description For action breakeven: dollars added to the average entry price for a long position and subtracted for a short one, between 0.001 and 100. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

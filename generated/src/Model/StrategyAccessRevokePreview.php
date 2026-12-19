@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategyAccessRevokePreview Class Doc Comment
  *
  * @description What removing access to a strategy would do. The subscriptions those accounts have turned on to it are turned off and each account is told.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class StrategyAccessRevokePreview implements ModelInterface, ArrayAccess, JsonSe
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_revoke' => '\TradersPost\Sdk\Generated\Model\StrategyAccess[]',
+        'would_revoke' => '\TradersPost\Model\StrategyAccess[]',
         'subscriptions_turned_off' => 'int',
         'not_found' => 'string[]'
     ];
@@ -291,7 +291,7 @@ class StrategyAccessRevokePreview implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets would_revoke
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAccess[]
+     * @return \TradersPost\Model\StrategyAccess[]
      */
     public function getWouldRevoke(): array
     {
@@ -301,7 +301,7 @@ class StrategyAccessRevokePreview implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets would_revoke
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAccess[] $would_revoke The grants that would be removed.
+     * @param \TradersPost\Model\StrategyAccess[] $would_revoke The grants that would be removed.
      *
      * @return $this
      */

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategyDeletePreview Class Doc Comment
  *
  * @description What deleting one strategy would remove.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class StrategyDeletePreview implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_delete' => '\TradersPost\Sdk\Generated\Model\StrategyToDelete[]'
+        'would_delete' => '\TradersPost\Model\StrategyToDelete[]'
     ];
 
     /**
@@ -271,7 +271,7 @@ class StrategyDeletePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets would_delete
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyToDelete[]
+     * @return \TradersPost\Model\StrategyToDelete[]
      */
     public function getWouldDelete(): array
     {
@@ -281,7 +281,7 @@ class StrategyDeletePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets would_delete
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyToDelete[] $would_delete The strategy that would be deleted, with how many subscriptions go with it: one entry, the strategy named in the path.
+     * @param \TradersPost\Model\StrategyToDelete[] $would_delete The strategy that would be deleted, with how many subscriptions go with it: one entry, the strategy named in the path.
      *
      * @return $this
      */

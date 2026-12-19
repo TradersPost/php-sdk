@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * StrategiesEnableManyOutcome Class Doc Comment
  *
  * @description What a call that may be a dry run answers: the write that was done, or with &#x60;dry_run&#x3D;true&#x60; the preview of it. &#x60;dry_run&#x60; says which.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -58,8 +58,8 @@ class StrategiesEnableManyOutcome implements OneOfInterface
     public static function getOneOfTypes(): array
     {
         return [
-            '\TradersPost\Sdk\Generated\Model\StrategiesEnableManyWritten',
-            '\TradersPost\Sdk\Generated\Model\StrategiesEnableManyPreviewed'
+            '\TradersPost\Model\StrategiesEnableManyWritten',
+            '\TradersPost\Model\StrategiesEnableManyPreviewed'
         ];
     }
 

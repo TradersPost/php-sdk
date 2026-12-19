@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * BrokerAccount Class Doc Comment
  *
  * @description The broker&#39;s own live view of the account of a connection account: its type, cash, equity, buying power and the balance per currency, read from the broker now. Every amount is a decimal string in US dollars. A figure the broker does not report is null, never a zero that reads as an empty account.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -64,8 +64,8 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
         'currency' => 'string',
         'cash' => 'string',
         'equity' => 'string',
-        'buying_power' => '\TradersPost\Sdk\Generated\Model\BuyingPower',
-        'balances' => '\TradersPost\Sdk\Generated\Model\BrokerAccountBalance[]'
+        'buying_power' => '\TradersPost\Model\BuyingPower',
+        'balances' => '\TradersPost\Model\BrokerAccountBalance[]'
     ];
 
     /**
@@ -436,9 +436,9 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets buying_power
      *
-     * @return \TradersPost\Sdk\Generated\Model\BuyingPower|null
+     * @return \TradersPost\Model\BuyingPower|null
      */
-    public function getBuyingPower(): ?\TradersPost\Sdk\Generated\Model\BuyingPower
+    public function getBuyingPower(): ?\TradersPost\Model\BuyingPower
     {
         return $this->container['buying_power'];
     }
@@ -446,11 +446,11 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets buying_power
      *
-     * @param \TradersPost\Sdk\Generated\Model\BuyingPower|null $buying_power Null for a broker that does not report buying power.
+     * @param \TradersPost\Model\BuyingPower|null $buying_power Null for a broker that does not report buying power.
      *
      * @return $this
      */
-    public function setBuyingPower(?\TradersPost\Sdk\Generated\Model\BuyingPower $buying_power): static
+    public function setBuyingPower(?\TradersPost\Model\BuyingPower $buying_power): static
     {
         if (is_null($buying_power)) {
             array_push($this->openAPINullablesSetToNull, 'buying_power');
@@ -470,7 +470,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets balances
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerAccountBalance[]
+     * @return \TradersPost\Model\BrokerAccountBalance[]
      */
     public function getBalances(): array
     {
@@ -480,7 +480,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets balances
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerAccountBalance[] $balances The balance of each currency the account holds.
+     * @param \TradersPost\Model\BrokerAccountBalance[] $balances The balance of each currency the account holds.
      *
      * @return $this
      */

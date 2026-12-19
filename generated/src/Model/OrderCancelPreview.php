@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrderCancelPreview Class Doc Comment
  *
  * @description The open order a cancel would cancel.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class OrderCancelPreview implements ModelInterface, ArrayAccess, JsonSerializabl
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_cancel' => '\TradersPost\Sdk\Generated\Model\Order'
+        'would_cancel' => '\TradersPost\Model\Order'
     ];
 
     /**
@@ -271,9 +271,9 @@ class OrderCancelPreview implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets would_cancel
      *
-     * @return \TradersPost\Sdk\Generated\Model\Order
+     * @return \TradersPost\Model\Order
      */
-    public function getWouldCancel(): \TradersPost\Sdk\Generated\Model\Order
+    public function getWouldCancel(): \TradersPost\Model\Order
     {
         return $this->container['would_cancel'];
     }
@@ -281,11 +281,11 @@ class OrderCancelPreview implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets would_cancel
      *
-     * @param \TradersPost\Sdk\Generated\Model\Order $would_cancel The open order that would be canceled.
+     * @param \TradersPost\Model\Order $would_cancel The open order that would be canceled.
      *
      * @return $this
      */
-    public function setWouldCancel(\TradersPost\Sdk\Generated\Model\Order $would_cancel): static
+    public function setWouldCancel(\TradersPost\Model\Order $would_cancel): static
     {
         if (is_null($would_cancel)) {
             throw new InvalidArgumentException('non-nullable would_cancel cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputExitBreakevenOffset Class Doc Comment
  *
  * @description Offset in the quote currency for &#x60;breakeven&#x60; exit signals: the exit price is the average entry price plus this for a long position and minus it for a short. Only used with a &#x60;stop&#x60; or &#x60;stop_limit&#x60; exit order type and a broker that reports the average entry price. Empty: exactly the average entry.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

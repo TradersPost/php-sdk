@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalBuild Class Doc Comment
  *
  * @description A signal payload as TradersPost reads it, and the text to paste into an alert.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,10 +60,10 @@ class SignalBuild implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'payload' => '\TradersPost\Sdk\Generated\Model\SignalPayload',
+        'payload' => '\TradersPost\Model\SignalPayload',
         'alert_message' => 'string',
         'valid' => 'bool',
-        'errors' => '\TradersPost\Sdk\Generated\Model\SignalError[]'
+        'errors' => '\TradersPost\Model\SignalError[]'
     ];
 
     /**
@@ -301,9 +301,9 @@ class SignalBuild implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets payload
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalPayload
+     * @return \TradersPost\Model\SignalPayload
      */
-    public function getPayload(): \TradersPost\Sdk\Generated\Model\SignalPayload
+    public function getPayload(): \TradersPost\Model\SignalPayload
     {
         return $this->container['payload'];
     }
@@ -311,11 +311,11 @@ class SignalBuild implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets payload
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalPayload $payload The signal as JSON for a webhook: a payload of the `SignalPayload` schema.
+     * @param \TradersPost\Model\SignalPayload $payload The signal as JSON for a webhook: a payload of the `SignalPayload` schema.
      *
      * @return $this
      */
-    public function setPayload(\TradersPost\Sdk\Generated\Model\SignalPayload $payload): static
+    public function setPayload(\TradersPost\Model\SignalPayload $payload): static
     {
         if (is_null($payload)) {
             throw new InvalidArgumentException('non-nullable payload cannot be null');
@@ -382,7 +382,7 @@ class SignalBuild implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets errors
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalError[]
+     * @return \TradersPost\Model\SignalError[]
      */
     public function getErrors(): array
     {
@@ -392,7 +392,7 @@ class SignalBuild implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets errors
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalError[] $errors A code, a title and a description for each mistake of the payload, as the dry run lists them. Empty when the payload is valid.
+     * @param \TradersPost\Model\SignalError[] $errors A code, a title and a description for each mistake of the payload, as the dry run lists them. Empty when the payload is valid.
      *
      * @return $this
      */

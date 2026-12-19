@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StreamingSession Class Doc Comment
  *
  * @description Everything a client needs to open its streaming connections: one endpoint for market data and one for trading, each with its own address and ticket, for the endpoints its scopes allow. Open one socket on each endpoint you use: both speak the same protocol (&#x60;subprotocol&#x60;) and take the same commands. The API credential itself never goes to the stream.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,9 +61,9 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'subprotocol' => 'string',
-        'endpoints' => '\TradersPost\Sdk\Generated\Model\StreamingEndpoints',
-        'accounts' => '\TradersPost\Sdk\Generated\Model\StreamingAccount[]',
-        'limits' => '\TradersPost\Sdk\Generated\Model\StreamingLimits'
+        'endpoints' => '\TradersPost\Model\StreamingEndpoints',
+        'accounts' => '\TradersPost\Model\StreamingAccount[]',
+        'limits' => '\TradersPost\Model\StreamingLimits'
     ];
 
     /**
@@ -328,9 +328,9 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets endpoints
      *
-     * @return \TradersPost\Sdk\Generated\Model\StreamingEndpoints
+     * @return \TradersPost\Model\StreamingEndpoints
      */
-    public function getEndpoints(): \TradersPost\Sdk\Generated\Model\StreamingEndpoints
+    public function getEndpoints(): \TradersPost\Model\StreamingEndpoints
     {
         return $this->container['endpoints'];
     }
@@ -338,11 +338,11 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets endpoints
      *
-     * @param \TradersPost\Sdk\Generated\Model\StreamingEndpoints $endpoints Where to connect and with which ticket, for each endpoint the credential's scopes allow.
+     * @param \TradersPost\Model\StreamingEndpoints $endpoints Where to connect and with which ticket, for each endpoint the credential's scopes allow.
      *
      * @return $this
      */
-    public function setEndpoints(\TradersPost\Sdk\Generated\Model\StreamingEndpoints $endpoints): static
+    public function setEndpoints(\TradersPost\Model\StreamingEndpoints $endpoints): static
     {
         if (is_null($endpoints)) {
             throw new InvalidArgumentException('non-nullable endpoints cannot be null');
@@ -355,7 +355,7 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets accounts
      *
-     * @return \TradersPost\Sdk\Generated\Model\StreamingAccount[]
+     * @return \TradersPost\Model\StreamingAccount[]
      */
     public function getAccounts(): array
     {
@@ -365,7 +365,7 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets accounts
      *
-     * @param \TradersPost\Sdk\Generated\Model\StreamingAccount[] $accounts The broker accounts the session can carry, as they are now. The stream tells you when they change.
+     * @param \TradersPost\Model\StreamingAccount[] $accounts The broker accounts the session can carry, as they are now. The stream tells you when they change.
      *
      * @return $this
      */
@@ -382,9 +382,9 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets limits
      *
-     * @return \TradersPost\Sdk\Generated\Model\StreamingLimits
+     * @return \TradersPost\Model\StreamingLimits
      */
-    public function getLimits(): \TradersPost\Sdk\Generated\Model\StreamingLimits
+    public function getLimits(): \TradersPost\Model\StreamingLimits
     {
         return $this->container['limits'];
     }
@@ -392,11 +392,11 @@ class StreamingSession implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets limits
      *
-     * @param \TradersPost\Sdk\Generated\Model\StreamingLimits $limits The limits that apply to the connections.
+     * @param \TradersPost\Model\StreamingLimits $limits The limits that apply to the connections.
      *
      * @return $this
      */
-    public function setLimits(\TradersPost\Sdk\Generated\Model\StreamingLimits $limits): static
+    public function setLimits(\TradersPost\Model\StreamingLimits $limits): static
     {
         if (is_null($limits)) {
             throw new InvalidArgumentException('non-nullable limits cannot be null');

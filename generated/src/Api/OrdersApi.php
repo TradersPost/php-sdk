@@ -3,7 +3,7 @@
  * OrdersApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrdersApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -146,23 +146,23 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCancel'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsOrdersCancel(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCancel'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOrdersCancelWithHttpInfo($id, $order_id, $mode, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -175,19 +175,19 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCancel'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOrdersCancelWithHttpInfo(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCancel'][0]
@@ -221,79 +221,79 @@ class OrdersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelOutcome',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCancelOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -313,7 +313,7 @@ class OrdersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelOutcome',
+                '\TradersPost\Model\ConnectionAccountsOrdersCancelOutcome',
                 $request,
                 $response,
             );
@@ -322,7 +322,7 @@ class OrdersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelOutcome',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCancelOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -330,7 +330,7 @@ class OrdersApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -338,7 +338,7 @@ class OrdersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -346,7 +346,7 @@ class OrdersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -354,7 +354,7 @@ class OrdersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -362,7 +362,7 @@ class OrdersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -370,7 +370,7 @@ class OrdersApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -378,7 +378,7 @@ class OrdersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -386,7 +386,7 @@ class OrdersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -394,7 +394,7 @@ class OrdersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -402,7 +402,7 @@ class OrdersApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -410,7 +410,7 @@ class OrdersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -418,7 +418,7 @@ class OrdersApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -436,7 +436,7 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCancel'] to see the possible values for this operation
@@ -447,7 +447,7 @@ class OrdersApi
     public function connectionAccountsOrdersCancelAsync(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCancel'][0]
@@ -468,7 +468,7 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCancel'] to see the possible values for this operation
@@ -479,13 +479,13 @@ class OrdersApi
     public function connectionAccountsOrdersCancelAsyncWithHttpInfo(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCancel'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsOrdersCancelOutcome';
         $request = $this->connectionAccountsOrdersCancelRequest($id, $order_id, $mode, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -537,7 +537,7 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCancel'] to see the possible values for this operation
@@ -548,7 +548,7 @@ class OrdersApi
     public function connectionAccountsOrdersCancelRequest(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCancel'][0]
@@ -664,7 +664,7 @@ class OrdersApi
      * Cancel the open orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $symbols Only the open orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the open orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
@@ -673,17 +673,17 @@ class OrdersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsOrdersCancelAll(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCancelAll'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOrdersCancelAllWithHttpInfo($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -695,7 +695,7 @@ class OrdersApi
      * Cancel the open orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $symbols Only the open orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the open orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
@@ -704,11 +704,11 @@ class OrdersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOrdersCancelAllWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
@@ -744,79 +744,79 @@ class OrdersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllOutcome',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCancelAllOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -836,7 +836,7 @@ class OrdersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllOutcome',
+                '\TradersPost\Model\ConnectionAccountsOrdersCancelAllOutcome',
                 $request,
                 $response,
             );
@@ -845,7 +845,7 @@ class OrdersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllOutcome',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCancelAllOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -853,7 +853,7 @@ class OrdersApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -861,7 +861,7 @@ class OrdersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -869,7 +869,7 @@ class OrdersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -877,7 +877,7 @@ class OrdersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -885,7 +885,7 @@ class OrdersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -893,7 +893,7 @@ class OrdersApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -901,7 +901,7 @@ class OrdersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -909,7 +909,7 @@ class OrdersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -917,7 +917,7 @@ class OrdersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -925,7 +925,7 @@ class OrdersApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -933,7 +933,7 @@ class OrdersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -941,7 +941,7 @@ class OrdersApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -958,7 +958,7 @@ class OrdersApi
      * Cancel the open orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $symbols Only the open orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the open orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
@@ -970,7 +970,7 @@ class OrdersApi
      */
     public function connectionAccountsOrdersCancelAllAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
@@ -992,7 +992,7 @@ class OrdersApi
      * Cancel the open orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $symbols Only the open orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the open orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
@@ -1004,7 +1004,7 @@ class OrdersApi
      */
     public function connectionAccountsOrdersCancelAllAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
@@ -1012,7 +1012,7 @@ class OrdersApi
         string $contentType = self::contentTypes['connectionAccountsOrdersCancelAll'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCancelAllOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsOrdersCancelAllOutcome';
         $request = $this->connectionAccountsOrdersCancelAllRequest($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1063,7 +1063,7 @@ class OrdersApi
      * Create request for operation 'connectionAccountsOrdersCancelAll'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $symbols Only the open orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the open orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
@@ -1075,7 +1075,7 @@ class OrdersApi
      */
     public function connectionAccountsOrdersCancelAllRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
@@ -1211,22 +1211,22 @@ class OrdersApi
      * Create an order
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input create_order_input (required)
+     * @param  \TradersPost\Model\CreateOrderInput $create_order_input create_order_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Model\Problem
      */
     public function connectionAccountsOrdersCreate(
         string $id,
-        \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input,
+        \TradersPost\Model\CreateOrderInput $create_order_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCreate'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOrdersCreateWithHttpInfo($id, $create_order_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1238,18 +1238,18 @@ class OrdersApi
      * Create an order
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input (required)
+     * @param  \TradersPost\Model\CreateOrderInput $create_order_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOrdersCreateWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input,
+        \TradersPost\Model\CreateOrderInput $create_order_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCreate'][0]
@@ -1283,97 +1283,97 @@ class OrdersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed',
                         $request,
                         $response,
                     );
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreateWritten',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCreateWritten',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1393,7 +1393,7 @@ class OrdersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed',
+                '\TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed',
                 $request,
                 $response,
             );
@@ -1402,7 +1402,7 @@ class OrdersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1410,7 +1410,7 @@ class OrdersApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreateWritten',
+                        '\TradersPost\Model\ConnectionAccountsOrdersCreateWritten',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1418,7 +1418,7 @@ class OrdersApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1426,7 +1426,7 @@ class OrdersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1434,7 +1434,7 @@ class OrdersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1442,7 +1442,7 @@ class OrdersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1450,7 +1450,7 @@ class OrdersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1458,7 +1458,7 @@ class OrdersApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1466,7 +1466,7 @@ class OrdersApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1474,7 +1474,7 @@ class OrdersApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1482,7 +1482,7 @@ class OrdersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1490,7 +1490,7 @@ class OrdersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1498,7 +1498,7 @@ class OrdersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1506,7 +1506,7 @@ class OrdersApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1514,7 +1514,7 @@ class OrdersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1522,7 +1522,7 @@ class OrdersApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1539,7 +1539,7 @@ class OrdersApi
      * Create an order
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input (required)
+     * @param  \TradersPost\Model\CreateOrderInput $create_order_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCreate'] to see the possible values for this operation
@@ -1549,7 +1549,7 @@ class OrdersApi
      */
     public function connectionAccountsOrdersCreateAsync(
         string $id,
-        \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input,
+        \TradersPost\Model\CreateOrderInput $create_order_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCreate'][0]
@@ -1569,7 +1569,7 @@ class OrdersApi
      * Create an order
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input (required)
+     * @param  \TradersPost\Model\CreateOrderInput $create_order_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCreate'] to see the possible values for this operation
@@ -1579,13 +1579,13 @@ class OrdersApi
      */
     public function connectionAccountsOrdersCreateAsyncWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input,
+        \TradersPost\Model\CreateOrderInput $create_order_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCreate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersCreatePreviewed';
+        $returnType = '\TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed';
         $request = $this->connectionAccountsOrdersCreateRequest($id, $create_order_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1636,7 +1636,7 @@ class OrdersApi
      * Create request for operation 'connectionAccountsOrdersCreate'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input (required)
+     * @param  \TradersPost\Model\CreateOrderInput $create_order_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersCreate'] to see the possible values for this operation
@@ -1646,7 +1646,7 @@ class OrdersApi
      */
     public function connectionAccountsOrdersCreateRequest(
         string $id,
-        \TradersPost\Sdk\Generated\Model\CreateOrderInput $create_order_input,
+        \TradersPost\Model\CreateOrderInput $create_order_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsOrdersCreate'][0]
@@ -1785,19 +1785,19 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Order|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Order|\TradersPost\Model\Problem
      */
     public function connectionAccountsOrdersGet(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Order|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Order|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOrdersGetWithHttpInfo($id, $order_id, $mode, $contentType);
         return $response;
@@ -1810,17 +1810,17 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Order|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Order|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOrdersGetWithHttpInfo(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersGet'][0]
     ): array
     {
@@ -1852,73 +1852,73 @@ class OrdersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Order',
+                        '\TradersPost\Model\Order',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1938,7 +1938,7 @@ class OrdersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Order',
+                '\TradersPost\Model\Order',
                 $request,
                 $response,
             );
@@ -1947,7 +1947,7 @@ class OrdersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Order',
+                        '\TradersPost\Model\Order',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1955,7 +1955,7 @@ class OrdersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1963,7 +1963,7 @@ class OrdersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1971,7 +1971,7 @@ class OrdersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1979,7 +1979,7 @@ class OrdersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1987,7 +1987,7 @@ class OrdersApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1995,7 +1995,7 @@ class OrdersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2003,7 +2003,7 @@ class OrdersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2011,7 +2011,7 @@ class OrdersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2019,7 +2019,7 @@ class OrdersApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2027,7 +2027,7 @@ class OrdersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2035,7 +2035,7 @@ class OrdersApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2053,7 +2053,7 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2062,7 +2062,7 @@ class OrdersApi
     public function connectionAccountsOrdersGetAsync(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersGet'][0]
     ): PromiseInterface
     {
@@ -2081,7 +2081,7 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2090,11 +2090,11 @@ class OrdersApi
     public function connectionAccountsOrdersGetAsyncWithHttpInfo(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Order';
+        $returnType = '\TradersPost\Model\Order';
         $request = $this->connectionAccountsOrdersGetRequest($id, $order_id, $mode, $contentType);
 
         return $this->client
@@ -2146,7 +2146,7 @@ class OrdersApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $order_id The id of the order. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2155,7 +2155,7 @@ class OrdersApi
     public function connectionAccountsOrdersGetRequest(
         string $id,
         string $order_id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersGet'][0]
     ): Request
     {
@@ -2252,8 +2252,8 @@ class OrdersApi
      * List the orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
      * @param  string|null $symbols Only the orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -2262,18 +2262,18 @@ class OrdersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\OrderList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\OrderList|\TradersPost\Model\Problem
      */
     public function connectionAccountsOrdersList(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
-        ?\TradersPost\Sdk\Generated\Model\OrderStatusFilter $status = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\OrderStatusFilter $status = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersList'][0]
-    ): \TradersPost\Sdk\Generated\Model\OrderList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\OrderList|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOrdersListWithHttpInfo($id, $mode, $status, $symbols, $asset_classes, $limit, $cursor, $contentType);
         return $response;
@@ -2285,8 +2285,8 @@ class OrdersApi
      * List the orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
      * @param  string|null $symbols Only the orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -2295,12 +2295,12 @@ class OrdersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\OrderList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\OrderList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOrdersListWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
-        ?\TradersPost\Sdk\Generated\Model\OrderStatusFilter $status = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\OrderStatusFilter $status = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?int $limit = 25,
@@ -2336,79 +2336,79 @@ class OrdersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\OrderList',
+                        '\TradersPost\Model\OrderList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2428,7 +2428,7 @@ class OrdersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\OrderList',
+                '\TradersPost\Model\OrderList',
                 $request,
                 $response,
             );
@@ -2437,7 +2437,7 @@ class OrdersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\OrderList',
+                        '\TradersPost\Model\OrderList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2445,7 +2445,7 @@ class OrdersApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2453,7 +2453,7 @@ class OrdersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2461,7 +2461,7 @@ class OrdersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2469,7 +2469,7 @@ class OrdersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2477,7 +2477,7 @@ class OrdersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2485,7 +2485,7 @@ class OrdersApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2493,7 +2493,7 @@ class OrdersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2501,7 +2501,7 @@ class OrdersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2509,7 +2509,7 @@ class OrdersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2517,7 +2517,7 @@ class OrdersApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2525,7 +2525,7 @@ class OrdersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2533,7 +2533,7 @@ class OrdersApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2550,8 +2550,8 @@ class OrdersApi
      * List the orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
      * @param  string|null $symbols Only the orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -2563,8 +2563,8 @@ class OrdersApi
      */
     public function connectionAccountsOrdersListAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
-        ?\TradersPost\Sdk\Generated\Model\OrderStatusFilter $status = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\OrderStatusFilter $status = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?int $limit = 25,
@@ -2586,8 +2586,8 @@ class OrdersApi
      * List the orders of a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
      * @param  string|null $symbols Only the orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -2599,8 +2599,8 @@ class OrdersApi
      */
     public function connectionAccountsOrdersListAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
-        ?\TradersPost\Sdk\Generated\Model\OrderStatusFilter $status = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\OrderStatusFilter $status = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?int $limit = 25,
@@ -2608,7 +2608,7 @@ class OrdersApi
         string $contentType = self::contentTypes['connectionAccountsOrdersList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\OrderList';
+        $returnType = '\TradersPost\Model\OrderList';
         $request = $this->connectionAccountsOrdersListRequest($id, $mode, $status, $symbols, $asset_classes, $limit, $cursor, $contentType);
 
         return $this->client
@@ -2659,8 +2659,8 @@ class OrdersApi
      * Create request for operation 'connectionAccountsOrdersList'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\OrderStatusFilter|null $status &#x60;open&#x60; (the default) lists the orders the broker still works. &#x60;closed&#x60; lists the orders that are filled, canceled, rejected or expired. &#x60;all&#x60; lists both. (optional)
      * @param  string|null $symbols Only the orders in these symbols: a comma separated list of at most 50, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 50, is a 422 on &#x60;symbols&#x60;. Left out, all of them. (optional)
      * @param  string|null $asset_classes Only the orders of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -2672,8 +2672,8 @@ class OrdersApi
      */
     public function connectionAccountsOrdersListRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
-        ?\TradersPost\Sdk\Generated\Model\OrderStatusFilter $status = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\OrderStatusFilter $status = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?int $limit = 25,
@@ -2834,21 +2834,21 @@ class OrdersApi
      * @param  string $order_id The id of the order. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ModifyOrderInput|null $modify_order_input modify_order_input (optional)
+     * @param  \TradersPost\Model\ModifyOrderInput|null $modify_order_input modify_order_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersModify'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsOrdersModify(
         string $id,
         string $order_id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ModifyOrderInput $modify_order_input = null,
+        ?\TradersPost\Model\ModifyOrderInput $modify_order_input = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersModify'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOrdersModifyWithHttpInfo($id, $order_id, $idempotency_key, $dry_run, $modify_order_input, $contentType);
         return $response;
@@ -2863,19 +2863,19 @@ class OrdersApi
      * @param  string $order_id The id of the order. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ModifyOrderInput|null $modify_order_input (optional)
+     * @param  \TradersPost\Model\ModifyOrderInput|null $modify_order_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersModify'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOrdersModifyWithHttpInfo(
         string $id,
         string $order_id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ModifyOrderInput $modify_order_input = null,
+        ?\TradersPost\Model\ModifyOrderInput $modify_order_input = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersModify'][0]
     ): array
     {
@@ -2907,91 +2907,91 @@ class OrdersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsOrdersModifyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3011,7 +3011,7 @@ class OrdersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyOutcome',
+                '\TradersPost\Model\ConnectionAccountsOrdersModifyOutcome',
                 $request,
                 $response,
             );
@@ -3020,7 +3020,7 @@ class OrdersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsOrdersModifyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3028,7 +3028,7 @@ class OrdersApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3036,7 +3036,7 @@ class OrdersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3044,7 +3044,7 @@ class OrdersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3052,7 +3052,7 @@ class OrdersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3060,7 +3060,7 @@ class OrdersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3068,7 +3068,7 @@ class OrdersApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3076,7 +3076,7 @@ class OrdersApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3084,7 +3084,7 @@ class OrdersApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3092,7 +3092,7 @@ class OrdersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3100,7 +3100,7 @@ class OrdersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3108,7 +3108,7 @@ class OrdersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3116,7 +3116,7 @@ class OrdersApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3124,7 +3124,7 @@ class OrdersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3132,7 +3132,7 @@ class OrdersApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3152,7 +3152,7 @@ class OrdersApi
      * @param  string $order_id The id of the order. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ModifyOrderInput|null $modify_order_input (optional)
+     * @param  \TradersPost\Model\ModifyOrderInput|null $modify_order_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersModify'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3163,7 +3163,7 @@ class OrdersApi
         string $order_id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ModifyOrderInput $modify_order_input = null,
+        ?\TradersPost\Model\ModifyOrderInput $modify_order_input = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersModify'][0]
     ): PromiseInterface
     {
@@ -3184,7 +3184,7 @@ class OrdersApi
      * @param  string $order_id The id of the order. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ModifyOrderInput|null $modify_order_input (optional)
+     * @param  \TradersPost\Model\ModifyOrderInput|null $modify_order_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersModify'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3195,11 +3195,11 @@ class OrdersApi
         string $order_id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ModifyOrderInput $modify_order_input = null,
+        ?\TradersPost\Model\ModifyOrderInput $modify_order_input = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersModify'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsOrdersModifyOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsOrdersModifyOutcome';
         $request = $this->connectionAccountsOrdersModifyRequest($id, $order_id, $idempotency_key, $dry_run, $modify_order_input, $contentType);
 
         return $this->client
@@ -3253,7 +3253,7 @@ class OrdersApi
      * @param  string $order_id The id of the order. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ModifyOrderInput|null $modify_order_input (optional)
+     * @param  \TradersPost\Model\ModifyOrderInput|null $modify_order_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOrdersModify'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3264,7 +3264,7 @@ class OrdersApi
         string $order_id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ModifyOrderInput $modify_order_input = null,
+        ?\TradersPost\Model\ModifyOrderInput $modify_order_input = null,
         string $contentType = self::contentTypes['connectionAccountsOrdersModify'][0]
     ): Request
     {

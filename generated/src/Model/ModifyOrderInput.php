@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ModifyOrderInput Class Doc Comment
  *
  * @description The fields to change on an open order. Send at least one.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,13 +60,13 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'quantity' => '\TradersPost\Sdk\Generated\Model\ModifyOrderInputQuantity',
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\ModifyOrderInputLimitPrice',
-        'stop_price' => '\TradersPost\Sdk\Generated\Model\ModifyOrderInputStopPrice',
-        'trail_amount' => '\TradersPost\Sdk\Generated\Model\ModifyOrderInputTrailAmount',
-        'trail_percent' => '\TradersPost\Sdk\Generated\Model\ModifyOrderInputTrailPercent',
-        'time_in_force' => '\TradersPost\Sdk\Generated\Model\OrderTimeInForce',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode'
+        'quantity' => '\TradersPost\Model\ModifyOrderInputQuantity',
+        'limit_price' => '\TradersPost\Model\ModifyOrderInputLimitPrice',
+        'stop_price' => '\TradersPost\Model\ModifyOrderInputStopPrice',
+        'trail_amount' => '\TradersPost\Model\ModifyOrderInputTrailAmount',
+        'trail_percent' => '\TradersPost\Model\ModifyOrderInputTrailPercent',
+        'time_in_force' => '\TradersPost\Model\OrderTimeInForce',
+        'mode' => '\TradersPost\Model\TradingMode'
     ];
 
     /**
@@ -480,9 +480,9 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets time_in_force
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderTimeInForce|null
+     * @return \TradersPost\Model\OrderTimeInForce|null
      */
-    public function getTimeInForce(): ?\TradersPost\Sdk\Generated\Model\OrderTimeInForce
+    public function getTimeInForce(): ?\TradersPost\Model\OrderTimeInForce
     {
         return $this->container['time_in_force'];
     }
@@ -490,11 +490,11 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets time_in_force
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderTimeInForce|null $time_in_force The new time in force: day, gtc, opg, cls, ioc or fok. Only the values the broker supports for a modify are accepted (see `GET /v1/brokers/{id}/capabilities`).
+     * @param \TradersPost\Model\OrderTimeInForce|null $time_in_force The new time in force: day, gtc, opg, cls, ioc or fok. Only the values the broker supports for a modify are accepted (see `GET /v1/brokers/{id}/capabilities`).
      *
      * @return $this
      */
-    public function setTimeInForce(?\TradersPost\Sdk\Generated\Model\OrderTimeInForce $time_in_force): static
+    public function setTimeInForce(?\TradersPost\Model\OrderTimeInForce $time_in_force): static
     {
         if (is_null($time_in_force)) {
             throw new InvalidArgumentException('non-nullable time_in_force cannot be null');
@@ -507,9 +507,9 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode|null
+     * @return \TradersPost\Model\TradingMode|null
      */
-    public function getMode(): ?\TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): ?\TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -517,11 +517,11 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: `paper` or `live`. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out.
+     * @param \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: `paper` or `live`. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out.
      *
      * @return $this
      */
-    public function setMode(?\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(?\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             array_push($this->openAPINullablesSetToNull, 'mode');

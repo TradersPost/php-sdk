@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalPayloadPrice Class Doc Comment
  *
  * @description The market price when the signal was generated (RECOMMENDED), absolute in the quote currency, as a number or a decimal string (\&quot;100.5\&quot;). TradersPost uses it to measure slippage against the fill, and as the price for brokers that cannot fetch quotes when signalPrice is not sent. Omit it to skip the slippage reference. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

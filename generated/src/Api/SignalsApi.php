@@ -3,7 +3,7 @@
  * SignalsApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalsApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -138,17 +138,17 @@ class SignalsApi
      *
      * Build a signal alert
      *
-     * @param  \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input build_signal_input (required)
+     * @param  \TradersPost\Model\BuildSignalInput $build_signal_input build_signal_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SignalBuild|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem
      */
     public function signalsBuild(
-        \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input,
+        \TradersPost\Model\BuildSignalInput $build_signal_input,
         string $contentType = self::contentTypes['signalsBuild'][0]
-    ): \TradersPost\Sdk\Generated\Model\SignalBuild|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem
     {
         list($response) = $this->signalsBuildWithHttpInfo($build_signal_input, $contentType);
         return $response;
@@ -159,15 +159,15 @@ class SignalsApi
      *
      * Build a signal alert
      *
-     * @param  \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input (required)
+     * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SignalBuild|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function signalsBuildWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input,
+        \TradersPost\Model\BuildSignalInput $build_signal_input,
         string $contentType = self::contentTypes['signalsBuild'][0]
     ): array
     {
@@ -199,73 +199,73 @@ class SignalsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SignalBuild',
+                        '\TradersPost\Model\SignalBuild',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -285,7 +285,7 @@ class SignalsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SignalBuild',
+                '\TradersPost\Model\SignalBuild',
                 $request,
                 $response,
             );
@@ -294,7 +294,7 @@ class SignalsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SignalBuild',
+                        '\TradersPost\Model\SignalBuild',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -302,7 +302,7 @@ class SignalsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -310,7 +310,7 @@ class SignalsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -318,7 +318,7 @@ class SignalsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -326,7 +326,7 @@ class SignalsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -334,7 +334,7 @@ class SignalsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -342,7 +342,7 @@ class SignalsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -350,7 +350,7 @@ class SignalsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -358,7 +358,7 @@ class SignalsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -366,7 +366,7 @@ class SignalsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -374,7 +374,7 @@ class SignalsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -382,7 +382,7 @@ class SignalsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -398,14 +398,14 @@ class SignalsApi
      *
      * Build a signal alert
      *
-     * @param  \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input (required)
+     * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function signalsBuildAsync(
-        \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input,
+        \TradersPost\Model\BuildSignalInput $build_signal_input,
         string $contentType = self::contentTypes['signalsBuild'][0]
     ): PromiseInterface
     {
@@ -422,18 +422,18 @@ class SignalsApi
      *
      * Build a signal alert
      *
-     * @param  \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input (required)
+     * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function signalsBuildAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input,
+        \TradersPost\Model\BuildSignalInput $build_signal_input,
         string $contentType = self::contentTypes['signalsBuild'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SignalBuild';
+        $returnType = '\TradersPost\Model\SignalBuild';
         $request = $this->signalsBuildRequest($build_signal_input, $contentType);
 
         return $this->client
@@ -483,14 +483,14 @@ class SignalsApi
     /**
      * Create request for operation 'signalsBuild'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input (required)
+     * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
     public function signalsBuildRequest(
-        \TradersPost\Sdk\Generated\Model\BuildSignalInput $build_signal_input,
+        \TradersPost\Model\BuildSignalInput $build_signal_input,
         string $contentType = self::contentTypes['signalsBuild'][0]
     ): Request
     {
@@ -599,12 +599,12 @@ class SignalsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Signal|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Signal|\TradersPost\Model\Problem
      */
     public function signalsGet(
         string $id,
         string $contentType = self::contentTypes['signalsGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Signal|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Signal|\TradersPost\Model\Problem
     {
         list($response) = $this->signalsGetWithHttpInfo($id, $contentType);
         return $response;
@@ -620,7 +620,7 @@ class SignalsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Signal|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Signal|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function signalsGetWithHttpInfo(
         string $id,
@@ -655,49 +655,49 @@ class SignalsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Signal',
+                        '\TradersPost\Model\Signal',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -717,7 +717,7 @@ class SignalsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Signal',
+                '\TradersPost\Model\Signal',
                 $request,
                 $response,
             );
@@ -726,7 +726,7 @@ class SignalsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Signal',
+                        '\TradersPost\Model\Signal',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -734,7 +734,7 @@ class SignalsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -742,7 +742,7 @@ class SignalsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -750,7 +750,7 @@ class SignalsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -758,7 +758,7 @@ class SignalsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -766,7 +766,7 @@ class SignalsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -774,7 +774,7 @@ class SignalsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -782,7 +782,7 @@ class SignalsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -833,7 +833,7 @@ class SignalsApi
         string $contentType = self::contentTypes['signalsGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Signal';
+        $returnType = '\TradersPost\Model\Signal';
         $request = $this->signalsGetRequest($id, $contentType);
 
         return $this->client
@@ -966,8 +966,8 @@ class SignalsApi
      * @param  string|null $webhook_id Only the signals sent to this webhook. (optional)
      * @param  string|null $symbol Only the signals for this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $status Only the signals the webhook answered with this status: &#x60;success&#x60; or &#x60;failed&#x60;. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -976,21 +976,21 @@ class SignalsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SignalList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SignalList|\TradersPost\Model\Problem
      */
     public function signalsList(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
         ?string $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['signalsList'][0]
-    ): \TradersPost\Sdk\Generated\Model\SignalList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SignalList|\TradersPost\Model\Problem
     {
         list($response) = $this->signalsListWithHttpInfo($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
         return $response;
@@ -1005,8 +1005,8 @@ class SignalsApi
      * @param  string|null $webhook_id Only the signals sent to this webhook. (optional)
      * @param  string|null $symbol Only the signals for this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $status Only the signals the webhook answered with this status: &#x60;success&#x60; or &#x60;failed&#x60;. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -1015,15 +1015,15 @@ class SignalsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SignalList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SignalList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function signalsListWithHttpInfo(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
         ?string $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?int $limit = 25,
@@ -1059,61 +1059,61 @@ class SignalsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SignalList',
+                        '\TradersPost\Model\SignalList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1133,7 +1133,7 @@ class SignalsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SignalList',
+                '\TradersPost\Model\SignalList',
                 $request,
                 $response,
             );
@@ -1142,7 +1142,7 @@ class SignalsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SignalList',
+                        '\TradersPost\Model\SignalList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1150,7 +1150,7 @@ class SignalsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1158,7 +1158,7 @@ class SignalsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1166,7 +1166,7 @@ class SignalsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1174,7 +1174,7 @@ class SignalsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1182,7 +1182,7 @@ class SignalsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1190,7 +1190,7 @@ class SignalsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1198,7 +1198,7 @@ class SignalsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1206,7 +1206,7 @@ class SignalsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1214,7 +1214,7 @@ class SignalsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1234,8 +1234,8 @@ class SignalsApi
      * @param  string|null $webhook_id Only the signals sent to this webhook. (optional)
      * @param  string|null $symbol Only the signals for this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $status Only the signals the webhook answered with this status: &#x60;success&#x60; or &#x60;failed&#x60;. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -1250,8 +1250,8 @@ class SignalsApi
         ?string $webhook_id = null,
         ?string $symbol = null,
         ?string $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?int $limit = 25,
@@ -1276,8 +1276,8 @@ class SignalsApi
      * @param  string|null $webhook_id Only the signals sent to this webhook. (optional)
      * @param  string|null $symbol Only the signals for this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $status Only the signals the webhook answered with this status: &#x60;success&#x60; or &#x60;failed&#x60;. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -1292,8 +1292,8 @@ class SignalsApi
         ?string $webhook_id = null,
         ?string $symbol = null,
         ?string $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?int $limit = 25,
@@ -1301,7 +1301,7 @@ class SignalsApi
         string $contentType = self::contentTypes['signalsList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SignalList';
+        $returnType = '\TradersPost\Model\SignalList';
         $request = $this->signalsListRequest($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
 
         return $this->client
@@ -1355,8 +1355,8 @@ class SignalsApi
      * @param  string|null $webhook_id Only the signals sent to this webhook. (optional)
      * @param  string|null $symbol Only the signals for this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the default asset class of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $status Only the signals the webhook answered with this status: &#x60;success&#x60; or &#x60;failed&#x60;. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only signals of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only signals in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -1371,8 +1371,8 @@ class SignalsApi
         ?string $webhook_id = null,
         ?string $symbol = null,
         ?string $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?int $limit = 25,
@@ -1567,21 +1567,21 @@ class SignalsApi
      *
      * Submit a signal
      *
-     * @param  \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input submit_signal_input (required)
+     * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed|\TradersPost\Sdk\Generated\Model\SignalsSubmitWritten|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem
      */
     public function signalsSubmit(
-        \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input,
+        \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['signalsSubmit'][0]
-    ): \TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed|\TradersPost\Sdk\Generated\Model\SignalsSubmitWritten|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem
     {
         list($response) = $this->signalsSubmitWithHttpInfo($submit_signal_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1592,17 +1592,17 @@ class SignalsApi
      *
      * Submit a signal
      *
-     * @param  \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input (required)
+     * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed|\TradersPost\Sdk\Generated\Model\SignalsSubmitWritten|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function signalsSubmitWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input,
+        \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['signalsSubmit'][0]
@@ -1636,85 +1636,85 @@ class SignalsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed',
+                        '\TradersPost\Model\SignalsSubmitPreviewed',
                         $request,
                         $response,
                     );
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\SignalsSubmitWritten',
+                        '\TradersPost\Model\SignalsSubmitWritten',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1734,7 +1734,7 @@ class SignalsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed',
+                '\TradersPost\Model\SignalsSubmitPreviewed',
                 $request,
                 $response,
             );
@@ -1743,7 +1743,7 @@ class SignalsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed',
+                        '\TradersPost\Model\SignalsSubmitPreviewed',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1751,7 +1751,7 @@ class SignalsApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\SignalsSubmitWritten',
+                        '\TradersPost\Model\SignalsSubmitWritten',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1759,7 +1759,7 @@ class SignalsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1767,7 +1767,7 @@ class SignalsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1775,7 +1775,7 @@ class SignalsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1783,7 +1783,7 @@ class SignalsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1791,7 +1791,7 @@ class SignalsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1799,7 +1799,7 @@ class SignalsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1807,7 +1807,7 @@ class SignalsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1815,7 +1815,7 @@ class SignalsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1823,7 +1823,7 @@ class SignalsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1831,7 +1831,7 @@ class SignalsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1839,7 +1839,7 @@ class SignalsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1847,7 +1847,7 @@ class SignalsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1863,7 +1863,7 @@ class SignalsApi
      *
      * Submit a signal
      *
-     * @param  \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input (required)
+     * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
@@ -1872,7 +1872,7 @@ class SignalsApi
      * @return PromiseInterface
      */
     public function signalsSubmitAsync(
-        \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input,
+        \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['signalsSubmit'][0]
@@ -1891,7 +1891,7 @@ class SignalsApi
      *
      * Submit a signal
      *
-     * @param  \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input (required)
+     * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
@@ -1900,13 +1900,13 @@ class SignalsApi
      * @return PromiseInterface
      */
     public function signalsSubmitAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input,
+        \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['signalsSubmit'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\SignalsSubmitPreviewed';
+        $returnType = '\TradersPost\Model\SignalsSubmitPreviewed';
         $request = $this->signalsSubmitRequest($submit_signal_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1956,7 +1956,7 @@ class SignalsApi
     /**
      * Create request for operation 'signalsSubmit'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input (required)
+     * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
@@ -1965,7 +1965,7 @@ class SignalsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function signalsSubmitRequest(
-        \TradersPost\Sdk\Generated\Model\SubmitSignalInput $submit_signal_input,
+        \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['signalsSubmit'][0]

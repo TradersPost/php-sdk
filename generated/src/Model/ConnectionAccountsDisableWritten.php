@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountsDisableWritten Class Doc Comment
  *
  * @description The write was done: &#x60;result&#x60; is what it came to, and &#x60;preview&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class ConnectionAccountsDisableWritten implements ModelInterface, ArrayAccess, J
      */
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
-        'result' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountEnabled',
+        'result' => '\TradersPost\Model\ConnectionAccountEnabled',
         'preview' => 'string'
     ];
 
@@ -318,9 +318,9 @@ class ConnectionAccountsDisableWritten implements ModelInterface, ArrayAccess, J
     /**
      * Gets result
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountEnabled
+     * @return \TradersPost\Model\ConnectionAccountEnabled
      */
-    public function getResult(): \TradersPost\Sdk\Generated\Model\ConnectionAccountEnabled
+    public function getResult(): \TradersPost\Model\ConnectionAccountEnabled
     {
         return $this->container['result'];
     }
@@ -328,11 +328,11 @@ class ConnectionAccountsDisableWritten implements ModelInterface, ArrayAccess, J
     /**
      * Sets result
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountEnabled $result What the write came to.
+     * @param \TradersPost\Model\ConnectionAccountEnabled $result What the write came to.
      *
      * @return $this
      */
-    public function setResult(\TradersPost\Sdk\Generated\Model\ConnectionAccountEnabled $result): static
+    public function setResult(\TradersPost\Model\ConnectionAccountEnabled $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');

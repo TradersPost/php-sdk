@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputTakeProfitPercent Class Doc Comment
  *
  * @description Take profit as a percent of the entry price (&#x60;10&#x60; puts the limit at 110 for a long entry at 100), with &#x60;take_profit_value_type&#x60; &#x60;percent&#x60;. Not with &#x60;use_fractional_quantity&#x60;.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

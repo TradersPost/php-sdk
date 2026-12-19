@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalTakeProfitPercent Class Doc Comment
  *
  * @description Take profit as a percent of the entry price (relative; \&quot;10\&quot; is 10%, not 0.10), attached to the entry order. Greater than 0. Used only when the subscription allows signal take profit (Allow signal take profit); it replaces the saved take profit for this signal. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

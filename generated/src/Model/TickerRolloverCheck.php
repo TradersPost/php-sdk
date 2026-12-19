@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * TickerRolloverCheck Class Doc Comment
  *
  * @description What the ticker rollover check found, for each ticker.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class TickerRolloverCheck implements ModelInterface, ArrayAccess, JsonSerializab
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'tickers' => '\TradersPost\Sdk\Generated\Model\TickerRollover[]'
+        'tickers' => '\TradersPost\Model\TickerRollover[]'
     ];
 
     /**
@@ -271,7 +271,7 @@ class TickerRolloverCheck implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets tickers
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerRollover[]
+     * @return \TradersPost\Model\TickerRollover[]
      */
     public function getTickers(): array
     {
@@ -281,7 +281,7 @@ class TickerRolloverCheck implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets tickers
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerRollover[] $tickers What the check found, for each ticker.
+     * @param \TradersPost\Model\TickerRollover[] $tickers What the check found, for each ticker.
      *
      * @return $this
      */

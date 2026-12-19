@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategiesAccessDeleteManyPreviewed Class Doc Comment
  *
  * @description A dry run: nothing was changed. &#x60;preview&#x60; is what the write would do, and &#x60;result&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class StrategiesAccessDeleteManyPreviewed implements ModelInterface, ArrayAccess
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
         'result' => 'string',
-        'preview' => '\TradersPost\Sdk\Generated\Model\StrategyAccessRevokePreview'
+        'preview' => '\TradersPost\Model\StrategyAccessRevokePreview'
     ];
 
     /**
@@ -352,9 +352,9 @@ class StrategiesAccessDeleteManyPreviewed implements ModelInterface, ArrayAccess
     /**
      * Gets preview
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAccessRevokePreview
+     * @return \TradersPost\Model\StrategyAccessRevokePreview
      */
-    public function getPreview(): \TradersPost\Sdk\Generated\Model\StrategyAccessRevokePreview
+    public function getPreview(): \TradersPost\Model\StrategyAccessRevokePreview
     {
         return $this->container['preview'];
     }
@@ -362,11 +362,11 @@ class StrategiesAccessDeleteManyPreviewed implements ModelInterface, ArrayAccess
     /**
      * Sets preview
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAccessRevokePreview $preview What the write would do.
+     * @param \TradersPost\Model\StrategyAccessRevokePreview $preview What the write would do.
      *
      * @return $this
      */
-    public function setPreview(\TradersPost\Sdk\Generated\Model\StrategyAccessRevokePreview $preview): static
+    public function setPreview(\TradersPost\Model\StrategyAccessRevokePreview $preview): static
     {
         if (is_null($preview)) {
             throw new InvalidArgumentException('non-nullable preview cannot be null');

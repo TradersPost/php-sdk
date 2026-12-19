@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OptionExpiration Class Doc Comment
  *
  * @description One expiration date the broker lists for an underlying.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'expiration_date' => 'string',
-        'type' => '\TradersPost\Sdk\Generated\Model\ExpirationType',
+        'type' => '\TradersPost\Model\ExpirationType',
         'days_to_expiration' => 'int',
         'roots' => 'string[]'
     ];
@@ -328,9 +328,9 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets type
      *
-     * @return \TradersPost\Sdk\Generated\Model\ExpirationType
+     * @return \TradersPost\Model\ExpirationType
      */
-    public function getType(): \TradersPost\Sdk\Generated\Model\ExpirationType
+    public function getType(): \TradersPost\Model\ExpirationType
     {
         return $this->container['type'];
     }
@@ -338,11 +338,11 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets type
      *
-     * @param \TradersPost\Sdk\Generated\Model\ExpirationType $type zero_dte, daily, weekly, monthly, end_of_month, quarterly or leaps, judged by calendar.
+     * @param \TradersPost\Model\ExpirationType $type zero_dte, daily, weekly, monthly, end_of_month, quarterly or leaps, judged by calendar.
      *
      * @return $this
      */
-    public function setType(\TradersPost\Sdk\Generated\Model\ExpirationType $type): static
+    public function setType(\TradersPost\Model\ExpirationType $type): static
     {
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');

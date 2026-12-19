@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OptionExpirations Class Doc Comment
  *
  * @description The expiration dates a connection account&#39;s broker lists for an underlying, read live and by ascending date. The list is one bounded answer, not a page: &#x60;total&#x60; is how many dates the broker listed and &#x60;truncated&#x60; is true when the earliest 500 are all that is returned, so narrow with &#x60;expiration_type&#x60;.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class OptionExpirations implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\TradersPost\Sdk\Generated\Model\OptionExpiration[]',
+        'data' => '\TradersPost\Model\OptionExpiration[]',
         'total' => 'int',
         'truncated' => 'bool'
     ];
@@ -291,7 +291,7 @@ class OptionExpirations implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets data
      *
-     * @return \TradersPost\Sdk\Generated\Model\OptionExpiration[]
+     * @return \TradersPost\Model\OptionExpiration[]
      */
     public function getData(): array
     {
@@ -301,7 +301,7 @@ class OptionExpirations implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets data
      *
-     * @param \TradersPost\Sdk\Generated\Model\OptionExpiration[] $data The expiration dates, earliest first.
+     * @param \TradersPost\Model\OptionExpiration[] $data The expiration dates, earliest first.
      *
      * @return $this
      */

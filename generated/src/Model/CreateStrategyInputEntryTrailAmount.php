@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputEntryTrailAmount Class Doc Comment
  *
  * @description How far an entry trailing stop follows the price, in dollars, with &#x60;entry_order_type&#x60; &#x60;trailing_stop&#x60; and &#x60;entry_trail_type&#x60; &#x60;amount&#x60;.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

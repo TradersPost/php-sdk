@@ -3,7 +3,7 @@
  * ConnectionAccountsApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountsApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -166,18 +166,18 @@ class ConnectionAccountsApi
      * Get the broker account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\BrokerAccount|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem
      */
     public function connectionAccountsBrokerAccountGet(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\BrokerAccount|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsBrokerAccountGetWithHttpInfo($id, $mode, $contentType);
         return $response;
@@ -189,16 +189,16 @@ class ConnectionAccountsApi
      * Get the broker account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\BrokerAccount|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsBrokerAccountGetWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): array
     {
@@ -230,73 +230,73 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\BrokerAccount',
+                        '\TradersPost\Model\BrokerAccount',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -316,7 +316,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\BrokerAccount',
+                '\TradersPost\Model\BrokerAccount',
                 $request,
                 $response,
             );
@@ -325,7 +325,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\BrokerAccount',
+                        '\TradersPost\Model\BrokerAccount',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -333,7 +333,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -341,7 +341,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -349,7 +349,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -357,7 +357,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -365,7 +365,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -373,7 +373,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -381,7 +381,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -389,7 +389,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -397,7 +397,7 @@ class ConnectionAccountsApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -405,7 +405,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -413,7 +413,7 @@ class ConnectionAccountsApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -430,7 +430,7 @@ class ConnectionAccountsApi
      * Get the broker account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -438,7 +438,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsBrokerAccountGetAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): PromiseInterface
     {
@@ -456,7 +456,7 @@ class ConnectionAccountsApi
      * Get the broker account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -464,11 +464,11 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsBrokerAccountGetAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\BrokerAccount';
+        $returnType = '\TradersPost\Model\BrokerAccount';
         $request = $this->connectionAccountsBrokerAccountGetRequest($id, $mode, $contentType);
 
         return $this->client
@@ -519,7 +519,7 @@ class ConnectionAccountsApi
      * Create request for operation 'connectionAccountsBrokerAccountGet'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsBrokerAccountGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -527,7 +527,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsBrokerAccountGetRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsBrokerAccountGet'][0]
     ): Request
     {
@@ -610,22 +610,22 @@ class ConnectionAccountsApi
      * Delete a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsDelete(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDelete'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsDeleteWithHttpInfo($id, $mode, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -637,18 +637,18 @@ class ConnectionAccountsApi
      * Delete a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsDeleteWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDelete'][0]
@@ -682,67 +682,67 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDeleteOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -762,7 +762,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteOutcome',
+                '\TradersPost\Model\ConnectionAccountsDeleteOutcome',
                 $request,
                 $response,
             );
@@ -771,7 +771,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDeleteOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -779,7 +779,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -787,7 +787,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -795,7 +795,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -803,7 +803,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -811,7 +811,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -819,7 +819,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -827,7 +827,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -835,7 +835,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -843,7 +843,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -851,7 +851,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -868,7 +868,7 @@ class ConnectionAccountsApi
      * Delete a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
@@ -878,7 +878,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsDeleteAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDelete'][0]
@@ -898,7 +898,7 @@ class ConnectionAccountsApi
      * Delete a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
@@ -908,13 +908,13 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsDeleteAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDelete'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsDeleteOutcome';
         $request = $this->connectionAccountsDeleteRequest($id, $mode, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -965,7 +965,7 @@ class ConnectionAccountsApi
      * Create request for operation 'connectionAccountsDelete'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDelete'] to see the possible values for this operation
@@ -975,7 +975,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsDeleteRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDelete'][0]
@@ -1076,21 +1076,21 @@ class ConnectionAccountsApi
      *
      * Delete several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsDeleteMany(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsDeleteManyWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1101,17 +1101,17 @@ class ConnectionAccountsApi
      *
      * Delete several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsDeleteManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
@@ -1145,79 +1145,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1237,7 +1237,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyOutcome',
+                '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome',
                 $request,
                 $response,
             );
@@ -1246,7 +1246,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1254,7 +1254,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1262,7 +1262,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1270,7 +1270,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1278,7 +1278,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1286,7 +1286,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1294,7 +1294,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1302,7 +1302,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1310,7 +1310,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1318,7 +1318,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1326,7 +1326,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1334,7 +1334,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1342,7 +1342,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1358,7 +1358,7 @@ class ConnectionAccountsApi
      *
      * Delete several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
@@ -1367,7 +1367,7 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsDeleteManyAsync(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
@@ -1386,7 +1386,7 @@ class ConnectionAccountsApi
      *
      * Delete several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
@@ -1395,13 +1395,13 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsDeleteManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDeleteManyOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsDeleteManyOutcome';
         $request = $this->connectionAccountsDeleteManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1451,7 +1451,7 @@ class ConnectionAccountsApi
     /**
      * Create request for operation 'connectionAccountsDeleteMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDeleteMany'] to see the possible values for this operation
@@ -1460,7 +1460,7 @@ class ConnectionAccountsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function connectionAccountsDeleteManyRequest(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDeleteMany'][0]
@@ -1586,20 +1586,20 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsDisable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsDisable'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsDisableWithHttpInfo($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
         return $response;
@@ -1613,18 +1613,18 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsDisableWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): array
     {
@@ -1656,79 +1656,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1748,7 +1748,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableOutcome',
+                '\TradersPost\Model\ConnectionAccountsDisableOutcome',
                 $request,
                 $response,
             );
@@ -1757,7 +1757,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1765,7 +1765,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1773,7 +1773,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1781,7 +1781,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1789,7 +1789,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1797,7 +1797,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1805,7 +1805,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1813,7 +1813,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1821,7 +1821,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1829,7 +1829,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1837,7 +1837,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1845,7 +1845,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1853,7 +1853,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1872,7 +1872,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1882,7 +1882,7 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): PromiseInterface
     {
@@ -1902,7 +1902,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1912,11 +1912,11 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsDisableOutcome';
         $request = $this->connectionAccountsDisableRequest($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
 
         return $this->client
@@ -1969,7 +1969,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1979,7 +1979,7 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsDisable'][0]
     ): Request
     {
@@ -2108,21 +2108,21 @@ class ConnectionAccountsApi
      *
      * Disable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsDisableMany(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsDisableManyWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2133,17 +2133,17 @@ class ConnectionAccountsApi
      *
      * Disable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsDisableManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
@@ -2177,79 +2177,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2269,7 +2269,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyOutcome',
+                '\TradersPost\Model\ConnectionAccountsDisableManyOutcome',
                 $request,
                 $response,
             );
@@ -2278,7 +2278,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsDisableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2286,7 +2286,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2294,7 +2294,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2302,7 +2302,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2310,7 +2310,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2318,7 +2318,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2326,7 +2326,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2334,7 +2334,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2342,7 +2342,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2350,7 +2350,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2358,7 +2358,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2366,7 +2366,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2374,7 +2374,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2390,7 +2390,7 @@ class ConnectionAccountsApi
      *
      * Disable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
@@ -2399,7 +2399,7 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsDisableManyAsync(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
@@ -2418,7 +2418,7 @@ class ConnectionAccountsApi
      *
      * Disable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
@@ -2427,13 +2427,13 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsDisableManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsDisableManyOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsDisableManyOutcome';
         $request = $this->connectionAccountsDisableManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2483,7 +2483,7 @@ class ConnectionAccountsApi
     /**
      * Create request for operation 'connectionAccountsDisableMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsDisableMany'] to see the possible values for this operation
@@ -2492,7 +2492,7 @@ class ConnectionAccountsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function connectionAccountsDisableManyRequest(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsDisableMany'][0]
@@ -2618,20 +2618,20 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsEnable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsEnable'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsEnableWithHttpInfo($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
         return $response;
@@ -2645,18 +2645,18 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsEnableWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsEnable'][0]
     ): array
     {
@@ -2688,79 +2688,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsEnableOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2780,7 +2780,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableOutcome',
+                '\TradersPost\Model\ConnectionAccountsEnableOutcome',
                 $request,
                 $response,
             );
@@ -2789,7 +2789,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableOutcome',
+                        '\TradersPost\Model\ConnectionAccountsEnableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2797,7 +2797,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2805,7 +2805,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2813,7 +2813,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2821,7 +2821,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2829,7 +2829,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2837,7 +2837,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2845,7 +2845,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2853,7 +2853,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2861,7 +2861,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2869,7 +2869,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2877,7 +2877,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2885,7 +2885,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2904,7 +2904,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2914,7 +2914,7 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsEnable'][0]
     ): PromiseInterface
     {
@@ -2934,7 +2934,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -2944,11 +2944,11 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsEnable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsEnableOutcome';
         $request = $this->connectionAccountsEnableRequest($id, $idempotency_key, $dry_run, $connection_account_mode_body_input, $contentType);
 
         return $this->client
@@ -3001,7 +3001,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
+     * @param  \TradersPost\Model\ConnectionAccountModeBodyInput|null $connection_account_mode_body_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnable'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3011,7 +3011,7 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
+        ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null,
         string $contentType = self::contentTypes['connectionAccountsEnable'][0]
     ): Request
     {
@@ -3140,21 +3140,21 @@ class ConnectionAccountsApi
      *
      * Enable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsEnableMany(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsEnableManyWithHttpInfo($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -3165,17 +3165,17 @@ class ConnectionAccountsApi
      *
      * Enable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsEnableManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
@@ -3209,79 +3209,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsEnableManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3301,7 +3301,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyOutcome',
+                '\TradersPost\Model\ConnectionAccountsEnableManyOutcome',
                 $request,
                 $response,
             );
@@ -3310,7 +3310,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsEnableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3318,7 +3318,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3326,7 +3326,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3334,7 +3334,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3342,7 +3342,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3350,7 +3350,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3358,7 +3358,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3366,7 +3366,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3374,7 +3374,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3382,7 +3382,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3390,7 +3390,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3398,7 +3398,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3406,7 +3406,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3422,7 +3422,7 @@ class ConnectionAccountsApi
      *
      * Enable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
@@ -3431,7 +3431,7 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsEnableManyAsync(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
@@ -3450,7 +3450,7 @@ class ConnectionAccountsApi
      *
      * Enable several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
@@ -3459,13 +3459,13 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsEnableManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsEnableManyOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsEnableManyOutcome';
         $request = $this->connectionAccountsEnableManyRequest($connection_accounts_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3515,7 +3515,7 @@ class ConnectionAccountsApi
     /**
      * Create request for operation 'connectionAccountsEnableMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input (required)
+     * @param  \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsEnableMany'] to see the possible values for this operation
@@ -3524,7 +3524,7 @@ class ConnectionAccountsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function connectionAccountsEnableManyRequest(
-        \TradersPost\Sdk\Generated\Model\ConnectionAccountsInput $connection_accounts_input,
+        \TradersPost\Model\ConnectionAccountsInput $connection_accounts_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsEnableMany'][0]
@@ -3648,18 +3648,18 @@ class ConnectionAccountsApi
      * Get a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccount|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem
      */
     public function connectionAccountsGet(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccount|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsGetWithHttpInfo($id, $mode, $contentType);
         return $response;
@@ -3671,16 +3671,16 @@ class ConnectionAccountsApi
      * Get a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccount|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsGetWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsGet'][0]
     ): array
     {
@@ -3712,55 +3712,55 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccount',
+                        '\TradersPost\Model\ConnectionAccount',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3780,7 +3780,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccount',
+                '\TradersPost\Model\ConnectionAccount',
                 $request,
                 $response,
             );
@@ -3789,7 +3789,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccount',
+                        '\TradersPost\Model\ConnectionAccount',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3797,7 +3797,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3805,7 +3805,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3813,7 +3813,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3821,7 +3821,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3829,7 +3829,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3837,7 +3837,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3845,7 +3845,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3853,7 +3853,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3870,7 +3870,7 @@ class ConnectionAccountsApi
      * Get a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3878,7 +3878,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsGetAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsGet'][0]
     ): PromiseInterface
     {
@@ -3896,7 +3896,7 @@ class ConnectionAccountsApi
      * Get a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3904,11 +3904,11 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsGetAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccount';
+        $returnType = '\TradersPost\Model\ConnectionAccount';
         $request = $this->connectionAccountsGetRequest($id, $mode, $contentType);
 
         return $this->client
@@ -3959,7 +3959,7 @@ class ConnectionAccountsApi
      * Create request for operation 'connectionAccountsGet'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3967,7 +3967,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsGetRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsGet'][0]
     ): Request
     {
@@ -4050,7 +4050,7 @@ class ConnectionAccountsApi
      * List connection accounts
      *
      * @param  string|null $connection_id Only the accounts of this connection. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
      * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
      * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -4059,17 +4059,17 @@ class ConnectionAccountsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem
      */
     public function connectionAccountsList(
         ?string $connection_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
         ?string $broker = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['connectionAccountsList'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsListWithHttpInfo($connection_id, $mode, $name, $broker, $limit, $cursor, $contentType);
         return $response;
@@ -4081,7 +4081,7 @@ class ConnectionAccountsApi
      * List connection accounts
      *
      * @param  string|null $connection_id Only the accounts of this connection. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
      * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
      * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -4090,11 +4090,11 @@ class ConnectionAccountsApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsListWithHttpInfo(
         ?string $connection_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
         ?string $broker = null,
         ?int $limit = 25,
@@ -4130,61 +4130,61 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountList',
+                        '\TradersPost\Model\ConnectionAccountList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -4204,7 +4204,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountList',
+                '\TradersPost\Model\ConnectionAccountList',
                 $request,
                 $response,
             );
@@ -4213,7 +4213,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountList',
+                        '\TradersPost\Model\ConnectionAccountList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4221,7 +4221,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4229,7 +4229,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4237,7 +4237,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4245,7 +4245,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4253,7 +4253,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4261,7 +4261,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4269,7 +4269,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4277,7 +4277,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4285,7 +4285,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4302,7 +4302,7 @@ class ConnectionAccountsApi
      * List connection accounts
      *
      * @param  string|null $connection_id Only the accounts of this connection. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
      * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
      * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -4314,7 +4314,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsListAsync(
         ?string $connection_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
         ?string $broker = null,
         ?int $limit = 25,
@@ -4336,7 +4336,7 @@ class ConnectionAccountsApi
      * List connection accounts
      *
      * @param  string|null $connection_id Only the accounts of this connection. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
      * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
      * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -4348,7 +4348,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsListAsyncWithHttpInfo(
         ?string $connection_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
         ?string $broker = null,
         ?int $limit = 25,
@@ -4356,7 +4356,7 @@ class ConnectionAccountsApi
         string $contentType = self::contentTypes['connectionAccountsList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountList';
+        $returnType = '\TradersPost\Model\ConnectionAccountList';
         $request = $this->connectionAccountsListRequest($connection_id, $mode, $name, $broker, $limit, $cursor, $contentType);
 
         return $this->client
@@ -4407,7 +4407,7 @@ class ConnectionAccountsApi
      * Create request for operation 'connectionAccountsList'
      *
      * @param  string|null $connection_id Only the accounts of this connection. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the accounts that trade in this mode (paper or live), enabled or not. Left out, every account the list shows. (optional)
      * @param  string|null $name Only connection accounts whose name contains this, whatever the case. (optional)
      * @param  string|null $broker Only the accounts of this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
@@ -4419,7 +4419,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsListRequest(
         ?string $connection_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $name = null,
         ?string $broker = null,
         ?int $limit = 25,
@@ -4568,20 +4568,20 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionInput|null $lock_connection_input lock_connection_input (optional)
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input lock_connection_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsLockWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsLock(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\LockConnectionInput $lock_connection_input = null,
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
         string $contentType = self::contentTypes['connectionAccountsLock'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsLockWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsLockWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
         return $response;
@@ -4595,18 +4595,18 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsLockWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsLockWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\LockConnectionInput $lock_connection_input = null,
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
         string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): array
     {
@@ -4638,79 +4638,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockOutcome',
+                        '\TradersPost\Model\ConnectionAccountsLockOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -4730,7 +4730,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockOutcome',
+                '\TradersPost\Model\ConnectionAccountsLockOutcome',
                 $request,
                 $response,
             );
@@ -4739,7 +4739,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockOutcome',
+                        '\TradersPost\Model\ConnectionAccountsLockOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4747,7 +4747,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4755,7 +4755,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4763,7 +4763,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4771,7 +4771,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4779,7 +4779,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4787,7 +4787,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4795,7 +4795,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4803,7 +4803,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4811,7 +4811,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4819,7 +4819,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4827,7 +4827,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4835,7 +4835,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4854,7 +4854,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4864,7 +4864,7 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\LockConnectionInput $lock_connection_input = null,
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
         string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): PromiseInterface
     {
@@ -4884,7 +4884,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4894,11 +4894,11 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\LockConnectionInput $lock_connection_input = null,
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
         string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsLockOutcome';
         $request = $this->connectionAccountsLockRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
 
         return $this->client
@@ -4951,7 +4951,7 @@ class ConnectionAccountsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionInput|null $lock_connection_input (optional)
+     * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLock'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -4961,7 +4961,7 @@ class ConnectionAccountsApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\LockConnectionInput $lock_connection_input = null,
+        ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
         string $contentType = self::contentTypes['connectionAccountsLock'][0]
     ): Request
     {
@@ -5090,21 +5090,21 @@ class ConnectionAccountsApi
      *
      * Lock the entries of several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input lock_connections_input (required)
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsLockMany(
-        \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input,
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsLockManyWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -5115,17 +5115,17 @@ class ConnectionAccountsApi
      *
      * Lock the entries of several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsLockManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input,
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
@@ -5159,79 +5159,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsLockManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5251,7 +5251,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyOutcome',
+                '\TradersPost\Model\ConnectionAccountsLockManyOutcome',
                 $request,
                 $response,
             );
@@ -5260,7 +5260,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyOutcome',
+                        '\TradersPost\Model\ConnectionAccountsLockManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5268,7 +5268,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5276,7 +5276,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5284,7 +5284,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5292,7 +5292,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5300,7 +5300,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5308,7 +5308,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5316,7 +5316,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5324,7 +5324,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5332,7 +5332,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5340,7 +5340,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5348,7 +5348,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5356,7 +5356,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5372,7 +5372,7 @@ class ConnectionAccountsApi
      *
      * Lock the entries of several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
@@ -5381,7 +5381,7 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsLockManyAsync(
-        \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input,
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
@@ -5400,7 +5400,7 @@ class ConnectionAccountsApi
      *
      * Lock the entries of several connection accounts
      *
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
@@ -5409,13 +5409,13 @@ class ConnectionAccountsApi
      * @return PromiseInterface
      */
     public function connectionAccountsLockManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input,
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsLockManyOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsLockManyOutcome';
         $request = $this->connectionAccountsLockManyRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -5465,7 +5465,7 @@ class ConnectionAccountsApi
     /**
      * Create request for operation 'connectionAccountsLockMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input (required)
+     * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsLockMany'] to see the possible values for this operation
@@ -5474,7 +5474,7 @@ class ConnectionAccountsApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function connectionAccountsLockManyRequest(
-        \TradersPost\Sdk\Generated\Model\LockConnectionsInput $lock_connections_input,
+        \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsLockMany'][0]
@@ -5598,22 +5598,22 @@ class ConnectionAccountsApi
      * Reset a TradersPost paper account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input reset_connection_account_input (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input reset_connection_account_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountsResetWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem
      */
     public function connectionAccountsReset(
         string $id,
-        \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsReset'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionAccountsResetWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsResetWithHttpInfo($id, $reset_connection_account_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -5625,18 +5625,18 @@ class ConnectionAccountsApi
      * Reset a TradersPost paper account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionAccountsResetWritten|\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsResetWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsReset'][0]
@@ -5670,79 +5670,79 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetOutcome',
+                        '\TradersPost\Model\ConnectionAccountsResetOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5762,7 +5762,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetOutcome',
+                '\TradersPost\Model\ConnectionAccountsResetOutcome',
                 $request,
                 $response,
             );
@@ -5771,7 +5771,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetOutcome',
+                        '\TradersPost\Model\ConnectionAccountsResetOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5779,7 +5779,7 @@ class ConnectionAccountsApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5787,7 +5787,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5795,7 +5795,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5803,7 +5803,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5811,7 +5811,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5819,7 +5819,7 @@ class ConnectionAccountsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5827,7 +5827,7 @@ class ConnectionAccountsApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5835,7 +5835,7 @@ class ConnectionAccountsApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5843,7 +5843,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5851,7 +5851,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5859,7 +5859,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5867,7 +5867,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5884,7 +5884,7 @@ class ConnectionAccountsApi
      * Reset a TradersPost paper account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
@@ -5894,7 +5894,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsResetAsync(
         string $id,
-        \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsReset'][0]
@@ -5914,7 +5914,7 @@ class ConnectionAccountsApi
      * Reset a TradersPost paper account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
@@ -5924,13 +5924,13 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsResetAsyncWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsReset'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionAccountsResetOutcome';
+        $returnType = '\TradersPost\Model\ConnectionAccountsResetOutcome';
         $request = $this->connectionAccountsResetRequest($id, $reset_connection_account_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -5981,7 +5981,7 @@ class ConnectionAccountsApi
      * Create request for operation 'connectionAccountsReset'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
+     * @param  \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsReset'] to see the possible values for this operation
@@ -5991,7 +5991,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsResetRequest(
         string $id,
-        \TradersPost\Sdk\Generated\Model\ResetConnectionAccountInput $reset_connection_account_input,
+        \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['connectionAccountsReset'][0]
@@ -6129,20 +6129,20 @@ class ConnectionAccountsApi
      * Verify a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionVerification|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem
      */
     public function connectionAccountsVerify(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $probe = null,
         string $contentType = self::contentTypes['connectionAccountsVerify'][0]
-    ): \TradersPost\Sdk\Generated\Model\ConnectionVerification|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsVerifyWithHttpInfo($id, $mode, $probe, $contentType);
         return $response;
@@ -6154,17 +6154,17 @@ class ConnectionAccountsApi
      * Verify a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\ConnectionVerification|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsVerifyWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $probe = null,
         string $contentType = self::contentTypes['connectionAccountsVerify'][0]
     ): array
@@ -6197,55 +6197,55 @@ class ConnectionAccountsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\ConnectionVerification',
+                        '\TradersPost\Model\ConnectionVerification',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -6265,7 +6265,7 @@ class ConnectionAccountsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\ConnectionVerification',
+                '\TradersPost\Model\ConnectionVerification',
                 $request,
                 $response,
             );
@@ -6274,7 +6274,7 @@ class ConnectionAccountsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\ConnectionVerification',
+                        '\TradersPost\Model\ConnectionVerification',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6282,7 +6282,7 @@ class ConnectionAccountsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6290,7 +6290,7 @@ class ConnectionAccountsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6298,7 +6298,7 @@ class ConnectionAccountsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6306,7 +6306,7 @@ class ConnectionAccountsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6314,7 +6314,7 @@ class ConnectionAccountsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6322,7 +6322,7 @@ class ConnectionAccountsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6330,7 +6330,7 @@ class ConnectionAccountsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6338,7 +6338,7 @@ class ConnectionAccountsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6355,7 +6355,7 @@ class ConnectionAccountsApi
      * Verify a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
      *
@@ -6364,7 +6364,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsVerifyAsync(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $probe = null,
         string $contentType = self::contentTypes['connectionAccountsVerify'][0]
     ): PromiseInterface
@@ -6383,7 +6383,7 @@ class ConnectionAccountsApi
      * Verify a connection account
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
      *
@@ -6392,12 +6392,12 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsVerifyAsyncWithHttpInfo(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $probe = null,
         string $contentType = self::contentTypes['connectionAccountsVerify'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\ConnectionVerification';
+        $returnType = '\TradersPost\Model\ConnectionVerification';
         $request = $this->connectionAccountsVerifyRequest($id, $mode, $probe, $contentType);
 
         return $this->client
@@ -6448,7 +6448,7 @@ class ConnectionAccountsApi
      * Create request for operation 'connectionAccountsVerify'
      *
      * @param  string $id The id of the connection account. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  bool|null $probe True (the default) opens a session at the broker and reads the account, which counts against the broker read rate limit. False only reports the saved health of the connection. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsVerify'] to see the possible values for this operation
      *
@@ -6457,7 +6457,7 @@ class ConnectionAccountsApi
      */
     public function connectionAccountsVerifyRequest(
         string $id,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $probe = null,
         string $contentType = self::contentTypes['connectionAccountsVerify'][0]
     ): Request

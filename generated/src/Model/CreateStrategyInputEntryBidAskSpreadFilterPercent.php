@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputEntryBidAskSpreadFilterPercent Class Doc Comment
  *
  * @description Entry spread cap as a percent of the midpoint of bid and ask (&#x60;0.5&#x60; is 0.5%): an entry is rejected when the live spread is wider. With &#x60;entry_bid_ask_spread_value_type&#x60; &#x60;percent&#x60;. Null turns the cap off.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

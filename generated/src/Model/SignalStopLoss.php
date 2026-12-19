@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalStopLoss Class Doc Comment
  *
  * @description Stop loss for the entry: type (stop, stop_limit or trailing_stop) and one of percent (relative, \&quot;10\&quot; is 10% from entry), amount (relative, USD), stopPrice (absolute) or pnlAmount (portfolio loss cap in USD, not for trailing stops). limitPrice (absolute) needs type stop_limit. Used only when the subscription allows signal stop loss. A formula goes in a property of the object, not in the object itself.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,14 +61,14 @@ class SignalStopLoss implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'type' => 'string',
-        'percent' => '\TradersPost\Sdk\Generated\Model\SignalStopLossPercent',
-        'amount' => '\TradersPost\Sdk\Generated\Model\SignalStopLossAmount',
-        'stop_price' => '\TradersPost\Sdk\Generated\Model\SignalStopLossStopPrice',
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\SignalStopLossLimitPrice',
-        'pnl_amount' => '\TradersPost\Sdk\Generated\Model\SignalStopLossPnlAmount',
-        'trail_amount' => '\TradersPost\Sdk\Generated\Model\SignalStopLossTrailAmount',
-        'trail_percent' => '\TradersPost\Sdk\Generated\Model\SignalStopLossTrailPercent',
-        'trail_price' => '\TradersPost\Sdk\Generated\Model\SignalStopLossTrailPrice'
+        'percent' => '\TradersPost\Model\SignalStopLossPercent',
+        'amount' => '\TradersPost\Model\SignalStopLossAmount',
+        'stop_price' => '\TradersPost\Model\SignalStopLossStopPrice',
+        'limit_price' => '\TradersPost\Model\SignalStopLossLimitPrice',
+        'pnl_amount' => '\TradersPost\Model\SignalStopLossPnlAmount',
+        'trail_amount' => '\TradersPost\Model\SignalStopLossTrailAmount',
+        'trail_percent' => '\TradersPost\Model\SignalStopLossTrailPercent',
+        'trail_price' => '\TradersPost\Model\SignalStopLossTrailPrice'
     ];
 
     /**

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionProbe Class Doc Comment
  *
  * @description What opening a session at the broker found. &#x60;reachable&#x60; and &#x60;error&#x60; are null when no probe was asked for. &#x60;failure&#x60; says what went wrong when the broker did not answer as it should.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -63,7 +63,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
         'attempted' => 'bool',
         'reachable' => 'bool',
         'error' => 'string',
-        'failure' => '\TradersPost\Sdk\Generated\Model\BrokerFailure'
+        'failure' => '\TradersPost\Model\BrokerFailure'
     ];
 
     /**
@@ -396,9 +396,9 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets failure
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailure|null
+     * @return \TradersPost\Model\BrokerFailure|null
      */
-    public function getFailure(): ?\TradersPost\Sdk\Generated\Model\BrokerFailure
+    public function getFailure(): ?\TradersPost\Model\BrokerFailure
     {
         return $this->container['failure'];
     }
@@ -406,11 +406,11 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets failure
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailure|null $failure What went wrong when the broker did not answer as it should. Null when nothing did.
+     * @param \TradersPost\Model\BrokerFailure|null $failure What went wrong when the broker did not answer as it should. Null when nothing did.
      *
      * @return $this
      */
-    public function setFailure(?\TradersPost\Sdk\Generated\Model\BrokerFailure $failure): static
+    public function setFailure(?\TradersPost\Model\BrokerFailure $failure): static
     {
         if (is_null($failure)) {
             array_push($this->openAPINullablesSetToNull, 'failure');

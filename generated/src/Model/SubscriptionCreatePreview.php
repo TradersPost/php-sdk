@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionCreatePreview Class Doc Comment
  *
  * @description What creating a subscription would do.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class SubscriptionCreatePreview implements ModelInterface, ArrayAccess, JsonSeri
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_create' => '\TradersPost\Sdk\Generated\Model\SubscriptionDraft'
+        'would_create' => '\TradersPost\Model\SubscriptionDraft'
     ];
 
     /**
@@ -271,9 +271,9 @@ class SubscriptionCreatePreview implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets would_create
      *
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionDraft
+     * @return \TradersPost\Model\SubscriptionDraft
      */
-    public function getWouldCreate(): \TradersPost\Sdk\Generated\Model\SubscriptionDraft
+    public function getWouldCreate(): \TradersPost\Model\SubscriptionDraft
     {
         return $this->container['would_create'];
     }
@@ -281,11 +281,11 @@ class SubscriptionCreatePreview implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets would_create
      *
-     * @param \TradersPost\Sdk\Generated\Model\SubscriptionDraft $would_create The subscription that would be created, as a draft.
+     * @param \TradersPost\Model\SubscriptionDraft $would_create The subscription that would be created, as a draft.
      *
      * @return $this
      */
-    public function setWouldCreate(\TradersPost\Sdk\Generated\Model\SubscriptionDraft $would_create): static
+    public function setWouldCreate(\TradersPost\Model\SubscriptionDraft $would_create): static
     {
         if (is_null($would_create)) {
             throw new InvalidArgumentException('non-nullable would_create cannot be null');

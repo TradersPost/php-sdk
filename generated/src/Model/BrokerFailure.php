@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * BrokerFailure Class Doc Comment
  *
  * @description A request to the broker that failed, as a result says it: the facts the app tells a trader and never the broker&#39;s own words, a URL, headers or a body. The problem a call answers with when a request fails carries the same members.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,11 +60,11 @@ class BrokerFailure implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'kind' => '\TradersPost\Sdk\Generated\Model\BrokerFailureKind',
+        'kind' => '\TradersPost\Model\BrokerFailureKind',
         'broker' => 'string',
         'status' => 'int',
         'status_text' => 'string',
-        'next_step' => '\TradersPost\Sdk\Generated\Model\BrokerFailureNextStep',
+        'next_step' => '\TradersPost\Model\BrokerFailureNextStep',
         'support_email' => 'string',
         'log_id' => 'string'
     ];
@@ -331,9 +331,9 @@ class BrokerFailure implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets kind
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailureKind
+     * @return \TradersPost\Model\BrokerFailureKind
      */
-    public function getKind(): \TradersPost\Sdk\Generated\Model\BrokerFailureKind
+    public function getKind(): \TradersPost\Model\BrokerFailureKind
     {
         return $this->container['kind'];
     }
@@ -341,11 +341,11 @@ class BrokerFailure implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets kind
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailureKind $kind What kind of failure it was.
+     * @param \TradersPost\Model\BrokerFailureKind $kind What kind of failure it was.
      *
      * @return $this
      */
-    public function setKind(\TradersPost\Sdk\Generated\Model\BrokerFailureKind $kind): static
+    public function setKind(\TradersPost\Model\BrokerFailureKind $kind): static
     {
         if (is_null($kind)) {
             throw new InvalidArgumentException('non-nullable kind cannot be null');
@@ -453,9 +453,9 @@ class BrokerFailure implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets next_step
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailureNextStep
+     * @return \TradersPost\Model\BrokerFailureNextStep
      */
-    public function getNextStep(): \TradersPost\Sdk\Generated\Model\BrokerFailureNextStep
+    public function getNextStep(): \TradersPost\Model\BrokerFailureNextStep
     {
         return $this->container['next_step'];
     }
@@ -463,11 +463,11 @@ class BrokerFailure implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets next_step
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailureNextStep $next_step What to do about it: `reconnect`, `check_account`, `check_request`, `reduce_activity`, `retry_later` or `contact_broker`.
+     * @param \TradersPost\Model\BrokerFailureNextStep $next_step What to do about it: `reconnect`, `check_account`, `check_request`, `reduce_activity`, `retry_later` or `contact_broker`.
      *
      * @return $this
      */
-    public function setNextStep(\TradersPost\Sdk\Generated\Model\BrokerFailureNextStep $next_step): static
+    public function setNextStep(\TradersPost\Model\BrokerFailureNextStep $next_step): static
     {
         if (is_null($next_step)) {
             throw new InvalidArgumentException('non-nullable next_step cannot be null');

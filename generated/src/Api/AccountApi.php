@@ -3,7 +3,7 @@
  * AccountApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * AccountApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -133,11 +133,11 @@ class AccountApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Account|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Account|\TradersPost\Model\Problem
      */
     public function accountGet(
         string $contentType = self::contentTypes['accountGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Account|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Account|\TradersPost\Model\Problem
     {
         list($response) = $this->accountGetWithHttpInfo($contentType);
         return $response;
@@ -152,7 +152,7 @@ class AccountApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Account|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Account|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function accountGetWithHttpInfo(
         string $contentType = self::contentTypes['accountGet'][0]
@@ -186,43 +186,43 @@ class AccountApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Account',
+                        '\TradersPost\Model\Account',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -242,7 +242,7 @@ class AccountApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Account',
+                '\TradersPost\Model\Account',
                 $request,
                 $response,
             );
@@ -251,7 +251,7 @@ class AccountApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Account',
+                        '\TradersPost\Model\Account',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -259,7 +259,7 @@ class AccountApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -267,7 +267,7 @@ class AccountApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -275,7 +275,7 @@ class AccountApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -283,7 +283,7 @@ class AccountApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -291,7 +291,7 @@ class AccountApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -299,7 +299,7 @@ class AccountApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -346,7 +346,7 @@ class AccountApi
         string $contentType = self::contentTypes['accountGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Account';
+        $returnType = '\TradersPost\Model\Account';
         $request = $this->accountGetRequest($contentType);
 
         return $this->client

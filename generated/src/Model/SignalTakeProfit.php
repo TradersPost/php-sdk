@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalTakeProfit Class Doc Comment
  *
  * @description Take profit for the entry, one of percent (relative, \&quot;10\&quot; is 10% from entry), amount (relative, USD), limitPrice (absolute) or pnlAmount (portfolio profit target in USD). pnlAmount cannot be combined with the others. Used only when the subscription allows signal take profit, and ignored by a broker without bracket orders. A formula goes in a property of the object (\&quot;percent\&quot;: \&quot;&#x3D;signal.extras.target\&quot;), not in the object itself.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,10 +60,10 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'percent' => '\TradersPost\Sdk\Generated\Model\SignalTakeProfitPercent',
-        'amount' => '\TradersPost\Sdk\Generated\Model\SignalTakeProfitAmount',
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\SignalTakeProfitLimitPrice',
-        'pnl_amount' => '\TradersPost\Sdk\Generated\Model\SignalTakeProfitPnlAmount'
+        'percent' => '\TradersPost\Model\SignalTakeProfitPercent',
+        'amount' => '\TradersPost\Model\SignalTakeProfitAmount',
+        'limit_price' => '\TradersPost\Model\SignalTakeProfitLimitPrice',
+        'pnl_amount' => '\TradersPost\Model\SignalTakeProfitPnlAmount'
     ];
 
     /**

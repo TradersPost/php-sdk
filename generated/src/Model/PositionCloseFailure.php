@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * PositionCloseFailure Class Doc Comment
  *
  * @description A position of a close of many that got no exit order.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,10 +60,10 @@ class PositionCloseFailure implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'position' => '\TradersPost\Sdk\Generated\Model\Position',
+        'position' => '\TradersPost\Model\Position',
         'message' => 'string',
         'may_have_been_sent' => 'bool',
-        'broker_failure' => '\TradersPost\Sdk\Generated\Model\BrokerFailure'
+        'broker_failure' => '\TradersPost\Model\BrokerFailure'
     ];
 
     /**
@@ -301,9 +301,9 @@ class PositionCloseFailure implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets position
      *
-     * @return \TradersPost\Sdk\Generated\Model\Position
+     * @return \TradersPost\Model\Position
      */
-    public function getPosition(): \TradersPost\Sdk\Generated\Model\Position
+    public function getPosition(): \TradersPost\Model\Position
     {
         return $this->container['position'];
     }
@@ -311,11 +311,11 @@ class PositionCloseFailure implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets position
      *
-     * @param \TradersPost\Sdk\Generated\Model\Position $position The position that got no exit order.
+     * @param \TradersPost\Model\Position $position The position that got no exit order.
      *
      * @return $this
      */
-    public function setPosition(\TradersPost\Sdk\Generated\Model\Position $position): static
+    public function setPosition(\TradersPost\Model\Position $position): static
     {
         if (is_null($position)) {
             throw new InvalidArgumentException('non-nullable position cannot be null');
@@ -382,9 +382,9 @@ class PositionCloseFailure implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets broker_failure
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailure|null
+     * @return \TradersPost\Model\BrokerFailure|null
      */
-    public function getBrokerFailure(): ?\TradersPost\Sdk\Generated\Model\BrokerFailure
+    public function getBrokerFailure(): ?\TradersPost\Model\BrokerFailure
     {
         return $this->container['broker_failure'];
     }
@@ -392,11 +392,11 @@ class PositionCloseFailure implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets broker_failure
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailure|null $broker_failure The facts of the failed request, null when the broker refused the order.
+     * @param \TradersPost\Model\BrokerFailure|null $broker_failure The facts of the failed request, null when the broker refused the order.
      *
      * @return $this
      */
-    public function setBrokerFailure(?\TradersPost\Sdk\Generated\Model\BrokerFailure $broker_failure): static
+    public function setBrokerFailure(?\TradersPost\Model\BrokerFailure $broker_failure): static
     {
         if (is_null($broker_failure)) {
             array_push($this->openAPINullablesSetToNull, 'broker_failure');

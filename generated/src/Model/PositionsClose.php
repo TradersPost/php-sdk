@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * PositionsClose Class Doc Comment
  *
  * @description What closing every open position of a connection account did: one exit order per position, sent one at a time. A position the broker refuses, or a request that fails, is in &#x60;failed&#x60; and the rest are still closed. An exit order the broker accepted is not a fill: read the orders and the positions to confirm.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,11 +60,11 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'status' => '\TradersPost\Sdk\Generated\Model\WriteStatus',
+        'status' => '\TradersPost\Model\WriteStatus',
         'complete' => 'bool',
         'stopped' => 'bool',
-        'closed' => '\TradersPost\Sdk\Generated\Model\PositionClosed[]',
-        'failed' => '\TradersPost\Sdk\Generated\Model\PositionCloseFailure[]',
+        'closed' => '\TradersPost\Model\PositionClosed[]',
+        'failed' => '\TradersPost\Model\PositionCloseFailure[]',
         'unknown_symbols' => 'string[]',
         'not_attempted_symbols' => 'string[]'
     ];
@@ -331,9 +331,9 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \TradersPost\Sdk\Generated\Model\WriteStatus
+     * @return \TradersPost\Model\WriteStatus
      */
-    public function getStatus(): \TradersPost\Sdk\Generated\Model\WriteStatus
+    public function getStatus(): \TradersPost\Model\WriteStatus
     {
         return $this->container['status'];
     }
@@ -341,11 +341,11 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \TradersPost\Sdk\Generated\Model\WriteStatus $status `submitted` when every exit order was accepted, `partial` when some went through and some did not or an error stopped the rest, `rejected` when none was accepted and the broker refused them, `unknown` when nothing is known to have gone through but a request failed so an order may have been placed, and `applied` when there was no open position.
+     * @param \TradersPost\Model\WriteStatus $status `submitted` when every exit order was accepted, `partial` when some went through and some did not or an error stopped the rest, `rejected` when none was accepted and the broker refused them, `unknown` when nothing is known to have gone through but a request failed so an order may have been placed, and `applied` when there was no open position.
      *
      * @return $this
      */
-    public function setStatus(\TradersPost\Sdk\Generated\Model\WriteStatus $status): static
+    public function setStatus(\TradersPost\Model\WriteStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -412,7 +412,7 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets closed
      *
-     * @return \TradersPost\Sdk\Generated\Model\PositionClosed[]
+     * @return \TradersPost\Model\PositionClosed[]
      */
     public function getClosed(): array
     {
@@ -422,7 +422,7 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets closed
      *
-     * @param \TradersPost\Sdk\Generated\Model\PositionClosed[] $closed The positions whose exit order the broker accepted.
+     * @param \TradersPost\Model\PositionClosed[] $closed The positions whose exit order the broker accepted.
      *
      * @return $this
      */
@@ -439,7 +439,7 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets failed
      *
-     * @return \TradersPost\Sdk\Generated\Model\PositionCloseFailure[]
+     * @return \TradersPost\Model\PositionCloseFailure[]
      */
     public function getFailed(): array
     {
@@ -449,7 +449,7 @@ class PositionsClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets failed
      *
-     * @param \TradersPost\Sdk\Generated\Model\PositionCloseFailure[] $failed The positions that could not be closed, with the reason.
+     * @param \TradersPost\Model\PositionCloseFailure[] $failed The positions that could not be closed, with the reason.
      *
      * @return $this
      */

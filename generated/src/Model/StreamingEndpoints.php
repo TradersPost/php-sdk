@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StreamingEndpoints Class Doc Comment
  *
  * @description The endpoints a streaming session opens, one for each the credential&#39;s scopes allow: &#x60;market&#x60; for the &#x60;stream:market&#x60; scope and &#x60;trading&#x60; for &#x60;stream:trading&#x60;. An endpoint the credential may not use is left out of the object.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,8 +60,8 @@ class StreamingEndpoints implements ModelInterface, ArrayAccess, JsonSerializabl
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'market' => '\TradersPost\Sdk\Generated\Model\StreamingEndpoint',
-        'trading' => '\TradersPost\Sdk\Generated\Model\StreamingEndpoint'
+        'market' => '\TradersPost\Model\StreamingEndpoint',
+        'trading' => '\TradersPost\Model\StreamingEndpoint'
     ];
 
     /**
@@ -275,9 +275,9 @@ class StreamingEndpoints implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets market
      *
-     * @return \TradersPost\Sdk\Generated\Model\StreamingEndpoint|null
+     * @return \TradersPost\Model\StreamingEndpoint|null
      */
-    public function getMarket(): ?\TradersPost\Sdk\Generated\Model\StreamingEndpoint
+    public function getMarket(): ?\TradersPost\Model\StreamingEndpoint
     {
         return $this->container['market'];
     }
@@ -285,11 +285,11 @@ class StreamingEndpoints implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets market
      *
-     * @param \TradersPost\Sdk\Generated\Model\StreamingEndpoint|null $market Quotes, for broker accounts and market data sources: `wss://<host>/stream/market`. Present with the `stream:market` scope.
+     * @param \TradersPost\Model\StreamingEndpoint|null $market Quotes, for broker accounts and market data sources: `wss://<host>/stream/market`. Present with the `stream:market` scope.
      *
      * @return $this
      */
-    public function setMarket(?\TradersPost\Sdk\Generated\Model\StreamingEndpoint $market): static
+    public function setMarket(?\TradersPost\Model\StreamingEndpoint $market): static
     {
         if (is_null($market)) {
             array_push($this->openAPINullablesSetToNull, 'market');
@@ -309,9 +309,9 @@ class StreamingEndpoints implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets trading
      *
-     * @return \TradersPost\Sdk\Generated\Model\StreamingEndpoint|null
+     * @return \TradersPost\Model\StreamingEndpoint|null
      */
-    public function getTrading(): ?\TradersPost\Sdk\Generated\Model\StreamingEndpoint
+    public function getTrading(): ?\TradersPost\Model\StreamingEndpoint
     {
         return $this->container['trading'];
     }
@@ -319,11 +319,11 @@ class StreamingEndpoints implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets trading
      *
-     * @param \TradersPost\Sdk\Generated\Model\StreamingEndpoint|null $trading Orders and positions of broker accounts: `wss://<host>/stream/trading`. Present with the `stream:trading` scope.
+     * @param \TradersPost\Model\StreamingEndpoint|null $trading Orders and positions of broker accounts: `wss://<host>/stream/trading`. Present with the `stream:trading` scope.
      *
      * @return $this
      */
-    public function setTrading(?\TradersPost\Sdk\Generated\Model\StreamingEndpoint $trading): static
+    public function setTrading(?\TradersPost\Model\StreamingEndpoint $trading): static
     {
         if (is_null($trading)) {
             array_push($this->openAPINullablesSetToNull, 'trading');

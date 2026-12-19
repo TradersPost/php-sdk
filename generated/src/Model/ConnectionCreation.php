@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionCreation Class Doc Comment
  *
  * @description What creating a connection came to. A TradersPost paper broker is created at once: &#x60;status&#x60; is &#x60;created&#x60; and &#x60;connection&#x60; is the new connection. Every other broker needs the person to sign in at the broker: &#x60;status&#x60; is &#x60;authorization_required&#x60;, nothing is created, and &#x60;authorization&#x60; says where to go. With &#x60;dry_run&#x3D;true&#x60; the status is &#x60;would_create&#x60; or &#x60;authorization_required&#x60; and nothing is created either way.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,8 +61,8 @@ class ConnectionCreation implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     protected static array $openAPITypes = [
         'status' => 'string',
-        'connection' => '\TradersPost\Sdk\Generated\Model\Connection',
-        'authorization' => '\TradersPost\Sdk\Generated\Model\ConnectionAuthorization'
+        'connection' => '\TradersPost\Model\Connection',
+        'authorization' => '\TradersPost\Model\ConnectionAuthorization'
     ];
 
     /**
@@ -354,9 +354,9 @@ class ConnectionCreation implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets connection
      *
-     * @return \TradersPost\Sdk\Generated\Model\Connection|null
+     * @return \TradersPost\Model\Connection|null
      */
-    public function getConnection(): ?\TradersPost\Sdk\Generated\Model\Connection
+    public function getConnection(): ?\TradersPost\Model\Connection
     {
         return $this->container['connection'];
     }
@@ -364,11 +364,11 @@ class ConnectionCreation implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets connection
      *
-     * @param \TradersPost\Sdk\Generated\Model\Connection|null $connection The new connection. Null unless `status` is `created`.
+     * @param \TradersPost\Model\Connection|null $connection The new connection. Null unless `status` is `created`.
      *
      * @return $this
      */
-    public function setConnection(?\TradersPost\Sdk\Generated\Model\Connection $connection): static
+    public function setConnection(?\TradersPost\Model\Connection $connection): static
     {
         if (is_null($connection)) {
             array_push($this->openAPINullablesSetToNull, 'connection');
@@ -388,9 +388,9 @@ class ConnectionCreation implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets authorization
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAuthorization|null
+     * @return \TradersPost\Model\ConnectionAuthorization|null
      */
-    public function getAuthorization(): ?\TradersPost\Sdk\Generated\Model\ConnectionAuthorization
+    public function getAuthorization(): ?\TradersPost\Model\ConnectionAuthorization
     {
         return $this->container['authorization'];
     }
@@ -398,11 +398,11 @@ class ConnectionCreation implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets authorization
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAuthorization|null $authorization Where to sign in at the broker. Null unless `status` is `authorization_required`.
+     * @param \TradersPost\Model\ConnectionAuthorization|null $authorization Where to sign in at the broker. Null unless `status` is `authorization_required`.
      *
      * @return $this
      */
-    public function setAuthorization(?\TradersPost\Sdk\Generated\Model\ConnectionAuthorization $authorization): static
+    public function setAuthorization(?\TradersPost\Model\ConnectionAuthorization $authorization): static
     {
         if (is_null($authorization)) {
             array_push($this->openAPINullablesSetToNull, 'authorization');

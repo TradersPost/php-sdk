@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputRiskPerPosition Class Doc Comment
  *
  * @description Most dollars to lose if the stop loss is hit, with &#x60;quantity_calculation_method&#x60; &#x60;risk_per_position&#x60;: the quantity is this amount divided by the distance between entry and stop. Needs a stop loss, from the setup or the signal, that is not a &#x60;pnl&#x60; stop loss.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

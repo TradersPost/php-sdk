@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountsInput Class Doc Comment
  *
  * @description The connection accounts a batch action applies to.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'accounts' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountSelection[]'
+        'accounts' => '\TradersPost\Model\ConnectionAccountSelection[]'
     ];
 
     /**
@@ -279,7 +279,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets accounts
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountSelection[]
+     * @return \TradersPost\Model\ConnectionAccountSelection[]
      */
     public function getAccounts(): array
     {
@@ -289,7 +289,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets accounts
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountSelection[] $accounts The accounts, at most 100, each once: a repeated `id` with the same mode is one account.
+     * @param \TradersPost\Model\ConnectionAccountSelection[] $accounts The accounts, at most 100, each once: a repeated `id` with the same mode is one account.
      *
      * @return $this
      */

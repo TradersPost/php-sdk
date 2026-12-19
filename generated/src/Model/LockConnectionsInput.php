@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * LockConnectionsInput Class Doc Comment
  *
  * @description The connections or connection accounts to lock, and how long the entry lock lasts.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class LockConnectionsInput implements ModelInterface, ArrayAccess, JsonSerializa
      */
     protected static array $openAPITypes = [
         'ids' => 'string[]',
-        'duration' => '\TradersPost\Sdk\Generated\Model\LockDuration',
+        'duration' => '\TradersPost\Model\LockDuration',
         'until' => '\DateTime'
     ];
 
@@ -326,9 +326,9 @@ class LockConnectionsInput implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets duration
      *
-     * @return \TradersPost\Sdk\Generated\Model\LockDuration|null
+     * @return \TradersPost\Model\LockDuration|null
      */
-    public function getDuration(): ?\TradersPost\Sdk\Generated\Model\LockDuration
+    public function getDuration(): ?\TradersPost\Model\LockDuration
     {
         return $this->container['duration'];
     }
@@ -336,11 +336,11 @@ class LockConnectionsInput implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets duration
      *
-     * @param \TradersPost\Sdk\Generated\Model\LockDuration|null $duration How long the lock lasts: 15, 30 or 60 minutes from now, or `session` (until 5pm Eastern time). Send `duration` or `until`, not both. Defaults to 15 when neither is sent.
+     * @param \TradersPost\Model\LockDuration|null $duration How long the lock lasts: 15, 30 or 60 minutes from now, or `session` (until 5pm Eastern time). Send `duration` or `until`, not both. Defaults to 15 when neither is sent.
      *
      * @return $this
      */
-    public function setDuration(?\TradersPost\Sdk\Generated\Model\LockDuration $duration): static
+    public function setDuration(?\TradersPost\Model\LockDuration $duration): static
     {
         if (is_null($duration)) {
             throw new InvalidArgumentException('non-nullable duration cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountDeletePreview Class Doc Comment
  *
  * @description What deleting connection accounts would remove, and the ids that are not on the account. Deleting an account removes the connection record behind it, so the other account of that record goes too.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class ConnectionAccountDeletePreview implements ModelInterface, ArrayAccess, Jso
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_delete' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountToDelete[]',
+        'would_delete' => '\TradersPost\Model\ConnectionAccountToDelete[]',
         'not_found' => 'string[]'
     ];
 
@@ -281,7 +281,7 @@ class ConnectionAccountDeletePreview implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets would_delete
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountToDelete[]
+     * @return \TradersPost\Model\ConnectionAccountToDelete[]
      */
     public function getWouldDelete(): array
     {
@@ -291,7 +291,7 @@ class ConnectionAccountDeletePreview implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets would_delete
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountToDelete[] $would_delete The connection accounts the call would delete, including the other account of the same connection.
+     * @param \TradersPost\Model\ConnectionAccountToDelete[] $would_delete The connection accounts the call would delete, including the other account of the same connection.
      *
      * @return $this
      */

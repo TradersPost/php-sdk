@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * MarketHours Class Doc Comment
  *
  * @description Whether the market of an asset class is open, and when it next opens and closes.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,14 +60,14 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\TickerAssetClass',
+        'asset_class' => '\TradersPost\Model\TickerAssetClass',
         'always_open' => 'bool',
         'open' => 'bool',
         'checked_at' => '\DateTime',
         'next_open' => '\DateTime',
         'next_close' => '\DateTime',
         'error' => 'string',
-        'failure' => '\TradersPost\Sdk\Generated\Model\BrokerFailure',
+        'failure' => '\TradersPost\Model\BrokerFailure',
         'message' => 'string'
     ];
 
@@ -351,9 +351,9 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerAssetClass
+     * @return \TradersPost\Model\TickerAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\TickerAssetClass
+    public function getAssetClass(): \TradersPost\Model\TickerAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -361,11 +361,11 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class The asset class the hours are for.
+     * @param \TradersPost\Model\TickerAssetClass $asset_class The asset class the hours are for.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\TickerAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
@@ -582,9 +582,9 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets failure
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailure|null
+     * @return \TradersPost\Model\BrokerFailure|null
      */
-    public function getFailure(): ?\TradersPost\Sdk\Generated\Model\BrokerFailure
+    public function getFailure(): ?\TradersPost\Model\BrokerFailure
     {
         return $this->container['failure'];
     }
@@ -592,11 +592,11 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets failure
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailure|null $failure What the broker did when the request for the hours failed. Null when it did not fail.
+     * @param \TradersPost\Model\BrokerFailure|null $failure What the broker did when the request for the hours failed. Null when it did not fail.
      *
      * @return $this
      */
-    public function setFailure(?\TradersPost\Sdk\Generated\Model\BrokerFailure $failure): static
+    public function setFailure(?\TradersPost\Model\BrokerFailure $failure): static
     {
         if (is_null($failure)) {
             array_push($this->openAPINullablesSetToNull, 'failure');

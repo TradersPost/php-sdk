@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * CreateConnectionInput Class Doc Comment
  *
  * @description The broker to connect.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class CreateConnectionInput implements ModelInterface, ArrayAccess, JsonSerializ
      */
     protected static array $openAPITypes = [
         'broker_id' => 'string',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode'
+        'mode' => '\TradersPost\Model\TradingMode'
     ];
 
     /**
@@ -314,9 +314,9 @@ class CreateConnectionInput implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode|null
+     * @return \TradersPost\Model\TradingMode|null
      */
-    public function getMode(): ?\TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): ?\TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -324,11 +324,11 @@ class CreateConnectionInput implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side to connect when the broker has both. Left out, the person picks in the browser. The TradersPost paper broker is paper only.
+     * @param \TradersPost\Model\TradingMode|null $mode Which side to connect when the broker has both. Left out, the person picks in the browser. The TradersPost paper broker is paper only.
      *
      * @return $this
      */
-    public function setMode(?\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(?\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             array_push($this->openAPINullablesSetToNull, 'mode');

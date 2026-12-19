@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountsEnableManyPreviewed Class Doc Comment
  *
  * @description A dry run: nothing was changed. &#x60;preview&#x60; is what the write would do, and &#x60;result&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class ConnectionAccountsEnableManyPreviewed implements ModelInterface, ArrayAcce
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
         'result' => 'string',
-        'preview' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountTogglePreview'
+        'preview' => '\TradersPost\Model\ConnectionAccountTogglePreview'
     ];
 
     /**
@@ -352,9 +352,9 @@ class ConnectionAccountsEnableManyPreviewed implements ModelInterface, ArrayAcce
     /**
      * Gets preview
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountTogglePreview
+     * @return \TradersPost\Model\ConnectionAccountTogglePreview
      */
-    public function getPreview(): \TradersPost\Sdk\Generated\Model\ConnectionAccountTogglePreview
+    public function getPreview(): \TradersPost\Model\ConnectionAccountTogglePreview
     {
         return $this->container['preview'];
     }
@@ -362,11 +362,11 @@ class ConnectionAccountsEnableManyPreviewed implements ModelInterface, ArrayAcce
     /**
      * Sets preview
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountTogglePreview $preview What the write would do.
+     * @param \TradersPost\Model\ConnectionAccountTogglePreview $preview What the write would do.
      *
      * @return $this
      */
-    public function setPreview(\TradersPost\Sdk\Generated\Model\ConnectionAccountTogglePreview $preview): static
+    public function setPreview(\TradersPost\Model\ConnectionAccountTogglePreview $preview): static
     {
         if (is_null($preview)) {
             throw new InvalidArgumentException('non-nullable preview cannot be null');

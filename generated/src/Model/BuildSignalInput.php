@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * BuildSignalInput Class Doc Comment
  *
  * @description The payload of a signal, and where the alert will be created.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,8 +61,8 @@ class BuildSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'strategy_id' => 'string',
-        'source' => '\TradersPost\Sdk\Generated\Model\SignalSource',
-        'payload' => '\TradersPost\Sdk\Generated\Model\SignalPayload'
+        'source' => '\TradersPost\Model\SignalSource',
+        'payload' => '\TradersPost\Model\SignalPayload'
     ];
 
     /**
@@ -328,9 +328,9 @@ class BuildSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets source
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalSource|null
+     * @return \TradersPost\Model\SignalSource|null
      */
-    public function getSource(): ?\TradersPost\Sdk\Generated\Model\SignalSource
+    public function getSource(): ?\TradersPost\Model\SignalSource
     {
         return $this->container['source'];
     }
@@ -338,11 +338,11 @@ class BuildSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets source
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalSource|null $source `tradingview` (the default) writes TradingView placeholders for the dynamic fields, `generic` the literal JSON.
+     * @param \TradersPost\Model\SignalSource|null $source `tradingview` (the default) writes TradingView placeholders for the dynamic fields, `generic` the literal JSON.
      *
      * @return $this
      */
-    public function setSource(?\TradersPost\Sdk\Generated\Model\SignalSource $source): static
+    public function setSource(?\TradersPost\Model\SignalSource $source): static
     {
         if (is_null($source)) {
             array_push($this->openAPINullablesSetToNull, 'source');
@@ -362,9 +362,9 @@ class BuildSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets payload
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalPayload
+     * @return \TradersPost\Model\SignalPayload
      */
-    public function getPayload(): \TradersPost\Sdk\Generated\Model\SignalPayload
+    public function getPayload(): \TradersPost\Model\SignalPayload
     {
         return $this->container['payload'];
     }
@@ -372,11 +372,11 @@ class BuildSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets payload
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalPayload $payload The signal payload to build the alert from, in the webhook's own names (`ticker`, `action`, `limitPrice`, `takeProfit.percent`...), a JSON object. A member that is missing or wrong is not refused here (an alert can be built from a template that is not complete yet): the answer lists the mistakes in `errors`, as the dry run of a signal does.
+     * @param \TradersPost\Model\SignalPayload $payload The signal payload to build the alert from, in the webhook's own names (`ticker`, `action`, `limitPrice`, `takeProfit.percent`...), a JSON object. A member that is missing or wrong is not refused here (an alert can be built from a template that is not complete yet): the answer lists the mistakes in `errors`, as the dry run of a signal does.
      *
      * @return $this
      */
-    public function setPayload(\TradersPost\Sdk\Generated\Model\SignalPayload $payload): static
+    public function setPayload(\TradersPost\Model\SignalPayload $payload): static
     {
         if (is_null($payload)) {
             throw new InvalidArgumentException('non-nullable payload cannot be null');

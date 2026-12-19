@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Problem Class Doc Comment
  *
  * @description An error, as RFC 9457 problem details. &#x60;code&#x60; is a stable name to branch on.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -67,16 +67,16 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         'detail' => 'string',
         'request_id' => 'string',
         'docs_url' => 'string',
-        'errors' => '\TradersPost\Sdk\Generated\Model\ProblemErrorsInner[]',
-        'kind' => '\TradersPost\Sdk\Generated\Model\BrokerFailureKind',
+        'errors' => '\TradersPost\Model\ProblemErrorsInner[]',
+        'kind' => '\TradersPost\Model\BrokerFailureKind',
         'broker' => 'string',
         'broker_status' => 'int',
         'broker_status_text' => 'string',
-        'next_step' => '\TradersPost\Sdk\Generated\Model\BrokerFailureNextStep',
+        'next_step' => '\TradersPost\Model\BrokerFailureNextStep',
         'support_email' => 'string',
         'connection_id' => 'string',
         'log_id' => 'string',
-        'required_scopes' => '\TradersPost\Sdk\Generated\Model\Scope[]'
+        'required_scopes' => '\TradersPost\Model\Scope[]'
     ];
 
     /**
@@ -581,7 +581,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets errors
      *
-     * @return (\TradersPost\Sdk\Generated\Model\FieldError|\TradersPost\Sdk\Generated\Model\SignalError)[]|null
+     * @return (\TradersPost\Model\FieldError|\TradersPost\Model\SignalError)[]|null
      */
     public function getErrors(): ?array
     {
@@ -591,7 +591,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets errors
      *
-     * @param (\TradersPost\Sdk\Generated\Model\FieldError|\TradersPost\Sdk\Generated\Model\SignalError)[]|null $errors What was not valid. On a 422 `validation_failed`, one entry for each field of the request (`field`, `message`). On a 422 `invalid_payload`, one entry for each mistake of a signal payload, as ingest names it (`code`, `title`, `description`): the same list as the `errors` of the dry run of `POST /v1/signals`.
+     * @param (\TradersPost\Model\FieldError|\TradersPost\Model\SignalError)[]|null $errors What was not valid. On a 422 `validation_failed`, one entry for each field of the request (`field`, `message`). On a 422 `invalid_payload`, one entry for each mistake of a signal payload, as ingest names it (`code`, `title`, `description`): the same list as the `errors` of the dry run of `POST /v1/signals`.
      *
      * @return $this
      */
@@ -608,9 +608,9 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets kind
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailureKind|null
+     * @return \TradersPost\Model\BrokerFailureKind|null
      */
-    public function getKind(): ?\TradersPost\Sdk\Generated\Model\BrokerFailureKind
+    public function getKind(): ?\TradersPost\Model\BrokerFailureKind
     {
         return $this->container['kind'];
     }
@@ -618,11 +618,11 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets kind
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailureKind|null $kind What kind of failure a request to the broker ended in. Only on a `broker_request_failed` problem.
+     * @param \TradersPost\Model\BrokerFailureKind|null $kind What kind of failure a request to the broker ended in. Only on a `broker_request_failed` problem.
      *
      * @return $this
      */
-    public function setKind(?\TradersPost\Sdk\Generated\Model\BrokerFailureKind $kind): static
+    public function setKind(?\TradersPost\Model\BrokerFailureKind $kind): static
     {
         if (is_null($kind)) {
             throw new InvalidArgumentException('non-nullable kind cannot be null');
@@ -730,9 +730,9 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets next_step
      *
-     * @return \TradersPost\Sdk\Generated\Model\BrokerFailureNextStep|null
+     * @return \TradersPost\Model\BrokerFailureNextStep|null
      */
-    public function getNextStep(): ?\TradersPost\Sdk\Generated\Model\BrokerFailureNextStep
+    public function getNextStep(): ?\TradersPost\Model\BrokerFailureNextStep
     {
         return $this->container['next_step'];
     }
@@ -740,11 +740,11 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets next_step
      *
-     * @param \TradersPost\Sdk\Generated\Model\BrokerFailureNextStep|null $next_step What to do about a `broker_request_failed` problem.
+     * @param \TradersPost\Model\BrokerFailureNextStep|null $next_step What to do about a `broker_request_failed` problem.
      *
      * @return $this
      */
-    public function setNextStep(?\TradersPost\Sdk\Generated\Model\BrokerFailureNextStep $next_step): static
+    public function setNextStep(?\TradersPost\Model\BrokerFailureNextStep $next_step): static
     {
         if (is_null($next_step)) {
             throw new InvalidArgumentException('non-nullable next_step cannot be null');
@@ -859,7 +859,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets required_scopes
      *
-     * @return \TradersPost\Sdk\Generated\Model\Scope[]|null
+     * @return \TradersPost\Model\Scope[]|null
      */
     public function getRequiredScopes(): ?array
     {
@@ -869,7 +869,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets required_scopes
      *
-     * @param \TradersPost\Sdk\Generated\Model\Scope[]|null $required_scopes The scopes the call needed. Only on a 403 for a missing scope.
+     * @param \TradersPost\Model\Scope[]|null $required_scopes The scopes the call needed. Only on a 403 for a missing scope.
      *
      * @return $this
      */

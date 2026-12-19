@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionsUpdateWritten Class Doc Comment
  *
  * @description The write was done: &#x60;result&#x60; is what it came to, and &#x60;preview&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class SubscriptionsUpdateWritten implements ModelInterface, ArrayAccess, JsonSer
      */
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
-        'result' => '\TradersPost\Sdk\Generated\Model\Subscription',
+        'result' => '\TradersPost\Model\Subscription',
         'preview' => 'string'
     ];
 
@@ -318,9 +318,9 @@ class SubscriptionsUpdateWritten implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Gets result
      *
-     * @return \TradersPost\Sdk\Generated\Model\Subscription
+     * @return \TradersPost\Model\Subscription
      */
-    public function getResult(): \TradersPost\Sdk\Generated\Model\Subscription
+    public function getResult(): \TradersPost\Model\Subscription
     {
         return $this->container['result'];
     }
@@ -328,11 +328,11 @@ class SubscriptionsUpdateWritten implements ModelInterface, ArrayAccess, JsonSer
     /**
      * Sets result
      *
-     * @param \TradersPost\Sdk\Generated\Model\Subscription $result What the write came to.
+     * @param \TradersPost\Model\Subscription $result What the write came to.
      *
      * @return $this
      */
-    public function setResult(\TradersPost\Sdk\Generated\Model\Subscription $result): static
+    public function setResult(\TradersPost\Model\Subscription $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');

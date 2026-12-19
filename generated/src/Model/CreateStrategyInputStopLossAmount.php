@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputStopLossAmount Class Doc Comment
  *
  * @description Stop loss as a dollar distance from the entry price (&#x60;10&#x60; puts the stop at 90 for a long entry at 100), with &#x60;stop_loss_value_type&#x60; &#x60;amount&#x60;. For a &#x60;trailing_stop&#x60; it is the trail.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

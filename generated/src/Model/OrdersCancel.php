@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrdersCancel Class Doc Comment
  *
  * @description What canceling many orders did. A cancel the broker accepted is not the same as an order that is gone: read the open orders to confirm. Orders in &#x60;failed&#x60; may still be working at the broker. When an error other than a failed request stopped the cancel half way (&#x60;stopped&#x60; true) the answer is still this one: what was accepted and refused, the orders whose outcome is unknown and the ones never sent.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,11 +60,11 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'status' => '\TradersPost\Sdk\Generated\Model\WriteStatus',
+        'status' => '\TradersPost\Model\WriteStatus',
         'complete' => 'bool',
         'stopped' => 'bool',
         'canceled_order_ids' => 'string[]',
-        'failed' => '\TradersPost\Sdk\Generated\Model\OrderCancelFailure[]',
+        'failed' => '\TradersPost\Model\OrderCancelFailure[]',
         'unknown_order_ids' => 'string[]',
         'not_attempted_order_ids' => 'string[]'
     ];
@@ -331,9 +331,9 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \TradersPost\Sdk\Generated\Model\WriteStatus
+     * @return \TradersPost\Model\WriteStatus
      */
-    public function getStatus(): \TradersPost\Sdk\Generated\Model\WriteStatus
+    public function getStatus(): \TradersPost\Model\WriteStatus
     {
         return $this->container['status'];
     }
@@ -341,11 +341,11 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \TradersPost\Sdk\Generated\Model\WriteStatus $status `submitted` when every cancel was accepted, `partial` when some went through and some did not or an error stopped the rest, `rejected` when none was accepted and the broker refused them, `unknown` when nothing is known to have gone through, and `applied` when there was nothing to cancel.
+     * @param \TradersPost\Model\WriteStatus $status `submitted` when every cancel was accepted, `partial` when some went through and some did not or an error stopped the rest, `rejected` when none was accepted and the broker refused them, `unknown` when nothing is known to have gone through, and `applied` when there was nothing to cancel.
      *
      * @return $this
      */
-    public function setStatus(\TradersPost\Sdk\Generated\Model\WriteStatus $status): static
+    public function setStatus(\TradersPost\Model\WriteStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -439,7 +439,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets failed
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderCancelFailure[]
+     * @return \TradersPost\Model\OrderCancelFailure[]
      */
     public function getFailed(): array
     {
@@ -449,7 +449,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets failed
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderCancelFailure[] $failed The orders the broker would not cancel.
+     * @param \TradersPost\Model\OrderCancelFailure[] $failed The orders the broker would not cancel.
      *
      * @return $this
      */

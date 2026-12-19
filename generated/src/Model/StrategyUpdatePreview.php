@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategyUpdatePreview Class Doc Comment
  *
  * @description What an update of a strategy would change: the strategy as the write would answer it after the change, and the members whose value would change.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class StrategyUpdatePreview implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'strategy' => '\TradersPost\Sdk\Generated\Model\Strategy',
+        'strategy' => '\TradersPost\Model\Strategy',
         'changed' => 'string[]',
         'synced_subscriptions' => 'string[]'
     ];
@@ -291,9 +291,9 @@ class StrategyUpdatePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets strategy
      *
-     * @return \TradersPost\Sdk\Generated\Model\Strategy
+     * @return \TradersPost\Model\Strategy
      */
-    public function getStrategy(): \TradersPost\Sdk\Generated\Model\Strategy
+    public function getStrategy(): \TradersPost\Model\Strategy
     {
         return $this->container['strategy'];
     }
@@ -301,11 +301,11 @@ class StrategyUpdatePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets strategy
      *
-     * @param \TradersPost\Sdk\Generated\Model\Strategy $strategy The strategy as it would be after the change: the same object the write answers.
+     * @param \TradersPost\Model\Strategy $strategy The strategy as it would be after the change: the same object the write answers.
      *
      * @return $this
      */
-    public function setStrategy(\TradersPost\Sdk\Generated\Model\Strategy $strategy): static
+    public function setStrategy(\TradersPost\Model\Strategy $strategy): static
     {
         if (is_null($strategy)) {
             throw new InvalidArgumentException('non-nullable strategy cannot be null');

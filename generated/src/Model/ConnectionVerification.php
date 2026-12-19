@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionVerification Class Doc Comment
  *
  * @description A check of a connection: its saved health, optionally a probe of the broker, and what it may trade.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,10 +60,10 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'connection' => '\TradersPost\Sdk\Generated\Model\Connection',
+        'connection' => '\TradersPost\Model\Connection',
         'mode' => 'string',
-        'probe' => '\TradersPost\Sdk\Generated\Model\ConnectionProbe',
-        'permissions' => '\TradersPost\Sdk\Generated\Model\ConnectionPermissions',
+        'probe' => '\TradersPost\Model\ConnectionProbe',
+        'permissions' => '\TradersPost\Model\ConnectionPermissions',
         'next_steps' => 'string[]'
     ];
 
@@ -311,9 +311,9 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets connection
      *
-     * @return \TradersPost\Sdk\Generated\Model\Connection
+     * @return \TradersPost\Model\Connection
      */
-    public function getConnection(): \TradersPost\Sdk\Generated\Model\Connection
+    public function getConnection(): \TradersPost\Model\Connection
     {
         return $this->container['connection'];
     }
@@ -321,11 +321,11 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets connection
      *
-     * @param \TradersPost\Sdk\Generated\Model\Connection $connection The connection, with its saved health.
+     * @param \TradersPost\Model\Connection $connection The connection, with its saved health.
      *
      * @return $this
      */
-    public function setConnection(\TradersPost\Sdk\Generated\Model\Connection $connection): static
+    public function setConnection(\TradersPost\Model\Connection $connection): static
     {
         if (is_null($connection)) {
             throw new InvalidArgumentException('non-nullable connection cannot be null');
@@ -372,9 +372,9 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets probe
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionProbe
+     * @return \TradersPost\Model\ConnectionProbe
      */
-    public function getProbe(): \TradersPost\Sdk\Generated\Model\ConnectionProbe
+    public function getProbe(): \TradersPost\Model\ConnectionProbe
     {
         return $this->container['probe'];
     }
@@ -382,11 +382,11 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets probe
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionProbe $probe What opening a session at the broker found.
+     * @param \TradersPost\Model\ConnectionProbe $probe What opening a session at the broker found.
      *
      * @return $this
      */
-    public function setProbe(\TradersPost\Sdk\Generated\Model\ConnectionProbe $probe): static
+    public function setProbe(\TradersPost\Model\ConnectionProbe $probe): static
     {
         if (is_null($probe)) {
             throw new InvalidArgumentException('non-nullable probe cannot be null');
@@ -399,9 +399,9 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets permissions
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionPermissions
+     * @return \TradersPost\Model\ConnectionPermissions
      */
-    public function getPermissions(): \TradersPost\Sdk\Generated\Model\ConnectionPermissions
+    public function getPermissions(): \TradersPost\Model\ConnectionPermissions
     {
         return $this->container['permissions'];
     }
@@ -409,11 +409,11 @@ class ConnectionVerification implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets permissions
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionPermissions $permissions What the connection and the broker account may trade.
+     * @param \TradersPost\Model\ConnectionPermissions $permissions What the connection and the broker account may trade.
      *
      * @return $this
      */
-    public function setPermissions(\TradersPost\Sdk\Generated\Model\ConnectionPermissions $permissions): static
+    public function setPermissions(\TradersPost\Model\ConnectionPermissions $permissions): static
     {
         if (is_null($permissions)) {
             throw new InvalidArgumentException('non-nullable permissions cannot be null');

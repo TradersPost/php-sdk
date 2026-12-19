@@ -2,8 +2,8 @@
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use TradersPost\Sdk\Generated\Api\StrategiesApi;
-use TradersPost\Sdk\Generated\Configuration;
+use TradersPost\Api\StrategiesApi;
+use TradersPost\Configuration;
 
 $configuration = Configuration::getDefaultConfiguration()->setAccessToken(getenv('TRADERSPOST_TOKEN'));
 

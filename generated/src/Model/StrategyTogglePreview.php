@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategyTogglePreview Class Doc Comment
  *
  * @description What an enable or disable of strategies would do: the ones it would change, the ones that exist and are already in that state, and the ids that are not on the account.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class StrategyTogglePreview implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_change' => '\TradersPost\Sdk\Generated\Model\StrategyToggleChange[]',
+        'would_change' => '\TradersPost\Model\StrategyToggleChange[]',
         'unchanged' => 'string[]',
         'not_found' => 'string[]'
     ];
@@ -291,7 +291,7 @@ class StrategyTogglePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets would_change
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyToggleChange[]
+     * @return \TradersPost\Model\StrategyToggleChange[]
      */
     public function getWouldChange(): array
     {
@@ -301,7 +301,7 @@ class StrategyTogglePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets would_change
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyToggleChange[] $would_change The strategies the call would change.
+     * @param \TradersPost\Model\StrategyToggleChange[] $would_change The strategies the call would change.
      *
      * @return $this
      */

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * CreateStreamingSessionInput Class Doc Comment
  *
  * @description The broker accounts to open the session for.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class CreateStreamingSessionInput implements ModelInterface, ArrayAccess, JsonSe
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'accounts' => '\TradersPost\Sdk\Generated\Model\StreamingAccountSelection[]'
+        'accounts' => '\TradersPost\Model\StreamingAccountSelection[]'
     ];
 
     /**
@@ -276,7 +276,7 @@ class CreateStreamingSessionInput implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Gets accounts
      *
-     * @return \TradersPost\Sdk\Generated\Model\StreamingAccountSelection[]|null
+     * @return \TradersPost\Model\StreamingAccountSelection[]|null
      */
     public function getAccounts(): ?array
     {
@@ -286,7 +286,7 @@ class CreateStreamingSessionInput implements ModelInterface, ArrayAccess, JsonSe
     /**
      * Sets accounts
      *
-     * @param \TradersPost\Sdk\Generated\Model\StreamingAccountSelection[]|null $accounts Narrows the `accounts` and `limits` of the answer to these connection accounts, at most 100. It shapes the answer only: it does not restrict what the sockets may stream, which each socket's own `accounts` subscription decides among every account the credential may stream. Left out, every connection account that can stream is listed, including ones added while the connection is open. `mode` is needed only for a legacy connection that holds both a paper and a live account.
+     * @param \TradersPost\Model\StreamingAccountSelection[]|null $accounts Narrows the `accounts` and `limits` of the answer to these connection accounts, at most 100. It shapes the answer only: it does not restrict what the sockets may stream, which each socket's own `accounts` subscription decides among every account the credential may stream. Left out, every connection account that can stream is listed, including ones added while the connection is open. `mode` is needed only for a legacy connection that holds both a paper and a live account.
      *
      * @return $this
      */

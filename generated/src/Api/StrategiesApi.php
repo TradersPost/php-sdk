@@ -3,7 +3,7 @@
  * StrategiesApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategiesApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -172,22 +172,22 @@ class StrategiesApi
      * Remove access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem
      */
     public function strategiesAccessDeleteMany(
         string $id,
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesAccessDeleteManyWithHttpInfo($id, $ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -199,18 +199,18 @@ class StrategiesApi
      * Remove access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesAccessDeleteManyWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
@@ -244,79 +244,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyOutcome',
+                        '\TradersPost\Model\StrategiesAccessDeleteManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -336,7 +336,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyOutcome',
+                '\TradersPost\Model\StrategiesAccessDeleteManyOutcome',
                 $request,
                 $response,
             );
@@ -345,7 +345,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyOutcome',
+                        '\TradersPost\Model\StrategiesAccessDeleteManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -353,7 +353,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -361,7 +361,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -369,7 +369,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -377,7 +377,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -385,7 +385,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -393,7 +393,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -401,7 +401,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -409,7 +409,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -417,7 +417,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -425,7 +425,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -433,7 +433,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -441,7 +441,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -458,7 +458,7 @@ class StrategiesApi
      * Remove access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
@@ -468,7 +468,7 @@ class StrategiesApi
      */
     public function strategiesAccessDeleteManyAsync(
         string $id,
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
@@ -488,7 +488,7 @@ class StrategiesApi
      * Remove access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
@@ -498,13 +498,13 @@ class StrategiesApi
      */
     public function strategiesAccessDeleteManyAsyncWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesAccessDeleteManyOutcome';
+        $returnType = '\TradersPost\Model\StrategiesAccessDeleteManyOutcome';
         $request = $this->strategiesAccessDeleteManyRequest($id, $ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -555,7 +555,7 @@ class StrategiesApi
      * Create request for operation 'strategiesAccessDeleteMany'
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessDeleteMany'] to see the possible values for this operation
@@ -565,7 +565,7 @@ class StrategiesApi
      */
     public function strategiesAccessDeleteManyRequest(
         string $id,
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessDeleteMany'][0]
@@ -703,22 +703,22 @@ class StrategiesApi
      * Give accounts access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input grant_strategy_access_input (required)
+     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input grant_strategy_access_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesAccessGrantWritten|\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem
      */
     public function strategiesAccessGrant(
         string $id,
-        \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input,
+        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessGrant'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesAccessGrantWritten|\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesAccessGrantWithHttpInfo($id, $grant_strategy_access_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -730,18 +730,18 @@ class StrategiesApi
      * Give accounts access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
+     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesAccessGrantWritten|\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesAccessGrantWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input,
+        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessGrant'][0]
@@ -775,79 +775,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantOutcome',
+                        '\TradersPost\Model\StrategiesAccessGrantOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -867,7 +867,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantOutcome',
+                '\TradersPost\Model\StrategiesAccessGrantOutcome',
                 $request,
                 $response,
             );
@@ -876,7 +876,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantOutcome',
+                        '\TradersPost\Model\StrategiesAccessGrantOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -884,7 +884,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -892,7 +892,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -900,7 +900,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -908,7 +908,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -916,7 +916,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -924,7 +924,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -932,7 +932,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -940,7 +940,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -948,7 +948,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -956,7 +956,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -964,7 +964,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -972,7 +972,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -989,7 +989,7 @@ class StrategiesApi
      * Give accounts access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
+     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
@@ -999,7 +999,7 @@ class StrategiesApi
      */
     public function strategiesAccessGrantAsync(
         string $id,
-        \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input,
+        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessGrant'][0]
@@ -1019,7 +1019,7 @@ class StrategiesApi
      * Give accounts access to a strategy
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
+     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
@@ -1029,13 +1029,13 @@ class StrategiesApi
      */
     public function strategiesAccessGrantAsyncWithHttpInfo(
         string $id,
-        \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input,
+        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessGrant'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesAccessGrantOutcome';
+        $returnType = '\TradersPost\Model\StrategiesAccessGrantOutcome';
         $request = $this->strategiesAccessGrantRequest($id, $grant_strategy_access_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -1086,7 +1086,7 @@ class StrategiesApi
      * Create request for operation 'strategiesAccessGrant'
      *
      * @param  string $id The id of the strategy. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
+     * @param  \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesAccessGrant'] to see the possible values for this operation
@@ -1096,7 +1096,7 @@ class StrategiesApi
      */
     public function strategiesAccessGrantRequest(
         string $id,
-        \TradersPost\Sdk\Generated\Model\GrantStrategyAccessInput $grant_strategy_access_input,
+        \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesAccessGrant'][0]
@@ -1240,14 +1240,14 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAccessList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem
      */
     public function strategiesAccessList(
         string $id,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['strategiesAccessList'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategyAccessList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesAccessListWithHttpInfo($id, $limit, $cursor, $contentType);
         return $response;
@@ -1265,7 +1265,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategyAccessList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesAccessListWithHttpInfo(
         string $id,
@@ -1302,61 +1302,61 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategyAccessList',
+                        '\TradersPost\Model\StrategyAccessList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1376,7 +1376,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategyAccessList',
+                '\TradersPost\Model\StrategyAccessList',
                 $request,
                 $response,
             );
@@ -1385,7 +1385,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategyAccessList',
+                        '\TradersPost\Model\StrategyAccessList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1393,7 +1393,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1401,7 +1401,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1409,7 +1409,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1417,7 +1417,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1425,7 +1425,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1433,7 +1433,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1441,7 +1441,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1449,7 +1449,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1457,7 +1457,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1516,7 +1516,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesAccessList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategyAccessList';
+        $returnType = '\TradersPost\Model\StrategyAccessList';
         $request = $this->strategiesAccessListRequest($id, $limit, $cursor, $contentType);
 
         return $this->client
@@ -1678,21 +1678,21 @@ class StrategiesApi
      *
      * Create a strategy
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input create_strategy_input (required)
+     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input create_strategy_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed|\TradersPost\Sdk\Generated\Model\StrategiesCreateWritten|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem
      */
     public function strategiesCreate(
-        \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input,
+        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesCreate'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed|\TradersPost\Sdk\Generated\Model\StrategiesCreateWritten|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesCreateWithHttpInfo($create_strategy_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1703,17 +1703,17 @@ class StrategiesApi
      *
      * Create a strategy
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input (required)
+     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed|\TradersPost\Sdk\Generated\Model\StrategiesCreateWritten|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesCreateWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input,
+        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesCreate'][0]
@@ -1747,79 +1747,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed',
+                        '\TradersPost\Model\StrategiesCreatePreviewed',
                         $request,
                         $response,
                     );
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesCreateWritten',
+                        '\TradersPost\Model\StrategiesCreateWritten',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1839,7 +1839,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed',
+                '\TradersPost\Model\StrategiesCreatePreviewed',
                 $request,
                 $response,
             );
@@ -1848,7 +1848,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed',
+                        '\TradersPost\Model\StrategiesCreatePreviewed',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1856,7 +1856,7 @@ class StrategiesApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesCreateWritten',
+                        '\TradersPost\Model\StrategiesCreateWritten',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1864,7 +1864,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1872,7 +1872,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1880,7 +1880,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1888,7 +1888,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1896,7 +1896,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1904,7 +1904,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1912,7 +1912,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1920,7 +1920,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1928,7 +1928,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1936,7 +1936,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1944,7 +1944,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1960,7 +1960,7 @@ class StrategiesApi
      *
      * Create a strategy
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input (required)
+     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
@@ -1969,7 +1969,7 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesCreateAsync(
-        \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input,
+        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesCreate'][0]
@@ -1988,7 +1988,7 @@ class StrategiesApi
      *
      * Create a strategy
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input (required)
+     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
@@ -1997,13 +1997,13 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesCreateAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input,
+        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesCreate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesCreatePreviewed';
+        $returnType = '\TradersPost\Model\StrategiesCreatePreviewed';
         $request = $this->strategiesCreateRequest($create_strategy_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2053,7 +2053,7 @@ class StrategiesApi
     /**
      * Create request for operation 'strategiesCreate'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input (required)
+     * @param  \TradersPost\Model\CreateStrategyInput $create_strategy_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesCreate'] to see the possible values for this operation
@@ -2062,7 +2062,7 @@ class StrategiesApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function strategiesCreateRequest(
-        \TradersPost\Sdk\Generated\Model\CreateStrategyInput $create_strategy_input,
+        \TradersPost\Model\CreateStrategyInput $create_strategy_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesCreate'][0]
@@ -2192,14 +2192,14 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesDeleteWritten|\TradersPost\Sdk\Generated\Model\StrategiesDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem
      */
     public function strategiesDelete(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDelete'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesDeleteWritten|\TradersPost\Sdk\Generated\Model\StrategiesDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesDeleteWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2217,7 +2217,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesDeleteWritten|\TradersPost\Sdk\Generated\Model\StrategiesDeletePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesDeleteWithHttpInfo(
         string $id,
@@ -2254,67 +2254,67 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDeleteOutcome',
+                        '\TradersPost\Model\StrategiesDeleteOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2334,7 +2334,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesDeleteOutcome',
+                '\TradersPost\Model\StrategiesDeleteOutcome',
                 $request,
                 $response,
             );
@@ -2343,7 +2343,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDeleteOutcome',
+                        '\TradersPost\Model\StrategiesDeleteOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2351,7 +2351,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2359,7 +2359,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2367,7 +2367,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2375,7 +2375,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2383,7 +2383,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2391,7 +2391,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2399,7 +2399,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2407,7 +2407,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2415,7 +2415,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2423,7 +2423,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2482,7 +2482,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesDelete'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesDeleteOutcome';
+        $returnType = '\TradersPost\Model\StrategiesDeleteOutcome';
         $request = $this->strategiesDeleteRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2632,21 +2632,21 @@ class StrategiesApi
      *
      * Delete several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesDeleteManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem
      */
     public function strategiesDeleteMany(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDeleteMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesDeleteManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesDeleteManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2657,17 +2657,17 @@ class StrategiesApi
      *
      * Delete several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesDeleteManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesDeleteManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDeleteMany'][0]
@@ -2701,79 +2701,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyOutcome',
+                        '\TradersPost\Model\StrategiesDeleteManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2793,7 +2793,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyOutcome',
+                '\TradersPost\Model\StrategiesDeleteManyOutcome',
                 $request,
                 $response,
             );
@@ -2802,7 +2802,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyOutcome',
+                        '\TradersPost\Model\StrategiesDeleteManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2810,7 +2810,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2818,7 +2818,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2826,7 +2826,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2834,7 +2834,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2842,7 +2842,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2850,7 +2850,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2858,7 +2858,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2866,7 +2866,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2874,7 +2874,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2882,7 +2882,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2890,7 +2890,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2898,7 +2898,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2914,7 +2914,7 @@ class StrategiesApi
      *
      * Delete several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
@@ -2923,7 +2923,7 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesDeleteManyAsync(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDeleteMany'][0]
@@ -2942,7 +2942,7 @@ class StrategiesApi
      *
      * Delete several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
@@ -2951,13 +2951,13 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesDeleteManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDeleteMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesDeleteManyOutcome';
+        $returnType = '\TradersPost\Model\StrategiesDeleteManyOutcome';
         $request = $this->strategiesDeleteManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3007,7 +3007,7 @@ class StrategiesApi
     /**
      * Create request for operation 'strategiesDeleteMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDeleteMany'] to see the possible values for this operation
@@ -3016,7 +3016,7 @@ class StrategiesApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function strategiesDeleteManyRequest(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDeleteMany'][0]
@@ -3146,14 +3146,14 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesDisableWritten|\TradersPost\Sdk\Generated\Model\StrategiesDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem
      */
     public function strategiesDisable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDisable'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesDisableWritten|\TradersPost\Sdk\Generated\Model\StrategiesDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesDisableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -3171,7 +3171,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesDisableWritten|\TradersPost\Sdk\Generated\Model\StrategiesDisablePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesDisableWithHttpInfo(
         string $id,
@@ -3208,67 +3208,67 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDisableOutcome',
+                        '\TradersPost\Model\StrategiesDisableOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3288,7 +3288,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesDisableOutcome',
+                '\TradersPost\Model\StrategiesDisableOutcome',
                 $request,
                 $response,
             );
@@ -3297,7 +3297,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDisableOutcome',
+                        '\TradersPost\Model\StrategiesDisableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3305,7 +3305,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3313,7 +3313,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3321,7 +3321,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3329,7 +3329,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3337,7 +3337,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3345,7 +3345,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3353,7 +3353,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3361,7 +3361,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3369,7 +3369,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3377,7 +3377,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3436,7 +3436,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesDisable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesDisableOutcome';
+        $returnType = '\TradersPost\Model\StrategiesDisableOutcome';
         $request = $this->strategiesDisableRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3586,21 +3586,21 @@ class StrategiesApi
      *
      * Disable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesDisableManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem
      */
     public function strategiesDisableMany(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDisableMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesDisableManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesDisableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -3611,17 +3611,17 @@ class StrategiesApi
      *
      * Disable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesDisableManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesDisableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesDisableManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDisableMany'][0]
@@ -3655,79 +3655,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDisableManyOutcome',
+                        '\TradersPost\Model\StrategiesDisableManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3747,7 +3747,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesDisableManyOutcome',
+                '\TradersPost\Model\StrategiesDisableManyOutcome',
                 $request,
                 $response,
             );
@@ -3756,7 +3756,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesDisableManyOutcome',
+                        '\TradersPost\Model\StrategiesDisableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3764,7 +3764,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3772,7 +3772,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3780,7 +3780,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3788,7 +3788,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3796,7 +3796,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3804,7 +3804,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3812,7 +3812,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3820,7 +3820,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3828,7 +3828,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3836,7 +3836,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3844,7 +3844,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3852,7 +3852,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3868,7 +3868,7 @@ class StrategiesApi
      *
      * Disable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
@@ -3877,7 +3877,7 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesDisableManyAsync(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDisableMany'][0]
@@ -3896,7 +3896,7 @@ class StrategiesApi
      *
      * Disable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
@@ -3905,13 +3905,13 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesDisableManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDisableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesDisableManyOutcome';
+        $returnType = '\TradersPost\Model\StrategiesDisableManyOutcome';
         $request = $this->strategiesDisableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3961,7 +3961,7 @@ class StrategiesApi
     /**
      * Create request for operation 'strategiesDisableMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesDisableMany'] to see the possible values for this operation
@@ -3970,7 +3970,7 @@ class StrategiesApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function strategiesDisableManyRequest(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesDisableMany'][0]
@@ -4100,14 +4100,14 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesEnableWritten|\TradersPost\Sdk\Generated\Model\StrategiesEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem
      */
     public function strategiesEnable(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesEnable'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesEnableWritten|\TradersPost\Sdk\Generated\Model\StrategiesEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesEnableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -4125,7 +4125,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesEnableWritten|\TradersPost\Sdk\Generated\Model\StrategiesEnablePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesEnableWithHttpInfo(
         string $id,
@@ -4162,67 +4162,67 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesEnableOutcome',
+                        '\TradersPost\Model\StrategiesEnableOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -4242,7 +4242,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesEnableOutcome',
+                '\TradersPost\Model\StrategiesEnableOutcome',
                 $request,
                 $response,
             );
@@ -4251,7 +4251,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesEnableOutcome',
+                        '\TradersPost\Model\StrategiesEnableOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4259,7 +4259,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4267,7 +4267,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4275,7 +4275,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4283,7 +4283,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4291,7 +4291,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4299,7 +4299,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4307,7 +4307,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4315,7 +4315,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4323,7 +4323,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4331,7 +4331,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4390,7 +4390,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesEnable'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesEnableOutcome';
+        $returnType = '\TradersPost\Model\StrategiesEnableOutcome';
         $request = $this->strategiesEnableRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -4540,21 +4540,21 @@ class StrategiesApi
      *
      * Enable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesEnableManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem
      */
     public function strategiesEnableMany(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesEnableMany'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesEnableManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesEnableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -4565,17 +4565,17 @@ class StrategiesApi
      *
      * Enable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesEnableManyWritten|\TradersPost\Sdk\Generated\Model\StrategiesEnableManyPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesEnableManyWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesEnableMany'][0]
@@ -4609,79 +4609,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesEnableManyOutcome',
+                        '\TradersPost\Model\StrategiesEnableManyOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -4701,7 +4701,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesEnableManyOutcome',
+                '\TradersPost\Model\StrategiesEnableManyOutcome',
                 $request,
                 $response,
             );
@@ -4710,7 +4710,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesEnableManyOutcome',
+                        '\TradersPost\Model\StrategiesEnableManyOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4718,7 +4718,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4726,7 +4726,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4734,7 +4734,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4742,7 +4742,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4750,7 +4750,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4758,7 +4758,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4766,7 +4766,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4774,7 +4774,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4782,7 +4782,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4790,7 +4790,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4798,7 +4798,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4806,7 +4806,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -4822,7 +4822,7 @@ class StrategiesApi
      *
      * Enable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
@@ -4831,7 +4831,7 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesEnableManyAsync(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesEnableMany'][0]
@@ -4850,7 +4850,7 @@ class StrategiesApi
      *
      * Enable several strategies
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
@@ -4859,13 +4859,13 @@ class StrategiesApi
      * @return PromiseInterface
      */
     public function strategiesEnableManyAsyncWithHttpInfo(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesEnableMany'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesEnableManyOutcome';
+        $returnType = '\TradersPost\Model\StrategiesEnableManyOutcome';
         $request = $this->strategiesEnableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -4915,7 +4915,7 @@ class StrategiesApi
     /**
      * Create request for operation 'strategiesEnableMany'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\IdsInput $ids_input (required)
+     * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesEnableMany'] to see the possible values for this operation
@@ -4924,7 +4924,7 @@ class StrategiesApi
      * @return \GuzzleHttp\Psr7\Request
      */
     public function strategiesEnableManyRequest(
-        \TradersPost\Sdk\Generated\Model\IdsInput $ids_input,
+        \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesEnableMany'][0]
@@ -5052,12 +5052,12 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Strategy|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Strategy|\TradersPost\Model\Problem
      */
     public function strategiesGet(
         string $id,
         string $contentType = self::contentTypes['strategiesGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Strategy|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Strategy|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesGetWithHttpInfo($id, $contentType);
         return $response;
@@ -5073,7 +5073,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Strategy|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Strategy|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesGetWithHttpInfo(
         string $id,
@@ -5108,49 +5108,49 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Strategy',
+                        '\TradersPost\Model\Strategy',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5170,7 +5170,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Strategy',
+                '\TradersPost\Model\Strategy',
                 $request,
                 $response,
             );
@@ -5179,7 +5179,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Strategy',
+                        '\TradersPost\Model\Strategy',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5187,7 +5187,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5195,7 +5195,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5203,7 +5203,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5211,7 +5211,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5219,7 +5219,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5227,7 +5227,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5235,7 +5235,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5286,7 +5286,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Strategy';
+        $returnType = '\TradersPost\Model\Strategy';
         $request = $this->strategiesGetRequest($id, $contentType);
 
         return $this->client
@@ -5420,10 +5420,10 @@ class StrategiesApi
      * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
      * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
      * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -5431,7 +5431,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategyList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategyList|\TradersPost\Model\Problem
      */
     public function strategiesList(
         ?bool $owned = null,
@@ -5439,15 +5439,15 @@ class StrategiesApi
         ?string $symbol = null,
         ?string $webhook_id = null,
         ?bool $allow_any_ticker = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $enabled = null,
         ?string $visibility = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['strategiesList'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategyList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategyList|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesListWithHttpInfo($owned, $name, $symbol, $webhook_id, $allow_any_ticker, $asset_class, $enabled, $visibility, $order_by, $fields, $limit, $cursor, $contentType);
         return $response;
@@ -5463,10 +5463,10 @@ class StrategiesApi
      * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
      * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
      * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -5474,7 +5474,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategyList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategyList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesListWithHttpInfo(
         ?bool $owned = null,
@@ -5482,10 +5482,10 @@ class StrategiesApi
         ?string $symbol = null,
         ?string $webhook_id = null,
         ?bool $allow_any_ticker = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $enabled = null,
         ?string $visibility = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -5520,61 +5520,61 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategyList',
+                        '\TradersPost\Model\StrategyList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -5594,7 +5594,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategyList',
+                '\TradersPost\Model\StrategyList',
                 $request,
                 $response,
             );
@@ -5603,7 +5603,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategyList',
+                        '\TradersPost\Model\StrategyList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5611,7 +5611,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5619,7 +5619,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5627,7 +5627,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5635,7 +5635,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5643,7 +5643,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5651,7 +5651,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5659,7 +5659,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5667,7 +5667,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5675,7 +5675,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -5696,10 +5696,10 @@ class StrategiesApi
      * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
      * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
      * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -5714,10 +5714,10 @@ class StrategiesApi
         ?string $symbol = null,
         ?string $webhook_id = null,
         ?bool $allow_any_ticker = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $enabled = null,
         ?string $visibility = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -5742,10 +5742,10 @@ class StrategiesApi
      * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
      * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
      * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -5760,17 +5760,17 @@ class StrategiesApi
         ?string $symbol = null,
         ?string $webhook_id = null,
         ?bool $allow_any_ticker = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $enabled = null,
         ?string $visibility = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['strategiesList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategyList';
+        $returnType = '\TradersPost\Model\StrategyList';
         $request = $this->strategiesListRequest($owned, $name, $symbol, $webhook_id, $allow_any_ticker, $asset_class, $enabled, $visibility, $order_by, $fields, $limit, $cursor, $contentType);
 
         return $this->client
@@ -5825,10 +5825,10 @@ class StrategiesApi
      * @param  string|null $symbol Only the strategies that trade this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
      * @param  string|null $webhook_id Only the strategy that has this webhook. (optional)
      * @param  bool|null $allow_any_ticker True for the strategies that accept a signal for any ticker, false for the ones that keep to their own. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only strategies of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  bool|null $enabled True for the strategies that are enabled, false for the ones that are not. (optional)
      * @param  string|null $visibility Only the strategies that are &#x60;private&#x60; or &#x60;unlisted&#x60;. This is the strategy&#39;s sharing setting, which the strategy object does not show (it shows &#x60;published&#x60;, true for a public strategy): a &#x60;published&#x60; strategy matches neither value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
+     * @param  \TradersPost\Model\ListOrder|null $order_by How to order the strategies: name, newest_first, last_updated. Left out, the order the account user saved in the app. (optional)
      * @param  string|null $fields Only these members of each of the strategies: a comma separated list of top-level member names (id, owned, name, description, style, asset_class, enabled, published, defaults, allow_auto_submit, allow_live_trading, allow_any_ticker, tickers, allow_batch_signals, trade_locking_enabled, webhook, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -5843,10 +5843,10 @@ class StrategiesApi
         ?string $symbol = null,
         ?string $webhook_id = null,
         ?bool $allow_any_ticker = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?bool $enabled = null,
         ?string $visibility = null,
-        ?\TradersPost\Sdk\Generated\Model\ListOrder $order_by = null,
+        ?\TradersPost\Model\ListOrder $order_by = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -6060,20 +6060,20 @@ class StrategiesApi
      * @param  string $id The id of the strategy. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateStrategyInput|null $update_strategy_input update_strategy_input (optional)
+     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input update_strategy_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesUpdateWritten|\TradersPost\Sdk\Generated\Model\StrategiesUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem
      */
     public function strategiesUpdate(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateStrategyInput $update_strategy_input = null,
+        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
         string $contentType = self::contentTypes['strategiesUpdate'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesUpdateWritten|\TradersPost\Sdk\Generated\Model\StrategiesUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesUpdateWithHttpInfo($id, $idempotency_key, $dry_run, $update_strategy_input, $contentType);
         return $response;
@@ -6087,18 +6087,18 @@ class StrategiesApi
      * @param  string $id The id of the strategy. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateStrategyInput|null $update_strategy_input (optional)
+     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesUpdateWritten|\TradersPost\Sdk\Generated\Model\StrategiesUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesUpdateWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateStrategyInput $update_strategy_input = null,
+        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
         string $contentType = self::contentTypes['strategiesUpdate'][0]
     ): array
     {
@@ -6130,79 +6130,79 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesUpdateOutcome',
+                        '\TradersPost\Model\StrategiesUpdateOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -6222,7 +6222,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesUpdateOutcome',
+                '\TradersPost\Model\StrategiesUpdateOutcome',
                 $request,
                 $response,
             );
@@ -6231,7 +6231,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesUpdateOutcome',
+                        '\TradersPost\Model\StrategiesUpdateOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6239,7 +6239,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6247,7 +6247,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6255,7 +6255,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6263,7 +6263,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6271,7 +6271,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6279,7 +6279,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6287,7 +6287,7 @@ class StrategiesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6295,7 +6295,7 @@ class StrategiesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6303,7 +6303,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6311,7 +6311,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6319,7 +6319,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6327,7 +6327,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6346,7 +6346,7 @@ class StrategiesApi
      * @param  string $id The id of the strategy. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateStrategyInput|null $update_strategy_input (optional)
+     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -6356,7 +6356,7 @@ class StrategiesApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateStrategyInput $update_strategy_input = null,
+        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
         string $contentType = self::contentTypes['strategiesUpdate'][0]
     ): PromiseInterface
     {
@@ -6376,7 +6376,7 @@ class StrategiesApi
      * @param  string $id The id of the strategy. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateStrategyInput|null $update_strategy_input (optional)
+     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -6386,11 +6386,11 @@ class StrategiesApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateStrategyInput $update_strategy_input = null,
+        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
         string $contentType = self::contentTypes['strategiesUpdate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesUpdateOutcome';
+        $returnType = '\TradersPost\Model\StrategiesUpdateOutcome';
         $request = $this->strategiesUpdateRequest($id, $idempotency_key, $dry_run, $update_strategy_input, $contentType);
 
         return $this->client
@@ -6443,7 +6443,7 @@ class StrategiesApi
      * @param  string $id The id of the strategy. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateStrategyInput|null $update_strategy_input (optional)
+     * @param  \TradersPost\Model\UpdateStrategyInput|null $update_strategy_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['strategiesUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -6453,7 +6453,7 @@ class StrategiesApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateStrategyInput $update_strategy_input = null,
+        ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null,
         string $contentType = self::contentTypes['strategiesUpdate'][0]
     ): Request
     {
@@ -6587,12 +6587,12 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\WebhookUrl|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem
      */
     public function strategiesWebhookGet(
         string $id,
         string $contentType = self::contentTypes['strategiesWebhookGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\WebhookUrl|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesWebhookGetWithHttpInfo($id, $contentType);
         return $response;
@@ -6608,7 +6608,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\WebhookUrl|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesWebhookGetWithHttpInfo(
         string $id,
@@ -6643,55 +6643,55 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\WebhookUrl',
+                        '\TradersPost\Model\WebhookUrl',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -6711,7 +6711,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\WebhookUrl',
+                '\TradersPost\Model\WebhookUrl',
                 $request,
                 $response,
             );
@@ -6720,7 +6720,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\WebhookUrl',
+                        '\TradersPost\Model\WebhookUrl',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6728,7 +6728,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6736,7 +6736,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6744,7 +6744,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6752,7 +6752,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6760,7 +6760,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6768,7 +6768,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6776,7 +6776,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6784,7 +6784,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -6835,7 +6835,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesWebhookGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\WebhookUrl';
+        $returnType = '\TradersPost\Model\WebhookUrl';
         $request = $this->strategiesWebhookGetRequest($id, $contentType);
 
         return $this->client
@@ -6971,14 +6971,14 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateWritten|\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem
      */
     public function strategiesWebhookRotate(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
-    ): \TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateWritten|\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->strategiesWebhookRotateWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -6996,7 +6996,7 @@ class StrategiesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateWritten|\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function strategiesWebhookRotateWithHttpInfo(
         string $id,
@@ -7033,67 +7033,67 @@ class StrategiesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateOutcome',
+                        '\TradersPost\Model\StrategiesWebhookRotateOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -7113,7 +7113,7 @@ class StrategiesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateOutcome',
+                '\TradersPost\Model\StrategiesWebhookRotateOutcome',
                 $request,
                 $response,
             );
@@ -7122,7 +7122,7 @@ class StrategiesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateOutcome',
+                        '\TradersPost\Model\StrategiesWebhookRotateOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7130,7 +7130,7 @@ class StrategiesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7138,7 +7138,7 @@ class StrategiesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7146,7 +7146,7 @@ class StrategiesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7154,7 +7154,7 @@ class StrategiesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7162,7 +7162,7 @@ class StrategiesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7170,7 +7170,7 @@ class StrategiesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7178,7 +7178,7 @@ class StrategiesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7186,7 +7186,7 @@ class StrategiesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7194,7 +7194,7 @@ class StrategiesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7202,7 +7202,7 @@ class StrategiesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -7261,7 +7261,7 @@ class StrategiesApi
         string $contentType = self::contentTypes['strategiesWebhookRotate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StrategiesWebhookRotateOutcome';
+        $returnType = '\TradersPost\Model\StrategiesWebhookRotateOutcome';
         $request = $this->strategiesWebhookRotateRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client

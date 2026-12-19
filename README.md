@@ -1,6 +1,6 @@
 # TradersPost PHP SDK
 
-The PHP client for the [TradersPost API](https://docs.traderspost.io), generated from the API's OpenAPI description. Use it to
+The PHP client for the [TradersPost API](https://docs.traderspost.io). Use it to
 read and change your account, strategies, subscriptions, orders and positions from PHP code.
 
 | | |
@@ -16,7 +16,7 @@ Until the package is on Packagist, point Composer at the repository in your `com
 
 ```json
 {
-    "repositories": [{ "type": "vcs", "url": "https://github.com/TradersPost/php-sdk" }]
+    "repositories": [{ "type": "vcs", "url": "https://github.com/TradersPost/traderspost-php" }]
 }
 ```
 
@@ -43,8 +43,8 @@ cover reading, configuration and paper trading. Keep tokens out of source contro
 
 require __DIR__ . '/../vendor/autoload.php';
 
-use TradersPost\Sdk\Generated\Api\StrategiesApi;
-use TradersPost\Sdk\Generated\Configuration;
+use TradersPost\Api\StrategiesApi;
+use TradersPost\Configuration;
 
 $configuration = Configuration::getDefaultConfiguration()->setAccessToken(getenv('TRADERSPOST_TOKEN'));
 
@@ -57,7 +57,7 @@ foreach ($strategies->getData() as $strategy) {
 
 [`examples/quickstart.php`](examples/quickstart.php) is this snippet, and CI compiles it.
 
-## Generated client
+## The client
 
 This SDK is the code OpenAPI Generator writes from the API description, as it is: one class or module per tag of the API (`strategies`, `orders`, `connection-accounts`) with one method per operation. It does not retry, paginate or add an `Idempotency-Key` for you: send the header on a write you may repeat (see the API's idempotency rules) and pass `next_cursor` back as `cursor` to read the next page.
 

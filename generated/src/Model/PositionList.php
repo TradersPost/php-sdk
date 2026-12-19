@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * PositionList Class Doc Comment
  *
  * @description One page of a list. Pass &#x60;pagination.next_cursor&#x60; back as &#x60;cursor&#x60; to get the next one.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,8 +60,8 @@ class PositionList implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\TradersPost\Sdk\Generated\Model\Position[]',
-        'pagination' => '\TradersPost\Sdk\Generated\Model\Pagination'
+        'data' => '\TradersPost\Model\Position[]',
+        'pagination' => '\TradersPost\Model\Pagination'
     ];
 
     /**
@@ -281,7 +281,7 @@ class PositionList implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets data
      *
-     * @return \TradersPost\Sdk\Generated\Model\Position[]
+     * @return \TradersPost\Model\Position[]
      */
     public function getData(): array
     {
@@ -291,7 +291,7 @@ class PositionList implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets data
      *
-     * @param \TradersPost\Sdk\Generated\Model\Position[] $data The items of this page.
+     * @param \TradersPost\Model\Position[] $data The items of this page.
      *
      * @return $this
      */
@@ -308,9 +308,9 @@ class PositionList implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets pagination
      *
-     * @return \TradersPost\Sdk\Generated\Model\Pagination
+     * @return \TradersPost\Model\Pagination
      */
-    public function getPagination(): \TradersPost\Sdk\Generated\Model\Pagination
+    public function getPagination(): \TradersPost\Model\Pagination
     {
         return $this->container['pagination'];
     }
@@ -318,11 +318,11 @@ class PositionList implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets pagination
      *
-     * @param \TradersPost\Sdk\Generated\Model\Pagination $pagination Where this page sits in the list, and how to ask for the next one.
+     * @param \TradersPost\Model\Pagination $pagination Where this page sits in the list, and how to ask for the next one.
      *
      * @return $this
      */
-    public function setPagination(\TradersPost\Sdk\Generated\Model\Pagination $pagination): static
+    public function setPagination(\TradersPost\Model\Pagination $pagination): static
     {
         if (is_null($pagination)) {
             throw new InvalidArgumentException('non-nullable pagination cannot be null');

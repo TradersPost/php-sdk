@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated\Model
+ * @package  TradersPost\Model
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,7 +26,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * Interface implemented by models generated from an `anyOf` schema.
@@ -35,7 +35,7 @@ namespace TradersPost\Sdk\Generated\Model;
  * member types. Classes implementing this interface only carry the metadata that
  * {@see ObjectSerializer::deserialize()} needs to resolve the concrete member type.
  *
- * @package TradersPost\Sdk\Generated\Model
+ * @package TradersPost\Model
  * @author  OpenAPI Generator team
  */
 interface AnyOfInterface

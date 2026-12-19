@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputPercentOfBuyingPower Class Doc Comment
  *
  * @description Value of every entry as a percent of account equity (&#x60;10&#x60; is 10%), with &#x60;quantity_calculation_method&#x60; &#x60;percent_of_equity&#x60;: the quantity is that value divided by the entry price. Needs a broker account to read equity from.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

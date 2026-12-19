@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategiesDeletePreview Class Doc Comment
  *
  * @description What deleting strategies would remove, and the ids that are not on the account.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class StrategiesDeletePreview implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_delete' => '\TradersPost\Sdk\Generated\Model\StrategyToDelete[]',
+        'would_delete' => '\TradersPost\Model\StrategyToDelete[]',
         'not_found' => 'string[]'
     ];
 
@@ -281,7 +281,7 @@ class StrategiesDeletePreview implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets would_delete
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyToDelete[]
+     * @return \TradersPost\Model\StrategyToDelete[]
      */
     public function getWouldDelete(): array
     {
@@ -291,7 +291,7 @@ class StrategiesDeletePreview implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets would_delete
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyToDelete[] $would_delete The strategies the call would delete.
+     * @param \TradersPost\Model\StrategyToDelete[] $would_delete The strategies the call would delete.
      *
      * @return $this
      */

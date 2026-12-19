@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Subscription Class Doc Comment
  *
  * @description A strategy connected to a broker account, with the settings its orders are placed by.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -72,8 +72,8 @@ class Subscription implements ModelInterface, ArrayAccess, JsonSerializable
         'mode' => 'string',
         'allow_any_ticker' => 'bool',
         'tickers' => 'string[]',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\StrategyAssetClass',
-        'trade_configuration' => '\TradersPost\Sdk\Generated\Model\TradeConfiguration',
+        'asset_class' => '\TradersPost\Model\StrategyAssetClass',
+        'trade_configuration' => '\TradersPost\Model\TradeConfiguration',
         'dropped_exit_legs' => 'string[]',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
@@ -772,9 +772,9 @@ class Subscription implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+     * @return \TradersPost\Model\StrategyAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+    public function getAssetClass(): \TradersPost\Model\StrategyAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -782,11 +782,11 @@ class Subscription implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class The asset class the subscription trades.
+     * @param \TradersPost\Model\StrategyAssetClass $asset_class The asset class the subscription trades.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\StrategyAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
@@ -799,9 +799,9 @@ class Subscription implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets trade_configuration
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradeConfiguration
+     * @return \TradersPost\Model\TradeConfiguration
      */
-    public function getTradeConfiguration(): \TradersPost\Sdk\Generated\Model\TradeConfiguration
+    public function getTradeConfiguration(): \TradersPost\Model\TradeConfiguration
     {
         return $this->container['trade_configuration'];
     }
@@ -809,11 +809,11 @@ class Subscription implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets trade_configuration
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradeConfiguration $trade_configuration The settings its orders are placed by.
+     * @param \TradersPost\Model\TradeConfiguration $trade_configuration The settings its orders are placed by.
      *
      * @return $this
      */
-    public function setTradeConfiguration(\TradersPost\Sdk\Generated\Model\TradeConfiguration $trade_configuration): static
+    public function setTradeConfiguration(\TradersPost\Model\TradeConfiguration $trade_configuration): static
     {
         if (is_null($trade_configuration)) {
             throw new InvalidArgumentException('non-nullable trade_configuration cannot be null');

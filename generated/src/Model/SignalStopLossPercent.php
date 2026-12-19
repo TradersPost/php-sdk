@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalStopLossPercent Class Doc Comment
  *
  * @description Stop loss as a percent of the entry price (relative; \&quot;10\&quot; is 10%, not 0.10), attached to the entry order. Greater than 0. Used only when the subscription allows signal stop loss (Allow signal stop loss); it replaces the saved stop loss for this signal. Needed by risk_dollar_amount and risk_percent when the subscription has none. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

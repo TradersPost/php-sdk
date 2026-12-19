@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalPreview Class Doc Comment
  *
  * @description What sending a signal to a strategy would do, answered by &#x60;POST /v1/signals?dry_run&#x3D;true&#x60;: what would be sent, to which sides, and how the signal would be planned for each subscription of the strategy. Nothing is submitted. Documentation of the shape the controller writes.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,14 +60,14 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_submit' => '\TradersPost\Sdk\Generated\Model\SignalPayload',
+        'would_submit' => '\TradersPost\Model\SignalPayload',
         'strategy_id' => 'string',
         'strategy_name' => 'string',
         'subscription_modes' => 'string[]',
-        'verification' => '\TradersPost\Sdk\Generated\Model\SignalVerification',
-        'expected' => '\TradersPost\Sdk\Generated\Model\SignalExpected',
-        'market_hours' => '\TradersPost\Sdk\Generated\Model\MarketHours',
-        'subscriptions' => '\TradersPost\Sdk\Generated\Model\SignalPlan[]',
+        'verification' => '\TradersPost\Model\SignalVerification',
+        'expected' => '\TradersPost\Model\SignalExpected',
+        'market_hours' => '\TradersPost\Model\MarketHours',
+        'subscriptions' => '\TradersPost\Model\SignalPlan[]',
         'subscriptions_total' => 'int',
         'truncated' => 'bool',
         'subscribers_reached' => 'int',
@@ -381,9 +381,9 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets would_submit
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalPayload
+     * @return \TradersPost\Model\SignalPayload
      */
-    public function getWouldSubmit(): \TradersPost\Sdk\Generated\Model\SignalPayload
+    public function getWouldSubmit(): \TradersPost\Model\SignalPayload
     {
         return $this->container['would_submit'];
     }
@@ -391,11 +391,11 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets would_submit
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalPayload $would_submit The signal that would be sent, in the names of the webhook: a payload of the `SignalPayload` schema.
+     * @param \TradersPost\Model\SignalPayload $would_submit The signal that would be sent, in the names of the webhook: a payload of the `SignalPayload` schema.
      *
      * @return $this
      */
-    public function setWouldSubmit(\TradersPost\Sdk\Generated\Model\SignalPayload $would_submit): static
+    public function setWouldSubmit(\TradersPost\Model\SignalPayload $would_submit): static
     {
         if (is_null($would_submit)) {
             throw new InvalidArgumentException('non-nullable would_submit cannot be null');
@@ -489,9 +489,9 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets verification
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalVerification
+     * @return \TradersPost\Model\SignalVerification
      */
-    public function getVerification(): \TradersPost\Sdk\Generated\Model\SignalVerification
+    public function getVerification(): \TradersPost\Model\SignalVerification
     {
         return $this->container['verification'];
     }
@@ -499,11 +499,11 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets verification
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalVerification $verification Whether a broker has confirmed what the signal asks for. A preview is never confirmed.
+     * @param \TradersPost\Model\SignalVerification $verification Whether a broker has confirmed what the signal asks for. A preview is never confirmed.
      *
      * @return $this
      */
-    public function setVerification(\TradersPost\Sdk\Generated\Model\SignalVerification $verification): static
+    public function setVerification(\TradersPost\Model\SignalVerification $verification): static
     {
         if (is_null($verification)) {
             throw new InvalidArgumentException('non-nullable verification cannot be null');
@@ -516,9 +516,9 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets expected
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalExpected
+     * @return \TradersPost\Model\SignalExpected
      */
-    public function getExpected(): \TradersPost\Sdk\Generated\Model\SignalExpected
+    public function getExpected(): \TradersPost\Model\SignalExpected
     {
         return $this->container['expected'];
     }
@@ -526,11 +526,11 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets expected
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalExpected $expected What the signal asks for, so it can be checked against the trades it makes.
+     * @param \TradersPost\Model\SignalExpected $expected What the signal asks for, so it can be checked against the trades it makes.
      *
      * @return $this
      */
-    public function setExpected(\TradersPost\Sdk\Generated\Model\SignalExpected $expected): static
+    public function setExpected(\TradersPost\Model\SignalExpected $expected): static
     {
         if (is_null($expected)) {
             throw new InvalidArgumentException('non-nullable expected cannot be null');
@@ -543,9 +543,9 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets market_hours
      *
-     * @return \TradersPost\Sdk\Generated\Model\MarketHours
+     * @return \TradersPost\Model\MarketHours
      */
-    public function getMarketHours(): \TradersPost\Sdk\Generated\Model\MarketHours
+    public function getMarketHours(): \TradersPost\Model\MarketHours
     {
         return $this->container['market_hours'];
     }
@@ -553,11 +553,11 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets market_hours
      *
-     * @param \TradersPost\Sdk\Generated\Model\MarketHours $market_hours The market hours of the strategy's asset class, read for the preview. A closed market does not stop the signal: it would still go through, but fills may wait for the open.
+     * @param \TradersPost\Model\MarketHours $market_hours The market hours of the strategy's asset class, read for the preview. A closed market does not stop the signal: it would still go through, but fills may wait for the open.
      *
      * @return $this
      */
-    public function setMarketHours(\TradersPost\Sdk\Generated\Model\MarketHours $market_hours): static
+    public function setMarketHours(\TradersPost\Model\MarketHours $market_hours): static
     {
         if (is_null($market_hours)) {
             throw new InvalidArgumentException('non-nullable market_hours cannot be null');
@@ -570,7 +570,7 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets subscriptions
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalPlan[]
+     * @return \TradersPost\Model\SignalPlan[]
      */
     public function getSubscriptions(): array
     {
@@ -580,7 +580,7 @@ class SignalPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets subscriptions
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalPlan[] $subscriptions The plan of the signal for each subscription, the first 50.
+     * @param \TradersPost\Model\SignalPlan[] $subscriptions The plan of the signal for each subscription, the first 50.
      *
      * @return $this
      */

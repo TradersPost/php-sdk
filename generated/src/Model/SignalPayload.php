@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalPayload Class Doc Comment
  *
  * @description One signal, as the strategy webhook receives it: a JSON object with at least ticker and action. Unknown keys are ignored. A number may be sent as a number or as text (\&quot;100\&quot;, \&quot;0.5\&quot;); the minimum and maximum of a field hold for its value either way. Any field may be a formula, which is text that starts with an equals sign and that TradersPost evaluates for each signal instead of reading it as the value, except &#x60;ticker&#x60;, &#x60;action&#x60;, &#x60;test&#x60; and &#x60;cancel&#x60;, which have to be what they say.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,42 +61,42 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'ticker' => 'string',
-        'action' => '\TradersPost\Sdk\Generated\Model\SignalAction',
+        'action' => '\TradersPost\Model\SignalAction',
         'sentiment' => 'string',
-        'quantity' => '\TradersPost\Sdk\Generated\Model\SignalPayloadQuantity',
+        'quantity' => '\TradersPost\Model\SignalPayloadQuantity',
         'quantity_type' => 'string',
         'order_type' => 'string',
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\SignalPayloadLimitPrice',
-        'stop_price' => '\TradersPost\Sdk\Generated\Model\SignalPayloadStopPrice',
-        'trail_amount' => '\TradersPost\Sdk\Generated\Model\SignalPayloadTrailAmount',
-        'trail_percent' => '\TradersPost\Sdk\Generated\Model\SignalPayloadTrailPercent',
-        'price' => '\TradersPost\Sdk\Generated\Model\SignalPayloadPrice',
-        'signal_price' => '\TradersPost\Sdk\Generated\Model\SignalPayloadSignalPrice',
-        'breakeven_offset' => '\TradersPost\Sdk\Generated\Model\SignalPayloadBreakevenOffset',
+        'limit_price' => '\TradersPost\Model\SignalPayloadLimitPrice',
+        'stop_price' => '\TradersPost\Model\SignalPayloadStopPrice',
+        'trail_amount' => '\TradersPost\Model\SignalPayloadTrailAmount',
+        'trail_percent' => '\TradersPost\Model\SignalPayloadTrailPercent',
+        'price' => '\TradersPost\Model\SignalPayloadPrice',
+        'signal_price' => '\TradersPost\Model\SignalPayloadSignalPrice',
+        'breakeven_offset' => '\TradersPost\Model\SignalPayloadBreakevenOffset',
         'time_in_force' => 'string',
-        'extended_hours' => '\TradersPost\Sdk\Generated\Model\SignalPayloadExtendedHours',
+        'extended_hours' => '\TradersPost\Model\SignalPayloadExtendedHours',
         'market_price_type' => 'string',
-        'take_profit' => '\TradersPost\Sdk\Generated\Model\SignalTakeProfit',
-        'stop_loss' => '\TradersPost\Sdk\Generated\Model\SignalStopLoss',
+        'take_profit' => '\TradersPost\Model\SignalTakeProfit',
+        'stop_loss' => '\TradersPost\Model\SignalStopLoss',
         'cancel' => 'bool',
         'cancel_order_type' => 'string',
-        'cancel_after' => '\TradersPost\Sdk\Generated\Model\SignalPayloadCancelAfter',
-        'reject_after' => '\TradersPost\Sdk\Generated\Model\SignalPayloadRejectAfter',
-        'delay' => '\TradersPost\Sdk\Generated\Model\SignalPayloadDelay',
+        'cancel_after' => '\TradersPost\Model\SignalPayloadCancelAfter',
+        'reject_after' => '\TradersPost\Model\SignalPayloadRejectAfter',
+        'delay' => '\TradersPost\Model\SignalPayloadDelay',
         'expires_at' => 'string',
         'time' => 'string',
-        'ignore_trading_windows' => '\TradersPost\Sdk\Generated\Model\SignalPayloadIgnoreTradingWindows',
-        'bid_ask_spread_filter' => '\TradersPost\Sdk\Generated\Model\SignalPayloadBidAskSpreadFilter',
-        'bid_ask_spread_filter_percent' => '\TradersPost\Sdk\Generated\Model\SignalPayloadBidAskSpreadFilterPercent',
+        'ignore_trading_windows' => '\TradersPost\Model\SignalPayloadIgnoreTradingWindows',
+        'bid_ask_spread_filter' => '\TradersPost\Model\SignalPayloadBidAskSpreadFilter',
+        'bid_ask_spread_filter_percent' => '\TradersPost\Model\SignalPayloadBidAskSpreadFilterPercent',
         'message' => 'string',
         'test' => 'bool',
         'option_type' => 'string',
         'intrinsic_value' => 'string',
         'expiration_type' => 'string',
         'expiration' => 'string',
-        'strike_count' => '\TradersPost\Sdk\Generated\Model\SignalPayloadStrikeCount',
-        'strikes_away' => '\TradersPost\Sdk\Generated\Model\SignalPayloadStrikesAway',
-        'strike_price' => '\TradersPost\Sdk\Generated\Model\SignalPayloadStrikePrice',
+        'strike_count' => '\TradersPost\Model\SignalPayloadStrikeCount',
+        'strikes_away' => '\TradersPost\Model\SignalPayloadStrikesAway',
+        'strike_price' => '\TradersPost\Model\SignalPayloadStrikePrice',
         'extras' => 'array<string,mixed>'
     ];
 
@@ -573,9 +573,9 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets action
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalAction
+     * @return \TradersPost\Model\SignalAction
      */
-    public function getAction(): \TradersPost\Sdk\Generated\Model\SignalAction
+    public function getAction(): \TradersPost\Model\SignalAction
     {
         return $this->container['action'];
     }
@@ -583,11 +583,11 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets action
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalAction $action What to do. buy: buy to open a long position, or to cover a short; with side swapping on, a buy against a short also opens the long. sell: sell to close a long, or to open a short (a short needs the strategy to allow it). add: grow an open position on its side; rejected when there is none. resize: trade only the difference to bring the open position to the target quantity, 0 flattens it; quantity is required. exit: close the open position. flatten: cancel the open orders of the ticker, then close the whole open position; it ignores quantity, quantityType, cancel and cancelOrderType. reverse: exit and enter the opposite side in one step, whatever the allowed sides. breakeven: place a stop at the average entry price (plus or minus the exit breakeven offset); orderType must be stop or stop_limit. cancel: cancel the open orders of the ticker. A formula is not accepted here.
+     * @param \TradersPost\Model\SignalAction $action What to do. buy: buy to open a long position, or to cover a short; with side swapping on, a buy against a short also opens the long. sell: sell to close a long, or to open a short (a short needs the strategy to allow it). add: grow an open position on its side; rejected when there is none. resize: trade only the difference to bring the open position to the target quantity, 0 flattens it; quantity is required. exit: close the open position. flatten: cancel the open orders of the ticker, then close the whole open position; it ignores quantity, quantityType, cancel and cancelOrderType. reverse: exit and enter the opposite side in one step, whatever the allowed sides. breakeven: place a stop at the average entry price (plus or minus the exit breakeven offset); orderType must be stop or stop_limit. cancel: cancel the open orders of the ticker. A formula is not accepted here.
      *
      * @return $this
      */
-    public function setAction(\TradersPost\Sdk\Generated\Model\SignalAction $action): static
+    public function setAction(\TradersPost\Model\SignalAction $action): static
     {
         if (is_null($action)) {
             throw new InvalidArgumentException('non-nullable action cannot be null');
@@ -978,9 +978,9 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets take_profit
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalTakeProfit|null
+     * @return \TradersPost\Model\SignalTakeProfit|null
      */
-    public function getTakeProfit(): ?\TradersPost\Sdk\Generated\Model\SignalTakeProfit
+    public function getTakeProfit(): ?\TradersPost\Model\SignalTakeProfit
     {
         return $this->container['take_profit'];
     }
@@ -988,11 +988,11 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets take_profit
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalTakeProfit|null $take_profit Take profit for the entry, one of percent (relative, \"10\" is 10% from entry), amount (relative, USD), limitPrice (absolute) or pnlAmount (portfolio profit target in USD). pnlAmount cannot be combined with the others. Used only when the subscription allows signal take profit, and ignored by a broker without bracket orders. A formula goes in a property of the object (\"percent\": \"=signal.extras.target\"), not in the object itself.
+     * @param \TradersPost\Model\SignalTakeProfit|null $take_profit Take profit for the entry, one of percent (relative, \"10\" is 10% from entry), amount (relative, USD), limitPrice (absolute) or pnlAmount (portfolio profit target in USD). pnlAmount cannot be combined with the others. Used only when the subscription allows signal take profit, and ignored by a broker without bracket orders. A formula goes in a property of the object (\"percent\": \"=signal.extras.target\"), not in the object itself.
      *
      * @return $this
      */
-    public function setTakeProfit(?\TradersPost\Sdk\Generated\Model\SignalTakeProfit $take_profit): static
+    public function setTakeProfit(?\TradersPost\Model\SignalTakeProfit $take_profit): static
     {
         if (is_null($take_profit)) {
             throw new InvalidArgumentException('non-nullable take_profit cannot be null');
@@ -1005,9 +1005,9 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stop_loss
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalStopLoss|null
+     * @return \TradersPost\Model\SignalStopLoss|null
      */
-    public function getStopLoss(): ?\TradersPost\Sdk\Generated\Model\SignalStopLoss
+    public function getStopLoss(): ?\TradersPost\Model\SignalStopLoss
     {
         return $this->container['stop_loss'];
     }
@@ -1015,11 +1015,11 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stop_loss
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalStopLoss|null $stop_loss Stop loss for the entry: type (stop, stop_limit or trailing_stop) and one of percent (relative, \"10\" is 10% from entry), amount (relative, USD), stopPrice (absolute) or pnlAmount (portfolio loss cap in USD, not for trailing stops). limitPrice (absolute) needs type stop_limit. Used only when the subscription allows signal stop loss. A formula goes in a property of the object, not in the object itself.
+     * @param \TradersPost\Model\SignalStopLoss|null $stop_loss Stop loss for the entry: type (stop, stop_limit or trailing_stop) and one of percent (relative, \"10\" is 10% from entry), amount (relative, USD), stopPrice (absolute) or pnlAmount (portfolio loss cap in USD, not for trailing stops). limitPrice (absolute) needs type stop_limit. Used only when the subscription allows signal stop loss. A formula goes in a property of the object, not in the object itself.
      *
      * @return $this
      */
-    public function setStopLoss(?\TradersPost\Sdk\Generated\Model\SignalStopLoss $stop_loss): static
+    public function setStopLoss(?\TradersPost\Model\SignalStopLoss $stop_loss): static
     {
         if (is_null($stop_loss)) {
             throw new InvalidArgumentException('non-nullable stop_loss cannot be null');

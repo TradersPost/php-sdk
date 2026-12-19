@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAuthorization Class Doc Comment
  *
  * @description How a person connects a broker that needs its own sign-in, which happens in a browser: nothing is created by asking for it, and the connection appears once the person finishes the flow. Send the person to &#x60;authorization_url&#x60;, then list &#x60;connections_url&#x60; to see the connection appear.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,11 +60,11 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'broker' => '\TradersPost\Sdk\Generated\Model\ConnectBroker',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode',
+        'broker' => '\TradersPost\Model\ConnectBroker',
+        'mode' => '\TradersPost\Model\TradingMode',
         'flow' => 'string',
         'authorization_url' => 'string',
-        'steps' => '\TradersPost\Sdk\Generated\Model\ConnectStep[]',
+        'steps' => '\TradersPost\Model\ConnectStep[]',
         'expires_at' => '\DateTime',
         'connections_url' => 'string'
     ];
@@ -331,9 +331,9 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets broker
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectBroker
+     * @return \TradersPost\Model\ConnectBroker
      */
-    public function getBroker(): \TradersPost\Sdk\Generated\Model\ConnectBroker
+    public function getBroker(): \TradersPost\Model\ConnectBroker
     {
         return $this->container['broker'];
     }
@@ -341,11 +341,11 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets broker
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectBroker $broker The broker that is being connected.
+     * @param \TradersPost\Model\ConnectBroker $broker The broker that is being connected.
      *
      * @return $this
      */
-    public function setBroker(\TradersPost\Sdk\Generated\Model\ConnectBroker $broker): static
+    public function setBroker(\TradersPost\Model\ConnectBroker $broker): static
     {
         if (is_null($broker)) {
             throw new InvalidArgumentException('non-nullable broker cannot be null');
@@ -358,9 +358,9 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode|null
+     * @return \TradersPost\Model\TradingMode|null
      */
-    public function getMode(): ?\TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): ?\TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -368,11 +368,11 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode|null $mode paper or live. Null when the broker has both and the person picks in the browser.
+     * @param \TradersPost\Model\TradingMode|null $mode paper or live. Null when the broker has both and the person picks in the browser.
      *
      * @return $this
      */
-    public function setMode(?\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(?\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             array_push($this->openAPINullablesSetToNull, 'mode');
@@ -453,7 +453,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets steps
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectStep[]
+     * @return \TradersPost\Model\ConnectStep[]
      */
     public function getSteps(): array
     {
@@ -463,7 +463,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets steps
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectStep[] $steps The steps of the flow, in order.
+     * @param \TradersPost\Model\ConnectStep[] $steps The steps of the flow, in order.
      *
      * @return $this
      */

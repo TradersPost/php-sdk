@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * CreateOrderInput Class Doc Comment
  *
  * @description The order to preview or to send.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,22 +61,22 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'symbol' => 'string',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\AssetClass',
-        'side' => '\TradersPost\Sdk\Generated\Model\OrderSide',
-        'quantity' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputQuantity',
-        'notional' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputNotional',
-        'order_type' => '\TradersPost\Sdk\Generated\Model\OrderTypeValue',
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputLimitPrice',
-        'stop_price' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputStopPrice',
-        'trail_type' => '\TradersPost\Sdk\Generated\Model\AmountOrPercent',
-        'trail_amount' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputTrailAmount',
-        'trail_percent' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputTrailPercent',
-        'time_in_force' => '\TradersPost\Sdk\Generated\Model\OrderTimeInForce',
+        'asset_class' => '\TradersPost\Model\AssetClass',
+        'side' => '\TradersPost\Model\OrderSide',
+        'quantity' => '\TradersPost\Model\CreateOrderInputQuantity',
+        'notional' => '\TradersPost\Model\CreateOrderInputNotional',
+        'order_type' => '\TradersPost\Model\OrderTypeValue',
+        'limit_price' => '\TradersPost\Model\CreateOrderInputLimitPrice',
+        'stop_price' => '\TradersPost\Model\CreateOrderInputStopPrice',
+        'trail_type' => '\TradersPost\Model\AmountOrPercent',
+        'trail_amount' => '\TradersPost\Model\CreateOrderInputTrailAmount',
+        'trail_percent' => '\TradersPost\Model\CreateOrderInputTrailPercent',
+        'time_in_force' => '\TradersPost\Model\OrderTimeInForce',
         'extended_hours' => 'bool',
-        'order_class' => '\TradersPost\Sdk\Generated\Model\OrderClass',
-        'take_profit' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputTakeProfit',
-        'stop_loss' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLoss',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode'
+        'order_class' => '\TradersPost\Model\OrderClass',
+        'take_profit' => '\TradersPost\Model\CreateOrderInputTakeProfit',
+        'stop_loss' => '\TradersPost\Model\CreateOrderInputStopLoss',
+        'mode' => '\TradersPost\Model\TradingMode'
     ];
 
     /**
@@ -431,9 +431,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\AssetClass|null
+     * @return \TradersPost\Model\AssetClass|null
      */
-    public function getAssetClass(): ?\TradersPost\Sdk\Generated\Model\AssetClass
+    public function getAssetClass(): ?\TradersPost\Model\AssetClass
     {
         return $this->container['asset_class'];
     }
@@ -441,11 +441,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol.
+     * @param \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol.
      *
      * @return $this
      */
-    public function setAssetClass(?\TradersPost\Sdk\Generated\Model\AssetClass $asset_class): static
+    public function setAssetClass(?\TradersPost\Model\AssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             array_push($this->openAPINullablesSetToNull, 'asset_class');
@@ -465,9 +465,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets side
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderSide
+     * @return \TradersPost\Model\OrderSide
      */
-    public function getSide(): \TradersPost\Sdk\Generated\Model\OrderSide
+    public function getSide(): \TradersPost\Model\OrderSide
     {
         return $this->container['side'];
     }
@@ -475,11 +475,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets side
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderSide $side buy or sell. A sell larger than the open long position swaps sides (it closes the position and opens a short), and a sell with no position opens a short where the broker allows shorting; the preview warns about a swap.
+     * @param \TradersPost\Model\OrderSide $side buy or sell. A sell larger than the open long position swaps sides (it closes the position and opens a short), and a sell with no position opens a short where the broker allows shorting; the preview warns about a swap.
      *
      * @return $this
      */
-    public function setSide(\TradersPost\Sdk\Generated\Model\OrderSide $side): static
+    public function setSide(\TradersPost\Model\OrderSide $side): static
     {
         if (is_null($side)) {
             throw new InvalidArgumentException('non-nullable side cannot be null');
@@ -560,9 +560,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets order_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderTypeValue
+     * @return \TradersPost\Model\OrderTypeValue
      */
-    public function getOrderType(): \TradersPost\Sdk\Generated\Model\OrderTypeValue
+    public function getOrderType(): \TradersPost\Model\OrderTypeValue
     {
         return $this->container['order_type'];
     }
@@ -570,11 +570,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets order_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderTypeValue $order_type market (at the current price), limit (needs `limit_price`), stop (a market order once `stop_price` trades; needs `stop_price`), stop_limit (needs `stop_price` and `limit_price`) or trailing_stop (needs `trail_type` and the matching `trail_amount` or `trail_percent`). A broker accepts only some of them for each asset class and side: see `supported_order_types` of `GET /v1/brokers/{id}/capabilities`.
+     * @param \TradersPost\Model\OrderTypeValue $order_type market (at the current price), limit (needs `limit_price`), stop (a market order once `stop_price` trades; needs `stop_price`), stop_limit (needs `stop_price` and `limit_price`) or trailing_stop (needs `trail_type` and the matching `trail_amount` or `trail_percent`). A broker accepts only some of them for each asset class and side: see `supported_order_types` of `GET /v1/brokers/{id}/capabilities`.
      *
      * @return $this
      */
-    public function setOrderType(\TradersPost\Sdk\Generated\Model\OrderTypeValue $order_type): static
+    public function setOrderType(\TradersPost\Model\OrderTypeValue $order_type): static
     {
         if (is_null($order_type)) {
             throw new InvalidArgumentException('non-nullable order_type cannot be null');
@@ -655,9 +655,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets trail_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\AmountOrPercent|null
+     * @return \TradersPost\Model\AmountOrPercent|null
      */
-    public function getTrailType(): ?\TradersPost\Sdk\Generated\Model\AmountOrPercent
+    public function getTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
         return $this->container['trail_type'];
     }
@@ -665,11 +665,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets trail_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\AmountOrPercent|null $trail_type How a trailing_stop order trails: amount (a fixed dollar distance, `trail_amount`) or percent (`trail_percent`). Only for a trailing_stop order; read from whichever of `trail_amount` and `trail_percent` is sent when left out.
+     * @param \TradersPost\Model\AmountOrPercent|null $trail_type How a trailing_stop order trails: amount (a fixed dollar distance, `trail_amount`) or percent (`trail_percent`). Only for a trailing_stop order; read from whichever of `trail_amount` and `trail_percent` is sent when left out.
      *
      * @return $this
      */
-    public function setTrailType(?\TradersPost\Sdk\Generated\Model\AmountOrPercent $trail_type): static
+    public function setTrailType(?\TradersPost\Model\AmountOrPercent $trail_type): static
     {
         if (is_null($trail_type)) {
             array_push($this->openAPINullablesSetToNull, 'trail_type');
@@ -757,9 +757,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets time_in_force
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderTimeInForce|null
+     * @return \TradersPost\Model\OrderTimeInForce|null
      */
-    public function getTimeInForce(): ?\TradersPost\Sdk\Generated\Model\OrderTimeInForce
+    public function getTimeInForce(): ?\TradersPost\Model\OrderTimeInForce
     {
         return $this->container['time_in_force'];
     }
@@ -767,11 +767,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets time_in_force
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderTimeInForce|null $time_in_force How long the order works: day (until the close), gtc (good until canceled), opg (on the open), cls (on the close), ioc (immediate or cancel) or fok (fill or kill). Only the values the broker supports for the asset class are accepted (`time_in_forces` of the broker capabilities); left out, the broker default for the asset class.
+     * @param \TradersPost\Model\OrderTimeInForce|null $time_in_force How long the order works: day (until the close), gtc (good until canceled), opg (on the open), cls (on the close), ioc (immediate or cancel) or fok (fill or kill). Only the values the broker supports for the asset class are accepted (`time_in_forces` of the broker capabilities); left out, the broker default for the asset class.
      *
      * @return $this
      */
-    public function setTimeInForce(?\TradersPost\Sdk\Generated\Model\OrderTimeInForce $time_in_force): static
+    public function setTimeInForce(?\TradersPost\Model\OrderTimeInForce $time_in_force): static
     {
         if (is_null($time_in_force)) {
             array_push($this->openAPINullablesSetToNull, 'time_in_force');
@@ -818,9 +818,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets order_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderClass|null
+     * @return \TradersPost\Model\OrderClass|null
      */
-    public function getOrderClass(): ?\TradersPost\Sdk\Generated\Model\OrderClass
+    public function getOrderClass(): ?\TradersPost\Model\OrderClass
     {
         return $this->container['order_class'];
     }
@@ -828,11 +828,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets order_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderClass|null $order_class simple (one order, no legs), bracket (the entry plus both a `take_profit` and a `stop_loss` that cancel each other) or oto (the entry plus one exit leg, `take_profit` or `stop_loss`). Inferred from the legs when left out. Only the classes the broker lists in `order_classes` for the asset class are accepted.
+     * @param \TradersPost\Model\OrderClass|null $order_class simple (one order, no legs), bracket (the entry plus both a `take_profit` and a `stop_loss` that cancel each other) or oto (the entry plus one exit leg, `take_profit` or `stop_loss`). Inferred from the legs when left out. Only the classes the broker lists in `order_classes` for the asset class are accepted.
      *
      * @return $this
      */
-    public function setOrderClass(?\TradersPost\Sdk\Generated\Model\OrderClass $order_class): static
+    public function setOrderClass(?\TradersPost\Model\OrderClass $order_class): static
     {
         if (is_null($order_class)) {
             array_push($this->openAPINullablesSetToNull, 'order_class');
@@ -852,9 +852,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets take_profit
      *
-     * @return \TradersPost\Sdk\Generated\Model\CreateOrderInputTakeProfit|null
+     * @return \TradersPost\Model\CreateOrderInputTakeProfit|null
      */
-    public function getTakeProfit(): ?\TradersPost\Sdk\Generated\Model\CreateOrderInputTakeProfit
+    public function getTakeProfit(): ?\TradersPost\Model\CreateOrderInputTakeProfit
     {
         return $this->container['take_profit'];
     }
@@ -862,11 +862,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets take_profit
      *
-     * @param \TradersPost\Sdk\Generated\Model\CreateOrderInputTakeProfit|null $take_profit take_profit
+     * @param \TradersPost\Model\CreateOrderInputTakeProfit|null $take_profit take_profit
      *
      * @return $this
      */
-    public function setTakeProfit(?\TradersPost\Sdk\Generated\Model\CreateOrderInputTakeProfit $take_profit): static
+    public function setTakeProfit(?\TradersPost\Model\CreateOrderInputTakeProfit $take_profit): static
     {
         if (is_null($take_profit)) {
             array_push($this->openAPINullablesSetToNull, 'take_profit');
@@ -886,9 +886,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stop_loss
      *
-     * @return \TradersPost\Sdk\Generated\Model\CreateOrderInputStopLoss|null
+     * @return \TradersPost\Model\CreateOrderInputStopLoss|null
      */
-    public function getStopLoss(): ?\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLoss
+    public function getStopLoss(): ?\TradersPost\Model\CreateOrderInputStopLoss
     {
         return $this->container['stop_loss'];
     }
@@ -896,11 +896,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stop_loss
      *
-     * @param \TradersPost\Sdk\Generated\Model\CreateOrderInputStopLoss|null $stop_loss stop_loss
+     * @param \TradersPost\Model\CreateOrderInputStopLoss|null $stop_loss stop_loss
      *
      * @return $this
      */
-    public function setStopLoss(?\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLoss $stop_loss): static
+    public function setStopLoss(?\TradersPost\Model\CreateOrderInputStopLoss $stop_loss): static
     {
         if (is_null($stop_loss)) {
             array_push($this->openAPINullablesSetToNull, 'stop_loss');
@@ -920,9 +920,9 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode|null
+     * @return \TradersPost\Model\TradingMode|null
      */
-    public function getMode(): ?\TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): ?\TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -930,11 +930,11 @@ class CreateOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: `paper` or `live`. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out.
+     * @param \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: `paper` or `live`. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out.
      *
      * @return $this
      */
-    public function setMode(?\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(?\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             array_push($this->openAPINullablesSetToNull, 'mode');

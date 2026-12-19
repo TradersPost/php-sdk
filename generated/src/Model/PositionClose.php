@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * PositionClose Class Doc Comment
  *
  * @description The position that was closed, as the broker reports it once the exit order was sent (a paper position is already flat, so its quantity is 0), and the exit order sent to close it.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,9 +60,9 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'status' => '\TradersPost\Sdk\Generated\Model\WriteStatus',
-        'position' => '\TradersPost\Sdk\Generated\Model\Position',
-        'order' => '\TradersPost\Sdk\Generated\Model\Order'
+        'status' => '\TradersPost\Model\WriteStatus',
+        'position' => '\TradersPost\Model\Position',
+        'order' => '\TradersPost\Model\Order'
     ];
 
     /**
@@ -291,9 +291,9 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \TradersPost\Sdk\Generated\Model\WriteStatus
+     * @return \TradersPost\Model\WriteStatus
      */
-    public function getStatus(): \TradersPost\Sdk\Generated\Model\WriteStatus
+    public function getStatus(): \TradersPost\Model\WriteStatus
     {
         return $this->container['status'];
     }
@@ -301,11 +301,11 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \TradersPost\Sdk\Generated\Model\WriteStatus $status How far the write went: `filled`, `partial`, `queued`, `submitted` (sent, the outcome is not known yet) or `rejected`, from the closing order. A 2xx with `submitted` is not a fill: read the order to see what the broker did.
+     * @param \TradersPost\Model\WriteStatus $status How far the write went: `filled`, `partial`, `queued`, `submitted` (sent, the outcome is not known yet) or `rejected`, from the closing order. A 2xx with `submitted` is not a fill: read the order to see what the broker did.
      *
      * @return $this
      */
-    public function setStatus(\TradersPost\Sdk\Generated\Model\WriteStatus $status): static
+    public function setStatus(\TradersPost\Model\WriteStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -318,9 +318,9 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets position
      *
-     * @return \TradersPost\Sdk\Generated\Model\Position
+     * @return \TradersPost\Model\Position
      */
-    public function getPosition(): \TradersPost\Sdk\Generated\Model\Position
+    public function getPosition(): \TradersPost\Model\Position
     {
         return $this->container['position'];
     }
@@ -328,11 +328,11 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets position
      *
-     * @param \TradersPost\Sdk\Generated\Model\Position $position The position as the broker reports it after the exit order was sent.
+     * @param \TradersPost\Model\Position $position The position as the broker reports it after the exit order was sent.
      *
      * @return $this
      */
-    public function setPosition(\TradersPost\Sdk\Generated\Model\Position $position): static
+    public function setPosition(\TradersPost\Model\Position $position): static
     {
         if (is_null($position)) {
             throw new InvalidArgumentException('non-nullable position cannot be null');
@@ -345,9 +345,9 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets order
      *
-     * @return \TradersPost\Sdk\Generated\Model\Order
+     * @return \TradersPost\Model\Order
      */
-    public function getOrder(): \TradersPost\Sdk\Generated\Model\Order
+    public function getOrder(): \TradersPost\Model\Order
     {
         return $this->container['order'];
     }
@@ -355,11 +355,11 @@ class PositionClose implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets order
      *
-     * @param \TradersPost\Sdk\Generated\Model\Order $order The exit order sent to close the position.
+     * @param \TradersPost\Model\Order $order The exit order sent to close the position.
      *
      * @return $this
      */
-    public function setOrder(\TradersPost\Sdk\Generated\Model\Order $order): static
+    public function setOrder(\TradersPost\Model\Order $order): static
     {
         if (is_null($order)) {
             throw new InvalidArgumentException('non-nullable order cannot be null');

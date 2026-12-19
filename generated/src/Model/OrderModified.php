@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrderModified Class Doc Comment
  *
  * @description What changing an open order answered: the order as it was sent, and what the planner warned about. A broker that answers a modify with a new order id (see &#x60;modify_returns_new_order_id&#x60; of its capabilities) makes &#x60;order_id&#x60; differ from &#x60;previous_order_id&#x60;, and later reads and cancels use the new one.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,11 +60,11 @@ class OrderModified implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'status' => '\TradersPost\Sdk\Generated\Model\WriteStatus',
+        'status' => '\TradersPost\Model\WriteStatus',
         'previous_order_id' => 'string',
         'order_id' => 'string',
         'has_new_order_id' => 'bool',
-        'order' => '\TradersPost\Sdk\Generated\Model\Order',
+        'order' => '\TradersPost\Model\Order',
         'warnings' => 'string[]'
     ];
 
@@ -321,9 +321,9 @@ class OrderModified implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \TradersPost\Sdk\Generated\Model\WriteStatus
+     * @return \TradersPost\Model\WriteStatus
      */
-    public function getStatus(): \TradersPost\Sdk\Generated\Model\WriteStatus
+    public function getStatus(): \TradersPost\Model\WriteStatus
     {
         return $this->container['status'];
     }
@@ -331,11 +331,11 @@ class OrderModified implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \TradersPost\Sdk\Generated\Model\WriteStatus $status How far the write went: `filled`, `partial`, `queued`, `submitted` (sent, the outcome is not known yet) or `rejected`, from the order. A 2xx with `submitted` is not a fill: read the order to see what the broker did.
+     * @param \TradersPost\Model\WriteStatus $status How far the write went: `filled`, `partial`, `queued`, `submitted` (sent, the outcome is not known yet) or `rejected`, from the order. A 2xx with `submitted` is not a fill: read the order to see what the broker did.
      *
      * @return $this
      */
-    public function setStatus(\TradersPost\Sdk\Generated\Model\WriteStatus $status): static
+    public function setStatus(\TradersPost\Model\WriteStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -429,9 +429,9 @@ class OrderModified implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets order
      *
-     * @return \TradersPost\Sdk\Generated\Model\Order
+     * @return \TradersPost\Model\Order
      */
-    public function getOrder(): \TradersPost\Sdk\Generated\Model\Order
+    public function getOrder(): \TradersPost\Model\Order
     {
         return $this->container['order'];
     }
@@ -439,11 +439,11 @@ class OrderModified implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets order
      *
-     * @param \TradersPost\Sdk\Generated\Model\Order $order The order as it was sent.
+     * @param \TradersPost\Model\Order $order The order as it was sent.
      *
      * @return $this
      */
-    public function setOrder(\TradersPost\Sdk\Generated\Model\Order $order): static
+    public function setOrder(\TradersPost\Model\Order $order): static
     {
         if (is_null($order)) {
             throw new InvalidArgumentException('non-nullable order cannot be null');

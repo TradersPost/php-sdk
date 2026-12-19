@@ -3,7 +3,7 @@
  * TradesApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * TradesApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -157,14 +157,14 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradesApproveWritten|\TradersPost\Sdk\Generated\Model\TradesApprovePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem
      */
     public function tradesApprove(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['tradesApprove'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradesApproveWritten|\TradersPost\Sdk\Generated\Model\TradesApprovePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesApproveWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -182,7 +182,7 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradesApproveWritten|\TradersPost\Sdk\Generated\Model\TradesApprovePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesApproveWithHttpInfo(
         string $id,
@@ -219,67 +219,67 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradesApproveOutcome',
+                        '\TradersPost\Model\TradesApproveOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -299,7 +299,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradesApproveOutcome',
+                '\TradersPost\Model\TradesApproveOutcome',
                 $request,
                 $response,
             );
@@ -308,7 +308,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradesApproveOutcome',
+                        '\TradersPost\Model\TradesApproveOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -316,7 +316,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -324,7 +324,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -332,7 +332,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -340,7 +340,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,7 +348,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -356,7 +356,7 @@ class TradesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -364,7 +364,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -372,7 +372,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -380,7 +380,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -388,7 +388,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -447,7 +447,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesApprove'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradesApproveOutcome';
+        $returnType = '\TradersPost\Model\TradesApproveOutcome';
         $request = $this->tradesApproveRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -602,12 +602,12 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Trade|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Trade|\TradersPost\Model\Problem
      */
     public function tradesGet(
         string $id,
         string $contentType = self::contentTypes['tradesGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Trade|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Trade|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesGetWithHttpInfo($id, $contentType);
         return $response;
@@ -623,7 +623,7 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Trade|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Trade|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesGetWithHttpInfo(
         string $id,
@@ -658,49 +658,49 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Trade',
+                        '\TradersPost\Model\Trade',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -720,7 +720,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Trade',
+                '\TradersPost\Model\Trade',
                 $request,
                 $response,
             );
@@ -729,7 +729,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Trade',
+                        '\TradersPost\Model\Trade',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -737,7 +737,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -745,7 +745,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -753,7 +753,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -761,7 +761,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -769,7 +769,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -777,7 +777,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -785,7 +785,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -836,7 +836,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Trade';
+        $returnType = '\TradersPost\Model\Trade';
         $request = $this->tradesGetRequest($id, $contentType);
 
         return $this->client
@@ -967,14 +967,14 @@ class TradesApi
      *
      * @param  string|null $id Only the trade with this id. (optional)
      * @param  string|null $connection_account_id Only the trades made on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
      * @param  string|null $strategy_id Only the trades of this strategy. (optional)
      * @param  string|null $subscription_id Only the trades of this subscription. (optional)
      * @param  string|null $signal_id Only the trades this signal created: the &#x60;signal_id&#x60; of a signal answer. (optional)
      * @param  string|null $symbol Only the trades of this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the asset class of &#x60;subscription_id&#x60;, else the default of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
@@ -984,26 +984,26 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradeList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradeList|\TradersPost\Model\Problem
      */
     public function tradesList(
         ?string $id = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $subscription_id = null,
         ?string $signal_id = null,
         ?string $symbol = null,
-        ?\TradersPost\Sdk\Generated\Model\TradeStatus $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TradeStatus $status = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['tradesList'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradeList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradeList|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesListWithHttpInfo($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
         return $response;
@@ -1016,14 +1016,14 @@ class TradesApi
      *
      * @param  string|null $id Only the trade with this id. (optional)
      * @param  string|null $connection_account_id Only the trades made on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
      * @param  string|null $strategy_id Only the trades of this strategy. (optional)
      * @param  string|null $subscription_id Only the trades of this subscription. (optional)
      * @param  string|null $signal_id Only the trades this signal created: the &#x60;signal_id&#x60; of a signal answer. (optional)
      * @param  string|null $symbol Only the trades of this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the asset class of &#x60;subscription_id&#x60;, else the default of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
@@ -1033,19 +1033,19 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradeList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradeList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesListWithHttpInfo(
         ?string $id = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $subscription_id = null,
         ?string $signal_id = null,
         ?string $symbol = null,
-        ?\TradersPost\Sdk\Generated\Model\TradeStatus $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TradeStatus $status = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?string $fields = null,
@@ -1082,61 +1082,61 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradeList',
+                        '\TradersPost\Model\TradeList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1156,7 +1156,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradeList',
+                '\TradersPost\Model\TradeList',
                 $request,
                 $response,
             );
@@ -1165,7 +1165,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradeList',
+                        '\TradersPost\Model\TradeList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1173,7 +1173,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1181,7 +1181,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1189,7 +1189,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1197,7 +1197,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1205,7 +1205,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1213,7 +1213,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1221,7 +1221,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1229,7 +1229,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1237,7 +1237,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1255,14 +1255,14 @@ class TradesApi
      *
      * @param  string|null $id Only the trade with this id. (optional)
      * @param  string|null $connection_account_id Only the trades made on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
      * @param  string|null $strategy_id Only the trades of this strategy. (optional)
      * @param  string|null $subscription_id Only the trades of this subscription. (optional)
      * @param  string|null $signal_id Only the trades this signal created: the &#x60;signal_id&#x60; of a signal answer. (optional)
      * @param  string|null $symbol Only the trades of this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the asset class of &#x60;subscription_id&#x60;, else the default of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
@@ -1276,14 +1276,14 @@ class TradesApi
     public function tradesListAsync(
         ?string $id = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $subscription_id = null,
         ?string $signal_id = null,
         ?string $symbol = null,
-        ?\TradersPost\Sdk\Generated\Model\TradeStatus $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TradeStatus $status = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?string $fields = null,
@@ -1307,14 +1307,14 @@ class TradesApi
      *
      * @param  string|null $id Only the trade with this id. (optional)
      * @param  string|null $connection_account_id Only the trades made on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
      * @param  string|null $strategy_id Only the trades of this strategy. (optional)
      * @param  string|null $subscription_id Only the trades of this subscription. (optional)
      * @param  string|null $signal_id Only the trades this signal created: the &#x60;signal_id&#x60; of a signal answer. (optional)
      * @param  string|null $symbol Only the trades of this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the asset class of &#x60;subscription_id&#x60;, else the default of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
@@ -1328,14 +1328,14 @@ class TradesApi
     public function tradesListAsyncWithHttpInfo(
         ?string $id = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $subscription_id = null,
         ?string $signal_id = null,
         ?string $symbol = null,
-        ?\TradersPost\Sdk\Generated\Model\TradeStatus $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TradeStatus $status = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?string $fields = null,
@@ -1344,7 +1344,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradeList';
+        $returnType = '\TradersPost\Model\TradeList';
         $request = $this->tradesListRequest($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
 
         return $this->client
@@ -1396,14 +1396,14 @@ class TradesApi
      *
      * @param  string|null $id Only the trade with this id. (optional)
      * @param  string|null $connection_account_id Only the trades made on this connection account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Only the trades made in this mode: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;. (optional)
      * @param  string|null $strategy_id Only the trades of this strategy. (optional)
      * @param  string|null $subscription_id Only the trades of this subscription. (optional)
      * @param  string|null $signal_id Only the trades this signal created: the &#x60;signal_id&#x60; of a signal answer. (optional)
      * @param  string|null $symbol Only the trades of this symbol, looked up as a ticker of the catalog by its name. The symbol is read in the asset class it names (a futures contract, option, crypto or forex pair), else &#x60;asset_class&#x60;, else the asset class of &#x60;subscription_id&#x60;, else the default of &#x60;strategy_id&#x60;, else us_equity. A symbol the catalog has no ticker for in that asset class is a 404. A name can exist in several asset classes (ES is a stock and a futures root). (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
+     * @param  \TradersPost\Model\TradeStatus|null $status Only the trades in this status. &#x60;new&#x60; with &#x60;auto_submit&#x60; false is a trade waiting for a person to approve or reject it; the &#x60;status&#x60; of a trade explains every value. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only trades of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\DateRange|null $date_range Only trades in this window of time: today, yesterday, this_week, last_week, this_month, last_month, last_7_days, last_30_days, last_60_days, last_90_days, this_quarter, last_quarter, this_year, last_year, custom, all_time. &#x60;custom&#x60; needs &#x60;start&#x60; and &#x60;end&#x60;. (optional)
      * @param  string|null $start The start of a &#x60;custom&#x60; &#x60;date_range&#x60;, as an RFC 3339 time such as &#x60;2026-01-31T09:30:00-05:00&#x60;. A time without an offset is read in the timezone of the account. (optional)
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
@@ -1417,14 +1417,14 @@ class TradesApi
     public function tradesListRequest(
         ?string $id = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?string $strategy_id = null,
         ?string $subscription_id = null,
         ?string $signal_id = null,
         ?string $symbol = null,
-        ?\TradersPost\Sdk\Generated\Model\TradeStatus $status = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\DateRange $date_range = null,
+        ?\TradersPost\Model\TradeStatus $status = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\DateRange $date_range = null,
         ?string $start = null,
         ?string $end = null,
         ?string $fields = null,
@@ -1692,14 +1692,14 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradesMarkReadWritten|\TradersPost\Sdk\Generated\Model\TradesMarkReadPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem
      */
     public function tradesMarkRead(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['tradesMarkRead'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradesMarkReadWritten|\TradersPost\Sdk\Generated\Model\TradesMarkReadPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesMarkReadWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -1717,7 +1717,7 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradesMarkReadWritten|\TradersPost\Sdk\Generated\Model\TradesMarkReadPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesMarkReadWithHttpInfo(
         string $id,
@@ -1754,67 +1754,67 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradesMarkReadOutcome',
+                        '\TradersPost\Model\TradesMarkReadOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -1834,7 +1834,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradesMarkReadOutcome',
+                '\TradersPost\Model\TradesMarkReadOutcome',
                 $request,
                 $response,
             );
@@ -1843,7 +1843,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradesMarkReadOutcome',
+                        '\TradersPost\Model\TradesMarkReadOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1851,7 +1851,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1859,7 +1859,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1867,7 +1867,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1875,7 +1875,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1883,7 +1883,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1891,7 +1891,7 @@ class TradesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1899,7 +1899,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1907,7 +1907,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1915,7 +1915,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1923,7 +1923,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -1982,7 +1982,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesMarkRead'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradesMarkReadOutcome';
+        $returnType = '\TradersPost\Model\TradesMarkReadOutcome';
         $request = $this->tradesMarkReadRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2139,14 +2139,14 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradesRejectWritten|\TradersPost\Sdk\Generated\Model\TradesRejectPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem
      */
     public function tradesReject(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['tradesReject'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradesRejectWritten|\TradersPost\Sdk\Generated\Model\TradesRejectPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesRejectWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2164,7 +2164,7 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradesRejectWritten|\TradersPost\Sdk\Generated\Model\TradesRejectPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesRejectWithHttpInfo(
         string $id,
@@ -2201,67 +2201,67 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradesRejectOutcome',
+                        '\TradersPost\Model\TradesRejectOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2281,7 +2281,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradesRejectOutcome',
+                '\TradersPost\Model\TradesRejectOutcome',
                 $request,
                 $response,
             );
@@ -2290,7 +2290,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradesRejectOutcome',
+                        '\TradersPost\Model\TradesRejectOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2298,7 +2298,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2306,7 +2306,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2314,7 +2314,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2322,7 +2322,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2330,7 +2330,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2338,7 +2338,7 @@ class TradesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2346,7 +2346,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2354,7 +2354,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2362,7 +2362,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2370,7 +2370,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2429,7 +2429,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesReject'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradesRejectOutcome';
+        $returnType = '\TradersPost\Model\TradesRejectOutcome';
         $request = $this->tradesRejectRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -2586,14 +2586,14 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradesRetryWritten|\TradersPost\Sdk\Generated\Model\TradesRetryPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem
      */
     public function tradesRetry(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['tradesRetry'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradesRetryWritten|\TradersPost\Sdk\Generated\Model\TradesRetryPreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesRetryWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -2611,7 +2611,7 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradesRetryWritten|\TradersPost\Sdk\Generated\Model\TradesRetryPreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesRetryWithHttpInfo(
         string $id,
@@ -2648,67 +2648,67 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradesRetryOutcome',
+                        '\TradersPost\Model\TradesRetryOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -2728,7 +2728,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradesRetryOutcome',
+                '\TradersPost\Model\TradesRetryOutcome',
                 $request,
                 $response,
             );
@@ -2737,7 +2737,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradesRetryOutcome',
+                        '\TradersPost\Model\TradesRetryOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2745,7 +2745,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2753,7 +2753,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2761,7 +2761,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2769,7 +2769,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2777,7 +2777,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2785,7 +2785,7 @@ class TradesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2793,7 +2793,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2801,7 +2801,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2809,7 +2809,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2817,7 +2817,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -2876,7 +2876,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesRetry'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradesRetryOutcome';
+        $returnType = '\TradersPost\Model\TradesRetryOutcome';
         $request = $this->tradesRetryRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3033,14 +3033,14 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradesUnqueueWritten|\TradersPost\Sdk\Generated\Model\TradesUnqueuePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem
      */
     public function tradesUnqueue(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         string $contentType = self::contentTypes['tradesUnqueue'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradesUnqueueWritten|\TradersPost\Sdk\Generated\Model\TradesUnqueuePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesUnqueueWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
@@ -3058,7 +3058,7 @@ class TradesApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradesUnqueueWritten|\TradersPost\Sdk\Generated\Model\TradesUnqueuePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesUnqueueWithHttpInfo(
         string $id,
@@ -3095,67 +3095,67 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradesUnqueueOutcome',
+                        '\TradersPost\Model\TradesUnqueueOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3175,7 +3175,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradesUnqueueOutcome',
+                '\TradersPost\Model\TradesUnqueueOutcome',
                 $request,
                 $response,
             );
@@ -3184,7 +3184,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradesUnqueueOutcome',
+                        '\TradersPost\Model\TradesUnqueueOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3192,7 +3192,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3200,7 +3200,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3208,7 +3208,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3216,7 +3216,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3224,7 +3224,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3232,7 +3232,7 @@ class TradesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3240,7 +3240,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3248,7 +3248,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3256,7 +3256,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3264,7 +3264,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3323,7 +3323,7 @@ class TradesApi
         string $contentType = self::contentTypes['tradesUnqueue'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradesUnqueueOutcome';
+        $returnType = '\TradersPost\Model\TradesUnqueueOutcome';
         $request = $this->tradesUnqueueRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
@@ -3476,20 +3476,20 @@ class TradesApi
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateTradeInput|null $update_trade_input update_trade_input (optional)
+     * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input update_trade_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TradesUpdateWritten|\TradersPost\Sdk\Generated\Model\TradesUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem
      */
     public function tradesUpdate(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateTradeInput $update_trade_input = null,
+        ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
         string $contentType = self::contentTypes['tradesUpdate'][0]
-    ): \TradersPost\Sdk\Generated\Model\TradesUpdateWritten|\TradersPost\Sdk\Generated\Model\TradesUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem
     {
         list($response) = $this->tradesUpdateWithHttpInfo($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
         return $response;
@@ -3503,18 +3503,18 @@ class TradesApi
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateTradeInput|null $update_trade_input (optional)
+     * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TradesUpdateWritten|\TradersPost\Sdk\Generated\Model\TradesUpdatePreviewed|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tradesUpdateWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateTradeInput $update_trade_input = null,
+        ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
         string $contentType = self::contentTypes['tradesUpdate'][0]
     ): array
     {
@@ -3546,79 +3546,79 @@ class TradesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TradesUpdateOutcome',
+                        '\TradersPost\Model\TradesUpdateOutcome',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -3638,7 +3638,7 @@ class TradesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TradesUpdateOutcome',
+                '\TradersPost\Model\TradesUpdateOutcome',
                 $request,
                 $response,
             );
@@ -3647,7 +3647,7 @@ class TradesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TradesUpdateOutcome',
+                        '\TradersPost\Model\TradesUpdateOutcome',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3655,7 +3655,7 @@ class TradesApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3663,7 +3663,7 @@ class TradesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3671,7 +3671,7 @@ class TradesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3679,7 +3679,7 @@ class TradesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3687,7 +3687,7 @@ class TradesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3695,7 +3695,7 @@ class TradesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3703,7 +3703,7 @@ class TradesApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3711,7 +3711,7 @@ class TradesApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3719,7 +3719,7 @@ class TradesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3727,7 +3727,7 @@ class TradesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3735,7 +3735,7 @@ class TradesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3743,7 +3743,7 @@ class TradesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -3762,7 +3762,7 @@ class TradesApi
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateTradeInput|null $update_trade_input (optional)
+     * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3772,7 +3772,7 @@ class TradesApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateTradeInput $update_trade_input = null,
+        ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
         string $contentType = self::contentTypes['tradesUpdate'][0]
     ): PromiseInterface
     {
@@ -3792,7 +3792,7 @@ class TradesApi
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateTradeInput|null $update_trade_input (optional)
+     * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3802,11 +3802,11 @@ class TradesApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateTradeInput $update_trade_input = null,
+        ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
         string $contentType = self::contentTypes['tradesUpdate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TradesUpdateOutcome';
+        $returnType = '\TradersPost\Model\TradesUpdateOutcome';
         $request = $this->tradesUpdateRequest($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
 
         return $this->client
@@ -3859,7 +3859,7 @@ class TradesApi
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  \TradersPost\Sdk\Generated\Model\UpdateTradeInput|null $update_trade_input (optional)
+     * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -3869,7 +3869,7 @@ class TradesApi
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        ?\TradersPost\Sdk\Generated\Model\UpdateTradeInput $update_trade_input = null,
+        ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
         string $contentType = self::contentTypes['tradesUpdate'][0]
     ): Request
     {

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalPayloadQuantity Class Doc Comment
  *
  * @description How much to enter, as a number or a decimal string (\&quot;100\&quot;, \&quot;0.5\&quot;), read according to quantityType (fixed_quantity when quantityType is omitted). Greater than 0; resize also takes \&quot;0\&quot; to flatten and requires it. When omitted the quantity comes from the sizing saved on the subscription, or 1. A subscription ignores the quantity of a signal unless its Allow signal quantity setting is on (resize always reads it), and scales it by its signal quantity multiplier. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

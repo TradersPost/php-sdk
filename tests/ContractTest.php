@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace TradersPost\Sdk\Tests;
+namespace TradersPost\Tests;
 
 use PHPUnit\Framework\TestCase;
-use TradersPost\Sdk\Generated\Api\AccountApi;
-use TradersPost\Sdk\Generated\Api\StrategiesApi;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\Model\StrategiesEnablePreviewed;
-use TradersPost\Sdk\Generated\Model\StrategiesEnableWritten;
+use TradersPost\Api\AccountApi;
+use TradersPost\Api\StrategiesApi;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\Model\StrategiesEnablePreviewed;
+use TradersPost\Model\StrategiesEnableWritten;
 
 /**
  * Contract tests: the generated client against the shared mock of the API (contract/server.js).
@@ -47,6 +47,14 @@ final class ContractTest extends TestCase
         $this->assertSame('GET', $seen[0]['method']);
         $this->assertSame('/v1/account', $seen[0]['path']);
         $this->assertSame('Bearer ' . self::TOKEN, $seen[0]['headers']['authorization']);
+    }
+
+    public function testRequestsIdentifyThemselvesWithTheTraderspostPhpUserAgent(): void
+    {
+        (new AccountApi(null, $this->configuration(self::TOKEN)))->accountGet();
+
+        $seen = $this->mock('/__requests');
+        $this->assertStringStartsWith('traderspost-php/', $seen[0]['headers']['user-agent']);
     }
 
     public function testAccountGetWithAWrongTokenRaisesAnApiExceptionWithStatus401(): void

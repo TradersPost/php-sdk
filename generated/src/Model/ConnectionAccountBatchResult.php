@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountBatchResult Class Doc Comment
  *
  * @description What a batch action did to connection accounts: the accounts it changed, and the ones it left alone.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,8 +60,8 @@ class ConnectionAccountBatchResult implements ModelInterface, ArrayAccess, JsonS
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'succeeded' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountReference[]',
-        'unchanged' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountReference[]',
+        'succeeded' => '\TradersPost\Model\ConnectionAccountReference[]',
+        'unchanged' => '\TradersPost\Model\ConnectionAccountReference[]',
         'not_found' => 'string[]'
     ];
 
@@ -291,7 +291,7 @@ class ConnectionAccountBatchResult implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets succeeded
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountReference[]
+     * @return \TradersPost\Model\ConnectionAccountReference[]
      */
     public function getSucceeded(): array
     {
@@ -301,7 +301,7 @@ class ConnectionAccountBatchResult implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets succeeded
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountReference[] $succeeded The accounts the action changed.
+     * @param \TradersPost\Model\ConnectionAccountReference[] $succeeded The accounts the action changed.
      *
      * @return $this
      */
@@ -318,7 +318,7 @@ class ConnectionAccountBatchResult implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets unchanged
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountReference[]
+     * @return \TradersPost\Model\ConnectionAccountReference[]
      */
     public function getUnchanged(): array
     {
@@ -328,7 +328,7 @@ class ConnectionAccountBatchResult implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets unchanged
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountReference[] $unchanged The accounts that were already in the wanted state.
+     * @param \TradersPost\Model\ConnectionAccountReference[] $unchanged The accounts that were already in the wanted state.
      *
      * @return $this
      */

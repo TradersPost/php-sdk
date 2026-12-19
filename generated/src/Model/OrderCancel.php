@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrderCancel Class Doc Comment
  *
  * @description The order a cancel was accepted for. The broker is asked to cancel by id, so the order itself is not read first: read it to see it.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class OrderCancel implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'status' => '\TradersPost\Sdk\Generated\Model\WriteStatus',
+        'status' => '\TradersPost\Model\WriteStatus',
         'canceled_order_id' => 'string'
     ];
 
@@ -281,9 +281,9 @@ class OrderCancel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \TradersPost\Sdk\Generated\Model\WriteStatus
+     * @return \TradersPost\Model\WriteStatus
      */
-    public function getStatus(): \TradersPost\Sdk\Generated\Model\WriteStatus
+    public function getStatus(): \TradersPost\Model\WriteStatus
     {
         return $this->container['status'];
     }
@@ -291,11 +291,11 @@ class OrderCancel implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \TradersPost\Sdk\Generated\Model\WriteStatus $status Always `submitted`: the broker accepted the cancel, which is not the same as the order being gone. Read the order to confirm.
+     * @param \TradersPost\Model\WriteStatus $status Always `submitted`: the broker accepted the cancel, which is not the same as the order being gone. Read the order to confirm.
      *
      * @return $this
      */
-    public function setStatus(\TradersPost\Sdk\Generated\Model\WriteStatus $status): static
+    public function setStatus(\TradersPost\Model\WriteStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * UpdateTradeInput Class Doc Comment
  *
  * @description Changes a new manual trade before it is approved. Only what is sent changes.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,55 +60,55 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'sides' => '\TradersPost\Sdk\Generated\Model\PositionSides',
+        'sides' => '\TradersPost\Model\PositionSides',
         'sides_swapping_enabled' => 'bool',
         'sides_isolated' => 'bool',
         'ignore_exits' => 'bool',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\StrategyAssetClass',
-        'option_type' => '\TradersPost\Sdk\Generated\Model\OptionTypeFilter',
+        'asset_class' => '\TradersPost\Model\StrategyAssetClass',
+        'option_type' => '\TradersPost\Model\OptionTypeFilter',
         'invert_puts' => 'bool',
-        'intrinsic_value' => '\TradersPost\Sdk\Generated\Model\IntrinsicValue',
-        'expiration_type' => '\TradersPost\Sdk\Generated\Model\ExpirationType',
+        'intrinsic_value' => '\TradersPost\Model\IntrinsicValue',
+        'expiration_type' => '\TradersPost\Model\ExpirationType',
         'expiration' => 'string',
         'strike_count' => 'int',
         'strikes_away' => 'int',
-        'quantity_calculation_method' => '\TradersPost\Sdk\Generated\Model\QuantityCalculationMethod',
-        'amount_per_position' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputAmountPerPosition',
-        'risk_per_position' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputRiskPerPosition',
-        'risk_percent_per_position' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputRiskPercentPerPosition',
-        'percent_of_buying_power' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputPercentOfBuyingPower',
-        'quantity' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputQuantity',
-        'signal_quantity_multiplier' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputSignalQuantityMultiplier',
-        'take_profit_value_type' => '\TradersPost\Sdk\Generated\Model\ProfitLossValueType',
-        'take_profit_percent' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputTakeProfitPercent',
-        'take_profit_amount' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputTakeProfitAmount',
-        'take_profit_pnl_amount' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputTakeProfitPnlAmount',
-        'stop_loss_value_type' => '\TradersPost\Sdk\Generated\Model\ProfitLossValueType',
-        'stop_loss_percent' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputStopLossPercent',
-        'stop_loss_amount' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputStopLossAmount',
-        'stop_loss_pnl_amount' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputStopLossPnlAmount',
+        'quantity_calculation_method' => '\TradersPost\Model\QuantityCalculationMethod',
+        'amount_per_position' => '\TradersPost\Model\CreateStrategyInputAmountPerPosition',
+        'risk_per_position' => '\TradersPost\Model\CreateStrategyInputRiskPerPosition',
+        'risk_percent_per_position' => '\TradersPost\Model\CreateStrategyInputRiskPercentPerPosition',
+        'percent_of_buying_power' => '\TradersPost\Model\CreateStrategyInputPercentOfBuyingPower',
+        'quantity' => '\TradersPost\Model\CreateStrategyInputQuantity',
+        'signal_quantity_multiplier' => '\TradersPost\Model\CreateStrategyInputSignalQuantityMultiplier',
+        'take_profit_value_type' => '\TradersPost\Model\ProfitLossValueType',
+        'take_profit_percent' => '\TradersPost\Model\CreateStrategyInputTakeProfitPercent',
+        'take_profit_amount' => '\TradersPost\Model\CreateStrategyInputTakeProfitAmount',
+        'take_profit_pnl_amount' => '\TradersPost\Model\CreateStrategyInputTakeProfitPnlAmount',
+        'stop_loss_value_type' => '\TradersPost\Model\ProfitLossValueType',
+        'stop_loss_percent' => '\TradersPost\Model\CreateStrategyInputStopLossPercent',
+        'stop_loss_amount' => '\TradersPost\Model\CreateStrategyInputStopLossAmount',
+        'stop_loss_pnl_amount' => '\TradersPost\Model\CreateStrategyInputStopLossPnlAmount',
         'allow_add_to_position' => 'bool',
         'allow_entry_extended_hours' => 'bool',
         'allow_exit_extended_hours' => 'bool',
-        'entry_trail_type' => '\TradersPost\Sdk\Generated\Model\AmountOrPercent',
-        'entry_trail_amount' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputEntryTrailAmount',
-        'entry_trail_percent' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputEntryTrailPercent',
-        'entry_bid_ask_spread_value_type' => '\TradersPost\Sdk\Generated\Model\AmountOrPercent',
-        'entry_bid_ask_spread_filter' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputEntryBidAskSpreadFilter',
-        'entry_bid_ask_spread_filter_percent' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputEntryBidAskSpreadFilterPercent',
+        'entry_trail_type' => '\TradersPost\Model\AmountOrPercent',
+        'entry_trail_amount' => '\TradersPost\Model\CreateStrategyInputEntryTrailAmount',
+        'entry_trail_percent' => '\TradersPost\Model\CreateStrategyInputEntryTrailPercent',
+        'entry_bid_ask_spread_value_type' => '\TradersPost\Model\AmountOrPercent',
+        'entry_bid_ask_spread_filter' => '\TradersPost\Model\CreateStrategyInputEntryBidAskSpreadFilter',
+        'entry_bid_ask_spread_filter_percent' => '\TradersPost\Model\CreateStrategyInputEntryBidAskSpreadFilterPercent',
         'use_signal_entry_bid_ask_spread_filter' => 'bool',
         'entry_cancel_after' => 'int',
         'use_signal_entry_cancel_after' => 'bool',
         'entry_reject_after' => 'int',
         'use_signal_entry_reject_after' => 'bool',
-        'exit_trail_type' => '\TradersPost\Sdk\Generated\Model\AmountOrPercent',
-        'exit_trail_amount' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputExitTrailAmount',
-        'exit_trail_percent' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputExitTrailPercent',
+        'exit_trail_type' => '\TradersPost\Model\AmountOrPercent',
+        'exit_trail_amount' => '\TradersPost\Model\CreateStrategyInputExitTrailAmount',
+        'exit_trail_percent' => '\TradersPost\Model\CreateStrategyInputExitTrailPercent',
         'exit_cancel_after' => 'int',
         'use_signal_exit_cancel_after' => 'bool',
-        'exit_bid_ask_spread_value_type' => '\TradersPost\Sdk\Generated\Model\AmountOrPercent',
-        'exit_bid_ask_spread_filter' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputExitBidAskSpreadFilter',
-        'exit_bid_ask_spread_filter_percent' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputExitBidAskSpreadFilterPercent',
+        'exit_bid_ask_spread_value_type' => '\TradersPost\Model\AmountOrPercent',
+        'exit_bid_ask_spread_filter' => '\TradersPost\Model\CreateStrategyInputExitBidAskSpreadFilter',
+        'exit_bid_ask_spread_filter_percent' => '\TradersPost\Model\CreateStrategyInputExitBidAskSpreadFilterPercent',
         'use_signal_exit_bid_ask_spread_filter' => 'bool',
         'exit_reject_after' => 'int',
         'use_signal_exit_reject_after' => 'bool',
@@ -118,22 +118,22 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
         'retry_failed_to_plan' => 'bool',
         'retry_max_retries' => 'int',
         'retry_delay_milliseconds' => 'int',
-        'retry_multiplier' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputRetryMultiplier',
+        'retry_multiplier' => '\TradersPost\Model\CreateStrategyInputRetryMultiplier',
         'retry_max_delay_milliseconds' => 'int',
         'trade_locking_enabled' => 'bool',
         'subtract_exit_quantity' => 'bool',
         'use_fractional_quantity' => 'bool',
         'timezone' => 'string',
         'allow_exit_outside_trading_windows' => 'bool',
-        'entry_market_price_type' => '\TradersPost\Sdk\Generated\Model\MarketPriceType',
-        'exit_market_price_type' => '\TradersPost\Sdk\Generated\Model\MarketPriceType',
-        'exit_breakeven_offset' => '\TradersPost\Sdk\Generated\Model\CreateStrategyInputExitBreakevenOffset',
-        'trading_windows' => '\TradersPost\Sdk\Generated\Model\TradingWindowInput[]',
-        'entry_order_type' => '\TradersPost\Sdk\Generated\Model\OrderTypeValue',
-        'exit_order_type' => '\TradersPost\Sdk\Generated\Model\OrderTypeValue',
-        'entry_time_in_force' => '\TradersPost\Sdk\Generated\Model\TimeInForce',
-        'exit_time_in_force' => '\TradersPost\Sdk\Generated\Model\TimeInForce',
-        'stop_loss_type' => '\TradersPost\Sdk\Generated\Model\StopLossOrderType',
+        'entry_market_price_type' => '\TradersPost\Model\MarketPriceType',
+        'exit_market_price_type' => '\TradersPost\Model\MarketPriceType',
+        'exit_breakeven_offset' => '\TradersPost\Model\CreateStrategyInputExitBreakevenOffset',
+        'trading_windows' => '\TradersPost\Model\TradingWindowInput[]',
+        'entry_order_type' => '\TradersPost\Model\OrderTypeValue',
+        'exit_order_type' => '\TradersPost\Model\OrderTypeValue',
+        'entry_time_in_force' => '\TradersPost\Model\TimeInForce',
+        'exit_time_in_force' => '\TradersPost\Model\TimeInForce',
+        'stop_loss_type' => '\TradersPost\Model\StopLossOrderType',
         'use_signal_settings' => 'bool',
         'use_signal_contract' => 'bool',
         'use_signal_quantity' => 'bool',
@@ -146,7 +146,7 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
         'use_signal_entry_price' => 'bool',
         'use_signal_exit_price' => 'bool',
         'connection_account_id' => 'string',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode'
+        'mode' => '\TradersPost\Model\TradingMode'
     ];
 
     /**
@@ -958,9 +958,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets sides
      *
-     * @return \TradersPost\Sdk\Generated\Model\PositionSides|null
+     * @return \TradersPost\Model\PositionSides|null
      */
-    public function getSides(): ?\TradersPost\Sdk\Generated\Model\PositionSides
+    public function getSides(): ?\TradersPost\Model\PositionSides
     {
         return $this->container['sides'];
     }
@@ -968,11 +968,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets sides
      *
-     * @param \TradersPost\Sdk\Generated\Model\PositionSides|null $sides Which direction buy, sell, add and resize signals may trade: `both` long and short, `long` only long (a sell with no long position to exit is rejected), `short` only short. `reverse` signals ignore it, and `short` needs a broker that can short the asset class. Default: `long`.
+     * @param \TradersPost\Model\PositionSides|null $sides Which direction buy, sell, add and resize signals may trade: `both` long and short, `long` only long (a sell with no long position to exit is rejected), `short` only short. `reverse` signals ignore it, and `short` needs a broker that can short the asset class. Default: `long`.
      *
      * @return $this
      */
-    public function setSides(?\TradersPost\Sdk\Generated\Model\PositionSides $sides): static
+    public function setSides(?\TradersPost\Model\PositionSides $sides): static
     {
         if (is_null($sides)) {
             array_push($this->openAPINullablesSetToNull, 'sides');
@@ -1073,9 +1073,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAssetClass|null
+     * @return \TradersPost\Model\StrategyAssetClass|null
      */
-    public function getAssetClass(): ?\TradersPost\Sdk\Generated\Model\StrategyAssetClass
+    public function getAssetClass(): ?\TradersPost\Model\StrategyAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -1083,11 +1083,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAssetClass|null $asset_class What is traded: us_equity (US stocks and ETFs), option (equity and ETF options), index_options (options on an index), futures, crypto (crypto pairs) or forex (currency pairs written BASE/QUOTE, such as EUR/USD). It decides which tickers are valid and which settings apply: option contract scanning only applies to option and index_options, extended hours only to us_equity, futures cannot use the dynamic quantity methods, and fractional quantity cannot be used with options, futures or forex. Default: us_equity.
+     * @param \TradersPost\Model\StrategyAssetClass|null $asset_class What is traded: us_equity (US stocks and ETFs), option (equity and ETF options), index_options (options on an index), futures, crypto (crypto pairs) or forex (currency pairs written BASE/QUOTE, such as EUR/USD). It decides which tickers are valid and which settings apply: option contract scanning only applies to option and index_options, extended hours only to us_equity, futures cannot use the dynamic quantity methods, and fractional quantity cannot be used with options, futures or forex. Default: us_equity.
      *
      * @return $this
      */
-    public function setAssetClass(?\TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class): static
+    public function setAssetClass(?\TradersPost\Model\StrategyAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             array_push($this->openAPINullablesSetToNull, 'asset_class');
@@ -1107,9 +1107,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets option_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\OptionTypeFilter|null
+     * @return \TradersPost\Model\OptionTypeFilter|null
      */
-    public function getOptionType(): ?\TradersPost\Sdk\Generated\Model\OptionTypeFilter
+    public function getOptionType(): ?\TradersPost\Model\OptionTypeFilter
     {
         return $this->container['option_type'];
     }
@@ -1117,11 +1117,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets option_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\OptionTypeFilter|null $option_type Which option contracts signals trade: `both` buys calls on buy and puts on sell, `call` buys calls on buy and sells calls short on sell, `put` buys puts on buy and sells puts short on sell (see `invert_puts`). Only for `option` and `index_options`.
+     * @param \TradersPost\Model\OptionTypeFilter|null $option_type Which option contracts signals trade: `both` buys calls on buy and puts on sell, `call` buys calls on buy and sells calls short on sell, `put` buys puts on buy and sells puts short on sell (see `invert_puts`). Only for `option` and `index_options`.
      *
      * @return $this
      */
-    public function setOptionType(?\TradersPost\Sdk\Generated\Model\OptionTypeFilter $option_type): static
+    public function setOptionType(?\TradersPost\Model\OptionTypeFilter $option_type): static
     {
         if (is_null($option_type)) {
             array_push($this->openAPINullablesSetToNull, 'option_type');
@@ -1168,9 +1168,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets intrinsic_value
      *
-     * @return \TradersPost\Sdk\Generated\Model\IntrinsicValue|null
+     * @return \TradersPost\Model\IntrinsicValue|null
      */
-    public function getIntrinsicValue(): ?\TradersPost\Sdk\Generated\Model\IntrinsicValue
+    public function getIntrinsicValue(): ?\TradersPost\Model\IntrinsicValue
     {
         return $this->container['intrinsic_value'];
     }
@@ -1178,11 +1178,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets intrinsic_value
      *
-     * @param \TradersPost\Sdk\Generated\Model\IntrinsicValue|null $intrinsic_value Which contract the option scan picks: `itm` in the money (a call with a strike below the underlying price, a put above it) or `otm` out of the money. Only for `option` and `index_options`.
+     * @param \TradersPost\Model\IntrinsicValue|null $intrinsic_value Which contract the option scan picks: `itm` in the money (a call with a strike below the underlying price, a put above it) or `otm` out of the money. Only for `option` and `index_options`.
      *
      * @return $this
      */
-    public function setIntrinsicValue(?\TradersPost\Sdk\Generated\Model\IntrinsicValue $intrinsic_value): static
+    public function setIntrinsicValue(?\TradersPost\Model\IntrinsicValue $intrinsic_value): static
     {
         if (is_null($intrinsic_value)) {
             array_push($this->openAPINullablesSetToNull, 'intrinsic_value');
@@ -1202,9 +1202,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets expiration_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\ExpirationType|null
+     * @return \TradersPost\Model\ExpirationType|null
      */
-    public function getExpirationType(): ?\TradersPost\Sdk\Generated\Model\ExpirationType
+    public function getExpirationType(): ?\TradersPost\Model\ExpirationType
     {
         return $this->container['expiration_type'];
     }
@@ -1212,11 +1212,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets expiration_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Limits the option scan to one expiration series: `zero_dte` expires today, `end_of_month` and `quarterly` at the end of a month or quarter, `leaps` are long dated, the others are the series of their name. Empty scans every series. Only for `option` and `index_options`.
+     * @param \TradersPost\Model\ExpirationType|null $expiration_type Limits the option scan to one expiration series: `zero_dte` expires today, `end_of_month` and `quarterly` at the end of a month or quarter, `leaps` are long dated, the others are the series of their name. Empty scans every series. Only for `option` and `index_options`.
      *
      * @return $this
      */
-    public function setExpirationType(?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type): static
+    public function setExpirationType(?\TradersPost\Model\ExpirationType $expiration_type): static
     {
         if (is_null($expiration_type)) {
             array_push($this->openAPINullablesSetToNull, 'expiration_type');
@@ -1349,9 +1349,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets quantity_calculation_method
      *
-     * @return \TradersPost\Sdk\Generated\Model\QuantityCalculationMethod|null
+     * @return \TradersPost\Model\QuantityCalculationMethod|null
      */
-    public function getQuantityCalculationMethod(): ?\TradersPost\Sdk\Generated\Model\QuantityCalculationMethod
+    public function getQuantityCalculationMethod(): ?\TradersPost\Model\QuantityCalculationMethod
     {
         return $this->container['quantity_calculation_method'];
     }
@@ -1359,11 +1359,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets quantity_calculation_method
      *
-     * @param \TradersPost\Sdk\Generated\Model\QuantityCalculationMethod|null $quantity_calculation_method How the size of each entry is worked out, each method with its own member: `fixed_quantity` takes `quantity`, `amount_per_position` spends `amount_per_position` dollars, `risk_per_position` risks `risk_per_position` dollars at the stop, `risk_percent_per_position` risks that percent of equity at the stop, `percent_of_equity` spends `percent_of_buying_power` percent of equity. Send only the member of the chosen method: values for two methods, or a method without its value, are rejected. On a PATCH that switches the method, send the previous method's member as `null` in the same call (`{\"quantity_calculation_method\": \"amount_per_position\", \"amount_per_position\": \"1000\", \"quantity\": null}`), or it is a `422` that names it. Futures only take `fixed_quantity`.
+     * @param \TradersPost\Model\QuantityCalculationMethod|null $quantity_calculation_method How the size of each entry is worked out, each method with its own member: `fixed_quantity` takes `quantity`, `amount_per_position` spends `amount_per_position` dollars, `risk_per_position` risks `risk_per_position` dollars at the stop, `risk_percent_per_position` risks that percent of equity at the stop, `percent_of_equity` spends `percent_of_buying_power` percent of equity. Send only the member of the chosen method: values for two methods, or a method without its value, are rejected. On a PATCH that switches the method, send the previous method's member as `null` in the same call (`{\"quantity_calculation_method\": \"amount_per_position\", \"amount_per_position\": \"1000\", \"quantity\": null}`), or it is a `422` that names it. Futures only take `fixed_quantity`.
      *
      * @return $this
      */
-    public function setQuantityCalculationMethod(?\TradersPost\Sdk\Generated\Model\QuantityCalculationMethod $quantity_calculation_method): static
+    public function setQuantityCalculationMethod(?\TradersPost\Model\QuantityCalculationMethod $quantity_calculation_method): static
     {
         if (is_null($quantity_calculation_method)) {
             array_push($this->openAPINullablesSetToNull, 'quantity_calculation_method');
@@ -1587,9 +1587,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets take_profit_value_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\ProfitLossValueType|null
+     * @return \TradersPost\Model\ProfitLossValueType|null
      */
-    public function getTakeProfitValueType(): ?\TradersPost\Sdk\Generated\Model\ProfitLossValueType
+    public function getTakeProfitValueType(): ?\TradersPost\Model\ProfitLossValueType
     {
         return $this->container['take_profit_value_type'];
     }
@@ -1597,11 +1597,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets take_profit_value_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\ProfitLossValueType|null $take_profit_value_type How the take profit leg sent with the entry is set: `percent` of the entry price (`take_profit_percent`), a dollar `amount` from the entry price (`take_profit_amount`) or a `pnl` profit target in dollars (`take_profit_pnl_amount`). Sending only one of those members picks its type, and switching type clears the others. Needs a broker that attaches exit legs to entries. Empty: no take profit.
+     * @param \TradersPost\Model\ProfitLossValueType|null $take_profit_value_type How the take profit leg sent with the entry is set: `percent` of the entry price (`take_profit_percent`), a dollar `amount` from the entry price (`take_profit_amount`) or a `pnl` profit target in dollars (`take_profit_pnl_amount`). Sending only one of those members picks its type, and switching type clears the others. Needs a broker that attaches exit legs to entries. Empty: no take profit.
      *
      * @return $this
      */
-    public function setTakeProfitValueType(?\TradersPost\Sdk\Generated\Model\ProfitLossValueType $take_profit_value_type): static
+    public function setTakeProfitValueType(?\TradersPost\Model\ProfitLossValueType $take_profit_value_type): static
     {
         if (is_null($take_profit_value_type)) {
             array_push($this->openAPINullablesSetToNull, 'take_profit_value_type');
@@ -1723,9 +1723,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stop_loss_value_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\ProfitLossValueType|null
+     * @return \TradersPost\Model\ProfitLossValueType|null
      */
-    public function getStopLossValueType(): ?\TradersPost\Sdk\Generated\Model\ProfitLossValueType
+    public function getStopLossValueType(): ?\TradersPost\Model\ProfitLossValueType
     {
         return $this->container['stop_loss_value_type'];
     }
@@ -1733,11 +1733,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stop_loss_value_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\ProfitLossValueType|null $stop_loss_value_type How the stop loss leg sent with the entry is set: `percent` of the entry price (`stop_loss_percent`), a dollar `amount` from the entry price (`stop_loss_amount`) or a `pnl` loss cap in dollars (`stop_loss_pnl_amount`, only with `stop_loss_type` `stop` or `stop_limit`). Sending only one of those members picks its type, and switching type clears the others. Default: `percent`.
+     * @param \TradersPost\Model\ProfitLossValueType|null $stop_loss_value_type How the stop loss leg sent with the entry is set: `percent` of the entry price (`stop_loss_percent`), a dollar `amount` from the entry price (`stop_loss_amount`) or a `pnl` loss cap in dollars (`stop_loss_pnl_amount`, only with `stop_loss_type` `stop` or `stop_limit`). Sending only one of those members picks its type, and switching type clears the others. Default: `percent`.
      *
      * @return $this
      */
-    public function setStopLossValueType(?\TradersPost\Sdk\Generated\Model\ProfitLossValueType $stop_loss_value_type): static
+    public function setStopLossValueType(?\TradersPost\Model\ProfitLossValueType $stop_loss_value_type): static
     {
         if (is_null($stop_loss_value_type)) {
             array_push($this->openAPINullablesSetToNull, 'stop_loss_value_type');
@@ -1940,9 +1940,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets entry_trail_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\AmountOrPercent|null
+     * @return \TradersPost\Model\AmountOrPercent|null
      */
-    public function getEntryTrailType(): ?\TradersPost\Sdk\Generated\Model\AmountOrPercent
+    public function getEntryTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
         return $this->container['entry_trail_type'];
     }
@@ -1950,11 +1950,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entry_trail_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\AmountOrPercent|null $entry_trail_type Unit of an entry trailing stop: `percent` uses `entry_trail_percent`, `amount` uses `entry_trail_amount`. Only kept with `entry_order_type` `trailing_stop`; another entry order type clears both trail values. Default: `percent`.
+     * @param \TradersPost\Model\AmountOrPercent|null $entry_trail_type Unit of an entry trailing stop: `percent` uses `entry_trail_percent`, `amount` uses `entry_trail_amount`. Only kept with `entry_order_type` `trailing_stop`; another entry order type clears both trail values. Default: `percent`.
      *
      * @return $this
      */
-    public function setEntryTrailType(?\TradersPost\Sdk\Generated\Model\AmountOrPercent $entry_trail_type): static
+    public function setEntryTrailType(?\TradersPost\Model\AmountOrPercent $entry_trail_type): static
     {
         if (is_null($entry_trail_type)) {
             array_push($this->openAPINullablesSetToNull, 'entry_trail_type');
@@ -2042,9 +2042,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets entry_bid_ask_spread_value_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\AmountOrPercent|null
+     * @return \TradersPost\Model\AmountOrPercent|null
      */
-    public function getEntryBidAskSpreadValueType(): ?\TradersPost\Sdk\Generated\Model\AmountOrPercent
+    public function getEntryBidAskSpreadValueType(): ?\TradersPost\Model\AmountOrPercent
     {
         return $this->container['entry_bid_ask_spread_value_type'];
     }
@@ -2052,11 +2052,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entry_bid_ask_spread_value_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\AmountOrPercent|null $entry_bid_ask_spread_value_type Unit of the entry spread cap: `amount` uses `entry_bid_ask_spread_filter`, `percent` uses `entry_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
+     * @param \TradersPost\Model\AmountOrPercent|null $entry_bid_ask_spread_value_type Unit of the entry spread cap: `amount` uses `entry_bid_ask_spread_filter`, `percent` uses `entry_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
      *
      * @return $this
      */
-    public function setEntryBidAskSpreadValueType(?\TradersPost\Sdk\Generated\Model\AmountOrPercent $entry_bid_ask_spread_value_type): static
+    public function setEntryBidAskSpreadValueType(?\TradersPost\Model\AmountOrPercent $entry_bid_ask_spread_value_type): static
     {
         if (is_null($entry_bid_ask_spread_value_type)) {
             array_push($this->openAPINullablesSetToNull, 'entry_bid_ask_spread_value_type');
@@ -2307,9 +2307,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exit_trail_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\AmountOrPercent|null
+     * @return \TradersPost\Model\AmountOrPercent|null
      */
-    public function getExitTrailType(): ?\TradersPost\Sdk\Generated\Model\AmountOrPercent
+    public function getExitTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
         return $this->container['exit_trail_type'];
     }
@@ -2317,11 +2317,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exit_trail_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\AmountOrPercent|null $exit_trail_type Unit of an exit trailing stop: `percent` uses `exit_trail_percent`, `amount` uses `exit_trail_amount`. Only kept with `exit_order_type` `trailing_stop`; another exit order type clears both trail values. Default: `percent`.
+     * @param \TradersPost\Model\AmountOrPercent|null $exit_trail_type Unit of an exit trailing stop: `percent` uses `exit_trail_percent`, `amount` uses `exit_trail_amount`. Only kept with `exit_order_type` `trailing_stop`; another exit order type clears both trail values. Default: `percent`.
      *
      * @return $this
      */
-    public function setExitTrailType(?\TradersPost\Sdk\Generated\Model\AmountOrPercent $exit_trail_type): static
+    public function setExitTrailType(?\TradersPost\Model\AmountOrPercent $exit_trail_type): static
     {
         if (is_null($exit_trail_type)) {
             array_push($this->openAPINullablesSetToNull, 'exit_trail_type');
@@ -2477,9 +2477,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exit_bid_ask_spread_value_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\AmountOrPercent|null
+     * @return \TradersPost\Model\AmountOrPercent|null
      */
-    public function getExitBidAskSpreadValueType(): ?\TradersPost\Sdk\Generated\Model\AmountOrPercent
+    public function getExitBidAskSpreadValueType(): ?\TradersPost\Model\AmountOrPercent
     {
         return $this->container['exit_bid_ask_spread_value_type'];
     }
@@ -2487,11 +2487,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exit_bid_ask_spread_value_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\AmountOrPercent|null $exit_bid_ask_spread_value_type Unit of the exit spread cap: `amount` uses `exit_bid_ask_spread_filter`, `percent` uses `exit_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
+     * @param \TradersPost\Model\AmountOrPercent|null $exit_bid_ask_spread_value_type Unit of the exit spread cap: `amount` uses `exit_bid_ask_spread_filter`, `percent` uses `exit_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
      *
      * @return $this
      */
-    public function setExitBidAskSpreadValueType(?\TradersPost\Sdk\Generated\Model\AmountOrPercent $exit_bid_ask_spread_value_type): static
+    public function setExitBidAskSpreadValueType(?\TradersPost\Model\AmountOrPercent $exit_bid_ask_spread_value_type): static
     {
         if (is_null($exit_bid_ask_spread_value_type)) {
             array_push($this->openAPINullablesSetToNull, 'exit_bid_ask_spread_value_type');
@@ -3109,9 +3109,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets entry_market_price_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\MarketPriceType|null
+     * @return \TradersPost\Model\MarketPriceType|null
      */
-    public function getEntryMarketPriceType(): ?\TradersPost\Sdk\Generated\Model\MarketPriceType
+    public function getEntryMarketPriceType(): ?\TradersPost\Model\MarketPriceType
     {
         return $this->container['entry_market_price_type'];
     }
@@ -3119,11 +3119,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entry_market_price_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\MarketPriceType|null $entry_market_price_type Which quote price prices an entry order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
+     * @param \TradersPost\Model\MarketPriceType|null $entry_market_price_type Which quote price prices an entry order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
      *
      * @return $this
      */
-    public function setEntryMarketPriceType(?\TradersPost\Sdk\Generated\Model\MarketPriceType $entry_market_price_type): static
+    public function setEntryMarketPriceType(?\TradersPost\Model\MarketPriceType $entry_market_price_type): static
     {
         if (is_null($entry_market_price_type)) {
             array_push($this->openAPINullablesSetToNull, 'entry_market_price_type');
@@ -3143,9 +3143,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exit_market_price_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\MarketPriceType|null
+     * @return \TradersPost\Model\MarketPriceType|null
      */
-    public function getExitMarketPriceType(): ?\TradersPost\Sdk\Generated\Model\MarketPriceType
+    public function getExitMarketPriceType(): ?\TradersPost\Model\MarketPriceType
     {
         return $this->container['exit_market_price_type'];
     }
@@ -3153,11 +3153,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exit_market_price_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\MarketPriceType|null $exit_market_price_type Which quote price prices an exit order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
+     * @param \TradersPost\Model\MarketPriceType|null $exit_market_price_type Which quote price prices an exit order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
      *
      * @return $this
      */
-    public function setExitMarketPriceType(?\TradersPost\Sdk\Generated\Model\MarketPriceType $exit_market_price_type): static
+    public function setExitMarketPriceType(?\TradersPost\Model\MarketPriceType $exit_market_price_type): static
     {
         if (is_null($exit_market_price_type)) {
             array_push($this->openAPINullablesSetToNull, 'exit_market_price_type');
@@ -3211,7 +3211,7 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets trading_windows
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingWindowInput[]|null
+     * @return \TradersPost\Model\TradingWindowInput[]|null
      */
     public function getTradingWindows(): ?array
     {
@@ -3221,7 +3221,7 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets trading_windows
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingWindowInput[]|null $trading_windows The hours in which signals are accepted, read in `timezone`. Each window is an object with `days` (1 Monday to 7 Sunday), `from` and `to` (`HH:MM:SS`, `to` after `from`; use two windows to span midnight). Signals outside every window are ignored, except as `allow_exit_outside_trading_windows` allows. Sending the list replaces every window; an empty list accepts signals at any time.
+     * @param \TradersPost\Model\TradingWindowInput[]|null $trading_windows The hours in which signals are accepted, read in `timezone`. Each window is an object with `days` (1 Monday to 7 Sunday), `from` and `to` (`HH:MM:SS`, `to` after `from`; use two windows to span midnight). Signals outside every window are ignored, except as `allow_exit_outside_trading_windows` allows. Sending the list replaces every window; an empty list accepts signals at any time.
      *
      * @return $this
      */
@@ -3245,9 +3245,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets entry_order_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderTypeValue|null
+     * @return \TradersPost\Model\OrderTypeValue|null
      */
-    public function getEntryOrderType(): ?\TradersPost\Sdk\Generated\Model\OrderTypeValue
+    public function getEntryOrderType(): ?\TradersPost\Model\OrderTypeValue
     {
         return $this->container['entry_order_type'];
     }
@@ -3255,11 +3255,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entry_order_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderTypeValue|null $entry_order_type Order type of entries: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `entry_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`); a signal order type the broker cannot take falls back to this one. Default: `limit`.
+     * @param \TradersPost\Model\OrderTypeValue|null $entry_order_type Order type of entries: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `entry_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`); a signal order type the broker cannot take falls back to this one. Default: `limit`.
      *
      * @return $this
      */
-    public function setEntryOrderType(?\TradersPost\Sdk\Generated\Model\OrderTypeValue $entry_order_type): static
+    public function setEntryOrderType(?\TradersPost\Model\OrderTypeValue $entry_order_type): static
     {
         if (is_null($entry_order_type)) {
             array_push($this->openAPINullablesSetToNull, 'entry_order_type');
@@ -3279,9 +3279,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exit_order_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderTypeValue|null
+     * @return \TradersPost\Model\OrderTypeValue|null
      */
-    public function getExitOrderType(): ?\TradersPost\Sdk\Generated\Model\OrderTypeValue
+    public function getExitOrderType(): ?\TradersPost\Model\OrderTypeValue
     {
         return $this->container['exit_order_type'];
     }
@@ -3289,11 +3289,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exit_order_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderTypeValue|null $exit_order_type Order type of exits: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `exit_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`). Default: `limit`.
+     * @param \TradersPost\Model\OrderTypeValue|null $exit_order_type Order type of exits: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `exit_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`). Default: `limit`.
      *
      * @return $this
      */
-    public function setExitOrderType(?\TradersPost\Sdk\Generated\Model\OrderTypeValue $exit_order_type): static
+    public function setExitOrderType(?\TradersPost\Model\OrderTypeValue $exit_order_type): static
     {
         if (is_null($exit_order_type)) {
             array_push($this->openAPINullablesSetToNull, 'exit_order_type');
@@ -3313,9 +3313,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets entry_time_in_force
      *
-     * @return \TradersPost\Sdk\Generated\Model\TimeInForce|null
+     * @return \TradersPost\Model\TimeInForce|null
      */
-    public function getEntryTimeInForce(): ?\TradersPost\Sdk\Generated\Model\TimeInForce
+    public function getEntryTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
         return $this->container['entry_time_in_force'];
     }
@@ -3323,11 +3323,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entry_time_in_force
      *
-     * @param \TradersPost\Sdk\Generated\Model\TimeInForce|null $entry_time_in_force How long an entry order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
+     * @param \TradersPost\Model\TimeInForce|null $entry_time_in_force How long an entry order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
      *
      * @return $this
      */
-    public function setEntryTimeInForce(?\TradersPost\Sdk\Generated\Model\TimeInForce $entry_time_in_force): static
+    public function setEntryTimeInForce(?\TradersPost\Model\TimeInForce $entry_time_in_force): static
     {
         if (is_null($entry_time_in_force)) {
             array_push($this->openAPINullablesSetToNull, 'entry_time_in_force');
@@ -3347,9 +3347,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exit_time_in_force
      *
-     * @return \TradersPost\Sdk\Generated\Model\TimeInForce|null
+     * @return \TradersPost\Model\TimeInForce|null
      */
-    public function getExitTimeInForce(): ?\TradersPost\Sdk\Generated\Model\TimeInForce
+    public function getExitTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
         return $this->container['exit_time_in_force'];
     }
@@ -3357,11 +3357,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exit_time_in_force
      *
-     * @param \TradersPost\Sdk\Generated\Model\TimeInForce|null $exit_time_in_force How long an exit order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
+     * @param \TradersPost\Model\TimeInForce|null $exit_time_in_force How long an exit order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
      *
      * @return $this
      */
-    public function setExitTimeInForce(?\TradersPost\Sdk\Generated\Model\TimeInForce $exit_time_in_force): static
+    public function setExitTimeInForce(?\TradersPost\Model\TimeInForce $exit_time_in_force): static
     {
         if (is_null($exit_time_in_force)) {
             array_push($this->openAPINullablesSetToNull, 'exit_time_in_force');
@@ -3381,9 +3381,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets stop_loss_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\StopLossOrderType|null
+     * @return \TradersPost\Model\StopLossOrderType|null
      */
-    public function getStopLossType(): ?\TradersPost\Sdk\Generated\Model\StopLossOrderType
+    public function getStopLossType(): ?\TradersPost\Model\StopLossOrderType
     {
         return $this->container['stop_loss_type'];
     }
@@ -3391,11 +3391,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets stop_loss_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\StopLossOrderType|null $stop_loss_type Order type of the stop loss leg sent with the entry: a `stop` market order, a `stop_limit` order, or a `trailing_stop` that trails by `stop_loss_percent` or `stop_loss_amount` (needs a broker that supports trailing stop legs). Sending a stop loss value without a type picks `stop`; clearing the last value clears the type. Empty: no stop loss.
+     * @param \TradersPost\Model\StopLossOrderType|null $stop_loss_type Order type of the stop loss leg sent with the entry: a `stop` market order, a `stop_limit` order, or a `trailing_stop` that trails by `stop_loss_percent` or `stop_loss_amount` (needs a broker that supports trailing stop legs). Sending a stop loss value without a type picks `stop`; clearing the last value clears the type. Empty: no stop loss.
      *
      * @return $this
      */
-    public function setStopLossType(?\TradersPost\Sdk\Generated\Model\StopLossOrderType $stop_loss_type): static
+    public function setStopLossType(?\TradersPost\Model\StopLossOrderType $stop_loss_type): static
     {
         if (is_null($stop_loss_type)) {
             array_push($this->openAPINullablesSetToNull, 'stop_loss_type');
@@ -3751,9 +3751,9 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode|null
+     * @return \TradersPost\Model\TradingMode|null
      */
-    public function getMode(): ?\TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): ?\TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -3761,11 +3761,11 @@ class UpdateTradeInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Move the trade to this side of its connection.
+     * @param \TradersPost\Model\TradingMode|null $mode Move the trade to this side of its connection.
      *
      * @return $this
      */
-    public function setMode(?\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(?\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             array_push($this->openAPINullablesSetToNull, 'mode');

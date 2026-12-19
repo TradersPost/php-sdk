@@ -3,7 +3,7 @@
  * QuotesApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * QuotesApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -134,21 +134,21 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Quote|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Quote|\TradersPost\Model\Problem
      */
     public function connectionAccountsQuotesGet(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Quote|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Quote|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsQuotesGetWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType);
         return $response;
@@ -161,19 +161,19 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Quote|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Quote|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsQuotesGetWithHttpInfo(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): array
     {
@@ -205,73 +205,73 @@ class QuotesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Quote',
+                        '\TradersPost\Model\Quote',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -291,7 +291,7 @@ class QuotesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Quote',
+                '\TradersPost\Model\Quote',
                 $request,
                 $response,
             );
@@ -300,7 +300,7 @@ class QuotesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Quote',
+                        '\TradersPost\Model\Quote',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -308,7 +308,7 @@ class QuotesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -316,7 +316,7 @@ class QuotesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -324,7 +324,7 @@ class QuotesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -332,7 +332,7 @@ class QuotesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -340,7 +340,7 @@ class QuotesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,7 +348,7 @@ class QuotesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -356,7 +356,7 @@ class QuotesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -364,7 +364,7 @@ class QuotesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -372,7 +372,7 @@ class QuotesApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -380,7 +380,7 @@ class QuotesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -388,7 +388,7 @@ class QuotesApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -406,8 +406,8 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -416,8 +416,8 @@ class QuotesApi
     public function connectionAccountsQuotesGetAsync(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): PromiseInterface
     {
@@ -436,8 +436,8 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -446,12 +446,12 @@ class QuotesApi
     public function connectionAccountsQuotesGetAsyncWithHttpInfo(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Quote';
+        $returnType = '\TradersPost\Model\Quote';
         $request = $this->connectionAccountsQuotesGetRequest($id, $symbol, $asset_class, $mode, $contentType);
 
         return $this->client
@@ -503,8 +503,8 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -513,8 +513,8 @@ class QuotesApi
     public function connectionAccountsQuotesGetRequest(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
     ): Request
     {
@@ -630,21 +630,21 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Quotes|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Quotes|\TradersPost\Model\Problem
      */
     public function connectionAccountsQuotesList(
         string $id,
         string $symbols,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
-    ): \TradersPost\Sdk\Generated\Model\Quotes|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Quotes|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsQuotesListWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType);
         return $response;
@@ -657,19 +657,19 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Quotes|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Quotes|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsQuotesListWithHttpInfo(
         string $id,
         string $symbols,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): array
     {
@@ -701,73 +701,73 @@ class QuotesApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Quotes',
+                        '\TradersPost\Model\Quotes',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -787,7 +787,7 @@ class QuotesApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Quotes',
+                '\TradersPost\Model\Quotes',
                 $request,
                 $response,
             );
@@ -796,7 +796,7 @@ class QuotesApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Quotes',
+                        '\TradersPost\Model\Quotes',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -804,7 +804,7 @@ class QuotesApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -812,7 +812,7 @@ class QuotesApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -820,7 +820,7 @@ class QuotesApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -828,7 +828,7 @@ class QuotesApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -836,7 +836,7 @@ class QuotesApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -844,7 +844,7 @@ class QuotesApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -852,7 +852,7 @@ class QuotesApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -860,7 +860,7 @@ class QuotesApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -868,7 +868,7 @@ class QuotesApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -876,7 +876,7 @@ class QuotesApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -884,7 +884,7 @@ class QuotesApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -902,8 +902,8 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -912,8 +912,8 @@ class QuotesApi
     public function connectionAccountsQuotesListAsync(
         string $id,
         string $symbols,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): PromiseInterface
     {
@@ -932,8 +932,8 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -942,12 +942,12 @@ class QuotesApi
     public function connectionAccountsQuotesListAsyncWithHttpInfo(
         string $id,
         string $symbols,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Quotes';
+        $returnType = '\TradersPost\Model\Quotes';
         $request = $this->connectionAccountsQuotesListRequest($id, $symbols, $asset_class, $mode, $contentType);
 
         return $this->client
@@ -999,8 +999,8 @@ class QuotesApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1009,8 +1009,8 @@ class QuotesApi
     public function connectionAccountsQuotesListRequest(
         string $id,
         string $symbols,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
     ): Request
     {

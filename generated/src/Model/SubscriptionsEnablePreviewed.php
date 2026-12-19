@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionsEnablePreviewed Class Doc Comment
  *
  * @description A dry run: nothing was changed. &#x60;preview&#x60; is what the write would do, and &#x60;result&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class SubscriptionsEnablePreviewed implements ModelInterface, ArrayAccess, JsonS
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
         'result' => 'string',
-        'preview' => '\TradersPost\Sdk\Generated\Model\SubscriptionTogglePreview'
+        'preview' => '\TradersPost\Model\SubscriptionTogglePreview'
     ];
 
     /**
@@ -352,9 +352,9 @@ class SubscriptionsEnablePreviewed implements ModelInterface, ArrayAccess, JsonS
     /**
      * Gets preview
      *
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionTogglePreview
+     * @return \TradersPost\Model\SubscriptionTogglePreview
      */
-    public function getPreview(): \TradersPost\Sdk\Generated\Model\SubscriptionTogglePreview
+    public function getPreview(): \TradersPost\Model\SubscriptionTogglePreview
     {
         return $this->container['preview'];
     }
@@ -362,11 +362,11 @@ class SubscriptionsEnablePreviewed implements ModelInterface, ArrayAccess, JsonS
     /**
      * Sets preview
      *
-     * @param \TradersPost\Sdk\Generated\Model\SubscriptionTogglePreview $preview What the write would do.
+     * @param \TradersPost\Model\SubscriptionTogglePreview $preview What the write would do.
      *
      * @return $this
      */
-    public function setPreview(\TradersPost\Sdk\Generated\Model\SubscriptionTogglePreview $preview): static
+    public function setPreview(\TradersPost\Model\SubscriptionTogglePreview $preview): static
     {
         if (is_null($preview)) {
             throw new InvalidArgumentException('non-nullable preview cannot be null');

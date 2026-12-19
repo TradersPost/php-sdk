@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountsOrdersModifyWritten Class Doc Comment
  *
  * @description The write was done: &#x60;result&#x60; is what it came to, and &#x60;preview&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class ConnectionAccountsOrdersModifyWritten implements ModelInterface, ArrayAcce
      */
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
-        'result' => '\TradersPost\Sdk\Generated\Model\OrderModified',
+        'result' => '\TradersPost\Model\OrderModified',
         'preview' => 'string'
     ];
 
@@ -318,9 +318,9 @@ class ConnectionAccountsOrdersModifyWritten implements ModelInterface, ArrayAcce
     /**
      * Gets result
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderModified
+     * @return \TradersPost\Model\OrderModified
      */
-    public function getResult(): \TradersPost\Sdk\Generated\Model\OrderModified
+    public function getResult(): \TradersPost\Model\OrderModified
     {
         return $this->container['result'];
     }
@@ -328,11 +328,11 @@ class ConnectionAccountsOrdersModifyWritten implements ModelInterface, ArrayAcce
     /**
      * Sets result
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderModified $result What the write came to.
+     * @param \TradersPost\Model\OrderModified $result What the write came to.
      *
      * @return $this
      */
-    public function setResult(\TradersPost\Sdk\Generated\Model\OrderModified $result): static
+    public function setResult(\TradersPost\Model\OrderModified $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');

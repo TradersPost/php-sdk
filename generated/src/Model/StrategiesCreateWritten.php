@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategiesCreateWritten Class Doc Comment
  *
  * @description The write was done: &#x60;result&#x60; is what it came to, and &#x60;preview&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class StrategiesCreateWritten implements ModelInterface, ArrayAccess, JsonSerial
      */
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
-        'result' => '\TradersPost\Sdk\Generated\Model\Strategy',
+        'result' => '\TradersPost\Model\Strategy',
         'preview' => 'string'
     ];
 
@@ -318,9 +318,9 @@ class StrategiesCreateWritten implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets result
      *
-     * @return \TradersPost\Sdk\Generated\Model\Strategy
+     * @return \TradersPost\Model\Strategy
      */
-    public function getResult(): \TradersPost\Sdk\Generated\Model\Strategy
+    public function getResult(): \TradersPost\Model\Strategy
     {
         return $this->container['result'];
     }
@@ -328,11 +328,11 @@ class StrategiesCreateWritten implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets result
      *
-     * @param \TradersPost\Sdk\Generated\Model\Strategy $result What the write came to.
+     * @param \TradersPost\Model\Strategy $result What the write came to.
      *
      * @return $this
      */
-    public function setResult(\TradersPost\Sdk\Generated\Model\Strategy $result): static
+    public function setResult(\TradersPost\Model\Strategy $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Signal Class Doc Comment
  *
  * @description A signal TradersPost received for a strategy, without the raw request. It carries who sent it: &#x60;ip&#x60;, &#x60;user_agent&#x60; and, when known, &#x60;sent_by&#x60;.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -64,7 +64,7 @@ class Signal implements ModelInterface, ArrayAccess, JsonSerializable
         'webhook_id' => 'string',
         'strategy_name' => 'string',
         'symbol' => 'string',
-        'action' => '\TradersPost\Sdk\Generated\Model\SignalAction',
+        'action' => '\TradersPost\Model\SignalAction',
         'sentiment' => 'string',
         'payload' => 'array<string,mixed>',
         'status' => 'string',
@@ -658,9 +658,9 @@ class Signal implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets action
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalAction|null
+     * @return \TradersPost\Model\SignalAction|null
      */
-    public function getAction(): ?\TradersPost\Sdk\Generated\Model\SignalAction
+    public function getAction(): ?\TradersPost\Model\SignalAction
     {
         return $this->container['action'];
     }
@@ -668,11 +668,11 @@ class Signal implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets action
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalAction|null $action The action named in the payload. Null when the payload has none.
+     * @param \TradersPost\Model\SignalAction|null $action The action named in the payload. Null when the payload has none.
      *
      * @return $this
      */
-    public function setAction(?\TradersPost\Sdk\Generated\Model\SignalAction $action): static
+    public function setAction(?\TradersPost\Model\SignalAction $action): static
     {
         if (is_null($action)) {
             array_push($this->openAPINullablesSetToNull, 'action');

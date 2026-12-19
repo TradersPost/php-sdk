@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * TradeUpdatePreview Class Doc Comment
  *
  * @description What an update of a trade would change: the trade as the write would answer it after the change, and the members whose value would change.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class TradeUpdatePreview implements ModelInterface, ArrayAccess, JsonSerializabl
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'trade' => '\TradersPost\Sdk\Generated\Model\Trade',
+        'trade' => '\TradersPost\Model\Trade',
         'changed' => 'string[]'
     ];
 
@@ -281,9 +281,9 @@ class TradeUpdatePreview implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets trade
      *
-     * @return \TradersPost\Sdk\Generated\Model\Trade
+     * @return \TradersPost\Model\Trade
      */
-    public function getTrade(): \TradersPost\Sdk\Generated\Model\Trade
+    public function getTrade(): \TradersPost\Model\Trade
     {
         return $this->container['trade'];
     }
@@ -291,11 +291,11 @@ class TradeUpdatePreview implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets trade
      *
-     * @param \TradersPost\Sdk\Generated\Model\Trade $trade The trade as it would be after the change: the same object the write answers.
+     * @param \TradersPost\Model\Trade $trade The trade as it would be after the change: the same object the write answers.
      *
      * @return $this
      */
-    public function setTrade(\TradersPost\Sdk\Generated\Model\Trade $trade): static
+    public function setTrade(\TradersPost\Model\Trade $trade): static
     {
         if (is_null($trade)) {
             throw new InvalidArgumentException('non-nullable trade cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Connection Class Doc Comment
  *
  * @description A broker connection and its health as last saved. No credential or token of the connection is ever part of it.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -73,7 +73,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         'trouble_connecting' => 'bool',
         'reconnect_required' => 'bool',
         'next_steps' => 'string[]',
-        'accounts' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountSummary[]',
+        'accounts' => '\TradersPost\Model\ConnectionAccountSummary[]',
         'expires_at' => '\DateTime',
         'refreshed_at' => '\DateTime',
         'created_at' => '\DateTime',
@@ -819,7 +819,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets accounts
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountSummary[]
+     * @return \TradersPost\Model\ConnectionAccountSummary[]
      */
     public function getAccounts(): array
     {
@@ -829,7 +829,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets accounts
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountSummary[] $accounts The broker accounts of the connection. Empty for the TradersPost paper broker.
+     * @param \TradersPost\Model\ConnectionAccountSummary[] $accounts The broker accounts of the connection. Empty for the TradersPost paper broker.
      *
      * @return $this
      */

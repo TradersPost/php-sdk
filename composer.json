@@ -14,12 +14,12 @@
     },
     "autoload": {
         "psr-4": {
-            "TradersPost\\Sdk\\Generated\\": "generated/src/"
+            "TradersPost\\": "generated/src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "TradersPost\\Sdk\\Tests\\": "tests/"
+            "TradersPost\\Tests\\": "tests/"
         }
     },
     "scripts": {

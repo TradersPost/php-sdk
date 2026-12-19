@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OptionStrikes Class Doc Comment
  *
  * @description The strikes a connection account&#39;s broker lists for one expiration, read live: at most &#x60;strike_count&#x60; rows, the ones nearest the underlying&#39;s current price (the middle of the list without a quote), by ascending price. The list is one bounded answer, not a page: &#x60;total&#x60; is how many rows the broker listed and &#x60;truncated&#x60; is true when some were left out because &#x60;strike_count&#x60; is smaller than &#x60;total&#x60;.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\TradersPost\Sdk\Generated\Model\OptionStrike[]',
+        'data' => '\TradersPost\Model\OptionStrike[]',
         'total' => 'int',
         'truncated' => 'bool'
     ];
@@ -291,7 +291,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets data
      *
-     * @return \TradersPost\Sdk\Generated\Model\OptionStrike[]
+     * @return \TradersPost\Model\OptionStrike[]
      */
     public function getData(): array
     {
@@ -301,7 +301,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets data
      *
-     * @param \TradersPost\Sdk\Generated\Model\OptionStrike[] $data The strikes, nearest the underlying's current price, by ascending price.
+     * @param \TradersPost\Model\OptionStrike[] $data The strikes, nearest the underlying's current price, by ascending price.
      *
      * @return $this
      */

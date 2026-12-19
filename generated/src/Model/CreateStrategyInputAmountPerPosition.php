@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputAmountPerPosition Class Doc Comment
  *
  * @description Dollar value of every entry, with &#x60;quantity_calculation_method&#x60; &#x60;amount_per_position&#x60;: the quantity is this amount divided by the entry price (&#x60;1000&#x60; at a price of 100 buys 10).
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * TickerRollover Class Doc Comment
  *
  * @description A ticker a subscription trades, compared to the platform&#39;s front and next month for a futures contract.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -64,7 +64,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
         'stale' => 'bool',
         'current_front_month' => 'string',
         'next_front_month' => 'string',
-        'recent_rollovers' => '\TradersPost\Sdk\Generated\Model\TickerRolloverLog[]',
+        'recent_rollovers' => '\TradersPost\Model\TickerRolloverLog[]',
         'recommendation' => 'string'
     ];
 
@@ -443,7 +443,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets recent_rollovers
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerRolloverLog[]
+     * @return \TradersPost\Model\TickerRolloverLog[]
      */
     public function getRecentRollovers(): array
     {
@@ -453,7 +453,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets recent_rollovers
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerRolloverLog[] $recent_rollovers The latest rollovers of the futures root, newest first.
+     * @param \TradersPost\Model\TickerRolloverLog[] $recent_rollovers The latest rollovers of the futures root, newest first.
      *
      * @return $this
      */

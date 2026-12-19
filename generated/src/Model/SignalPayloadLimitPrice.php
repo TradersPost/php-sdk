@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalPayloadLimitPrice Class Doc Comment
  *
  * @description Absolute price in the quote currency (not a distance) for a limit or stop_limit order, as a number or a decimal string (\&quot;101.25\&quot;). Omit it to use the quote price chosen by the subscription (entry or exit market price type). It also stands in for price when slippage is measured. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

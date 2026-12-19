@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionReset Class Doc Comment
  *
  * @description A TradersPost paper broker after a reset.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class ConnectionReset implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'connection' => '\TradersPost\Sdk\Generated\Model\Connection',
+        'connection' => '\TradersPost\Model\Connection',
         'paper_portfolio_value' => 'string'
     ];
 
@@ -281,9 +281,9 @@ class ConnectionReset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets connection
      *
-     * @return \TradersPost\Sdk\Generated\Model\Connection
+     * @return \TradersPost\Model\Connection
      */
-    public function getConnection(): \TradersPost\Sdk\Generated\Model\Connection
+    public function getConnection(): \TradersPost\Model\Connection
     {
         return $this->container['connection'];
     }
@@ -291,11 +291,11 @@ class ConnectionReset implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets connection
      *
-     * @param \TradersPost\Sdk\Generated\Model\Connection $connection The paper broker connection.
+     * @param \TradersPost\Model\Connection $connection The paper broker connection.
      *
      * @return $this
      */
-    public function setConnection(\TradersPost\Sdk\Generated\Model\Connection $connection): static
+    public function setConnection(\TradersPost\Model\Connection $connection): static
     {
         if (is_null($connection)) {
             throw new InvalidArgumentException('non-nullable connection cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Trade Class Doc Comment
  *
  * @description What one signal made a subscription do: its plan, its status and what the broker did with its orders. It carries no raw broker data.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -67,10 +67,10 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
         'broker_entry_order_id' => 'string',
         'broker_exit_order_id' => 'string',
         'symbol' => 'string',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\StrategyAssetClass',
-        'status' => '\TradersPost\Sdk\Generated\Model\TradeStatus',
-        'action' => '\TradersPost\Sdk\Generated\Model\SignalAction',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode',
+        'asset_class' => '\TradersPost\Model\StrategyAssetClass',
+        'status' => '\TradersPost\Model\TradeStatus',
+        'action' => '\TradersPost\Model\SignalAction',
+        'mode' => '\TradersPost\Model\TradingMode',
         'auto_submit' => 'bool',
         'reviewed' => 'bool',
         'failure_code' => 'string',
@@ -80,9 +80,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
         'ignored_message' => 'string',
         'plan_message_codes' => 'string[]',
         'plan_messages' => 'string[]',
-        'entry_order' => '\TradersPost\Sdk\Generated\Model\TradeOrder',
-        'exit_order' => '\TradersPost\Sdk\Generated\Model\TradeOrder',
-        'trade_configuration' => '\TradersPost\Sdk\Generated\Model\TradeConfiguration',
+        'entry_order' => '\TradersPost\Model\TradeOrder',
+        'exit_order' => '\TradersPost\Model\TradeOrder',
+        'trade_configuration' => '\TradersPost\Model\TradeConfiguration',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'app_url' => 'string'
@@ -731,9 +731,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+     * @return \TradersPost\Model\StrategyAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+    public function getAssetClass(): \TradersPost\Model\StrategyAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -741,11 +741,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class The asset class of the trade.
+     * @param \TradersPost\Model\StrategyAssetClass $asset_class The asset class of the trade.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\StrategyAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
@@ -758,9 +758,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets status
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradeStatus
+     * @return \TradersPost\Model\TradeStatus
      */
-    public function getStatus(): \TradersPost\Sdk\Generated\Model\TradeStatus
+    public function getStatus(): \TradersPost\Model\TradeStatus
     {
         return $this->container['status'];
     }
@@ -768,11 +768,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets status
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradeStatus $status Where the trade stands, the same values as the `status` filter of the list. `new`: planned and, when `auto_submit` is false, waiting for a person to approve or reject it (the only status that can be approved). `delayed`: an auto-submitted trade waiting out its signal's `delay`. `approved`: approved by a person or by auto submit, about to run. `queued`: approved while the market is closed and held for the next open, as options and some orders cannot be sent then (unqueue returns it to `new`). `dequeued`: taken from the queue at the open, about to run. `rejected`: refused by its plan, such as an exit with no position. `rejected_by_user`: rejected by a person. `ignored`: the signal was skipped on purpose, such as outside the trading windows. `replaced`: a queued trade superseded by a newer queued trade for the same subscription and ticker. `processing`: its orders are being worked out and sent. `canceling`, `cancel_submitted`, `waiting_for_cancel`: canceling the open orders of the ticker, sent, and waiting for them to close. `exiting`, `exit_submitted`, `waiting_for_exit`: sending the exit order, sent, and waiting for it to fill before the entry. `entering`, `enter_submitted`: sending the entry order, and sent. `submitted`: every order was sent to the broker (sent, not necessarily filled). `failed`: something went wrong, see `failure_code`.
+     * @param \TradersPost\Model\TradeStatus $status Where the trade stands, the same values as the `status` filter of the list. `new`: planned and, when `auto_submit` is false, waiting for a person to approve or reject it (the only status that can be approved). `delayed`: an auto-submitted trade waiting out its signal's `delay`. `approved`: approved by a person or by auto submit, about to run. `queued`: approved while the market is closed and held for the next open, as options and some orders cannot be sent then (unqueue returns it to `new`). `dequeued`: taken from the queue at the open, about to run. `rejected`: refused by its plan, such as an exit with no position. `rejected_by_user`: rejected by a person. `ignored`: the signal was skipped on purpose, such as outside the trading windows. `replaced`: a queued trade superseded by a newer queued trade for the same subscription and ticker. `processing`: its orders are being worked out and sent. `canceling`, `cancel_submitted`, `waiting_for_cancel`: canceling the open orders of the ticker, sent, and waiting for them to close. `exiting`, `exit_submitted`, `waiting_for_exit`: sending the exit order, sent, and waiting for it to fill before the entry. `entering`, `enter_submitted`: sending the entry order, and sent. `submitted`: every order was sent to the broker (sent, not necessarily filled). `failed`: something went wrong, see `failure_code`.
      *
      * @return $this
      */
-    public function setStatus(\TradersPost\Sdk\Generated\Model\TradeStatus $status): static
+    public function setStatus(\TradersPost\Model\TradeStatus $status): static
     {
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
@@ -785,9 +785,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets action
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalAction
+     * @return \TradersPost\Model\SignalAction
      */
-    public function getAction(): \TradersPost\Sdk\Generated\Model\SignalAction
+    public function getAction(): \TradersPost\Model\SignalAction
     {
         return $this->container['action'];
     }
@@ -795,11 +795,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets action
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalAction $action What the signal asked for, in the words of a payload's `action`: buy, sell, add, exit, cancel and the others.
+     * @param \TradersPost\Model\SignalAction $action What the signal asked for, in the words of a payload's `action`: buy, sell, add, exit, cancel and the others.
      *
      * @return $this
      */
-    public function setAction(\TradersPost\Sdk\Generated\Model\SignalAction $action): static
+    public function setAction(\TradersPost\Model\SignalAction $action): static
     {
         if (is_null($action)) {
             throw new InvalidArgumentException('non-nullable action cannot be null');
@@ -812,9 +812,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode
+     * @return \TradersPost\Model\TradingMode
      */
-    public function getMode(): \TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): \TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -822,11 +822,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode $mode paper or live.
+     * @param \TradersPost\Model\TradingMode $mode paper or live.
      *
      * @return $this
      */
-    public function setMode(\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');
@@ -1117,9 +1117,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets entry_order
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradeOrder|null
+     * @return \TradersPost\Model\TradeOrder|null
      */
-    public function getEntryOrder(): ?\TradersPost\Sdk\Generated\Model\TradeOrder
+    public function getEntryOrder(): ?\TradersPost\Model\TradeOrder
     {
         return $this->container['entry_order'];
     }
@@ -1127,11 +1127,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets entry_order
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradeOrder|null $entry_order The entry order as the broker has it. Null until one is sent.
+     * @param \TradersPost\Model\TradeOrder|null $entry_order The entry order as the broker has it. Null until one is sent.
      *
      * @return $this
      */
-    public function setEntryOrder(?\TradersPost\Sdk\Generated\Model\TradeOrder $entry_order): static
+    public function setEntryOrder(?\TradersPost\Model\TradeOrder $entry_order): static
     {
         if (is_null($entry_order)) {
             array_push($this->openAPINullablesSetToNull, 'entry_order');
@@ -1151,9 +1151,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exit_order
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradeOrder|null
+     * @return \TradersPost\Model\TradeOrder|null
      */
-    public function getExitOrder(): ?\TradersPost\Sdk\Generated\Model\TradeOrder
+    public function getExitOrder(): ?\TradersPost\Model\TradeOrder
     {
         return $this->container['exit_order'];
     }
@@ -1161,11 +1161,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exit_order
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradeOrder|null $exit_order The exit order as the broker has it. Null until one is sent.
+     * @param \TradersPost\Model\TradeOrder|null $exit_order The exit order as the broker has it. Null until one is sent.
      *
      * @return $this
      */
-    public function setExitOrder(?\TradersPost\Sdk\Generated\Model\TradeOrder $exit_order): static
+    public function setExitOrder(?\TradersPost\Model\TradeOrder $exit_order): static
     {
         if (is_null($exit_order)) {
             array_push($this->openAPINullablesSetToNull, 'exit_order');
@@ -1185,9 +1185,9 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets trade_configuration
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradeConfiguration
+     * @return \TradersPost\Model\TradeConfiguration
      */
-    public function getTradeConfiguration(): \TradersPost\Sdk\Generated\Model\TradeConfiguration
+    public function getTradeConfiguration(): \TradersPost\Model\TradeConfiguration
     {
         return $this->container['trade_configuration'];
     }
@@ -1195,11 +1195,11 @@ class Trade implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets trade_configuration
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradeConfiguration $trade_configuration The trade configuration stored on the trade itself, as the trade ran with it. It is not read from the subscription, whose settings may have changed since.
+     * @param \TradersPost\Model\TradeConfiguration $trade_configuration The trade configuration stored on the trade itself, as the trade ran with it. It is not read from the subscription, whose settings may have changed since.
      *
      * @return $this
      */
-    public function setTradeConfiguration(\TradersPost\Sdk\Generated\Model\TradeConfiguration $trade_configuration): static
+    public function setTradeConfiguration(\TradersPost\Model\TradeConfiguration $trade_configuration): static
     {
         if (is_null($trade_configuration)) {
             throw new InvalidArgumentException('non-nullable trade_configuration cannot be null');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionResetPreview Class Doc Comment
  *
  * @description What resetting a TradersPost paper account would do.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class ConnectionResetPreview implements ModelInterface, ArrayAccess, JsonSeriali
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_reset' => '\TradersPost\Sdk\Generated\Model\ConnectionResetPlan'
+        'would_reset' => '\TradersPost\Model\ConnectionResetPlan'
     ];
 
     /**
@@ -271,9 +271,9 @@ class ConnectionResetPreview implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Gets would_reset
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionResetPlan
+     * @return \TradersPost\Model\ConnectionResetPlan
      */
-    public function getWouldReset(): \TradersPost\Sdk\Generated\Model\ConnectionResetPlan
+    public function getWouldReset(): \TradersPost\Model\ConnectionResetPlan
     {
         return $this->container['would_reset'];
     }
@@ -281,11 +281,11 @@ class ConnectionResetPreview implements ModelInterface, ArrayAccess, JsonSeriali
     /**
      * Sets would_reset
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionResetPlan $would_reset What the reset would do.
+     * @param \TradersPost\Model\ConnectionResetPlan $would_reset What the reset would do.
      *
      * @return $this
      */
-    public function setWouldReset(\TradersPost\Sdk\Generated\Model\ConnectionResetPlan $would_reset): static
+    public function setWouldReset(\TradersPost\Model\ConnectionResetPlan $would_reset): static
     {
         if (is_null($would_reset)) {
             throw new InvalidArgumentException('non-nullable would_reset cannot be null');

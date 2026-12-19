@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubmitSignalInput Class Doc Comment
  *
  * @description A signal sent to one of the account&#39;s strategies, the same as an alert to its webhook.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'strategy_id' => 'string',
-        'payload' => '\TradersPost\Sdk\Generated\Model\SignalPayload'
+        'payload' => '\TradersPost\Model\SignalPayload'
     ];
 
     /**
@@ -314,9 +314,9 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets payload
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalPayload
+     * @return \TradersPost\Model\SignalPayload
      */
-    public function getPayload(): \TradersPost\Sdk\Generated\Model\SignalPayload
+    public function getPayload(): \TradersPost\Model\SignalPayload
     {
         return $this->container['payload'];
     }
@@ -324,11 +324,11 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets payload
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalPayload $payload The signal, exactly as the webhook would receive it, in the webhook's own names (`ticker`, `action`, `limitPrice`, `takeProfit.percent`...), a JSON object (a list of signals is refused). Its mistakes are told by the webhook's rules: a dry run answers them in `errors`, and a call that sends is refused with them. The schema of the payload is the shape of a good one: a client that checks it before sending has to be given the payload as plain JSON to check one that is deliberately wrong with `dry_run=true`.
+     * @param \TradersPost\Model\SignalPayload $payload The signal, exactly as the webhook would receive it, in the webhook's own names (`ticker`, `action`, `limitPrice`, `takeProfit.percent`...), a JSON object (a list of signals is refused). Its mistakes are told by the webhook's rules: a dry run answers them in `errors`, and a call that sends is refused with them. The schema of the payload is the shape of a good one: a client that checks it before sending has to be given the payload as plain JSON to check one that is deliberately wrong with `dry_run=true`.
      *
      * @return $this
      */
-    public function setPayload(\TradersPost\Sdk\Generated\Model\SignalPayload $payload): static
+    public function setPayload(\TradersPost\Model\SignalPayload $payload): static
     {
         if (is_null($payload)) {
             throw new InvalidArgumentException('non-nullable payload cannot be null');

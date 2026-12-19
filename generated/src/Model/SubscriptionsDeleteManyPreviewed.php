@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionsDeleteManyPreviewed Class Doc Comment
  *
  * @description A dry run: nothing was changed. &#x60;preview&#x60; is what the write would do, and &#x60;result&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class SubscriptionsDeleteManyPreviewed implements ModelInterface, ArrayAccess, J
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
         'result' => 'string',
-        'preview' => '\TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreview'
+        'preview' => '\TradersPost\Model\SubscriptionsDeletePreview'
     ];
 
     /**
@@ -352,9 +352,9 @@ class SubscriptionsDeleteManyPreviewed implements ModelInterface, ArrayAccess, J
     /**
      * Gets preview
      *
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreview
+     * @return \TradersPost\Model\SubscriptionsDeletePreview
      */
-    public function getPreview(): \TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreview
+    public function getPreview(): \TradersPost\Model\SubscriptionsDeletePreview
     {
         return $this->container['preview'];
     }
@@ -362,11 +362,11 @@ class SubscriptionsDeleteManyPreviewed implements ModelInterface, ArrayAccess, J
     /**
      * Sets preview
      *
-     * @param \TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreview $preview What the write would do.
+     * @param \TradersPost\Model\SubscriptionsDeletePreview $preview What the write would do.
      *
      * @return $this
      */
-    public function setPreview(\TradersPost\Sdk\Generated\Model\SubscriptionsDeletePreview $preview): static
+    public function setPreview(\TradersPost\Model\SubscriptionsDeletePreview $preview): static
     {
         if (is_null($preview)) {
             throw new InvalidArgumentException('non-nullable preview cannot be null');

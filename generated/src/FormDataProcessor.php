@@ -4,7 +4,7 @@
  * PHP version 8.1
  *
  * @category Class
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,14 +26,14 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated;
+namespace TradersPost;
 
 use ArrayAccess;
 use DateTime;
 use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Message\StreamInterface;
 use SplFileObject;
-use TradersPost\Sdk\Generated\Model\ModelInterface;
+use TradersPost\Model\ModelInterface;
 
 class FormDataProcessor
 {

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionUpdatePreview Class Doc Comment
  *
  * @description What an update of a subscription would change: the subscription as the write would answer it after the change, and the members whose value would change.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class SubscriptionUpdatePreview implements ModelInterface, ArrayAccess, JsonSeri
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'subscription' => '\TradersPost\Sdk\Generated\Model\Subscription',
+        'subscription' => '\TradersPost\Model\Subscription',
         'changed' => 'string[]'
     ];
 
@@ -281,9 +281,9 @@ class SubscriptionUpdatePreview implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets subscription
      *
-     * @return \TradersPost\Sdk\Generated\Model\Subscription
+     * @return \TradersPost\Model\Subscription
      */
-    public function getSubscription(): \TradersPost\Sdk\Generated\Model\Subscription
+    public function getSubscription(): \TradersPost\Model\Subscription
     {
         return $this->container['subscription'];
     }
@@ -291,11 +291,11 @@ class SubscriptionUpdatePreview implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets subscription
      *
-     * @param \TradersPost\Sdk\Generated\Model\Subscription $subscription The subscription as it would be after the change: the same object the write answers.
+     * @param \TradersPost\Model\Subscription $subscription The subscription as it would be after the change: the same object the write answers.
      *
      * @return $this
      */
-    public function setSubscription(\TradersPost\Sdk\Generated\Model\Subscription $subscription): static
+    public function setSubscription(\TradersPost\Model\Subscription $subscription): static
     {
         if (is_null($subscription)) {
             throw new InvalidArgumentException('non-nullable subscription cannot be null');

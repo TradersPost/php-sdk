@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputSignalQuantityMultiplier Class Doc Comment
  *
  * @description Multiplies the quantity a signal carries (&#x60;2.5&#x60; turns 2 into 5). Applies when &#x60;use_signal_quantity&#x60; is true, and always to resize signals. A result below 1 is raised to 1 unless &#x60;use_fractional_quantity&#x60; is on. Empty: no scaling.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

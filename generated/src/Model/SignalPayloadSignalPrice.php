@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * SignalPayloadSignalPrice Class Doc Comment
  *
  * @description The current market price when the signal was generated, absolute in the quote currency, as a number or a decimal string (\&quot;100.5\&quot;). Used to compute the prices of a take profit and stop loss on a market entry when the broker has no quotes or returns an empty one, and to measure slippage. Takes precedence over price. Omit it when the broker provides quotes. May also be a formula.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

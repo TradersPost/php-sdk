@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * PositionsClosePreview Class Doc Comment
  *
  * @description The open positions a close of all of them would send an exit order for.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class PositionsClosePreview implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_close' => '\TradersPost\Sdk\Generated\Model\Position[]',
+        'would_close' => '\TradersPost\Model\Position[]',
         'count' => 'int'
     ];
 
@@ -281,7 +281,7 @@ class PositionsClosePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets would_close
      *
-     * @return \TradersPost\Sdk\Generated\Model\Position[]
+     * @return \TradersPost\Model\Position[]
      */
     public function getWouldClose(): array
     {
@@ -291,7 +291,7 @@ class PositionsClosePreview implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets would_close
      *
-     * @param \TradersPost\Sdk\Generated\Model\Position[] $would_close The open positions an exit order would be sent for.
+     * @param \TradersPost\Model\Position[] $would_close The open positions an exit order would be sent for.
      *
      * @return $this
      */

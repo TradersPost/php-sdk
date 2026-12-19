@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Webhook Class Doc Comment
  *
  * @description A strategy&#39;s webhook. The address signals are sent to is a secret and is never part of it: read it with &#x60;GET /v1/strategies/{id}/webhook&#x60;, which needs the &#x60;write:config&#x60; scope. &#x60;allowed_sender&#x60; is &#x60;any&#x60; when senders are not limited.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class Webhook implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\StrategyAssetClass',
+        'asset_class' => '\TradersPost\Model\StrategyAssetClass',
         'enabled' => 'bool',
         'allow_any_ticker' => 'bool',
         'allowed_sender' => 'string',
@@ -415,9 +415,9 @@ class Webhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+     * @return \TradersPost\Model\StrategyAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+    public function getAssetClass(): \TradersPost\Model\StrategyAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -425,11 +425,11 @@ class Webhook implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class The asset class the webhook trades.
+     * @param \TradersPost\Model\StrategyAssetClass $asset_class The asset class the webhook trades.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\StrategyAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');

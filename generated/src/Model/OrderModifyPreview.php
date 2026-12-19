@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrderModifyPreview Class Doc Comment
  *
  * @description The open order a change would make, as it would be sent. Nothing was sent.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
     protected static array $openAPITypes = [
         'previous_order_id' => 'string',
         'modify_returns_new_order_id' => 'bool',
-        'order' => '\TradersPost\Sdk\Generated\Model\Order',
+        'order' => '\TradersPost\Model\Order',
         'warnings' => 'string[]'
     ];
 
@@ -355,9 +355,9 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Gets order
      *
-     * @return \TradersPost\Sdk\Generated\Model\Order
+     * @return \TradersPost\Model\Order
      */
-    public function getOrder(): \TradersPost\Sdk\Generated\Model\Order
+    public function getOrder(): \TradersPost\Model\Order
     {
         return $this->container['order'];
     }
@@ -365,11 +365,11 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
     /**
      * Sets order
      *
-     * @param \TradersPost\Sdk\Generated\Model\Order $order The order as it would be sent with the change.
+     * @param \TradersPost\Model\Order $order The order as it would be sent with the change.
      *
      * @return $this
      */
-    public function setOrder(\TradersPost\Sdk\Generated\Model\Order $order): static
+    public function setOrder(\TradersPost\Model\Order $order): static
     {
         if (is_null($order)) {
             throw new InvalidArgumentException('non-nullable order cannot be null');

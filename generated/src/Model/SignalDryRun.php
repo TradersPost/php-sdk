@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalDryRun Class Doc Comment
  *
  * @description What &#x60;POST /v1/signals?dry_run&#x3D;true&#x60; previews, always with a 200 (in the &#x60;preview&#x60; of the answer): whether TradersPost would accept the payload and, for a valid one sent to a strategy, how sending it would go. Nothing is submitted and no key is reserved. Documentation of the shape the controller writes.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,9 +61,9 @@ class SignalDryRun implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'valid' => 'bool',
-        'errors' => '\TradersPost\Sdk\Generated\Model\SignalError[]',
+        'errors' => '\TradersPost\Model\SignalError[]',
         'payload' => 'array<string,mixed>',
-        'plan' => '\TradersPost\Sdk\Generated\Model\SignalPreview'
+        'plan' => '\TradersPost\Model\SignalPreview'
     ];
 
     /**
@@ -328,7 +328,7 @@ class SignalDryRun implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets errors
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalError[]
+     * @return \TradersPost\Model\SignalError[]
      */
     public function getErrors(): array
     {
@@ -338,7 +338,7 @@ class SignalDryRun implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets errors
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalError[] $errors A code, a title and a description for each mistake. Empty when the payload is valid.
+     * @param \TradersPost\Model\SignalError[] $errors A code, a title and a description for each mistake. Empty when the payload is valid.
      *
      * @return $this
      */
@@ -382,9 +382,9 @@ class SignalDryRun implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets plan
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalPreview|null
+     * @return \TradersPost\Model\SignalPreview|null
      */
-    public function getPlan(): ?\TradersPost\Sdk\Generated\Model\SignalPreview
+    public function getPlan(): ?\TradersPost\Model\SignalPreview
     {
         return $this->container['plan'];
     }
@@ -392,11 +392,11 @@ class SignalDryRun implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets plan
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalPreview|null $plan How sending the signal to the strategy would go. Null for a payload with mistakes, and when no strategy was sent.
+     * @param \TradersPost\Model\SignalPreview|null $plan How sending the signal to the strategy would go. Null for a payload with mistakes, and when no strategy was sent.
      *
      * @return $this
      */
-    public function setPlan(?\TradersPost\Sdk\Generated\Model\SignalPreview $plan): static
+    public function setPlan(?\TradersPost\Model\SignalPreview $plan): static
     {
         if (is_null($plan)) {
             array_push($this->openAPINullablesSetToNull, 'plan');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Quote Class Doc Comment
  *
  * @description The broker&#39;s own current quote of one symbol, read live. Every price is a decimal string, null when the broker sent none. A broker that reports only a last price repeats it as bid and ask.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'symbol' => 'string',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\TickerAssetClass',
+        'asset_class' => '\TradersPost\Model\TickerAssetClass',
         'bid' => 'string',
         'ask' => 'string',
         'last' => 'string',
@@ -406,9 +406,9 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerAssetClass
+     * @return \TradersPost\Model\TickerAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\TickerAssetClass
+    public function getAssetClass(): \TradersPost\Model\TickerAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -416,11 +416,11 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class The asset class of the instrument.
+     * @param \TradersPost\Model\TickerAssetClass $asset_class The asset class of the instrument.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\TickerAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');

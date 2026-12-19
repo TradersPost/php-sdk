@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Position Class Doc Comment
  *
  * @description An open position at the broker.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,8 +61,8 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'symbol' => 'string',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\AssetClass',
-        'side' => '\TradersPost\Sdk\Generated\Model\PositionSide',
+        'asset_class' => '\TradersPost\Model\AssetClass',
+        'side' => '\TradersPost\Model\PositionSide',
         'quantity' => 'string',
         'average_entry_price' => 'string',
         'unrealized_pl' => 'string',
@@ -358,9 +358,9 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\AssetClass
+     * @return \TradersPost\Model\AssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\AssetClass
+    public function getAssetClass(): \TradersPost\Model\AssetClass
     {
         return $this->container['asset_class'];
     }
@@ -368,11 +368,11 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\AssetClass $asset_class The asset class of the instrument.
+     * @param \TradersPost\Model\AssetClass $asset_class The asset class of the instrument.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\AssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\AssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
@@ -385,9 +385,9 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets side
      *
-     * @return \TradersPost\Sdk\Generated\Model\PositionSide
+     * @return \TradersPost\Model\PositionSide
      */
-    public function getSide(): \TradersPost\Sdk\Generated\Model\PositionSide
+    public function getSide(): \TradersPost\Model\PositionSide
     {
         return $this->container['side'];
     }
@@ -395,11 +395,11 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets side
      *
-     * @param \TradersPost\Sdk\Generated\Model\PositionSide $side long or short.
+     * @param \TradersPost\Model\PositionSide $side long or short.
      *
      * @return $this
      */
-    public function setSide(\TradersPost\Sdk\Generated\Model\PositionSide $side): static
+    public function setSide(\TradersPost\Model\PositionSide $side): static
     {
         if (is_null($side)) {
             throw new InvalidArgumentException('non-nullable side cannot be null');

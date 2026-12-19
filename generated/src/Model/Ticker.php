@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Ticker Class Doc Comment
  *
  * @description A symbol TradersPost knows and a signal can name. A futures root (ES) carries its current and next contract, a dated contract carries its own expiration date.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,13 +62,13 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'id' => 'string',
         'name' => 'string',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\TickerAssetClass',
-        'exchange' => '\TradersPost\Sdk\Generated\Model\Exchange',
+        'asset_class' => '\TradersPost\Model\TickerAssetClass',
+        'exchange' => '\TradersPost\Model\Exchange',
         'status' => 'string',
         'description' => 'string',
         'expiration_date' => 'string',
-        'current_contract' => '\TradersPost\Sdk\Generated\Model\TickerContract',
-        'next_contract' => '\TradersPost\Sdk\Generated\Model\TickerContract'
+        'current_contract' => '\TradersPost\Model\TickerContract',
+        'next_contract' => '\TradersPost\Model\TickerContract'
     ];
 
     /**
@@ -429,9 +429,9 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerAssetClass
+     * @return \TradersPost\Model\TickerAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\TickerAssetClass
+    public function getAssetClass(): \TradersPost\Model\TickerAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -439,11 +439,11 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class us_equity, option, index, index_options, futures, crypto, crypto_futures or forex.
+     * @param \TradersPost\Model\TickerAssetClass $asset_class us_equity, option, index, index_options, futures, crypto, crypto_futures or forex.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\TickerAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
@@ -456,9 +456,9 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets exchange
      *
-     * @return \TradersPost\Sdk\Generated\Model\Exchange|null
+     * @return \TradersPost\Model\Exchange|null
      */
-    public function getExchange(): ?\TradersPost\Sdk\Generated\Model\Exchange
+    public function getExchange(): ?\TradersPost\Model\Exchange
     {
         return $this->container['exchange'];
     }
@@ -466,11 +466,11 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets exchange
      *
-     * @param \TradersPost\Sdk\Generated\Model\Exchange|null $exchange The exchange the ticker trades on. Null when it has none.
+     * @param \TradersPost\Model\Exchange|null $exchange The exchange the ticker trades on. Null when it has none.
      *
      * @return $this
      */
-    public function setExchange(?\TradersPost\Sdk\Generated\Model\Exchange $exchange): static
+    public function setExchange(?\TradersPost\Model\Exchange $exchange): static
     {
         if (is_null($exchange)) {
             array_push($this->openAPINullablesSetToNull, 'exchange');
@@ -595,9 +595,9 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets current_contract
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerContract|null
+     * @return \TradersPost\Model\TickerContract|null
      */
-    public function getCurrentContract(): ?\TradersPost\Sdk\Generated\Model\TickerContract
+    public function getCurrentContract(): ?\TradersPost\Model\TickerContract
     {
         return $this->container['current_contract'];
     }
@@ -605,11 +605,11 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets current_contract
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerContract|null $current_contract The contract a futures root trades now. Null for everything else.
+     * @param \TradersPost\Model\TickerContract|null $current_contract The contract a futures root trades now. Null for everything else.
      *
      * @return $this
      */
-    public function setCurrentContract(?\TradersPost\Sdk\Generated\Model\TickerContract $current_contract): static
+    public function setCurrentContract(?\TradersPost\Model\TickerContract $current_contract): static
     {
         if (is_null($current_contract)) {
             array_push($this->openAPINullablesSetToNull, 'current_contract');
@@ -629,9 +629,9 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets next_contract
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerContract|null
+     * @return \TradersPost\Model\TickerContract|null
      */
-    public function getNextContract(): ?\TradersPost\Sdk\Generated\Model\TickerContract
+    public function getNextContract(): ?\TradersPost\Model\TickerContract
     {
         return $this->container['next_contract'];
     }
@@ -639,11 +639,11 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets next_contract
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerContract|null $next_contract The contract a futures root trades after the current one. Null for everything else.
+     * @param \TradersPost\Model\TickerContract|null $next_contract The contract a futures root trades after the current one. Null for everything else.
      *
      * @return $this
      */
-    public function setNextContract(?\TradersPost\Sdk\Generated\Model\TickerContract $next_contract): static
+    public function setNextContract(?\TradersPost\Model\TickerContract $next_contract): static
     {
         if (is_null($next_contract)) {
             array_push($this->openAPINullablesSetToNull, 'next_contract');

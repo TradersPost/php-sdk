@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * LockPreview Class Doc Comment
  *
  * @description What an entry lock would do: what it would lock, what a lock that lasts at least as long already holds, and the ids that are not on the account.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,8 +61,8 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'requested_until' => '\DateTime',
-        'would_lock' => '\TradersPost\Sdk\Generated\Model\LockedConnection[]',
-        'already_locked' => '\TradersPost\Sdk\Generated\Model\LockedConnection[]',
+        'would_lock' => '\TradersPost\Model\LockedConnection[]',
+        'already_locked' => '\TradersPost\Model\LockedConnection[]',
         'not_found' => 'string[]'
     ];
 
@@ -328,7 +328,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets would_lock
      *
-     * @return \TradersPost\Sdk\Generated\Model\LockedConnection[]
+     * @return \TradersPost\Model\LockedConnection[]
      */
     public function getWouldLock(): array
     {
@@ -338,7 +338,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets would_lock
      *
-     * @param \TradersPost\Sdk\Generated\Model\LockedConnection[] $would_lock What would get the lock, each until the requested time.
+     * @param \TradersPost\Model\LockedConnection[] $would_lock What would get the lock, each until the requested time.
      *
      * @return $this
      */
@@ -355,7 +355,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets already_locked
      *
-     * @return \TradersPost\Sdk\Generated\Model\LockedConnection[]
+     * @return \TradersPost\Model\LockedConnection[]
      */
     public function getAlreadyLocked(): array
     {
@@ -365,7 +365,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets already_locked
      *
-     * @param \TradersPost\Sdk\Generated\Model\LockedConnection[] $already_locked What a lock that lasts at least as long already holds.
+     * @param \TradersPost\Model\LockedConnection[] $already_locked What a lock that lasts at least as long already holds.
      *
      * @return $this
      */

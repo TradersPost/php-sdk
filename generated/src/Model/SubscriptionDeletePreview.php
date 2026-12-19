@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SubscriptionDeletePreview Class Doc Comment
  *
  * @description What deleting one subscription would remove.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class SubscriptionDeletePreview implements ModelInterface, ArrayAccess, JsonSeri
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_delete' => '\TradersPost\Sdk\Generated\Model\SubscriptionToDelete[]'
+        'would_delete' => '\TradersPost\Model\SubscriptionToDelete[]'
     ];
 
     /**
@@ -271,7 +271,7 @@ class SubscriptionDeletePreview implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets would_delete
      *
-     * @return \TradersPost\Sdk\Generated\Model\SubscriptionToDelete[]
+     * @return \TradersPost\Model\SubscriptionToDelete[]
      */
     public function getWouldDelete(): array
     {
@@ -281,7 +281,7 @@ class SubscriptionDeletePreview implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets would_delete
      *
-     * @param \TradersPost\Sdk\Generated\Model\SubscriptionToDelete[] $would_delete The subscription the call would delete.
+     * @param \TradersPost\Model\SubscriptionToDelete[] $would_delete The subscription the call would delete.
      *
      * @return $this
      */

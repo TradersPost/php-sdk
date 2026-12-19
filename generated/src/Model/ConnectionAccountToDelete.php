@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountToDelete Class Doc Comment
  *
  * @description A connection account a delete would remove.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class ConnectionAccountToDelete implements ModelInterface, ArrayAccess, JsonSeri
      */
     protected static array $openAPITypes = [
         'id' => 'string',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode',
+        'mode' => '\TradersPost\Model\TradingMode',
         'name' => 'string'
     ];
 
@@ -318,9 +318,9 @@ class ConnectionAccountToDelete implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode
+     * @return \TradersPost\Model\TradingMode
      */
-    public function getMode(): \TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): \TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -328,11 +328,11 @@ class ConnectionAccountToDelete implements ModelInterface, ArrayAccess, JsonSeri
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode $mode paper or live.
+     * @param \TradersPost\Model\TradingMode $mode paper or live.
      *
      * @return $this
      */
-    public function setMode(\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');

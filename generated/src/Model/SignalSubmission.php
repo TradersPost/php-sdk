@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalSubmission Class Doc Comment
  *
  * @description A signal that was sent to a strategy.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,11 +60,11 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'signal' => '\TradersPost\Sdk\Generated\Model\Signal',
+        'signal' => '\TradersPost\Model\Signal',
         'signal_id' => 'string',
-        'verification' => '\TradersPost\Sdk\Generated\Model\SignalVerification',
-        'expected' => '\TradersPost\Sdk\Generated\Model\SignalExpected',
-        'market_hours' => '\TradersPost\Sdk\Generated\Model\MarketHours'
+        'verification' => '\TradersPost\Model\SignalVerification',
+        'expected' => '\TradersPost\Model\SignalExpected',
+        'market_hours' => '\TradersPost\Model\MarketHours'
     ];
 
     /**
@@ -311,9 +311,9 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets signal
      *
-     * @return \TradersPost\Sdk\Generated\Model\Signal
+     * @return \TradersPost\Model\Signal
      */
-    public function getSignal(): \TradersPost\Sdk\Generated\Model\Signal
+    public function getSignal(): \TradersPost\Model\Signal
     {
         return $this->container['signal'];
     }
@@ -321,11 +321,11 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets signal
      *
-     * @param \TradersPost\Sdk\Generated\Model\Signal $signal The signal as TradersPost recorded it.
+     * @param \TradersPost\Model\Signal $signal The signal as TradersPost recorded it.
      *
      * @return $this
      */
-    public function setSignal(\TradersPost\Sdk\Generated\Model\Signal $signal): static
+    public function setSignal(\TradersPost\Model\Signal $signal): static
     {
         if (is_null($signal)) {
             throw new InvalidArgumentException('non-nullable signal cannot be null');
@@ -365,9 +365,9 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets verification
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalVerification
+     * @return \TradersPost\Model\SignalVerification
      */
-    public function getVerification(): \TradersPost\Sdk\Generated\Model\SignalVerification
+    public function getVerification(): \TradersPost\Model\SignalVerification
     {
         return $this->container['verification'];
     }
@@ -375,11 +375,11 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets verification
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalVerification $verification Whether a broker has confirmed anything for the signal yet.
+     * @param \TradersPost\Model\SignalVerification $verification Whether a broker has confirmed anything for the signal yet.
      *
      * @return $this
      */
-    public function setVerification(\TradersPost\Sdk\Generated\Model\SignalVerification $verification): static
+    public function setVerification(\TradersPost\Model\SignalVerification $verification): static
     {
         if (is_null($verification)) {
             throw new InvalidArgumentException('non-nullable verification cannot be null');
@@ -392,9 +392,9 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets expected
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalExpected
+     * @return \TradersPost\Model\SignalExpected
      */
-    public function getExpected(): \TradersPost\Sdk\Generated\Model\SignalExpected
+    public function getExpected(): \TradersPost\Model\SignalExpected
     {
         return $this->container['expected'];
     }
@@ -402,11 +402,11 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets expected
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalExpected $expected What the sent payload asks for, read back from it so it can be compared with the trades the signal makes.
+     * @param \TradersPost\Model\SignalExpected $expected What the sent payload asks for, read back from it so it can be compared with the trades the signal makes.
      *
      * @return $this
      */
-    public function setExpected(\TradersPost\Sdk\Generated\Model\SignalExpected $expected): static
+    public function setExpected(\TradersPost\Model\SignalExpected $expected): static
     {
         if (is_null($expected)) {
             throw new InvalidArgumentException('non-nullable expected cannot be null');
@@ -419,9 +419,9 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets market_hours
      *
-     * @return \TradersPost\Sdk\Generated\Model\MarketHours
+     * @return \TradersPost\Model\MarketHours
      */
-    public function getMarketHours(): \TradersPost\Sdk\Generated\Model\MarketHours
+    public function getMarketHours(): \TradersPost\Model\MarketHours
     {
         return $this->container['market_hours'];
     }
@@ -429,11 +429,11 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets market_hours
      *
-     * @param \TradersPost\Sdk\Generated\Model\MarketHours $market_hours The market hours of the strategy's asset class, read when the signal was sent. A closed market does not stop the signal: it still goes through, but fills may wait for the open.
+     * @param \TradersPost\Model\MarketHours $market_hours The market hours of the strategy's asset class, read when the signal was sent. A closed market does not stop the signal: it still goes through, but fills may wait for the open.
      *
      * @return $this
      */
-    public function setMarketHours(\TradersPost\Sdk\Generated\Model\MarketHours $market_hours): static
+    public function setMarketHours(\TradersPost\Model\MarketHours $market_hours): static
     {
         if (is_null($market_hours)) {
             throw new InvalidArgumentException('non-nullable market_hours cannot be null');

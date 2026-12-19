@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountsDisableManyWritten Class Doc Comment
  *
  * @description The write was done: &#x60;result&#x60; is what it came to, and &#x60;preview&#x60; is null.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class ConnectionAccountsDisableManyWritten implements ModelInterface, ArrayAcces
      */
     protected static array $openAPITypes = [
         'dry_run' => 'bool',
-        'result' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountBatchResult',
+        'result' => '\TradersPost\Model\ConnectionAccountBatchResult',
         'preview' => 'string'
     ];
 
@@ -318,9 +318,9 @@ class ConnectionAccountsDisableManyWritten implements ModelInterface, ArrayAcces
     /**
      * Gets result
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountBatchResult
+     * @return \TradersPost\Model\ConnectionAccountBatchResult
      */
-    public function getResult(): \TradersPost\Sdk\Generated\Model\ConnectionAccountBatchResult
+    public function getResult(): \TradersPost\Model\ConnectionAccountBatchResult
     {
         return $this->container['result'];
     }
@@ -328,11 +328,11 @@ class ConnectionAccountsDisableManyWritten implements ModelInterface, ArrayAcces
     /**
      * Sets result
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountBatchResult $result What the write came to.
+     * @param \TradersPost\Model\ConnectionAccountBatchResult $result What the write came to.
      *
      * @return $this
      */
-    public function setResult(\TradersPost\Sdk\Generated\Model\ConnectionAccountBatchResult $result): static
+    public function setResult(\TradersPost\Model\ConnectionAccountBatchResult $result): static
     {
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');

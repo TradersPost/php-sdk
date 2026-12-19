@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputRiskPercentPerPosition Class Doc Comment
  *
  * @description Most to lose if the stop loss is hit, as a percent of account equity (&#x60;0.25&#x60; is 0.25%), with &#x60;quantity_calculation_method&#x60; &#x60;risk_percent_per_position&#x60;. Needs a stop loss that is not a &#x60;pnl&#x60; stop loss, and a broker account to read equity from.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

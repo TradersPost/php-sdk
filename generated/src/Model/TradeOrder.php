@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * TradeOrder Class Doc Comment
  *
  * @description An order of a trade: what was planned or sent, and what the broker did with it.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -62,7 +62,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
     protected static array $openAPITypes = [
         'id' => 'string',
         'symbol' => 'string',
-        'side' => '\TradersPost\Sdk\Generated\Model\OrderSide',
+        'side' => '\TradersPost\Model\OrderSide',
         'type' => 'string',
         'status' => 'string',
         'quantity' => 'string',
@@ -425,9 +425,9 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets side
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderSide
+     * @return \TradersPost\Model\OrderSide
      */
-    public function getSide(): \TradersPost\Sdk\Generated\Model\OrderSide
+    public function getSide(): \TradersPost\Model\OrderSide
     {
         return $this->container['side'];
     }
@@ -435,11 +435,11 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets side
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderSide $side buy or sell.
+     * @param \TradersPost\Model\OrderSide $side buy or sell.
      *
      * @return $this
      */
-    public function setSide(\TradersPost\Sdk\Generated\Model\OrderSide $side): static
+    public function setSide(\TradersPost\Model\OrderSide $side): static
     {
         if (is_null($side)) {
             throw new InvalidArgumentException('non-nullable side cannot be null');

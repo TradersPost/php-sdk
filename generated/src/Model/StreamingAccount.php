@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StreamingAccount Class Doc Comment
  *
  * @description A broker account a streaming session can carry, and what it can carry for it.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'connection_account_id' => 'string',
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode',
+        'mode' => '\TradersPost\Model\TradingMode',
         'broker_slug' => 'string',
         'platform_broker_slug' => 'string',
         'name' => 'string',
@@ -348,9 +348,9 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode
+     * @return \TradersPost\Model\TradingMode
      */
-    public function getMode(): \TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): \TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -358,11 +358,11 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode $mode `paper` or `live`.
+     * @param \TradersPost\Model\TradingMode $mode `paper` or `live`.
      *
      * @return $this
      */
-    public function setMode(\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');

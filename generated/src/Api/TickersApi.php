@@ -3,7 +3,7 @@
  * TickersApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * TickersApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -137,12 +137,12 @@ class TickersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\Ticker|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\Ticker|\TradersPost\Model\Problem
      */
     public function tickersGet(
         string $id,
         string $contentType = self::contentTypes['tickersGet'][0]
-    ): \TradersPost\Sdk\Generated\Model\Ticker|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\Ticker|\TradersPost\Model\Problem
     {
         list($response) = $this->tickersGetWithHttpInfo($id, $contentType);
         return $response;
@@ -158,7 +158,7 @@ class TickersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\Ticker|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\Ticker|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tickersGetWithHttpInfo(
         string $id,
@@ -193,49 +193,49 @@ class TickersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Ticker',
+                        '\TradersPost\Model\Ticker',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -255,7 +255,7 @@ class TickersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\Ticker',
+                '\TradersPost\Model\Ticker',
                 $request,
                 $response,
             );
@@ -264,7 +264,7 @@ class TickersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Ticker',
+                        '\TradersPost\Model\Ticker',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -272,7 +272,7 @@ class TickersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -280,7 +280,7 @@ class TickersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -288,7 +288,7 @@ class TickersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -296,7 +296,7 @@ class TickersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -304,7 +304,7 @@ class TickersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -312,7 +312,7 @@ class TickersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -320,7 +320,7 @@ class TickersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -371,7 +371,7 @@ class TickersApi
         string $contentType = self::contentTypes['tickersGet'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\Ticker';
+        $returnType = '\TradersPost\Model\Ticker';
         $request = $this->tickersGetRequest($id, $contentType);
 
         return $this->client
@@ -501,10 +501,10 @@ class TickersApi
      * List tickers
      *
      * @param  string|null $query Only tickers whose name starts with this, whatever the case: &#x60;SP&#x60; finds SPY and SPX. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  string|null $connection_account_id Only the tickers the broker of this connection account can trade, in the mode of the account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
      * @param  bool|null $include_contracts False (the default) lists a futures ticker as its root (ES), which carries &#x60;current_contract&#x60; and &#x60;next_contract&#x60;. True lists the dated contracts too, each with its own &#x60;expiration_date&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -512,19 +512,19 @@ class TickersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\TickerList|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\TickerList|\TradersPost\Model\Problem
      */
     public function tickersList(
         ?string $query = null,
-        ?\TradersPost\Sdk\Generated\Model\Exchange $exchange = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\Exchange $exchange = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $include_contracts = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['tickersList'][0]
-    ): \TradersPost\Sdk\Generated\Model\TickerList|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\TickerList|\TradersPost\Model\Problem
     {
         list($response) = $this->tickersListWithHttpInfo($query, $exchange, $asset_class, $connection_account_id, $mode, $include_contracts, $limit, $cursor, $contentType);
         return $response;
@@ -536,10 +536,10 @@ class TickersApi
      * List tickers
      *
      * @param  string|null $query Only tickers whose name starts with this, whatever the case: &#x60;SP&#x60; finds SPY and SPX. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  string|null $connection_account_id Only the tickers the broker of this connection account can trade, in the mode of the account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
      * @param  bool|null $include_contracts False (the default) lists a futures ticker as its root (ES), which carries &#x60;current_contract&#x60; and &#x60;next_contract&#x60;. True lists the dated contracts too, each with its own &#x60;expiration_date&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -547,14 +547,14 @@ class TickersApi
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\TickerList|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\TickerList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function tickersListWithHttpInfo(
         ?string $query = null,
-        ?\TradersPost\Sdk\Generated\Model\Exchange $exchange = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\Exchange $exchange = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $include_contracts = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -589,61 +589,61 @@ class TickersApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\TickerList',
+                        '\TradersPost\Model\TickerList',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -663,7 +663,7 @@ class TickersApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\TickerList',
+                '\TradersPost\Model\TickerList',
                 $request,
                 $response,
             );
@@ -672,7 +672,7 @@ class TickersApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\TickerList',
+                        '\TradersPost\Model\TickerList',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -680,7 +680,7 @@ class TickersApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -688,7 +688,7 @@ class TickersApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -696,7 +696,7 @@ class TickersApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -704,7 +704,7 @@ class TickersApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -712,7 +712,7 @@ class TickersApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -720,7 +720,7 @@ class TickersApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -728,7 +728,7 @@ class TickersApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -736,7 +736,7 @@ class TickersApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -744,7 +744,7 @@ class TickersApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -761,10 +761,10 @@ class TickersApi
      * List tickers
      *
      * @param  string|null $query Only tickers whose name starts with this, whatever the case: &#x60;SP&#x60; finds SPY and SPX. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  string|null $connection_account_id Only the tickers the broker of this connection account can trade, in the mode of the account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
      * @param  bool|null $include_contracts False (the default) lists a futures ticker as its root (ES), which carries &#x60;current_contract&#x60; and &#x60;next_contract&#x60;. True lists the dated contracts too, each with its own &#x60;expiration_date&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -775,10 +775,10 @@ class TickersApi
      */
     public function tickersListAsync(
         ?string $query = null,
-        ?\TradersPost\Sdk\Generated\Model\Exchange $exchange = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\Exchange $exchange = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $include_contracts = null,
         ?int $limit = 25,
         ?string $cursor = null,
@@ -799,10 +799,10 @@ class TickersApi
      * List tickers
      *
      * @param  string|null $query Only tickers whose name starts with this, whatever the case: &#x60;SP&#x60; finds SPY and SPX. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  string|null $connection_account_id Only the tickers the broker of this connection account can trade, in the mode of the account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
      * @param  bool|null $include_contracts False (the default) lists a futures ticker as its root (ES), which carries &#x60;current_contract&#x60; and &#x60;next_contract&#x60;. True lists the dated contracts too, each with its own &#x60;expiration_date&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -813,17 +813,17 @@ class TickersApi
      */
     public function tickersListAsyncWithHttpInfo(
         ?string $query = null,
-        ?\TradersPost\Sdk\Generated\Model\Exchange $exchange = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\Exchange $exchange = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $include_contracts = null,
         ?int $limit = 25,
         ?string $cursor = null,
         string $contentType = self::contentTypes['tickersList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\TickerList';
+        $returnType = '\TradersPost\Model\TickerList';
         $request = $this->tickersListRequest($query, $exchange, $asset_class, $connection_account_id, $mode, $include_contracts, $limit, $cursor, $contentType);
 
         return $this->client
@@ -874,10 +874,10 @@ class TickersApi
      * Create request for operation 'tickersList'
      *
      * @param  string|null $query Only tickers whose name starts with this, whatever the case: &#x60;SP&#x60; finds SPY and SPX. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
+     * @param  \TradersPost\Model\Exchange|null $exchange Only tickers of this exchange: AMEX, ARCA, BATS, BELFOX, CBOE, CBOED, CBOEF, CBOT, CDE, CFE, CME, COMEX, COINBASED, CRYPTO, ENDEX, EUREX, FOREX, FTA, FTXU, HKFE, ICE, ICECRYPTO, ICEUS, ICEEU, ICEEUSOFT, IDEM, IPE, KSE, LIFEU, LMEOTC, MATIF, MEFFRV, MGE, MONEP, NASDAQ, NSE, NYBOT, NYMEX, NYSE, NYSELIFFE, OMS, OSE.JPN, OTC, PHLX, SGX, SMALL, SMFE, SNFE. (optional)
+     * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only tickers of this asset class: us_equity, option, index, index_options, futures, crypto, crypto_futures, forex. (optional)
      * @param  string|null $connection_account_id Only the tickers the broker of this connection account can trade, in the mode of the account. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to read the tradable tickers for: &#x60;paper&#x60; or &#x60;live&#x60;. Only with &#x60;connection_account_id&#x60;, and only needed for a legacy connection that has both a paper and a live account. (optional)
      * @param  bool|null $include_contracts False (the default) lists a futures ticker as its root (ES), which carries &#x60;current_contract&#x60; and &#x60;next_contract&#x60;. True lists the dated contracts too, each with its own &#x60;expiration_date&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
@@ -888,10 +888,10 @@ class TickersApi
      */
     public function tickersListRequest(
         ?string $query = null,
-        ?\TradersPost\Sdk\Generated\Model\Exchange $exchange = null,
-        ?\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class = null,
+        ?\TradersPost\Model\Exchange $exchange = null,
+        ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?string $connection_account_id = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         ?bool $include_contracts = null,
         ?int $limit = 25,
         ?string $cursor = null,

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * AssetSupport Class Doc Comment
  *
  * @description Whether the live connection can trade the asset class of a strategy.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class AssetSupport implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\TickerAssetClass',
+        'asset_class' => '\TradersPost\Model\TickerAssetClass',
         'connection_supports' => 'bool',
         'connection_asset_classes' => 'string[]'
     ];
@@ -291,9 +291,9 @@ class AssetSupport implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\TickerAssetClass
+     * @return \TradersPost\Model\TickerAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\TickerAssetClass
+    public function getAssetClass(): \TradersPost\Model\TickerAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -301,11 +301,11 @@ class AssetSupport implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class The asset class of the strategy.
+     * @param \TradersPost\Model\TickerAssetClass $asset_class The asset class of the strategy.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\TickerAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\TickerAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');

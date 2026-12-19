@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputExitBidAskSpreadFilter Class Doc Comment
  *
  * @description Exit spread cap in the quote currency (&#x60;0.02&#x60; is 2 cents): an exit is rejected when the live ask minus bid is wider. With &#x60;exit_bid_ask_spread_value_type&#x60; &#x60;amount&#x60;. Null turns the cap off.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

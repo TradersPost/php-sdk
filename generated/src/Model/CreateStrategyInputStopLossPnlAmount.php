@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,13 +26,13 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * CreateStrategyInputStopLossPnlAmount Class Doc Comment
  *
  * @description Stop loss as a loss cap in dollars for the whole position, turned into a price with the planned quantity and the point value of the symbol, with &#x60;stop_loss_value_type&#x60; &#x60;pnl&#x60;. Not with a &#x60;trailing_stop&#x60; or with the &#x60;risk_per_position&#x60; and &#x60;risk_percent_per_position&#x60; quantity methods.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */

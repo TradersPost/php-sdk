@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrdersCancelPreview Class Doc Comment
  *
  * @description The open orders a cancel would cancel.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class OrdersCancelPreview implements ModelInterface, ArrayAccess, JsonSerializab
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_cancel' => '\TradersPost\Sdk\Generated\Model\Order[]',
+        'would_cancel' => '\TradersPost\Model\Order[]',
         'count' => 'int'
     ];
 
@@ -281,7 +281,7 @@ class OrdersCancelPreview implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Gets would_cancel
      *
-     * @return \TradersPost\Sdk\Generated\Model\Order[]
+     * @return \TradersPost\Model\Order[]
      */
     public function getWouldCancel(): array
     {
@@ -291,7 +291,7 @@ class OrdersCancelPreview implements ModelInterface, ArrayAccess, JsonSerializab
     /**
      * Sets would_cancel
      *
-     * @param \TradersPost\Sdk\Generated\Model\Order[] $would_cancel The open orders a cancel would cancel.
+     * @param \TradersPost\Model\Order[] $would_cancel The open orders a cancel would cancel.
      *
      * @return $this
      */

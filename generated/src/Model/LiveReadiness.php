@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * LiveReadiness Class Doc Comment
  *
  * @description The checklist before a subscription goes live: sizing, asset support, market hours and the connection it would trade through. It changes nothing. &#x60;ready&#x60; is false when anything blocks it, a disabled subscription included.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,14 +61,14 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'ready' => 'bool',
-        'blockers' => '\TradersPost\Sdk\Generated\Model\LiveReadinessBlocker[]',
+        'blockers' => '\TradersPost\Model\LiveReadinessBlocker[]',
         'warnings' => 'string[]',
         'connection_id' => 'string',
         'connection_account_id' => 'string',
-        'sizing' => '\TradersPost\Sdk\Generated\Model\Quantity',
-        'asset_support' => '\TradersPost\Sdk\Generated\Model\AssetSupport',
-        'market_hours' => '\TradersPost\Sdk\Generated\Model\MarketHours',
-        'live_account' => '\TradersPost\Sdk\Generated\Model\LiveAccount',
+        'sizing' => '\TradersPost\Model\Quantity',
+        'asset_support' => '\TradersPost\Model\AssetSupport',
+        'market_hours' => '\TradersPost\Model\MarketHours',
+        'live_account' => '\TradersPost\Model\LiveAccount',
         'next' => 'string[]'
     ];
 
@@ -388,7 +388,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets blockers
      *
-     * @return \TradersPost\Sdk\Generated\Model\LiveReadinessBlocker[]
+     * @return \TradersPost\Model\LiveReadinessBlocker[]
      */
     public function getBlockers(): array
     {
@@ -398,7 +398,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets blockers
      *
-     * @param \TradersPost\Sdk\Generated\Model\LiveReadinessBlocker[] $blockers What blocks it. Empty when `ready` is true.
+     * @param \TradersPost\Model\LiveReadinessBlocker[] $blockers What blocks it. Empty when `ready` is true.
      *
      * @return $this
      */
@@ -503,9 +503,9 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets sizing
      *
-     * @return \TradersPost\Sdk\Generated\Model\Quantity
+     * @return \TradersPost\Model\Quantity
      */
-    public function getSizing(): \TradersPost\Sdk\Generated\Model\Quantity
+    public function getSizing(): \TradersPost\Model\Quantity
     {
         return $this->container['sizing'];
     }
@@ -513,11 +513,11 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets sizing
      *
-     * @param \TradersPost\Sdk\Generated\Model\Quantity $sizing How a position is sized.
+     * @param \TradersPost\Model\Quantity $sizing How a position is sized.
      *
      * @return $this
      */
-    public function setSizing(\TradersPost\Sdk\Generated\Model\Quantity $sizing): static
+    public function setSizing(\TradersPost\Model\Quantity $sizing): static
     {
         if (is_null($sizing)) {
             throw new InvalidArgumentException('non-nullable sizing cannot be null');
@@ -530,9 +530,9 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_support
      *
-     * @return \TradersPost\Sdk\Generated\Model\AssetSupport|null
+     * @return \TradersPost\Model\AssetSupport|null
      */
-    public function getAssetSupport(): ?\TradersPost\Sdk\Generated\Model\AssetSupport
+    public function getAssetSupport(): ?\TradersPost\Model\AssetSupport
     {
         return $this->container['asset_support'];
     }
@@ -540,11 +540,11 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_support
      *
-     * @param \TradersPost\Sdk\Generated\Model\AssetSupport|null $asset_support Whether the connection can trade the asset class of the strategy. Null for a paper-only connection.
+     * @param \TradersPost\Model\AssetSupport|null $asset_support Whether the connection can trade the asset class of the strategy. Null for a paper-only connection.
      *
      * @return $this
      */
-    public function setAssetSupport(?\TradersPost\Sdk\Generated\Model\AssetSupport $asset_support): static
+    public function setAssetSupport(?\TradersPost\Model\AssetSupport $asset_support): static
     {
         if (is_null($asset_support)) {
             array_push($this->openAPINullablesSetToNull, 'asset_support');
@@ -564,9 +564,9 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets market_hours
      *
-     * @return \TradersPost\Sdk\Generated\Model\MarketHours
+     * @return \TradersPost\Model\MarketHours
      */
-    public function getMarketHours(): \TradersPost\Sdk\Generated\Model\MarketHours
+    public function getMarketHours(): \TradersPost\Model\MarketHours
     {
         return $this->container['market_hours'];
     }
@@ -574,11 +574,11 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets market_hours
      *
-     * @param \TradersPost\Sdk\Generated\Model\MarketHours $market_hours The market hours of the strategy's asset class that the check read. `open` false, or null when the hours could not be read, is a blocker.
+     * @param \TradersPost\Model\MarketHours $market_hours The market hours of the strategy's asset class that the check read. `open` false, or null when the hours could not be read, is a blocker.
      *
      * @return $this
      */
-    public function setMarketHours(\TradersPost\Sdk\Generated\Model\MarketHours $market_hours): static
+    public function setMarketHours(\TradersPost\Model\MarketHours $market_hours): static
     {
         if (is_null($market_hours)) {
             throw new InvalidArgumentException('non-nullable market_hours cannot be null');
@@ -591,9 +591,9 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets live_account
      *
-     * @return \TradersPost\Sdk\Generated\Model\LiveAccount|null
+     * @return \TradersPost\Model\LiveAccount|null
      */
-    public function getLiveAccount(): ?\TradersPost\Sdk\Generated\Model\LiveAccount
+    public function getLiveAccount(): ?\TradersPost\Model\LiveAccount
     {
         return $this->container['live_account'];
     }
@@ -601,11 +601,11 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets live_account
      *
-     * @param \TradersPost\Sdk\Generated\Model\LiveAccount|null $live_account The live broker account, read only when nothing else blocks. Null when it was not read.
+     * @param \TradersPost\Model\LiveAccount|null $live_account The live broker account, read only when nothing else blocks. Null when it was not read.
      *
      * @return $this
      */
-    public function setLiveAccount(?\TradersPost\Sdk\Generated\Model\LiveAccount $live_account): static
+    public function setLiveAccount(?\TradersPost\Model\LiveAccount $live_account): static
     {
         if (is_null($live_account)) {
             array_push($this->openAPINullablesSetToNull, 'live_account');

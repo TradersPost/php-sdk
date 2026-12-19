@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated\Model
+ * @package  TradersPost\Model
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,12 +26,12 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * Interface abstracting model access.
  *
- * @package TradersPost\Sdk\Generated\Model
+ * @package TradersPost\Model
  * @author  OpenAPI Generator team
  */
 interface ModelInterface

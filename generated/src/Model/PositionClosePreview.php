@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * PositionClosePreview Class Doc Comment
  *
  * @description The open position a close would close.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class PositionClosePreview implements ModelInterface, ArrayAccess, JsonSerializa
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_close' => '\TradersPost\Sdk\Generated\Model\Position'
+        'would_close' => '\TradersPost\Model\Position'
     ];
 
     /**
@@ -271,9 +271,9 @@ class PositionClosePreview implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Gets would_close
      *
-     * @return \TradersPost\Sdk\Generated\Model\Position
+     * @return \TradersPost\Model\Position
      */
-    public function getWouldClose(): \TradersPost\Sdk\Generated\Model\Position
+    public function getWouldClose(): \TradersPost\Model\Position
     {
         return $this->container['would_close'];
     }
@@ -281,11 +281,11 @@ class PositionClosePreview implements ModelInterface, ArrayAccess, JsonSerializa
     /**
      * Sets would_close
      *
-     * @param \TradersPost\Sdk\Generated\Model\Position $would_close The open position the call would close.
+     * @param \TradersPost\Model\Position $would_close The open position the call would close.
      *
      * @return $this
      */
-    public function setWouldClose(\TradersPost\Sdk\Generated\Model\Position $would_close): static
+    public function setWouldClose(\TradersPost\Model\Position $would_close): static
     {
         if (is_null($would_close)) {
             throw new InvalidArgumentException('non-nullable would_close cannot be null');

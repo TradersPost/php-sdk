@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalExpected Class Doc Comment
  *
  * @description What a submitted signal asks for, so it can be checked against the trades it makes.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,7 +61,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'ticker' => 'string',
-        'action' => '\TradersPost\Sdk\Generated\Model\SignalAction',
+        'action' => '\TradersPost\Model\SignalAction',
         'sentiment' => 'string',
         'order_type' => 'string',
         'quantity' => 'string',
@@ -395,9 +395,9 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets action
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalAction|null
+     * @return \TradersPost\Model\SignalAction|null
      */
-    public function getAction(): ?\TradersPost\Sdk\Generated\Model\SignalAction
+    public function getAction(): ?\TradersPost\Model\SignalAction
     {
         return $this->container['action'];
     }
@@ -405,11 +405,11 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets action
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalAction|null $action What the signal asks for. Null when it names none.
+     * @param \TradersPost\Model\SignalAction|null $action What the signal asks for. Null when it names none.
      *
      * @return $this
      */
-    public function setAction(?\TradersPost\Sdk\Generated\Model\SignalAction $action): static
+    public function setAction(?\TradersPost\Model\SignalAction $action): static
     {
         if (is_null($action)) {
             array_push($this->openAPINullablesSetToNull, 'action');

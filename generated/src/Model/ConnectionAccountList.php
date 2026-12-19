@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountList Class Doc Comment
  *
  * @description One page of a list. Pass &#x60;pagination.next_cursor&#x60; back as &#x60;cursor&#x60; to get the next one.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,8 +60,8 @@ class ConnectionAccountList implements ModelInterface, ArrayAccess, JsonSerializ
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\TradersPost\Sdk\Generated\Model\ConnectionAccount[]',
-        'pagination' => '\TradersPost\Sdk\Generated\Model\Pagination'
+        'data' => '\TradersPost\Model\ConnectionAccount[]',
+        'pagination' => '\TradersPost\Model\Pagination'
     ];
 
     /**
@@ -281,7 +281,7 @@ class ConnectionAccountList implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets data
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccount[]
+     * @return \TradersPost\Model\ConnectionAccount[]
      */
     public function getData(): array
     {
@@ -291,7 +291,7 @@ class ConnectionAccountList implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets data
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccount[] $data The items of this page.
+     * @param \TradersPost\Model\ConnectionAccount[] $data The items of this page.
      *
      * @return $this
      */
@@ -308,9 +308,9 @@ class ConnectionAccountList implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Gets pagination
      *
-     * @return \TradersPost\Sdk\Generated\Model\Pagination
+     * @return \TradersPost\Model\Pagination
      */
-    public function getPagination(): \TradersPost\Sdk\Generated\Model\Pagination
+    public function getPagination(): \TradersPost\Model\Pagination
     {
         return $this->container['pagination'];
     }
@@ -318,11 +318,11 @@ class ConnectionAccountList implements ModelInterface, ArrayAccess, JsonSerializ
     /**
      * Sets pagination
      *
-     * @param \TradersPost\Sdk\Generated\Model\Pagination $pagination Where this page sits in the list, and how to ask for the next one.
+     * @param \TradersPost\Model\Pagination $pagination Where this page sits in the list, and how to ask for the next one.
      *
      * @return $this
      */
-    public function setPagination(\TradersPost\Sdk\Generated\Model\Pagination $pagination): static
+    public function setPagination(\TradersPost\Model\Pagination $pagination): static
     {
         if (is_null($pagination)) {
             throw new InvalidArgumentException('non-nullable pagination cannot be null');

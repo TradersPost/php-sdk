@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * LockResult Class Doc Comment
  *
  * @description What an entry lock did. A lock is never shortened or removed early: what is already locked at least as long is &#x60;unchanged&#x60;, with the end of the lock that holds it. An id that does not exist or belongs to another account (the two look alike) is listed in &#x60;not_found&#x60;, and the others are locked; the call is a 404 only when none of the ids exists.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -61,8 +61,8 @@ class LockResult implements ModelInterface, ArrayAccess, JsonSerializable
      */
     protected static array $openAPITypes = [
         'requested_until' => '\DateTime',
-        'succeeded' => '\TradersPost\Sdk\Generated\Model\LockedConnection[]',
-        'unchanged' => '\TradersPost\Sdk\Generated\Model\LockedConnection[]',
+        'succeeded' => '\TradersPost\Model\LockedConnection[]',
+        'unchanged' => '\TradersPost\Model\LockedConnection[]',
         'not_found' => 'string[]'
     ];
 
@@ -328,7 +328,7 @@ class LockResult implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets succeeded
      *
-     * @return \TradersPost\Sdk\Generated\Model\LockedConnection[]
+     * @return \TradersPost\Model\LockedConnection[]
      */
     public function getSucceeded(): array
     {
@@ -338,7 +338,7 @@ class LockResult implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets succeeded
      *
-     * @param \TradersPost\Sdk\Generated\Model\LockedConnection[] $succeeded What got the lock, each until the requested time.
+     * @param \TradersPost\Model\LockedConnection[] $succeeded What got the lock, each until the requested time.
      *
      * @return $this
      */
@@ -355,7 +355,7 @@ class LockResult implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets unchanged
      *
-     * @return \TradersPost\Sdk\Generated\Model\LockedConnection[]
+     * @return \TradersPost\Model\LockedConnection[]
      */
     public function getUnchanged(): array
     {
@@ -365,7 +365,7 @@ class LockResult implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets unchanged
      *
-     * @param \TradersPost\Sdk\Generated\Model\LockedConnection[] $unchanged What a lock that lasts at least as long already holds, with the end of that lock.
+     * @param \TradersPost\Model\LockedConnection[] $unchanged What a lock that lasts at least as long already holds, with the end of that lock.
      *
      * @return $this
      */

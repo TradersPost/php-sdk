@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StrategyUpdate Class Doc Comment
  *
  * @description What an update of a strategy answers: the strategy as it is after the change, the &#x60;StrategyResponse&#x60; every other call answers with, and which subscriptions the change reached. Only this answer carries &#x60;synced_subscriptions&#x60;: a read of a strategy never does.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -64,8 +64,8 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
         'owned' => 'bool',
         'name' => 'string',
         'description' => 'string',
-        'style' => '\TradersPost\Sdk\Generated\Model\StrategyStyle',
-        'asset_class' => '\TradersPost\Sdk\Generated\Model\StrategyAssetClass',
+        'style' => '\TradersPost\Model\StrategyStyle',
+        'asset_class' => '\TradersPost\Model\StrategyAssetClass',
         'enabled' => 'bool',
         'published' => 'bool',
         'defaults' => 'bool',
@@ -75,8 +75,8 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
         'tickers' => 'string[]',
         'allow_batch_signals' => 'bool',
         'trade_locking_enabled' => 'bool',
-        'webhook' => '\TradersPost\Sdk\Generated\Model\Webhook',
-        'trade_configuration' => '\TradersPost\Sdk\Generated\Model\TradeConfiguration',
+        'webhook' => '\TradersPost\Model\Webhook',
+        'trade_configuration' => '\TradersPost\Model\TradeConfiguration',
         'created_at' => '\DateTime',
         'updated_at' => '\DateTime',
         'app_url' => 'string',
@@ -586,9 +586,9 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets style
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyStyle
+     * @return \TradersPost\Model\StrategyStyle
      */
-    public function getStyle(): \TradersPost\Sdk\Generated\Model\StrategyStyle
+    public function getStyle(): \TradersPost\Model\StrategyStyle
     {
         return $this->container['style'];
     }
@@ -596,11 +596,11 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets style
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyStyle $style The trading style of the strategy: `systematic` (driven by automated signals) or `discretionary` (driven by the owner's own decisions).
+     * @param \TradersPost\Model\StrategyStyle $style The trading style of the strategy: `systematic` (driven by automated signals) or `discretionary` (driven by the owner's own decisions).
      *
      * @return $this
      */
-    public function setStyle(\TradersPost\Sdk\Generated\Model\StrategyStyle $style): static
+    public function setStyle(\TradersPost\Model\StrategyStyle $style): static
     {
         if (is_null($style)) {
             throw new InvalidArgumentException('non-nullable style cannot be null');
@@ -613,9 +613,9 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets asset_class
      *
-     * @return \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+     * @return \TradersPost\Model\StrategyAssetClass
      */
-    public function getAssetClass(): \TradersPost\Sdk\Generated\Model\StrategyAssetClass
+    public function getAssetClass(): \TradersPost\Model\StrategyAssetClass
     {
         return $this->container['asset_class'];
     }
@@ -623,11 +623,11 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets asset_class
      *
-     * @param \TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class The asset class the strategy trades.
+     * @param \TradersPost\Model\StrategyAssetClass $asset_class The asset class the strategy trades.
      *
      * @return $this
      */
-    public function setAssetClass(\TradersPost\Sdk\Generated\Model\StrategyAssetClass $asset_class): static
+    public function setAssetClass(\TradersPost\Model\StrategyAssetClass $asset_class): static
     {
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
@@ -911,9 +911,9 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets webhook
      *
-     * @return \TradersPost\Sdk\Generated\Model\Webhook|null
+     * @return \TradersPost\Model\Webhook|null
      */
-    public function getWebhook(): ?\TradersPost\Sdk\Generated\Model\Webhook
+    public function getWebhook(): ?\TradersPost\Model\Webhook
     {
         return $this->container['webhook'];
     }
@@ -921,11 +921,11 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets webhook
      *
-     * @param \TradersPost\Sdk\Generated\Model\Webhook|null $webhook The webhook that receives the signals of the strategy. Null when it has none, and for a strategy that is not yours.
+     * @param \TradersPost\Model\Webhook|null $webhook The webhook that receives the signals of the strategy. Null when it has none, and for a strategy that is not yours.
      *
      * @return $this
      */
-    public function setWebhook(?\TradersPost\Sdk\Generated\Model\Webhook $webhook): static
+    public function setWebhook(?\TradersPost\Model\Webhook $webhook): static
     {
         if (is_null($webhook)) {
             array_push($this->openAPINullablesSetToNull, 'webhook');
@@ -945,9 +945,9 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets trade_configuration
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradeConfiguration|null
+     * @return \TradersPost\Model\TradeConfiguration|null
      */
-    public function getTradeConfiguration(): ?\TradersPost\Sdk\Generated\Model\TradeConfiguration
+    public function getTradeConfiguration(): ?\TradersPost\Model\TradeConfiguration
     {
         return $this->container['trade_configuration'];
     }
@@ -955,11 +955,11 @@ class StrategyUpdate implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets trade_configuration
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradeConfiguration|null $trade_configuration How orders of the strategy are placed. Null for a strategy that is not yours.
+     * @param \TradersPost\Model\TradeConfiguration|null $trade_configuration How orders of the strategy are placed. Null for a strategy that is not yours.
      *
      * @return $this
      */
-    public function setTradeConfiguration(?\TradersPost\Sdk\Generated\Model\TradeConfiguration $trade_configuration): static
+    public function setTradeConfiguration(?\TradersPost\Model\TradeConfiguration $trade_configuration): static
     {
         if (is_null($trade_configuration)) {
             array_push($this->openAPINullablesSetToNull, 'trade_configuration');

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * StreamingEndpoint Class Doc Comment
  *
  * @description One of the streaming API&#39;s endpoints, as a session opens it: where it is and the ticket to open it with. The ticket is valid for 60 seconds and once, and carries only this endpoint&#39;s permission, so it is accepted nowhere else. Send it as &#x60;Authorization: Bearer &lt;ticket&gt;&#x60; on the WebSocket upgrade, or, from a browser, as the subprotocol &#x60;ticket.&lt;ticket&gt;&#x60; next to &#x60;subprotocol&#x60;. Never put it in the URL.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>

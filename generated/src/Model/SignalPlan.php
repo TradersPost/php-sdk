@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * SignalPlan Class Doc Comment
  *
  * @description What a signal would do on a subscription, with nothing submitted. A signal ingest would reject has &#x60;errors&#x60;; a valid signal the subscription would not trade has &#x60;no_trade_reason&#x60;. No order is planned.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -64,7 +64,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         'subscription_mode' => 'string',
         'auto_submit' => 'bool',
         'signal' => 'array<string,mixed>',
-        'errors' => '\TradersPost\Sdk\Generated\Model\SignalError[]',
+        'errors' => '\TradersPost\Model\SignalError[]',
         'no_trade_reason' => 'string',
         'messages' => 'string[]'
     ];
@@ -446,7 +446,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets errors
      *
-     * @return \TradersPost\Sdk\Generated\Model\SignalError[]
+     * @return \TradersPost\Model\SignalError[]
      */
     public function getErrors(): array
     {
@@ -456,7 +456,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets errors
      *
-     * @param \TradersPost\Sdk\Generated\Model\SignalError[] $errors What ingest would reject the signal for. Empty when it would accept it.
+     * @param \TradersPost\Model\SignalError[] $errors What ingest would reject the signal for. Empty when it would accept it.
      *
      * @return $this
      */

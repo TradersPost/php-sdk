@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * OrderPlan Class Doc Comment
  *
  * @description What a new order would do, with every check of the real one and nothing sent. &#x60;order&#x60; is the common order object. &#x60;blocked_by&#x60; lists every reason the order cannot be sent: when it is not empty, sending it is refused with the same reasons.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,9 +60,9 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'mode' => '\TradersPost\Sdk\Generated\Model\TradingMode',
-        'order' => '\TradersPost\Sdk\Generated\Model\Order',
-        'estimated' => '\TradersPost\Sdk\Generated\Model\OrderEstimate',
+        'mode' => '\TradersPost\Model\TradingMode',
+        'order' => '\TradersPost\Model\Order',
+        'estimated' => '\TradersPost\Model\OrderEstimate',
         'warnings' => 'string[]',
         'blocked_by' => 'string[]'
     ];
@@ -311,9 +311,9 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets mode
      *
-     * @return \TradersPost\Sdk\Generated\Model\TradingMode
+     * @return \TradersPost\Model\TradingMode
      */
-    public function getMode(): \TradersPost\Sdk\Generated\Model\TradingMode
+    public function getMode(): \TradersPost\Model\TradingMode
     {
         return $this->container['mode'];
     }
@@ -321,11 +321,11 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets mode
      *
-     * @param \TradersPost\Sdk\Generated\Model\TradingMode $mode paper or live: the side of the connection account the order would go to.
+     * @param \TradersPost\Model\TradingMode $mode paper or live: the side of the connection account the order would go to.
      *
      * @return $this
      */
-    public function setMode(\TradersPost\Sdk\Generated\Model\TradingMode $mode): static
+    public function setMode(\TradersPost\Model\TradingMode $mode): static
     {
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');
@@ -338,9 +338,9 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets order
      *
-     * @return \TradersPost\Sdk\Generated\Model\Order|null
+     * @return \TradersPost\Model\Order|null
      */
-    public function getOrder(): ?\TradersPost\Sdk\Generated\Model\Order
+    public function getOrder(): ?\TradersPost\Model\Order
     {
         return $this->container['order'];
     }
@@ -348,11 +348,11 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets order
      *
-     * @param \TradersPost\Sdk\Generated\Model\Order|null $order The order in the common order shape, as it would be sent: status `draft`, no `id`, its exit legs in `legs`. Null when the request was refused before an order could be built.
+     * @param \TradersPost\Model\Order|null $order The order in the common order shape, as it would be sent: status `draft`, no `id`, its exit legs in `legs`. Null when the request was refused before an order could be built.
      *
      * @return $this
      */
-    public function setOrder(?\TradersPost\Sdk\Generated\Model\Order $order): static
+    public function setOrder(?\TradersPost\Model\Order $order): static
     {
         if (is_null($order)) {
             array_push($this->openAPINullablesSetToNull, 'order');
@@ -372,9 +372,9 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets estimated
      *
-     * @return \TradersPost\Sdk\Generated\Model\OrderEstimate|null
+     * @return \TradersPost\Model\OrderEstimate|null
      */
-    public function getEstimated(): ?\TradersPost\Sdk\Generated\Model\OrderEstimate
+    public function getEstimated(): ?\TradersPost\Model\OrderEstimate
     {
         return $this->container['estimated'];
     }
@@ -382,11 +382,11 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets estimated
      *
-     * @param \TradersPost\Sdk\Generated\Model\OrderEstimate|null $estimated Null until the order has been quoted.
+     * @param \TradersPost\Model\OrderEstimate|null $estimated Null until the order has been quoted.
      *
      * @return $this
      */
-    public function setEstimated(?\TradersPost\Sdk\Generated\Model\OrderEstimate $estimated): static
+    public function setEstimated(?\TradersPost\Model\OrderEstimate $estimated): static
     {
         if (is_null($estimated)) {
             array_push($this->openAPINullablesSetToNull, 'estimated');

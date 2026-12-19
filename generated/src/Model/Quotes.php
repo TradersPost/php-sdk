@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * Quotes Class Doc Comment
  *
  * @description The broker&#39;s own current quotes of many symbols, read live in one call. A symbol the broker has no quote for is listed in &#x60;missing&#x60; and the quotes it did return still come back, in the order asked. A symbol asked twice is quoted once.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class Quotes implements ModelInterface, ArrayAccess, JsonSerializable
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'data' => '\TradersPost\Sdk\Generated\Model\Quote[]',
+        'data' => '\TradersPost\Model\Quote[]',
         'missing' => 'string[]'
     ];
 
@@ -281,7 +281,7 @@ class Quotes implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Gets data
      *
-     * @return \TradersPost\Sdk\Generated\Model\Quote[]
+     * @return \TradersPost\Model\Quote[]
      */
     public function getData(): array
     {
@@ -291,7 +291,7 @@ class Quotes implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets data
      *
-     * @param \TradersPost\Sdk\Generated\Model\Quote[] $data The quotes the broker returned, in the order the symbols were asked.
+     * @param \TradersPost\Model\Quote[] $data The quotes the broker returned, in the order the symbols were asked.
      *
      * @return $this
      */

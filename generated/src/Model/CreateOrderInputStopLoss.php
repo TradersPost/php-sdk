@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * CreateOrderInputStopLoss Class Doc Comment
  *
  * @description The stop loss exit leg. Its stop price must be below the entry price of a long position and above it for a short one.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,12 +60,12 @@ class CreateOrderInputStopLoss implements ModelInterface, ArrayAccess, JsonSeria
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'type' => '\TradersPost\Sdk\Generated\Model\StopLossOrderType',
-        'stop_price' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLossStopPrice',
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLossLimitPrice',
-        'trail_type' => '\TradersPost\Sdk\Generated\Model\AmountOrPercent',
-        'trail_amount' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLossTrailAmount',
-        'trail_percent' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputStopLossTrailPercent'
+        'type' => '\TradersPost\Model\StopLossOrderType',
+        'stop_price' => '\TradersPost\Model\CreateOrderInputStopLossStopPrice',
+        'limit_price' => '\TradersPost\Model\CreateOrderInputStopLossLimitPrice',
+        'trail_type' => '\TradersPost\Model\AmountOrPercent',
+        'trail_amount' => '\TradersPost\Model\CreateOrderInputStopLossTrailAmount',
+        'trail_percent' => '\TradersPost\Model\CreateOrderInputStopLossTrailPercent'
     ];
 
     /**
@@ -303,9 +303,9 @@ class CreateOrderInputStopLoss implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets type
      *
-     * @return \TradersPost\Sdk\Generated\Model\StopLossOrderType|null
+     * @return \TradersPost\Model\StopLossOrderType|null
      */
-    public function getType(): ?\TradersPost\Sdk\Generated\Model\StopLossOrderType
+    public function getType(): ?\TradersPost\Model\StopLossOrderType
     {
         return $this->container['type'];
     }
@@ -313,11 +313,11 @@ class CreateOrderInputStopLoss implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets type
      *
-     * @param \TradersPost\Sdk\Generated\Model\StopLossOrderType|null $type stop (market once `stop_price` trades; needs `stop_price`), stop_limit (needs `stop_price` and `limit_price`) or trailing_stop (needs `trail_type` with `trail_amount` or `trail_percent`, and a broker that supports trailing stop legs). Read from the values when left out.
+     * @param \TradersPost\Model\StopLossOrderType|null $type stop (market once `stop_price` trades; needs `stop_price`), stop_limit (needs `stop_price` and `limit_price`) or trailing_stop (needs `trail_type` with `trail_amount` or `trail_percent`, and a broker that supports trailing stop legs). Read from the values when left out.
      *
      * @return $this
      */
-    public function setType(?\TradersPost\Sdk\Generated\Model\StopLossOrderType $type): static
+    public function setType(?\TradersPost\Model\StopLossOrderType $type): static
     {
         if (is_null($type)) {
             array_push($this->openAPINullablesSetToNull, 'type');
@@ -405,9 +405,9 @@ class CreateOrderInputStopLoss implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Gets trail_type
      *
-     * @return \TradersPost\Sdk\Generated\Model\AmountOrPercent|null
+     * @return \TradersPost\Model\AmountOrPercent|null
      */
-    public function getTrailType(): ?\TradersPost\Sdk\Generated\Model\AmountOrPercent
+    public function getTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
         return $this->container['trail_type'];
     }
@@ -415,11 +415,11 @@ class CreateOrderInputStopLoss implements ModelInterface, ArrayAccess, JsonSeria
     /**
      * Sets trail_type
      *
-     * @param \TradersPost\Sdk\Generated\Model\AmountOrPercent|null $trail_type How a trailing_stop stop loss trails: amount (`trail_amount`) or percent (`trail_percent`).
+     * @param \TradersPost\Model\AmountOrPercent|null $trail_type How a trailing_stop stop loss trails: amount (`trail_amount`) or percent (`trail_percent`).
      *
      * @return $this
      */
-    public function setTrailType(?\TradersPost\Sdk\Generated\Model\AmountOrPercent $trail_type): static
+    public function setTrailType(?\TradersPost\Model\AmountOrPercent $trail_type): static
     {
         if (is_null($trail_type)) {
             array_push($this->openAPINullablesSetToNull, 'trail_type');

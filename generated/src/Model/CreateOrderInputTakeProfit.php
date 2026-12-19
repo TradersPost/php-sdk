@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * CreateOrderInputTakeProfit Class Doc Comment
  *
  * @description The take profit exit leg: a limit order at &#x60;limit_price&#x60;, which must be above the entry price of a long position and below it for a short one.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class CreateOrderInputTakeProfit implements ModelInterface, ArrayAccess, JsonSer
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'limit_price' => '\TradersPost\Sdk\Generated\Model\CreateOrderInputTakeProfitLimitPrice'
+        'limit_price' => '\TradersPost\Model\CreateOrderInputTakeProfitLimitPrice'
     ];
 
     /**

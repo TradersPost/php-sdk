@@ -3,7 +3,7 @@
  * StreamingApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * StreamingApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -129,17 +129,17 @@ class StreamingApi
      *
      * Open a streaming session
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput|null $create_streaming_session_input create_streaming_session_input (optional)
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input create_streaming_session_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\StreamingSession|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
      */
     public function streamingSessionsCreate(
-        ?\TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
         string $contentType = self::contentTypes['streamingSessionsCreate'][0]
-    ): \TradersPost\Sdk\Generated\Model\StreamingSession|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
     {
         list($response) = $this->streamingSessionsCreateWithHttpInfo($create_streaming_session_input, $contentType);
         return $response;
@@ -150,15 +150,15 @@ class StreamingApi
      *
      * Open a streaming session
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\StreamingSession|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function streamingSessionsCreateWithHttpInfo(
-        ?\TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
         string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): array
     {
@@ -190,73 +190,73 @@ class StreamingApi
             switch($statusCode) {
                 case 201:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\StreamingSession',
+                        '\TradersPost\Model\StreamingSession',
                         $request,
                         $response,
                     );
                 case 400:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 413:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 415:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -276,7 +276,7 @@ class StreamingApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\StreamingSession',
+                '\TradersPost\Model\StreamingSession',
                 $request,
                 $response,
             );
@@ -285,7 +285,7 @@ class StreamingApi
                 case 201:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\StreamingSession',
+                        '\TradersPost\Model\StreamingSession',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -293,7 +293,7 @@ class StreamingApi
                 case 400:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -301,7 +301,7 @@ class StreamingApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -309,7 +309,7 @@ class StreamingApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -317,7 +317,7 @@ class StreamingApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -325,7 +325,7 @@ class StreamingApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -333,7 +333,7 @@ class StreamingApi
                 case 413:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -341,7 +341,7 @@ class StreamingApi
                 case 415:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -349,7 +349,7 @@ class StreamingApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -357,7 +357,7 @@ class StreamingApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -365,7 +365,7 @@ class StreamingApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -373,7 +373,7 @@ class StreamingApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -389,14 +389,14 @@ class StreamingApi
      *
      * Open a streaming session
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function streamingSessionsCreateAsync(
-        ?\TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
         string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): PromiseInterface
     {
@@ -413,18 +413,18 @@ class StreamingApi
      *
      * Open a streaming session
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
     public function streamingSessionsCreateAsyncWithHttpInfo(
-        ?\TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
         string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\StreamingSession';
+        $returnType = '\TradersPost\Model\StreamingSession';
         $request = $this->streamingSessionsCreateRequest($create_streaming_session_input, $contentType);
 
         return $this->client
@@ -474,14 +474,14 @@ class StreamingApi
     /**
      * Create request for operation 'streamingSessionsCreate'
      *
-     * @param  \TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
+     * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
     public function streamingSessionsCreateRequest(
-        ?\TradersPost\Sdk\Generated\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
+        ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
         string $contentType = self::contentTypes['streamingSessionsCreate'][0]
     ): Request
     {

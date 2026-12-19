@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionTogglePreview Class Doc Comment
  *
  * @description What an enable or disable of connections would do: the ones it would change, the ones that exist and are already in that state, and the ids that are not on the account.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,7 +60,7 @@ class ConnectionTogglePreview implements ModelInterface, ArrayAccess, JsonSerial
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_change' => '\TradersPost\Sdk\Generated\Model\ConnectionToggleChange[]',
+        'would_change' => '\TradersPost\Model\ConnectionToggleChange[]',
         'unchanged' => 'string[]',
         'not_found' => 'string[]'
     ];
@@ -291,7 +291,7 @@ class ConnectionTogglePreview implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Gets would_change
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionToggleChange[]
+     * @return \TradersPost\Model\ConnectionToggleChange[]
      */
     public function getWouldChange(): array
     {
@@ -301,7 +301,7 @@ class ConnectionTogglePreview implements ModelInterface, ArrayAccess, JsonSerial
     /**
      * Sets would_change
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionToggleChange[] $would_change The connections the call would change.
+     * @param \TradersPost\Model\ConnectionToggleChange[] $would_change The connections the call would change.
      *
      * @return $this
      */

@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,18 +26,18 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated;
+namespace TradersPost;
 
 use BackedEnum;
 use DateTimeInterface;
 use DateTime;
 use GuzzleHttp\Psr7\Utils;
-use TradersPost\Sdk\Generated\Model\ModelInterface;
+use TradersPost\Model\ModelInterface;
 
 /**
  * ObjectSerializer Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -557,10 +557,10 @@ class ObjectSerializer
 
             // A oneOf/anyOf schema is not a value object: dispatch here, after json_decode (so
             // members get the decoded value) but before the array-to-object cast (which breaks arrays).
-            if (is_subclass_of($class, '\TradersPost\Sdk\Generated\Model\OneOfInterface')) {
+            if (is_subclass_of($class, '\TradersPost\Model\OneOfInterface')) {
                 return self::deserializeOneOf($data, $class, $httpHeaders);
             }
-            if (is_subclass_of($class, '\TradersPost\Sdk\Generated\Model\AnyOfInterface')) {
+            if (is_subclass_of($class, '\TradersPost\Model\AnyOfInterface')) {
                 return self::deserializeAnyOf($data, $class, $httpHeaders);
             }
 
@@ -571,7 +571,7 @@ class ObjectSerializer
             // If a discriminator is defined and points to a valid subclass, use it.
             $discriminator = $class::DISCRIMINATOR;
             if (!empty($discriminator) && isset($data->{$discriminator}) && is_string($data->{$discriminator})) {
-                $subclass = '\TradersPost\Sdk\Generated\Model\\' . $data->{$discriminator};
+                $subclass = '\TradersPost\Model\\' . $data->{$discriminator};
                 if (is_subclass_of($subclass, $class)) {
                     $class = $subclass;
                 }

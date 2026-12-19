@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,19 +26,19 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 use ArrayAccess;
 use JsonSerializable;
 use InvalidArgumentException;
 use ReturnTypeWillChange;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ObjectSerializer;
 
 /**
  * ConnectionAccountTogglePreview Class Doc Comment
  *
  * @description What an enable or disable of connection accounts would do: the ones it would change, the ones that exist and are already in that state, and the ids that are not on the account.
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  * @implements ArrayAccess<string, mixed>
@@ -60,8 +60,8 @@ class ConnectionAccountTogglePreview implements ModelInterface, ArrayAccess, Jso
      * @var array<string, string>
      */
     protected static array $openAPITypes = [
-        'would_change' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountToggleChange[]',
-        'unchanged' => '\TradersPost\Sdk\Generated\Model\ConnectionAccountReference[]',
+        'would_change' => '\TradersPost\Model\ConnectionAccountToggleChange[]',
+        'unchanged' => '\TradersPost\Model\ConnectionAccountReference[]',
         'not_found' => 'string[]'
     ];
 
@@ -291,7 +291,7 @@ class ConnectionAccountTogglePreview implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets would_change
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountToggleChange[]
+     * @return \TradersPost\Model\ConnectionAccountToggleChange[]
      */
     public function getWouldChange(): array
     {
@@ -301,7 +301,7 @@ class ConnectionAccountTogglePreview implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets would_change
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountToggleChange[] $would_change The connection accounts the change would switch.
+     * @param \TradersPost\Model\ConnectionAccountToggleChange[] $would_change The connection accounts the change would switch.
      *
      * @return $this
      */
@@ -318,7 +318,7 @@ class ConnectionAccountTogglePreview implements ModelInterface, ArrayAccess, Jso
     /**
      * Gets unchanged
      *
-     * @return \TradersPost\Sdk\Generated\Model\ConnectionAccountReference[]
+     * @return \TradersPost\Model\ConnectionAccountReference[]
      */
     public function getUnchanged(): array
     {
@@ -328,7 +328,7 @@ class ConnectionAccountTogglePreview implements ModelInterface, ArrayAccess, Jso
     /**
      * Sets unchanged
      *
-     * @param \TradersPost\Sdk\Generated\Model\ConnectionAccountReference[] $unchanged Connection accounts that exist and are already in the wanted state.
+     * @param \TradersPost\Model\ConnectionAccountReference[] $unchanged Connection accounts that exist and are already in the wanted state.
      *
      * @return $this
      */

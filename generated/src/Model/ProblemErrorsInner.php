@@ -4,7 +4,7 @@
  *
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -26,12 +26,12 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Model;
+namespace TradersPost\Model;
 
 /**
  * ProblemErrorsInner Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -57,8 +57,8 @@ class ProblemErrorsInner implements OneOfInterface
     public static function getOneOfTypes(): array
     {
         return [
-            '\TradersPost\Sdk\Generated\Model\FieldError',
-            '\TradersPost\Sdk\Generated\Model\SignalError'
+            '\TradersPost\Model\FieldError',
+            '\TradersPost\Model\SignalError'
         ];
     }
 

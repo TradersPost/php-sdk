@@ -3,7 +3,7 @@
  * OptionsApi
  * PHP version 8.1
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -25,7 +25,7 @@
  * Do not edit the class manually.
  */
 
-namespace TradersPost\Sdk\Generated\Api;
+namespace TradersPost\Api;
 
 use InvalidArgumentException;
 use GuzzleHttp\Client;
@@ -37,15 +37,15 @@ use GuzzleHttp\Promise\PromiseInterface;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
-use TradersPost\Sdk\Generated\ApiException;
-use TradersPost\Sdk\Generated\Configuration;
-use TradersPost\Sdk\Generated\HeaderSelector;
-use TradersPost\Sdk\Generated\ObjectSerializer;
+use TradersPost\ApiException;
+use TradersPost\Configuration;
+use TradersPost\HeaderSelector;
+use TradersPost\ObjectSerializer;
 
 /**
  * OptionsApi Class Doc Comment
  *
- * @package  TradersPost\Sdk\Generated
+ * @package  TradersPost
  * @author   OpenAPI Generator team
  * @link     https://openapi-generator.tech
  */
@@ -134,21 +134,21 @@ class OptionsApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\OptionExpirations|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem
      */
     public function connectionAccountsOptionsExpirationsList(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
-    ): \TradersPost\Sdk\Generated\Model\OptionExpirations|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOptionsExpirationsListWithHttpInfo($id, $symbol, $expiration_type, $mode, $contentType);
         return $response;
@@ -161,19 +161,19 @@ class OptionsApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\OptionExpirations|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOptionsExpirationsListWithHttpInfo(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
     ): array
     {
@@ -205,73 +205,73 @@ class OptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\OptionExpirations',
+                        '\TradersPost\Model\OptionExpirations',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -291,7 +291,7 @@ class OptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\OptionExpirations',
+                '\TradersPost\Model\OptionExpirations',
                 $request,
                 $response,
             );
@@ -300,7 +300,7 @@ class OptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\OptionExpirations',
+                        '\TradersPost\Model\OptionExpirations',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -308,7 +308,7 @@ class OptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -316,7 +316,7 @@ class OptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -324,7 +324,7 @@ class OptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -332,7 +332,7 @@ class OptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -340,7 +340,7 @@ class OptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -348,7 +348,7 @@ class OptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -356,7 +356,7 @@ class OptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -364,7 +364,7 @@ class OptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -372,7 +372,7 @@ class OptionsApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -380,7 +380,7 @@ class OptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -388,7 +388,7 @@ class OptionsApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -406,8 +406,8 @@ class OptionsApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -416,8 +416,8 @@ class OptionsApi
     public function connectionAccountsOptionsExpirationsListAsync(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
     ): PromiseInterface
     {
@@ -436,8 +436,8 @@ class OptionsApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -446,12 +446,12 @@ class OptionsApi
     public function connectionAccountsOptionsExpirationsListAsyncWithHttpInfo(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\OptionExpirations';
+        $returnType = '\TradersPost\Model\OptionExpirations';
         $request = $this->connectionAccountsOptionsExpirationsListRequest($id, $symbol, $expiration_type, $mode, $contentType);
 
         return $this->client
@@ -503,8 +503,8 @@ class OptionsApi
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -513,8 +513,8 @@ class OptionsApi
     public function connectionAccountsOptionsExpirationsListRequest(
         string $id,
         string $symbol,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
     ): Request
     {
@@ -631,26 +631,26 @@ class OptionsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  string $expiration_date The expiration to list strikes for, as YYYY-MM-DD, one of the dates of &#x60;GET /v1/connection-accounts/{id}/options/expirations&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
+     * @param  \TradersPost\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return \TradersPost\Sdk\Generated\Model\OptionStrikes|\TradersPost\Sdk\Generated\Model\Problem
+     * @return \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem
      */
     public function connectionAccountsOptionsStrikesList(
         string $id,
         string $symbol,
         string $expiration_date,
-        ?\TradersPost\Sdk\Generated\Model\OptionType $option_type = null,
+        ?\TradersPost\Model\OptionType $option_type = null,
         ?int $strike_count = null,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
-    ): \TradersPost\Sdk\Generated\Model\OptionStrikes|\TradersPost\Sdk\Generated\Model\Problem
+    ): \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem
     {
         list($response) = $this->connectionAccountsOptionsStrikesListWithHttpInfo($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
         return $response;
@@ -664,24 +664,24 @@ class OptionsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  string $expiration_date The expiration to list strikes for, as YYYY-MM-DD, one of the dates of &#x60;GET /v1/connection-accounts/{id}/options/expirations&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
+     * @param  \TradersPost\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Sdk\Generated\Model\OptionStrikes|\TradersPost\Sdk\Generated\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     * @return array{0: \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
     public function connectionAccountsOptionsStrikesListWithHttpInfo(
         string $id,
         string $symbol,
         string $expiration_date,
-        ?\TradersPost\Sdk\Generated\Model\OptionType $option_type = null,
+        ?\TradersPost\Model\OptionType $option_type = null,
         ?int $strike_count = null,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
     ): array
     {
@@ -713,73 +713,73 @@ class OptionsApi
             switch($statusCode) {
                 case 200:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\OptionStrikes',
+                        '\TradersPost\Model\OptionStrikes',
                         $request,
                         $response,
                     );
                 case 401:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 402:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 403:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 404:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 409:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 422:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 429:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 500:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 502:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 503:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
                 case 504:
                     return $this->handleResponseWithDataType(
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $request,
                         $response,
                     );
@@ -799,7 +799,7 @@ class OptionsApi
             }
 
             return $this->handleResponseWithDataType(
-                '\TradersPost\Sdk\Generated\Model\OptionStrikes',
+                '\TradersPost\Model\OptionStrikes',
                 $request,
                 $response,
             );
@@ -808,7 +808,7 @@ class OptionsApi
                 case 200:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\OptionStrikes',
+                        '\TradersPost\Model\OptionStrikes',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -816,7 +816,7 @@ class OptionsApi
                 case 401:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -824,7 +824,7 @@ class OptionsApi
                 case 402:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -832,7 +832,7 @@ class OptionsApi
                 case 403:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -840,7 +840,7 @@ class OptionsApi
                 case 404:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -848,7 +848,7 @@ class OptionsApi
                 case 409:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -856,7 +856,7 @@ class OptionsApi
                 case 422:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -864,7 +864,7 @@ class OptionsApi
                 case 429:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -872,7 +872,7 @@ class OptionsApi
                 case 500:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -880,7 +880,7 @@ class OptionsApi
                 case 502:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -888,7 +888,7 @@ class OptionsApi
                 case 503:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -896,7 +896,7 @@ class OptionsApi
                 case 504:
                     $data = ObjectSerializer::deserialize(
                         $e->getResponseBody(),
-                        '\TradersPost\Sdk\Generated\Model\Problem',
+                        '\TradersPost\Model\Problem',
                         $e->getResponseHeaders()
                     );
                     $e->setResponseObject($data);
@@ -915,10 +915,10 @@ class OptionsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  string $expiration_date The expiration to list strikes for, as YYYY-MM-DD, one of the dates of &#x60;GET /v1/connection-accounts/{id}/options/expirations&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
+     * @param  \TradersPost\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -928,10 +928,10 @@ class OptionsApi
         string $id,
         string $symbol,
         string $expiration_date,
-        ?\TradersPost\Sdk\Generated\Model\OptionType $option_type = null,
+        ?\TradersPost\Model\OptionType $option_type = null,
         ?int $strike_count = null,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
     ): PromiseInterface
     {
@@ -951,10 +951,10 @@ class OptionsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  string $expiration_date The expiration to list strikes for, as YYYY-MM-DD, one of the dates of &#x60;GET /v1/connection-accounts/{id}/options/expirations&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
+     * @param  \TradersPost\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -964,14 +964,14 @@ class OptionsApi
         string $id,
         string $symbol,
         string $expiration_date,
-        ?\TradersPost\Sdk\Generated\Model\OptionType $option_type = null,
+        ?\TradersPost\Model\OptionType $option_type = null,
         ?int $strike_count = null,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
     ): PromiseInterface
     {
-        $returnType = '\TradersPost\Sdk\Generated\Model\OptionStrikes';
+        $returnType = '\TradersPost\Model\OptionStrikes';
         $request = $this->connectionAccountsOptionsStrikesListRequest($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
 
         return $this->client
@@ -1024,10 +1024,10 @@ class OptionsApi
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  string $expiration_date The expiration to list strikes for, as YYYY-MM-DD, one of the dates of &#x60;GET /v1/connection-accounts/{id}/options/expirations&#x60;. (required)
-     * @param  \TradersPost\Sdk\Generated\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
+     * @param  \TradersPost\Model\OptionType|null $option_type call or put: list the strikes of that side and add the option contract symbol of each. Left out, the strikes alone. (optional)
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
-     * @param  \TradersPost\Sdk\Generated\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
@@ -1037,10 +1037,10 @@ class OptionsApi
         string $id,
         string $symbol,
         string $expiration_date,
-        ?\TradersPost\Sdk\Generated\Model\OptionType $option_type = null,
+        ?\TradersPost\Model\OptionType $option_type = null,
         ?int $strike_count = null,
-        ?\TradersPost\Sdk\Generated\Model\ExpirationType $expiration_type = null,
-        ?\TradersPost\Sdk\Generated\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\ExpirationType $expiration_type = null,
+        ?\TradersPost\Model\TradingMode $mode = null,
         string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
     ): Request
     {
