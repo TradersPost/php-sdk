@@ -73,7 +73,7 @@ class Account
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'accountGet' => [
+        'getAccount' => [
             'application/json',
         ],
     ];
@@ -125,40 +125,40 @@ class Account
     }
 
     /**
-     * Operation accountGet
+     * Operation getAccount
      *
      * Get the account
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAccount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\AccountDetails|\TradersPost\Model\Problem
      */
-    public function accountGet(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function getAccount(
+        string $contentType = self::contentTypes['getAccount'][0]
     ): \TradersPost\Model\AccountDetails|\TradersPost\Model\Problem
     {
-        list($response) = $this->accountGetWithHttpInfo($contentType);
+        list($response) = $this->getAccountWithHttpInfo($contentType);
         return $response;
     }
 
     /**
-     * Operation accountGetWithHttpInfo
+     * Operation getAccountWithHttpInfo
      *
      * Get the account
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAccount'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\AccountDetails|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function accountGetWithHttpInfo(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function getAccountWithHttpInfo(
+        string $contentType = self::contentTypes['getAccount'][0]
     ): array
     {
-        $request = $this->accountGetRequest($contentType);
+        $request = $this->getAccountRequest($contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -311,20 +311,20 @@ class Account
     }
 
     /**
-     * Operation accountGetAsync
+     * Operation getAccountAsync
      *
      * Get the account
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAccount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function accountGetAsync(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function getAccountAsync(
+        string $contentType = self::contentTypes['getAccount'][0]
     ): PromiseInterface
     {
-        return $this->accountGetAsyncWithHttpInfo($contentType)
+        return $this->getAccountAsyncWithHttpInfo($contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -333,21 +333,21 @@ class Account
     }
 
     /**
-     * Operation accountGetAsyncWithHttpInfo
+     * Operation getAccountAsyncWithHttpInfo
      *
      * Get the account
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAccount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function accountGetAsyncWithHttpInfo(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function getAccountAsyncWithHttpInfo(
+        string $contentType = self::contentTypes['getAccount'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\AccountDetails';
-        $request = $this->accountGetRequest($contentType);
+        $request = $this->getAccountRequest($contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -394,15 +394,15 @@ class Account
     }
 
     /**
-     * Create request for operation 'accountGet'
+     * Create request for operation 'getAccount'
      *
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['accountGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getAccount'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function accountGetRequest(
-        string $contentType = self::contentTypes['accountGet'][0]
+    public function getAccountRequest(
+        string $contentType = self::contentTypes['getAccount'][0]
     ): Request
     {
 

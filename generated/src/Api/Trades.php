@@ -73,28 +73,28 @@ class Trades
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'tradesApprove' => [
+        'approveTrade' => [
             'application/json',
         ],
-        'tradesGet' => [
+        'getTrade' => [
             'application/json',
         ],
-        'tradesList' => [
+        'listTrades' => [
             'application/json',
         ],
-        'tradesMarkRead' => [
+        'markTradeRead' => [
             'application/json',
         ],
-        'tradesReject' => [
+        'rejectTrade' => [
             'application/json',
         ],
-        'tradesRetry' => [
+        'retryTrade' => [
             'application/json',
         ],
-        'tradesUnqueue' => [
+        'unqueueTrade' => [
             'application/json',
         ],
-        'tradesUpdate' => [
+        'updateTrade' => [
             'application/json',
         ],
     ];
@@ -146,52 +146,52 @@ class Trades
     }
 
     /**
-     * Operation tradesApprove
+     * Operation approveTrade
      *
      * Approve a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesApprove'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['approveTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem
      */
-    public function tradesApprove(
+    public function approveTrade(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesApprove'][0]
+        string $contentType = self::contentTypes['approveTrade'][0]
     ): \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesApproveWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->approveTradeWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesApproveWithHttpInfo
+     * Operation approveTradeWithHttpInfo
      *
      * Approve a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesApprove'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['approveTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesApproveWithHttpInfo(
+    public function approveTradeWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesApprove'][0]
+        string $contentType = self::contentTypes['approveTrade'][0]
     ): array
     {
-        $request = $this->tradesApproveRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->approveTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -400,26 +400,26 @@ class Trades
     }
 
     /**
-     * Operation tradesApproveAsync
+     * Operation approveTradeAsync
      *
      * Approve a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesApprove'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['approveTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesApproveAsync(
+    public function approveTradeAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesApprove'][0]
+        string $contentType = self::contentTypes['approveTrade'][0]
     ): PromiseInterface
     {
-        return $this->tradesApproveAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->approveTradeAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -428,27 +428,27 @@ class Trades
     }
 
     /**
-     * Operation tradesApproveAsyncWithHttpInfo
+     * Operation approveTradeAsyncWithHttpInfo
      *
      * Approve a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesApprove'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['approveTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesApproveAsyncWithHttpInfo(
+    public function approveTradeAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesApprove'][0]
+        string $contentType = self::contentTypes['approveTrade'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradesApproveOutcome';
-        $request = $this->tradesApproveRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->approveTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -495,31 +495,31 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesApprove'
+     * Create request for operation 'approveTrade'
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesApprove'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['approveTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesApproveRequest(
+    public function approveTradeRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesApprove'][0]
+        string $contentType = self::contentTypes['approveTrade'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesApprove'
+                'Missing the required parameter $id when calling approveTrade'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesApprove, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.approveTrade, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/approve';
@@ -593,44 +593,44 @@ class Trades
     }
 
     /**
-     * Operation tradesGet
+     * Operation getTrade
      *
      * Get a trade
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\Trade|\TradersPost\Model\Problem
      */
-    public function tradesGet(
+    public function getTrade(
         string $id,
-        string $contentType = self::contentTypes['tradesGet'][0]
+        string $contentType = self::contentTypes['getTrade'][0]
     ): \TradersPost\Model\Trade|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesGetWithHttpInfo($id, $contentType);
+        list($response) = $this->getTradeWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesGetWithHttpInfo
+     * Operation getTradeWithHttpInfo
      *
      * Get a trade
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\Trade|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesGetWithHttpInfo(
+    public function getTradeWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['tradesGet'][0]
+        string $contentType = self::contentTypes['getTrade'][0]
     ): array
     {
-        $request = $this->tradesGetRequest($id, $contentType);
+        $request = $this->getTradeRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -797,22 +797,22 @@ class Trades
     }
 
     /**
-     * Operation tradesGetAsync
+     * Operation getTradeAsync
      *
      * Get a trade
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesGetAsync(
+    public function getTradeAsync(
         string $id,
-        string $contentType = self::contentTypes['tradesGet'][0]
+        string $contentType = self::contentTypes['getTrade'][0]
     ): PromiseInterface
     {
-        return $this->tradesGetAsyncWithHttpInfo($id, $contentType)
+        return $this->getTradeAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -821,23 +821,23 @@ class Trades
     }
 
     /**
-     * Operation tradesGetAsyncWithHttpInfo
+     * Operation getTradeAsyncWithHttpInfo
      *
      * Get a trade
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesGetAsyncWithHttpInfo(
+    public function getTradeAsyncWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['tradesGet'][0]
+        string $contentType = self::contentTypes['getTrade'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\Trade';
-        $request = $this->tradesGetRequest($id, $contentType);
+        $request = $this->getTradeRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -884,23 +884,23 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesGet'
+     * Create request for operation 'getTrade'
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesGetRequest(
+    public function getTradeRequest(
         string $id,
-        string $contentType = self::contentTypes['tradesGet'][0]
+        string $contentType = self::contentTypes['getTrade'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesGet'
+                'Missing the required parameter $id when calling getTrade'
             );
         }
 
@@ -961,7 +961,7 @@ class Trades
     }
 
     /**
-     * Operation tradesList
+     * Operation listTrades
      *
      * List trades
      *
@@ -980,13 +980,13 @@ class Trades
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTrades'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradeList|\TradersPost\Model\Problem
      */
-    public function tradesList(
+    public function listTrades(
         ?string $id = null,
         ?string $connection_account_id = null,
         ?\TradersPost\Model\TradingMode $mode = null,
@@ -1002,15 +1002,15 @@ class Trades
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['tradesList'][0]
+        string $contentType = self::contentTypes['listTrades'][0]
     ): \TradersPost\Model\TradeList|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesListWithHttpInfo($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
+        list($response) = $this->listTradesWithHttpInfo($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesListWithHttpInfo
+     * Operation listTradesWithHttpInfo
      *
      * List trades
      *
@@ -1029,13 +1029,13 @@ class Trades
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTrades'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradeList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesListWithHttpInfo(
+    public function listTradesWithHttpInfo(
         ?string $id = null,
         ?string $connection_account_id = null,
         ?\TradersPost\Model\TradingMode $mode = null,
@@ -1051,10 +1051,10 @@ class Trades
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['tradesList'][0]
+        string $contentType = self::contentTypes['listTrades'][0]
     ): array
     {
-        $request = $this->tradesListRequest($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
+        $request = $this->listTradesRequest($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1249,7 +1249,7 @@ class Trades
     }
 
     /**
-     * Operation tradesListAsync
+     * Operation listTradesAsync
      *
      * List trades
      *
@@ -1268,12 +1268,12 @@ class Trades
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTrades'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesListAsync(
+    public function listTradesAsync(
         ?string $id = null,
         ?string $connection_account_id = null,
         ?\TradersPost\Model\TradingMode $mode = null,
@@ -1289,10 +1289,10 @@ class Trades
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['tradesList'][0]
+        string $contentType = self::contentTypes['listTrades'][0]
     ): PromiseInterface
     {
-        return $this->tradesListAsyncWithHttpInfo($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType)
+        return $this->listTradesAsyncWithHttpInfo($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1301,7 +1301,7 @@ class Trades
     }
 
     /**
-     * Operation tradesListAsyncWithHttpInfo
+     * Operation listTradesAsyncWithHttpInfo
      *
      * List trades
      *
@@ -1320,12 +1320,12 @@ class Trades
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTrades'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesListAsyncWithHttpInfo(
+    public function listTradesAsyncWithHttpInfo(
         ?string $id = null,
         ?string $connection_account_id = null,
         ?\TradersPost\Model\TradingMode $mode = null,
@@ -1341,11 +1341,11 @@ class Trades
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['tradesList'][0]
+        string $contentType = self::contentTypes['listTrades'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradeList';
-        $request = $this->tradesListRequest($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
+        $request = $this->listTradesRequest($id, $connection_account_id, $mode, $strategy_id, $subscription_id, $signal_id, $symbol, $status, $asset_class, $date_range, $start, $end, $fields, $limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1392,7 +1392,7 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesList'
+     * Create request for operation 'listTrades'
      *
      * @param  string|null $id Only the trade with this id. (optional)
      * @param  string|null $connection_account_id Only the trades made on this connection account. (optional)
@@ -1409,12 +1409,12 @@ class Trades
      * @param  string|null $fields Only these members of each of the trades: a comma separated list of top-level member names (id, subscription_id, signal_id, connection_account_id, broker_entry_order_id, broker_exit_order_id, symbol, asset_class, status, action, mode, auto_submit, reviewed, failure_code, failure_explanation, rejected_message, ignored_code, ignored_message, plan_message_codes, plan_messages, entry_order, exit_order, trade_configuration, created_at, updated_at, app_url). &#x60;id&#x60; is always included. A name that is not a member is a 422 that lists them. Left out, every member. Send it with every page: the cursor does not carry it. A member left out is not worked out, so a list of &#x60;id&#x60; and &#x60;name&#x60; is lighter than the full one. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listTrades'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesListRequest(
+    public function listTradesRequest(
         ?string $id = null,
         ?string $connection_account_id = null,
         ?\TradersPost\Model\TradingMode $mode = null,
@@ -1430,56 +1430,56 @@ class Trades
         ?string $fields = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['tradesList'][0]
+        string $contentType = self::contentTypes['listTrades'][0]
     ): Request
     {
         if ($id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $id)) {
-            throw new InvalidArgumentException("invalid value for \"id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"id\" when calling Trades.listTrades, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($connection_account_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $connection_account_id)) {
-            throw new InvalidArgumentException("invalid value for \"connection_account_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"connection_account_id\" when calling Trades.listTrades, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($strategy_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $strategy_id)) {
-            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling Trades.listTrades, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($subscription_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $subscription_id)) {
-            throw new InvalidArgumentException("invalid value for \"subscription_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"subscription_id\" when calling Trades.listTrades, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($signal_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $signal_id)) {
-            throw new InvalidArgumentException("invalid value for \"signal_id\" when calling Trades.tradesList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"signal_id\" when calling Trades.listTrades, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($symbol !== null && strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling Trades.tradesList, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Trades.listTrades, must be smaller than or equal to 64.');
         }
         if ($symbol !== null && !preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Trades.listTrades, must conform to the pattern /\\S/.");
         }
         if ($start !== null && strlen($start) > 40) {
-            throw new InvalidArgumentException('invalid length for "$start" when calling Trades.tradesList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$start" when calling Trades.listTrades, must be smaller than or equal to 40.');
         }
         if ($start !== null && !preg_match("/\\S/", $start)) {
-            throw new InvalidArgumentException("invalid value for \"start\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"start\" when calling Trades.listTrades, must conform to the pattern /\\S/.");
         }
         if ($end !== null && strlen($end) > 40) {
-            throw new InvalidArgumentException('invalid length for "$end" when calling Trades.tradesList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$end" when calling Trades.listTrades, must be smaller than or equal to 40.');
         }
         if ($end !== null && !preg_match("/\\S/", $end)) {
-            throw new InvalidArgumentException("invalid value for \"end\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"end\" when calling Trades.listTrades, must conform to the pattern /\\S/.");
         }
         if ($fields !== null && strlen($fields) > 1000) {
-            throw new InvalidArgumentException('invalid length for "$fields" when calling Trades.tradesList, must be smaller than or equal to 1000.');
+            throw new InvalidArgumentException('invalid length for "$fields" when calling Trades.listTrades, must be smaller than or equal to 1000.');
         }
         if ($fields !== null && !preg_match("/\\S/", $fields)) {
-            throw new InvalidArgumentException("invalid value for \"fields\" when calling Trades.tradesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"fields\" when calling Trades.listTrades, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Trades.tradesList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Trades.listTrades, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Trades.tradesList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Trades.listTrades, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling Trades.tradesList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Trades.listTrades, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades';
@@ -1681,52 +1681,52 @@ class Trades
     }
 
     /**
-     * Operation tradesMarkRead
+     * Operation markTradeRead
      *
      * Mark a trade as read
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesMarkRead'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['markTradeRead'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem
      */
-    public function tradesMarkRead(
+    public function markTradeRead(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesMarkRead'][0]
+        string $contentType = self::contentTypes['markTradeRead'][0]
     ): \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesMarkReadWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->markTradeReadWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesMarkReadWithHttpInfo
+     * Operation markTradeReadWithHttpInfo
      *
      * Mark a trade as read
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesMarkRead'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['markTradeRead'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesMarkReadWithHttpInfo(
+    public function markTradeReadWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesMarkRead'][0]
+        string $contentType = self::contentTypes['markTradeRead'][0]
     ): array
     {
-        $request = $this->tradesMarkReadRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->markTradeReadRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1935,26 +1935,26 @@ class Trades
     }
 
     /**
-     * Operation tradesMarkReadAsync
+     * Operation markTradeReadAsync
      *
      * Mark a trade as read
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesMarkRead'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['markTradeRead'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesMarkReadAsync(
+    public function markTradeReadAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesMarkRead'][0]
+        string $contentType = self::contentTypes['markTradeRead'][0]
     ): PromiseInterface
     {
-        return $this->tradesMarkReadAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->markTradeReadAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1963,27 +1963,27 @@ class Trades
     }
 
     /**
-     * Operation tradesMarkReadAsyncWithHttpInfo
+     * Operation markTradeReadAsyncWithHttpInfo
      *
      * Mark a trade as read
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesMarkRead'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['markTradeRead'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesMarkReadAsyncWithHttpInfo(
+    public function markTradeReadAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesMarkRead'][0]
+        string $contentType = self::contentTypes['markTradeRead'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradesMarkReadOutcome';
-        $request = $this->tradesMarkReadRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->markTradeReadRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2030,31 +2030,31 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesMarkRead'
+     * Create request for operation 'markTradeRead'
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesMarkRead'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['markTradeRead'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesMarkReadRequest(
+    public function markTradeReadRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesMarkRead'][0]
+        string $contentType = self::contentTypes['markTradeRead'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesMarkRead'
+                'Missing the required parameter $id when calling markTradeRead'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesMarkRead, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.markTradeRead, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/mark-read';
@@ -2128,52 +2128,52 @@ class Trades
     }
 
     /**
-     * Operation tradesReject
+     * Operation rejectTrade
      *
      * Reject a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesReject'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rejectTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem
      */
-    public function tradesReject(
+    public function rejectTrade(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesReject'][0]
+        string $contentType = self::contentTypes['rejectTrade'][0]
     ): \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesRejectWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->rejectTradeWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesRejectWithHttpInfo
+     * Operation rejectTradeWithHttpInfo
      *
      * Reject a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesReject'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rejectTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesRejectWithHttpInfo(
+    public function rejectTradeWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesReject'][0]
+        string $contentType = self::contentTypes['rejectTrade'][0]
     ): array
     {
-        $request = $this->tradesRejectRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->rejectTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2382,26 +2382,26 @@ class Trades
     }
 
     /**
-     * Operation tradesRejectAsync
+     * Operation rejectTradeAsync
      *
      * Reject a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesReject'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rejectTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesRejectAsync(
+    public function rejectTradeAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesReject'][0]
+        string $contentType = self::contentTypes['rejectTrade'][0]
     ): PromiseInterface
     {
-        return $this->tradesRejectAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->rejectTradeAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2410,27 +2410,27 @@ class Trades
     }
 
     /**
-     * Operation tradesRejectAsyncWithHttpInfo
+     * Operation rejectTradeAsyncWithHttpInfo
      *
      * Reject a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesReject'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rejectTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesRejectAsyncWithHttpInfo(
+    public function rejectTradeAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesReject'][0]
+        string $contentType = self::contentTypes['rejectTrade'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradesRejectOutcome';
-        $request = $this->tradesRejectRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->rejectTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2477,31 +2477,31 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesReject'
+     * Create request for operation 'rejectTrade'
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesReject'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['rejectTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesRejectRequest(
+    public function rejectTradeRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesReject'][0]
+        string $contentType = self::contentTypes['rejectTrade'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesReject'
+                'Missing the required parameter $id when calling rejectTrade'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesReject, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.rejectTrade, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/reject';
@@ -2575,52 +2575,52 @@ class Trades
     }
 
     /**
-     * Operation tradesRetry
+     * Operation retryTrade
      *
      * Retry a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesRetry'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['retryTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem
      */
-    public function tradesRetry(
+    public function retryTrade(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesRetry'][0]
+        string $contentType = self::contentTypes['retryTrade'][0]
     ): \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesRetryWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->retryTradeWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesRetryWithHttpInfo
+     * Operation retryTradeWithHttpInfo
      *
      * Retry a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesRetry'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['retryTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesRetryWithHttpInfo(
+    public function retryTradeWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesRetry'][0]
+        string $contentType = self::contentTypes['retryTrade'][0]
     ): array
     {
-        $request = $this->tradesRetryRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->retryTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2829,26 +2829,26 @@ class Trades
     }
 
     /**
-     * Operation tradesRetryAsync
+     * Operation retryTradeAsync
      *
      * Retry a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesRetry'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['retryTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesRetryAsync(
+    public function retryTradeAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesRetry'][0]
+        string $contentType = self::contentTypes['retryTrade'][0]
     ): PromiseInterface
     {
-        return $this->tradesRetryAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->retryTradeAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2857,27 +2857,27 @@ class Trades
     }
 
     /**
-     * Operation tradesRetryAsyncWithHttpInfo
+     * Operation retryTradeAsyncWithHttpInfo
      *
      * Retry a trade
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesRetry'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['retryTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesRetryAsyncWithHttpInfo(
+    public function retryTradeAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesRetry'][0]
+        string $contentType = self::contentTypes['retryTrade'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradesRetryOutcome';
-        $request = $this->tradesRetryRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->retryTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2924,31 +2924,31 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesRetry'
+     * Create request for operation 'retryTrade'
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesRetry'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['retryTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesRetryRequest(
+    public function retryTradeRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesRetry'][0]
+        string $contentType = self::contentTypes['retryTrade'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesRetry'
+                'Missing the required parameter $id when calling retryTrade'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesRetry, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.retryTrade, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/retry';
@@ -3022,52 +3022,52 @@ class Trades
     }
 
     /**
-     * Operation tradesUnqueue
+     * Operation unqueueTrade
      *
      * Take a trade out of the queue
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUnqueue'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unqueueTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem
      */
-    public function tradesUnqueue(
+    public function unqueueTrade(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesUnqueue'][0]
+        string $contentType = self::contentTypes['unqueueTrade'][0]
     ): \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesUnqueueWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->unqueueTradeWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesUnqueueWithHttpInfo
+     * Operation unqueueTradeWithHttpInfo
      *
      * Take a trade out of the queue
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUnqueue'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unqueueTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesUnqueueWithHttpInfo(
+    public function unqueueTradeWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesUnqueue'][0]
+        string $contentType = self::contentTypes['unqueueTrade'][0]
     ): array
     {
-        $request = $this->tradesUnqueueRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->unqueueTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3276,26 +3276,26 @@ class Trades
     }
 
     /**
-     * Operation tradesUnqueueAsync
+     * Operation unqueueTradeAsync
      *
      * Take a trade out of the queue
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUnqueue'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unqueueTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesUnqueueAsync(
+    public function unqueueTradeAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesUnqueue'][0]
+        string $contentType = self::contentTypes['unqueueTrade'][0]
     ): PromiseInterface
     {
-        return $this->tradesUnqueueAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->unqueueTradeAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3304,27 +3304,27 @@ class Trades
     }
 
     /**
-     * Operation tradesUnqueueAsyncWithHttpInfo
+     * Operation unqueueTradeAsyncWithHttpInfo
      *
      * Take a trade out of the queue
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUnqueue'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unqueueTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesUnqueueAsyncWithHttpInfo(
+    public function unqueueTradeAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesUnqueue'][0]
+        string $contentType = self::contentTypes['unqueueTrade'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradesUnqueueOutcome';
-        $request = $this->tradesUnqueueRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->unqueueTradeRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3371,31 +3371,31 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesUnqueue'
+     * Create request for operation 'unqueueTrade'
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUnqueue'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['unqueueTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesUnqueueRequest(
+    public function unqueueTradeRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['tradesUnqueue'][0]
+        string $contentType = self::contentTypes['unqueueTrade'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesUnqueue'
+                'Missing the required parameter $id when calling unqueueTrade'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesUnqueue, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.unqueueTrade, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}/unqueue';
@@ -3469,7 +3469,7 @@ class Trades
     }
 
     /**
-     * Operation tradesUpdate
+     * Operation updateTrade
      *
      * Update a trade
      *
@@ -3477,26 +3477,26 @@ class Trades
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input update_trade_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem
      */
-    public function tradesUpdate(
+    public function updateTrade(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
-        string $contentType = self::contentTypes['tradesUpdate'][0]
+        string $contentType = self::contentTypes['updateTrade'][0]
     ): \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->tradesUpdateWithHttpInfo($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
+        list($response) = $this->updateTradeWithHttpInfo($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation tradesUpdateWithHttpInfo
+     * Operation updateTradeWithHttpInfo
      *
      * Update a trade
      *
@@ -3504,21 +3504,21 @@ class Trades
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateTrade'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function tradesUpdateWithHttpInfo(
+    public function updateTradeWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
-        string $contentType = self::contentTypes['tradesUpdate'][0]
+        string $contentType = self::contentTypes['updateTrade'][0]
     ): array
     {
-        $request = $this->tradesUpdateRequest($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
+        $request = $this->updateTradeRequest($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3755,7 +3755,7 @@ class Trades
     }
 
     /**
-     * Operation tradesUpdateAsync
+     * Operation updateTradeAsync
      *
      * Update a trade
      *
@@ -3763,20 +3763,20 @@ class Trades
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesUpdateAsync(
+    public function updateTradeAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
-        string $contentType = self::contentTypes['tradesUpdate'][0]
+        string $contentType = self::contentTypes['updateTrade'][0]
     ): PromiseInterface
     {
-        return $this->tradesUpdateAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $update_trade_input, $contentType)
+        return $this->updateTradeAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $update_trade_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3785,7 +3785,7 @@ class Trades
     }
 
     /**
-     * Operation tradesUpdateAsyncWithHttpInfo
+     * Operation updateTradeAsyncWithHttpInfo
      *
      * Update a trade
      *
@@ -3793,21 +3793,21 @@ class Trades
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function tradesUpdateAsyncWithHttpInfo(
+    public function updateTradeAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
-        string $contentType = self::contentTypes['tradesUpdate'][0]
+        string $contentType = self::contentTypes['updateTrade'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\TradesUpdateOutcome';
-        $request = $this->tradesUpdateRequest($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
+        $request = $this->updateTradeRequest($id, $idempotency_key, $dry_run, $update_trade_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3854,33 +3854,33 @@ class Trades
     }
 
     /**
-     * Create request for operation 'tradesUpdate'
+     * Create request for operation 'updateTrade'
      *
      * @param  string $id The id of the trade. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\UpdateTradeInput|null $update_trade_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['tradesUpdate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['updateTrade'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function tradesUpdateRequest(
+    public function updateTradeRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null,
-        string $contentType = self::contentTypes['tradesUpdate'][0]
+        string $contentType = self::contentTypes['updateTrade'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling tradesUpdate'
+                'Missing the required parameter $id when calling updateTrade'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.tradesUpdate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Trades.updateTrade, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/trades/{id}';

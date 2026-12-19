@@ -73,7 +73,7 @@ class Streaming
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'streamingSessionsCreate' => [
+        'createStreamingSession' => [
             'application/json',
         ],
     ];
@@ -125,44 +125,44 @@ class Streaming
     }
 
     /**
-     * Operation streamingSessionsCreate
+     * Operation createStreamingSession
      *
      * Open a streaming session
      *
      * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input create_streaming_session_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createStreamingSession'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
      */
-    public function streamingSessionsCreate(
+    public function createStreamingSession(
         ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
-        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
+        string $contentType = self::contentTypes['createStreamingSession'][0]
     ): \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
     {
-        list($response) = $this->streamingSessionsCreateWithHttpInfo($create_streaming_session_input, $contentType);
+        list($response) = $this->createStreamingSessionWithHttpInfo($create_streaming_session_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation streamingSessionsCreateWithHttpInfo
+     * Operation createStreamingSessionWithHttpInfo
      *
      * Open a streaming session
      *
      * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createStreamingSession'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function streamingSessionsCreateWithHttpInfo(
+    public function createStreamingSessionWithHttpInfo(
         ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
-        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
+        string $contentType = self::contentTypes['createStreamingSession'][0]
     ): array
     {
-        $request = $this->streamingSessionsCreateRequest($create_streaming_session_input, $contentType);
+        $request = $this->createStreamingSessionRequest($create_streaming_session_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -385,22 +385,22 @@ class Streaming
     }
 
     /**
-     * Operation streamingSessionsCreateAsync
+     * Operation createStreamingSessionAsync
      *
      * Open a streaming session
      *
      * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createStreamingSession'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function streamingSessionsCreateAsync(
+    public function createStreamingSessionAsync(
         ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
-        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
+        string $contentType = self::contentTypes['createStreamingSession'][0]
     ): PromiseInterface
     {
-        return $this->streamingSessionsCreateAsyncWithHttpInfo($create_streaming_session_input, $contentType)
+        return $this->createStreamingSessionAsyncWithHttpInfo($create_streaming_session_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -409,23 +409,23 @@ class Streaming
     }
 
     /**
-     * Operation streamingSessionsCreateAsyncWithHttpInfo
+     * Operation createStreamingSessionAsyncWithHttpInfo
      *
      * Open a streaming session
      *
      * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createStreamingSession'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function streamingSessionsCreateAsyncWithHttpInfo(
+    public function createStreamingSessionAsyncWithHttpInfo(
         ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
-        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
+        string $contentType = self::contentTypes['createStreamingSession'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\StreamingSession';
-        $request = $this->streamingSessionsCreateRequest($create_streaming_session_input, $contentType);
+        $request = $this->createStreamingSessionRequest($create_streaming_session_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -472,17 +472,17 @@ class Streaming
     }
 
     /**
-     * Create request for operation 'streamingSessionsCreate'
+     * Create request for operation 'createStreamingSession'
      *
      * @param  \TradersPost\Model\CreateStreamingSessionInput|null $create_streaming_session_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['streamingSessionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createStreamingSession'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function streamingSessionsCreateRequest(
+    public function createStreamingSessionRequest(
         ?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null,
-        string $contentType = self::contentTypes['streamingSessionsCreate'][0]
+        string $contentType = self::contentTypes['createStreamingSession'][0]
     ): Request
     {
 

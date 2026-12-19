@@ -73,16 +73,16 @@ class Positions
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'connectionAccountsPositionsClose' => [
+        'closeAllConnectionAccountPositions' => [
             'application/json',
         ],
-        'connectionAccountsPositionsCloseAll' => [
+        'closeConnectionAccountPosition' => [
             'application/json',
         ],
-        'connectionAccountsPositionsGet' => [
+        'getConnectionAccountPosition' => [
             'application/json',
         ],
-        'connectionAccountsPositionsList' => [
+        'listConnectionAccountPositions' => [
             'application/json',
         ],
     ];
@@ -134,546 +134,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsClose
-     *
-     * Close a position of a connection account
-     *
-     * @param  string $id The id of the connection account. (required)
-     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
-     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsClose'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem
-     */
-    public function connectionAccountsPositionsClose(
-        string $id,
-        string $symbol,
-        ?\TradersPost\Model\TradingMode $mode = null,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsClose'][0]
-    ): \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem
-    {
-        list($response) = $this->connectionAccountsPositionsCloseWithHttpInfo($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation connectionAccountsPositionsCloseWithHttpInfo
-     *
-     * Close a position of a connection account
-     *
-     * @param  string $id The id of the connection account. (required)
-     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
-     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsClose'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function connectionAccountsPositionsCloseWithHttpInfo(
-        string $id,
-        string $symbol,
-        ?\TradersPost\Model\TradingMode $mode = null,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsClose'][0]
-    ): array
-    {
-        $request = $this->connectionAccountsPositionsCloseRequest($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome',
-                        $request,
-                        $response,
-                    );
-                case 400:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 409:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 422:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 502:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 504:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 400:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 409:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 422:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 502:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 504:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation connectionAccountsPositionsCloseAsync
-     *
-     * Close a position of a connection account
-     *
-     * @param  string $id The id of the connection account. (required)
-     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
-     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsClose'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function connectionAccountsPositionsCloseAsync(
-        string $id,
-        string $symbol,
-        ?\TradersPost\Model\TradingMode $mode = null,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsClose'][0]
-    ): PromiseInterface
-    {
-        return $this->connectionAccountsPositionsCloseAsyncWithHttpInfo($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation connectionAccountsPositionsCloseAsyncWithHttpInfo
-     *
-     * Close a position of a connection account
-     *
-     * @param  string $id The id of the connection account. (required)
-     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
-     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsClose'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function connectionAccountsPositionsCloseAsyncWithHttpInfo(
-        string $id,
-        string $symbol,
-        ?\TradersPost\Model\TradingMode $mode = null,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsClose'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome';
-        $request = $this->connectionAccountsPositionsCloseRequest($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'connectionAccountsPositionsClose'
-     *
-     * @param  string $id The id of the connection account. (required)
-     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
-     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
-     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsClose'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function connectionAccountsPositionsCloseRequest(
-        string $id,
-        string $symbol,
-        ?\TradersPost\Model\TradingMode $mode = null,
-        ?\TradersPost\Model\AssetClass $asset_class = null,
-        ?string $idempotency_key = null,
-        ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsClose'][0]
-    ): Request
-    {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsPositionsClose'
-            );
-        }
-        // verify the required parameter 'symbol' is set
-        if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $symbol when calling connectionAccountsPositionsClose'
-            );
-        }
-        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Positions.connectionAccountsPositionsClose, must be smaller than or equal to 255.');
-        }
-
-        $resourcePath = '/v1/connection-accounts/{id}/positions/{symbol}';
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $mode?->value,
-            'mode', // param base name
-            'TradingMode', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $asset_class?->value,
-            'asset_class', // param base name
-            'AssetClass', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-        // query params
-        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
-            $dry_run,
-            'dry_run', // param base name
-            'boolean', // openApiType
-            'form', // style
-            true, // explode
-            false, // required
-            $this->config
-        ) ?? []);
-
-        // header params
-        if ($idempotency_key !== null) {
-            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
-        }
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-        // path params
-        if ($symbol !== null) {
-            $resourcePath = str_replace(
-                '{symbol}',
-                ObjectSerializer::toPathValue($symbol),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'DELETE',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation connectionAccountsPositionsCloseAll
+     * Operation closeAllConnectionAccountPositions
      *
      * Close every position of a connection account
      *
@@ -683,28 +144,28 @@ class Positions
      * @param  string|null $asset_classes Only the open positions of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsCloseAll'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeAllConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionAccountsPositionsCloseAllWritten|\TradersPost\Model\ConnectionAccountsPositionsCloseAllPreviewed|\TradersPost\Model\Problem
      */
-    public function connectionAccountsPositionsCloseAll(
+    public function closeAllConnectionAccountPositions(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsCloseAll'][0]
+        string $contentType = self::contentTypes['closeAllConnectionAccountPositions'][0]
     ): \TradersPost\Model\ConnectionAccountsPositionsCloseAllWritten|\TradersPost\Model\ConnectionAccountsPositionsCloseAllPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsPositionsCloseAllWithHttpInfo($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->closeAllConnectionAccountPositionsWithHttpInfo($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsPositionsCloseAllWithHttpInfo
+     * Operation closeAllConnectionAccountPositionsWithHttpInfo
      *
      * Close every position of a connection account
      *
@@ -714,23 +175,23 @@ class Positions
      * @param  string|null $asset_classes Only the open positions of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsCloseAll'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeAllConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionAccountsPositionsCloseAllWritten|\TradersPost\Model\ConnectionAccountsPositionsCloseAllPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsPositionsCloseAllWithHttpInfo(
+    public function closeAllConnectionAccountPositionsWithHttpInfo(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsCloseAll'][0]
+        string $contentType = self::contentTypes['closeAllConnectionAccountPositions'][0]
     ): array
     {
-        $request = $this->connectionAccountsPositionsCloseAllRequest($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
+        $request = $this->closeAllConnectionAccountPositionsRequest($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -967,7 +428,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsCloseAllAsync
+     * Operation closeAllConnectionAccountPositionsAsync
      *
      * Close every position of a connection account
      *
@@ -977,22 +438,22 @@ class Positions
      * @param  string|null $asset_classes Only the open positions of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsCloseAll'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeAllConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsPositionsCloseAllAsync(
+    public function closeAllConnectionAccountPositionsAsync(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsCloseAll'][0]
+        string $contentType = self::contentTypes['closeAllConnectionAccountPositions'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsPositionsCloseAllAsyncWithHttpInfo($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType)
+        return $this->closeAllConnectionAccountPositionsAsyncWithHttpInfo($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1001,7 +462,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsCloseAllAsyncWithHttpInfo
+     * Operation closeAllConnectionAccountPositionsAsyncWithHttpInfo
      *
      * Close every position of a connection account
      *
@@ -1011,23 +472,23 @@ class Positions
      * @param  string|null $asset_classes Only the open positions of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsCloseAll'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeAllConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsPositionsCloseAllAsyncWithHttpInfo(
+    public function closeAllConnectionAccountPositionsAsyncWithHttpInfo(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsCloseAll'][0]
+        string $contentType = self::contentTypes['closeAllConnectionAccountPositions'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionAccountsPositionsCloseAllOutcome';
-        $request = $this->connectionAccountsPositionsCloseAllRequest($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
+        $request = $this->closeAllConnectionAccountPositionsRequest($id, $mode, $symbols, $asset_classes, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1074,7 +535,7 @@ class Positions
     }
 
     /**
-     * Create request for operation 'connectionAccountsPositionsCloseAll'
+     * Create request for operation 'closeAllConnectionAccountPositions'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
@@ -1082,41 +543,41 @@ class Positions
      * @param  string|null $asset_classes Only the open positions of these asset classes: a comma separated list of us_equity, option, index_options, futures, crypto, crypto_futures, forex, matched exactly. Given with &#x60;symbols&#x60;, both apply: &#x60;AAPL&#x60; with &#x60;crypto&#x60; matches nothing, as AAPL is a stock. An unknown class is a 422 on &#x60;asset_classes&#x60;. Left out, all of them. (optional)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsCloseAll'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeAllConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsPositionsCloseAllRequest(
+    public function closeAllConnectionAccountPositionsRequest(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
         ?string $asset_classes = null,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionAccountsPositionsCloseAll'][0]
+        string $contentType = self::contentTypes['closeAllConnectionAccountPositions'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsPositionsCloseAll'
+                'Missing the required parameter $id when calling closeAllConnectionAccountPositions'
             );
         }
         if ($symbols !== null && strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling Positions.connectionAccountsPositionsCloseAll, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Positions.closeAllConnectionAccountPositions, must be smaller than or equal to 4000.');
         }
         if ($symbols !== null && !preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Positions.connectionAccountsPositionsCloseAll, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Positions.closeAllConnectionAccountPositions, must conform to the pattern /\\S/.");
         }
         if ($asset_classes !== null && strlen($asset_classes) > 200) {
-            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Positions.connectionAccountsPositionsCloseAll, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Positions.closeAllConnectionAccountPositions, must be smaller than or equal to 200.');
         }
         if ($asset_classes !== null && !preg_match("/\\S/", $asset_classes)) {
-            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Positions.connectionAccountsPositionsCloseAll, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Positions.closeAllConnectionAccountPositions, must conform to the pattern /\\S/.");
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Positions.connectionAccountsPositionsCloseAll, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Positions.closeAllConnectionAccountPositions, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/positions';
@@ -1220,7 +681,546 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsGet
+     * Operation closeConnectionAccountPosition
+     *
+     * Close a position of a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeConnectionAccountPosition'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem
+     */
+    public function closeConnectionAccountPosition(
+        string $id,
+        string $symbol,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\AssetClass $asset_class = null,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['closeConnectionAccountPosition'][0]
+    ): \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem
+    {
+        list($response) = $this->closeConnectionAccountPositionWithHttpInfo($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation closeConnectionAccountPositionWithHttpInfo
+     *
+     * Close a position of a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeConnectionAccountPosition'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function closeConnectionAccountPositionWithHttpInfo(
+        string $id,
+        string $symbol,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\AssetClass $asset_class = null,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['closeConnectionAccountPosition'][0]
+    ): array
+    {
+        $request = $this->closeConnectionAccountPositionRequest($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome',
+                        $request,
+                        $response,
+                    );
+                case 400:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 409:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 422:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 502:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 504:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 400:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 409:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 422:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 502:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 504:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation closeConnectionAccountPositionAsync
+     *
+     * Close a position of a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeConnectionAccountPosition'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function closeConnectionAccountPositionAsync(
+        string $id,
+        string $symbol,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\AssetClass $asset_class = null,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['closeConnectionAccountPosition'][0]
+    ): PromiseInterface
+    {
+        return $this->closeConnectionAccountPositionAsyncWithHttpInfo($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation closeConnectionAccountPositionAsyncWithHttpInfo
+     *
+     * Close a position of a connection account
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeConnectionAccountPosition'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function closeConnectionAccountPositionAsyncWithHttpInfo(
+        string $id,
+        string $symbol,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\AssetClass $asset_class = null,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['closeConnectionAccountPosition'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\TradersPost\Model\ConnectionAccountsPositionsCloseOutcome';
+        $request = $this->closeConnectionAccountPositionRequest($id, $symbol, $mode, $asset_class, $idempotency_key, $dry_run, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'closeConnectionAccountPosition'
+     *
+     * @param  string $id The id of the connection account. (required)
+     * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
+     * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
+     * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
+     * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A failure of this call, whatever it says, keeps the key, and the same key is then refused with 409: the call may have reached the broker. Read the state, and only then send the change again with a new key. (optional)
+     * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['closeConnectionAccountPosition'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function closeConnectionAccountPositionRequest(
+        string $id,
+        string $symbol,
+        ?\TradersPost\Model\TradingMode $mode = null,
+        ?\TradersPost\Model\AssetClass $asset_class = null,
+        ?string $idempotency_key = null,
+        ?bool $dry_run = false,
+        string $contentType = self::contentTypes['closeConnectionAccountPosition'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling closeConnectionAccountPosition'
+            );
+        }
+        // verify the required parameter 'symbol' is set
+        if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $symbol when calling closeConnectionAccountPosition'
+            );
+        }
+        if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Positions.closeConnectionAccountPosition, must be smaller than or equal to 255.');
+        }
+
+        $resourcePath = '/v1/connection-accounts/{id}/positions/{symbol}';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $mode?->value,
+            'mode', // param base name
+            'TradingMode', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $asset_class?->value,
+            'asset_class', // param base name
+            'AssetClass', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+        // query params
+        $queryParams = array_merge($queryParams, ObjectSerializer::toQueryValue(
+            $dry_run,
+            'dry_run', // param base name
+            'boolean', // openApiType
+            'form', // style
+            true, // explode
+            false, // required
+            $this->config
+        ) ?? []);
+
+        // header params
+        if ($idempotency_key !== null) {
+            $headerParams['Idempotency-Key'] = ObjectSerializer::toHeaderValue($idempotency_key);
+        }
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+        // path params
+        if ($symbol !== null) {
+            $resourcePath = str_replace(
+                '{symbol}',
+                ObjectSerializer::toPathValue($symbol),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'DELETE',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getConnectionAccountPosition
      *
      * Get the position of a connection account in a symbol
      *
@@ -1228,26 +1228,26 @@ class Positions
      * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountPosition'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\Position|\TradersPost\Model\Problem
      */
-    public function connectionAccountsPositionsGet(
+    public function getConnectionAccountPosition(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountPosition'][0]
     ): \TradersPost\Model\Position|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsPositionsGetWithHttpInfo($id, $symbol, $mode, $asset_class, $contentType);
+        list($response) = $this->getConnectionAccountPositionWithHttpInfo($id, $symbol, $mode, $asset_class, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsPositionsGetWithHttpInfo
+     * Operation getConnectionAccountPositionWithHttpInfo
      *
      * Get the position of a connection account in a symbol
      *
@@ -1255,21 +1255,21 @@ class Positions
      * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountPosition'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\Position|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsPositionsGetWithHttpInfo(
+    public function getConnectionAccountPositionWithHttpInfo(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountPosition'][0]
     ): array
     {
-        $request = $this->connectionAccountsPositionsGetRequest($id, $symbol, $mode, $asset_class, $contentType);
+        $request = $this->getConnectionAccountPositionRequest($id, $symbol, $mode, $asset_class, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1492,7 +1492,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsGetAsync
+     * Operation getConnectionAccountPositionAsync
      *
      * Get the position of a connection account in a symbol
      *
@@ -1500,20 +1500,20 @@ class Positions
      * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountPosition'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsPositionsGetAsync(
+    public function getConnectionAccountPositionAsync(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountPosition'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsPositionsGetAsyncWithHttpInfo($id, $symbol, $mode, $asset_class, $contentType)
+        return $this->getConnectionAccountPositionAsyncWithHttpInfo($id, $symbol, $mode, $asset_class, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1522,7 +1522,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsGetAsyncWithHttpInfo
+     * Operation getConnectionAccountPositionAsyncWithHttpInfo
      *
      * Get the position of a connection account in a symbol
      *
@@ -1530,21 +1530,21 @@ class Positions
      * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountPosition'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsPositionsGetAsyncWithHttpInfo(
+    public function getConnectionAccountPositionAsyncWithHttpInfo(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountPosition'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\Position';
-        $request = $this->connectionAccountsPositionsGetRequest($id, $symbol, $mode, $asset_class, $contentType);
+        $request = $this->getConnectionAccountPositionRequest($id, $symbol, $mode, $asset_class, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1591,35 +1591,35 @@ class Positions
     }
 
     /**
-     * Create request for operation 'connectionAccountsPositionsGet'
+     * Create request for operation 'getConnectionAccountPosition'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol of the position, in any form a signal ticker accepts. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountPosition'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsPositionsGetRequest(
+    public function getConnectionAccountPositionRequest(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountPosition'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsPositionsGet'
+                'Missing the required parameter $id when calling getConnectionAccountPosition'
             );
         }
         // verify the required parameter 'symbol' is set
         if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $symbol when calling connectionAccountsPositionsGet'
+                'Missing the required parameter $symbol when calling getConnectionAccountPosition'
             );
         }
 
@@ -1708,7 +1708,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsList
+     * Operation listConnectionAccountPositions
      *
      * List the positions of a connection account
      *
@@ -1719,13 +1719,13 @@ class Positions
      * @param  string|null $quote_currency Quote currency for position values: DAI, EUR, GBP, USD, USDC, USDT, BTC, ETH, XBT, CAD, JPY, AUD, SGD, CHF, BRZ, DOT, XRP, AED, PYUSD, USD4, BUSD, UST, BNB, TUSD, TRX, TRY, ZAR, IDRT, UAH, BRL, DOGE, PLN, RON, ARS, FDUSD, AEUR, MXN, CZK, COP, USC, CRO, SOL. Left out, the broker default. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\PositionList|\TradersPost\Model\Problem
      */
-    public function connectionAccountsPositionsList(
+    public function listConnectionAccountPositions(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
@@ -1733,15 +1733,15 @@ class Positions
         ?string $quote_currency = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountPositions'][0]
     ): \TradersPost\Model\PositionList|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsPositionsListWithHttpInfo($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType);
+        list($response) = $this->listConnectionAccountPositionsWithHttpInfo($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsPositionsListWithHttpInfo
+     * Operation listConnectionAccountPositionsWithHttpInfo
      *
      * List the positions of a connection account
      *
@@ -1752,13 +1752,13 @@ class Positions
      * @param  string|null $quote_currency Quote currency for position values: DAI, EUR, GBP, USD, USDC, USDT, BTC, ETH, XBT, CAD, JPY, AUD, SGD, CHF, BRZ, DOT, XRP, AED, PYUSD, USD4, BUSD, UST, BNB, TUSD, TRX, TRY, ZAR, IDRT, UAH, BRL, DOGE, PLN, RON, ARS, FDUSD, AEUR, MXN, CZK, COP, USC, CRO, SOL. Left out, the broker default. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\PositionList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsPositionsListWithHttpInfo(
+    public function listConnectionAccountPositionsWithHttpInfo(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
@@ -1766,10 +1766,10 @@ class Positions
         ?string $quote_currency = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountPositions'][0]
     ): array
     {
-        $request = $this->connectionAccountsPositionsListRequest($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType);
+        $request = $this->listConnectionAccountPositionsRequest($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2006,7 +2006,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsListAsync
+     * Operation listConnectionAccountPositionsAsync
      *
      * List the positions of a connection account
      *
@@ -2017,12 +2017,12 @@ class Positions
      * @param  string|null $quote_currency Quote currency for position values: DAI, EUR, GBP, USD, USDC, USDT, BTC, ETH, XBT, CAD, JPY, AUD, SGD, CHF, BRZ, DOT, XRP, AED, PYUSD, USD4, BUSD, UST, BNB, TUSD, TRX, TRY, ZAR, IDRT, UAH, BRL, DOGE, PLN, RON, ARS, FDUSD, AEUR, MXN, CZK, COP, USC, CRO, SOL. Left out, the broker default. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsPositionsListAsync(
+    public function listConnectionAccountPositionsAsync(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
@@ -2030,10 +2030,10 @@ class Positions
         ?string $quote_currency = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountPositions'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsPositionsListAsyncWithHttpInfo($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType)
+        return $this->listConnectionAccountPositionsAsyncWithHttpInfo($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2042,7 +2042,7 @@ class Positions
     }
 
     /**
-     * Operation connectionAccountsPositionsListAsyncWithHttpInfo
+     * Operation listConnectionAccountPositionsAsyncWithHttpInfo
      *
      * List the positions of a connection account
      *
@@ -2053,12 +2053,12 @@ class Positions
      * @param  string|null $quote_currency Quote currency for position values: DAI, EUR, GBP, USD, USDC, USDT, BTC, ETH, XBT, CAD, JPY, AUD, SGD, CHF, BRZ, DOT, XRP, AED, PYUSD, USD4, BUSD, UST, BNB, TUSD, TRX, TRY, ZAR, IDRT, UAH, BRL, DOGE, PLN, RON, ARS, FDUSD, AEUR, MXN, CZK, COP, USC, CRO, SOL. Left out, the broker default. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsPositionsListAsyncWithHttpInfo(
+    public function listConnectionAccountPositionsAsyncWithHttpInfo(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
@@ -2066,11 +2066,11 @@ class Positions
         ?string $quote_currency = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountPositions'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\PositionList';
-        $request = $this->connectionAccountsPositionsListRequest($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType);
+        $request = $this->listConnectionAccountPositionsRequest($id, $mode, $symbols, $asset_classes, $quote_currency, $limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2117,7 +2117,7 @@ class Positions
     }
 
     /**
-     * Create request for operation 'connectionAccountsPositionsList'
+     * Create request for operation 'listConnectionAccountPositions'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
@@ -2126,12 +2126,12 @@ class Positions
      * @param  string|null $quote_currency Quote currency for position values: DAI, EUR, GBP, USD, USDC, USDT, BTC, ETH, XBT, CAD, JPY, AUD, SGD, CHF, BRZ, DOT, XRP, AED, PYUSD, USD4, BUSD, UST, BNB, TUSD, TRX, TRY, ZAR, IDRT, UAH, BRL, DOGE, PLN, RON, ARS, FDUSD, AEUR, MXN, CZK, COP, USC, CRO, SOL. Left out, the broker default. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsPositionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountPositions'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsPositionsListRequest(
+    public function listConnectionAccountPositionsRequest(
         string $id,
         ?\TradersPost\Model\TradingMode $mode = null,
         ?string $symbols = null,
@@ -2139,35 +2139,35 @@ class Positions
         ?string $quote_currency = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionAccountsPositionsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountPositions'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsPositionsList'
+                'Missing the required parameter $id when calling listConnectionAccountPositions'
             );
         }
         if ($symbols !== null && strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Positions.listConnectionAccountPositions, must be smaller than or equal to 4000.');
         }
         if ($symbols !== null && !preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Positions.connectionAccountsPositionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Positions.listConnectionAccountPositions, must conform to the pattern /\\S/.");
         }
         if ($asset_classes !== null && strlen($asset_classes) > 200) {
-            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid length for "$asset_classes" when calling Positions.listConnectionAccountPositions, must be smaller than or equal to 200.');
         }
         if ($asset_classes !== null && !preg_match("/\\S/", $asset_classes)) {
-            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Positions.connectionAccountsPositionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"asset_classes\" when calling Positions.listConnectionAccountPositions, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Positions.listConnectionAccountPositions, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Positions.connectionAccountsPositionsList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Positions.listConnectionAccountPositions, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling Positions.connectionAccountsPositionsList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Positions.listConnectionAccountPositions, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/positions';

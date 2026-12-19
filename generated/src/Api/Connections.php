@@ -73,37 +73,37 @@ class Connections
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'connectionsCreate' => [
+        'createConnection' => [
             'application/json',
         ],
-        'connectionsDelete' => [
+        'deleteConnection' => [
             'application/json',
         ],
-        'connectionsDeleteMany' => [
+        'deleteConnections' => [
             'application/json',
         ],
-        'connectionsDisable' => [
+        'disableConnection' => [
             'application/json',
         ],
-        'connectionsDisableMany' => [
+        'disableConnections' => [
             'application/json',
         ],
-        'connectionsEnable' => [
+        'enableConnection' => [
             'application/json',
         ],
-        'connectionsEnableMany' => [
+        'enableConnections' => [
             'application/json',
         ],
-        'connectionsGet' => [
+        'getConnection' => [
             'application/json',
         ],
-        'connectionsList' => [
+        'listConnections' => [
             'application/json',
         ],
-        'connectionsLock' => [
+        'lockConnection' => [
             'application/json',
         ],
-        'connectionsLockMany' => [
+        'lockConnections' => [
             'application/json',
         ],
     ];
@@ -155,52 +155,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsCreate
+     * Operation createConnection
      *
      * Create a connection
      *
      * @param  \TradersPost\Model\CreateConnectionInput $create_connection_input create_connection_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsCreatePreviewed|\TradersPost\Model\ConnectionsCreateWritten|\TradersPost\Model\Problem
      */
-    public function connectionsCreate(
+    public function createConnection(
         \TradersPost\Model\CreateConnectionInput $create_connection_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsCreate'][0]
+        string $contentType = self::contentTypes['createConnection'][0]
     ): \TradersPost\Model\ConnectionsCreatePreviewed|\TradersPost\Model\ConnectionsCreateWritten|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsCreateWithHttpInfo($create_connection_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->createConnectionWithHttpInfo($create_connection_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsCreateWithHttpInfo
+     * Operation createConnectionWithHttpInfo
      *
      * Create a connection
      *
      * @param  \TradersPost\Model\CreateConnectionInput $create_connection_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsCreatePreviewed|\TradersPost\Model\ConnectionsCreateWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsCreateWithHttpInfo(
+    public function createConnectionWithHttpInfo(
         \TradersPost\Model\CreateConnectionInput $create_connection_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsCreate'][0]
+        string $contentType = self::contentTypes['createConnection'][0]
     ): array
     {
-        $request = $this->connectionsCreateRequest($create_connection_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->createConnectionRequest($create_connection_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -465,26 +465,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsCreateAsync
+     * Operation createConnectionAsync
      *
      * Create a connection
      *
      * @param  \TradersPost\Model\CreateConnectionInput $create_connection_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsCreateAsync(
+    public function createConnectionAsync(
         \TradersPost\Model\CreateConnectionInput $create_connection_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsCreate'][0]
+        string $contentType = self::contentTypes['createConnection'][0]
     ): PromiseInterface
     {
-        return $this->connectionsCreateAsyncWithHttpInfo($create_connection_input, $idempotency_key, $dry_run, $contentType)
+        return $this->createConnectionAsyncWithHttpInfo($create_connection_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -493,27 +493,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsCreateAsyncWithHttpInfo
+     * Operation createConnectionAsyncWithHttpInfo
      *
      * Create a connection
      *
      * @param  \TradersPost\Model\CreateConnectionInput $create_connection_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsCreateAsyncWithHttpInfo(
+    public function createConnectionAsyncWithHttpInfo(
         \TradersPost\Model\CreateConnectionInput $create_connection_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsCreate'][0]
+        string $contentType = self::contentTypes['createConnection'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsCreatePreviewed';
-        $request = $this->connectionsCreateRequest($create_connection_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->createConnectionRequest($create_connection_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -560,31 +560,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsCreate'
+     * Create request for operation 'createConnection'
      *
      * @param  \TradersPost\Model\CreateConnectionInput $create_connection_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsCreate'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['createConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsCreateRequest(
+    public function createConnectionRequest(
         \TradersPost\Model\CreateConnectionInput $create_connection_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsCreate'][0]
+        string $contentType = self::contentTypes['createConnection'][0]
     ): Request
     {
         // verify the required parameter 'create_connection_input' is set
         if ($create_connection_input === null || (is_array($create_connection_input) && count($create_connection_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $create_connection_input when calling connectionsCreate'
+                'Missing the required parameter $create_connection_input when calling createConnection'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsCreate, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.createConnection, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections';
@@ -690,52 +690,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsDelete
+     * Operation deleteConnection
      *
      * Delete a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsDeleteWritten|\TradersPost\Model\ConnectionsDeletePreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsDelete(
+    public function deleteConnection(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDelete'][0]
+        string $contentType = self::contentTypes['deleteConnection'][0]
     ): \TradersPost\Model\ConnectionsDeleteWritten|\TradersPost\Model\ConnectionsDeletePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsDeleteWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->deleteConnectionWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsDeleteWithHttpInfo
+     * Operation deleteConnectionWithHttpInfo
      *
      * Delete a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsDeleteWritten|\TradersPost\Model\ConnectionsDeletePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsDeleteWithHttpInfo(
+    public function deleteConnectionWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDelete'][0]
+        string $contentType = self::contentTypes['deleteConnection'][0]
     ): array
     {
-        $request = $this->connectionsDeleteRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->deleteConnectionRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -944,26 +944,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsDeleteAsync
+     * Operation deleteConnectionAsync
      *
      * Delete a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDeleteAsync(
+    public function deleteConnectionAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDelete'][0]
+        string $contentType = self::contentTypes['deleteConnection'][0]
     ): PromiseInterface
     {
-        return $this->connectionsDeleteAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->deleteConnectionAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -972,27 +972,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsDeleteAsyncWithHttpInfo
+     * Operation deleteConnectionAsyncWithHttpInfo
      *
      * Delete a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDeleteAsyncWithHttpInfo(
+    public function deleteConnectionAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDelete'][0]
+        string $contentType = self::contentTypes['deleteConnection'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsDeleteOutcome';
-        $request = $this->connectionsDeleteRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->deleteConnectionRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1039,31 +1039,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsDelete'
+     * Create request for operation 'deleteConnection'
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsDeleteRequest(
+    public function deleteConnectionRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDelete'][0]
+        string $contentType = self::contentTypes['deleteConnection'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionsDelete'
+                'Missing the required parameter $id when calling deleteConnection'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDelete, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.deleteConnection, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}';
@@ -1137,52 +1137,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsDeleteMany
+     * Operation deleteConnections
      *
      * Delete several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsDeleteManyWritten|\TradersPost\Model\ConnectionsDeleteManyPreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsDeleteMany(
+    public function deleteConnections(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDeleteMany'][0]
+        string $contentType = self::contentTypes['deleteConnections'][0]
     ): \TradersPost\Model\ConnectionsDeleteManyWritten|\TradersPost\Model\ConnectionsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsDeleteManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->deleteConnectionsWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsDeleteManyWithHttpInfo
+     * Operation deleteConnectionsWithHttpInfo
      *
      * Delete several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsDeleteManyWritten|\TradersPost\Model\ConnectionsDeleteManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsDeleteManyWithHttpInfo(
+    public function deleteConnectionsWithHttpInfo(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDeleteMany'][0]
+        string $contentType = self::contentTypes['deleteConnections'][0]
     ): array
     {
-        $request = $this->connectionsDeleteManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->deleteConnectionsRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1419,26 +1419,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsDeleteManyAsync
+     * Operation deleteConnectionsAsync
      *
      * Delete several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDeleteManyAsync(
+    public function deleteConnectionsAsync(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDeleteMany'][0]
+        string $contentType = self::contentTypes['deleteConnections'][0]
     ): PromiseInterface
     {
-        return $this->connectionsDeleteManyAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
+        return $this->deleteConnectionsAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1447,27 +1447,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsDeleteManyAsyncWithHttpInfo
+     * Operation deleteConnectionsAsyncWithHttpInfo
      *
      * Delete several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDeleteManyAsyncWithHttpInfo(
+    public function deleteConnectionsAsyncWithHttpInfo(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDeleteMany'][0]
+        string $contentType = self::contentTypes['deleteConnections'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsDeleteManyOutcome';
-        $request = $this->connectionsDeleteManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->deleteConnectionsRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1514,31 +1514,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsDeleteMany'
+     * Create request for operation 'deleteConnections'
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDeleteMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['deleteConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsDeleteManyRequest(
+    public function deleteConnectionsRequest(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDeleteMany'][0]
+        string $contentType = self::contentTypes['deleteConnections'][0]
     ): Request
     {
         // verify the required parameter 'ids_input' is set
         if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling connectionsDeleteMany'
+                'Missing the required parameter $ids_input when calling deleteConnections'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDeleteMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.deleteConnections, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/delete';
@@ -1644,52 +1644,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsDisable
+     * Operation disableConnection
      *
      * Disable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsDisableWritten|\TradersPost\Model\ConnectionsDisablePreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsDisable(
+    public function disableConnection(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisable'][0]
+        string $contentType = self::contentTypes['disableConnection'][0]
     ): \TradersPost\Model\ConnectionsDisableWritten|\TradersPost\Model\ConnectionsDisablePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsDisableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->disableConnectionWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsDisableWithHttpInfo
+     * Operation disableConnectionWithHttpInfo
      *
      * Disable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsDisableWritten|\TradersPost\Model\ConnectionsDisablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsDisableWithHttpInfo(
+    public function disableConnectionWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisable'][0]
+        string $contentType = self::contentTypes['disableConnection'][0]
     ): array
     {
-        $request = $this->connectionsDisableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->disableConnectionRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1898,26 +1898,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsDisableAsync
+     * Operation disableConnectionAsync
      *
      * Disable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDisableAsync(
+    public function disableConnectionAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisable'][0]
+        string $contentType = self::contentTypes['disableConnection'][0]
     ): PromiseInterface
     {
-        return $this->connectionsDisableAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->disableConnectionAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1926,27 +1926,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsDisableAsyncWithHttpInfo
+     * Operation disableConnectionAsyncWithHttpInfo
      *
      * Disable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDisableAsyncWithHttpInfo(
+    public function disableConnectionAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisable'][0]
+        string $contentType = self::contentTypes['disableConnection'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsDisableOutcome';
-        $request = $this->connectionsDisableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->disableConnectionRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1993,31 +1993,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsDisable'
+     * Create request for operation 'disableConnection'
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsDisableRequest(
+    public function disableConnectionRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisable'][0]
+        string $contentType = self::contentTypes['disableConnection'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionsDisable'
+                'Missing the required parameter $id when calling disableConnection'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDisable, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.disableConnection, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}/disable';
@@ -2091,52 +2091,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsDisableMany
+     * Operation disableConnections
      *
      * Disable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsDisableManyWritten|\TradersPost\Model\ConnectionsDisableManyPreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsDisableMany(
+    public function disableConnections(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisableMany'][0]
+        string $contentType = self::contentTypes['disableConnections'][0]
     ): \TradersPost\Model\ConnectionsDisableManyWritten|\TradersPost\Model\ConnectionsDisableManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsDisableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->disableConnectionsWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsDisableManyWithHttpInfo
+     * Operation disableConnectionsWithHttpInfo
      *
      * Disable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsDisableManyWritten|\TradersPost\Model\ConnectionsDisableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsDisableManyWithHttpInfo(
+    public function disableConnectionsWithHttpInfo(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisableMany'][0]
+        string $contentType = self::contentTypes['disableConnections'][0]
     ): array
     {
-        $request = $this->connectionsDisableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->disableConnectionsRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2373,26 +2373,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsDisableManyAsync
+     * Operation disableConnectionsAsync
      *
      * Disable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDisableManyAsync(
+    public function disableConnectionsAsync(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisableMany'][0]
+        string $contentType = self::contentTypes['disableConnections'][0]
     ): PromiseInterface
     {
-        return $this->connectionsDisableManyAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
+        return $this->disableConnectionsAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2401,27 +2401,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsDisableManyAsyncWithHttpInfo
+     * Operation disableConnectionsAsyncWithHttpInfo
      *
      * Disable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsDisableManyAsyncWithHttpInfo(
+    public function disableConnectionsAsyncWithHttpInfo(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisableMany'][0]
+        string $contentType = self::contentTypes['disableConnections'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsDisableManyOutcome';
-        $request = $this->connectionsDisableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->disableConnectionsRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2468,31 +2468,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsDisableMany'
+     * Create request for operation 'disableConnections'
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsDisableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['disableConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsDisableManyRequest(
+    public function disableConnectionsRequest(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsDisableMany'][0]
+        string $contentType = self::contentTypes['disableConnections'][0]
     ): Request
     {
         // verify the required parameter 'ids_input' is set
         if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling connectionsDisableMany'
+                'Missing the required parameter $ids_input when calling disableConnections'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsDisableMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.disableConnections, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/disable';
@@ -2598,52 +2598,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsEnable
+     * Operation enableConnection
      *
      * Enable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsEnableWritten|\TradersPost\Model\ConnectionsEnablePreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsEnable(
+    public function enableConnection(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnable'][0]
+        string $contentType = self::contentTypes['enableConnection'][0]
     ): \TradersPost\Model\ConnectionsEnableWritten|\TradersPost\Model\ConnectionsEnablePreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsEnableWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->enableConnectionWithHttpInfo($id, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsEnableWithHttpInfo
+     * Operation enableConnectionWithHttpInfo
      *
      * Enable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsEnableWritten|\TradersPost\Model\ConnectionsEnablePreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsEnableWithHttpInfo(
+    public function enableConnectionWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnable'][0]
+        string $contentType = self::contentTypes['enableConnection'][0]
     ): array
     {
-        $request = $this->connectionsEnableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->enableConnectionRequest($id, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -2852,26 +2852,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsEnableAsync
+     * Operation enableConnectionAsync
      *
      * Enable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsEnableAsync(
+    public function enableConnectionAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnable'][0]
+        string $contentType = self::contentTypes['enableConnection'][0]
     ): PromiseInterface
     {
-        return $this->connectionsEnableAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
+        return $this->enableConnectionAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2880,27 +2880,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsEnableAsyncWithHttpInfo
+     * Operation enableConnectionAsyncWithHttpInfo
      *
      * Enable a broker connection
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsEnableAsyncWithHttpInfo(
+    public function enableConnectionAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnable'][0]
+        string $contentType = self::contentTypes['enableConnection'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsEnableOutcome';
-        $request = $this->connectionsEnableRequest($id, $idempotency_key, $dry_run, $contentType);
+        $request = $this->enableConnectionRequest($id, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2947,31 +2947,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsEnable'
+     * Create request for operation 'enableConnection'
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnable'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsEnableRequest(
+    public function enableConnectionRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnable'][0]
+        string $contentType = self::contentTypes['enableConnection'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionsEnable'
+                'Missing the required parameter $id when calling enableConnection'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsEnable, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.enableConnection, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}/enable';
@@ -3045,52 +3045,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsEnableMany
+     * Operation enableConnections
      *
      * Enable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsEnableManyWritten|\TradersPost\Model\ConnectionsEnableManyPreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsEnableMany(
+    public function enableConnections(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnableMany'][0]
+        string $contentType = self::contentTypes['enableConnections'][0]
     ): \TradersPost\Model\ConnectionsEnableManyWritten|\TradersPost\Model\ConnectionsEnableManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsEnableManyWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->enableConnectionsWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsEnableManyWithHttpInfo
+     * Operation enableConnectionsWithHttpInfo
      *
      * Enable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsEnableManyWritten|\TradersPost\Model\ConnectionsEnableManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsEnableManyWithHttpInfo(
+    public function enableConnectionsWithHttpInfo(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnableMany'][0]
+        string $contentType = self::contentTypes['enableConnections'][0]
     ): array
     {
-        $request = $this->connectionsEnableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->enableConnectionsRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3327,26 +3327,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsEnableManyAsync
+     * Operation enableConnectionsAsync
      *
      * Enable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsEnableManyAsync(
+    public function enableConnectionsAsync(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnableMany'][0]
+        string $contentType = self::contentTypes['enableConnections'][0]
     ): PromiseInterface
     {
-        return $this->connectionsEnableManyAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
+        return $this->enableConnectionsAsyncWithHttpInfo($ids_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3355,27 +3355,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsEnableManyAsyncWithHttpInfo
+     * Operation enableConnectionsAsyncWithHttpInfo
      *
      * Enable several broker connections
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsEnableManyAsyncWithHttpInfo(
+    public function enableConnectionsAsyncWithHttpInfo(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnableMany'][0]
+        string $contentType = self::contentTypes['enableConnections'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsEnableManyOutcome';
-        $request = $this->connectionsEnableManyRequest($ids_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->enableConnectionsRequest($ids_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3422,31 +3422,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsEnableMany'
+     * Create request for operation 'enableConnections'
      *
      * @param  \TradersPost\Model\IdsInput $ids_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsEnableMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['enableConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsEnableManyRequest(
+    public function enableConnectionsRequest(
         \TradersPost\Model\IdsInput $ids_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsEnableMany'][0]
+        string $contentType = self::contentTypes['enableConnections'][0]
     ): Request
     {
         // verify the required parameter 'ids_input' is set
         if ($ids_input === null || (is_array($ids_input) && count($ids_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $ids_input when calling connectionsEnableMany'
+                'Missing the required parameter $ids_input when calling enableConnections'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsEnableMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.enableConnections, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/enable';
@@ -3552,44 +3552,44 @@ class Connections
     }
 
     /**
-     * Operation connectionsGet
+     * Operation getConnection
      *
      * Get a connection
      *
      * @param  string $id The id of the connection. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\Connection|\TradersPost\Model\Problem
      */
-    public function connectionsGet(
+    public function getConnection(
         string $id,
-        string $contentType = self::contentTypes['connectionsGet'][0]
+        string $contentType = self::contentTypes['getConnection'][0]
     ): \TradersPost\Model\Connection|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsGetWithHttpInfo($id, $contentType);
+        list($response) = $this->getConnectionWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsGetWithHttpInfo
+     * Operation getConnectionWithHttpInfo
      *
      * Get a connection
      *
      * @param  string $id The id of the connection. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\Connection|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsGetWithHttpInfo(
+    public function getConnectionWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['connectionsGet'][0]
+        string $contentType = self::contentTypes['getConnection'][0]
     ): array
     {
-        $request = $this->connectionsGetRequest($id, $contentType);
+        $request = $this->getConnectionRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3756,22 +3756,22 @@ class Connections
     }
 
     /**
-     * Operation connectionsGetAsync
+     * Operation getConnectionAsync
      *
      * Get a connection
      *
      * @param  string $id The id of the connection. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsGetAsync(
+    public function getConnectionAsync(
         string $id,
-        string $contentType = self::contentTypes['connectionsGet'][0]
+        string $contentType = self::contentTypes['getConnection'][0]
     ): PromiseInterface
     {
-        return $this->connectionsGetAsyncWithHttpInfo($id, $contentType)
+        return $this->getConnectionAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3780,23 +3780,23 @@ class Connections
     }
 
     /**
-     * Operation connectionsGetAsyncWithHttpInfo
+     * Operation getConnectionAsyncWithHttpInfo
      *
      * Get a connection
      *
      * @param  string $id The id of the connection. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsGetAsyncWithHttpInfo(
+    public function getConnectionAsyncWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['connectionsGet'][0]
+        string $contentType = self::contentTypes['getConnection'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\Connection';
-        $request = $this->connectionsGetRequest($id, $contentType);
+        $request = $this->getConnectionRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3843,23 +3843,23 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsGet'
+     * Create request for operation 'getConnection'
      *
      * @param  string $id The id of the connection. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsGetRequest(
+    public function getConnectionRequest(
         string $id,
-        string $contentType = self::contentTypes['connectionsGet'][0]
+        string $contentType = self::contentTypes['getConnection'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionsGet'
+                'Missing the required parameter $id when calling getConnection'
             );
         }
 
@@ -3920,7 +3920,7 @@ class Connections
     }
 
     /**
-     * Operation connectionsList
+     * Operation listConnections
      *
      * List connections
      *
@@ -3929,27 +3929,27 @@ class Connections
      * @param  bool|null $enabled True for the connections that are enabled, false for the ones that are not. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionList|\TradersPost\Model\Problem
      */
-    public function connectionsList(
+    public function listConnections(
         ?string $name = null,
         ?string $broker = null,
         ?bool $enabled = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionsList'][0]
+        string $contentType = self::contentTypes['listConnections'][0]
     ): \TradersPost\Model\ConnectionList|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsListWithHttpInfo($name, $broker, $enabled, $limit, $cursor, $contentType);
+        list($response) = $this->listConnectionsWithHttpInfo($name, $broker, $enabled, $limit, $cursor, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsListWithHttpInfo
+     * Operation listConnectionsWithHttpInfo
      *
      * List connections
      *
@@ -3958,22 +3958,22 @@ class Connections
      * @param  bool|null $enabled True for the connections that are enabled, false for the ones that are not. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsListWithHttpInfo(
+    public function listConnectionsWithHttpInfo(
         ?string $name = null,
         ?string $broker = null,
         ?bool $enabled = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionsList'][0]
+        string $contentType = self::contentTypes['listConnections'][0]
     ): array
     {
-        $request = $this->connectionsListRequest($name, $broker, $enabled, $limit, $cursor, $contentType);
+        $request = $this->listConnectionsRequest($name, $broker, $enabled, $limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4168,7 +4168,7 @@ class Connections
     }
 
     /**
-     * Operation connectionsListAsync
+     * Operation listConnectionsAsync
      *
      * List connections
      *
@@ -4177,21 +4177,21 @@ class Connections
      * @param  bool|null $enabled True for the connections that are enabled, false for the ones that are not. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsListAsync(
+    public function listConnectionsAsync(
         ?string $name = null,
         ?string $broker = null,
         ?bool $enabled = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionsList'][0]
+        string $contentType = self::contentTypes['listConnections'][0]
     ): PromiseInterface
     {
-        return $this->connectionsListAsyncWithHttpInfo($name, $broker, $enabled, $limit, $cursor, $contentType)
+        return $this->listConnectionsAsyncWithHttpInfo($name, $broker, $enabled, $limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4200,7 +4200,7 @@ class Connections
     }
 
     /**
-     * Operation connectionsListAsyncWithHttpInfo
+     * Operation listConnectionsAsyncWithHttpInfo
      *
      * List connections
      *
@@ -4209,22 +4209,22 @@ class Connections
      * @param  bool|null $enabled True for the connections that are enabled, false for the ones that are not. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsListAsyncWithHttpInfo(
+    public function listConnectionsAsyncWithHttpInfo(
         ?string $name = null,
         ?string $broker = null,
         ?bool $enabled = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionsList'][0]
+        string $contentType = self::contentTypes['listConnections'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionList';
-        $request = $this->connectionsListRequest($name, $broker, $enabled, $limit, $cursor, $contentType);
+        $request = $this->listConnectionsRequest($name, $broker, $enabled, $limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4271,47 +4271,47 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsList'
+     * Create request for operation 'listConnections'
      *
      * @param  string|null $name Only connections whose name contains this, whatever the case. (optional)
      * @param  string|null $broker Only the connections to this broker, by its slug from &#x60;GET /v1/brokers&#x60;. (optional)
      * @param  bool|null $enabled True for the connections that are enabled, false for the ones that are not. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsListRequest(
+    public function listConnectionsRequest(
         ?string $name = null,
         ?string $broker = null,
         ?bool $enabled = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['connectionsList'][0]
+        string $contentType = self::contentTypes['listConnections'][0]
     ): Request
     {
         if ($name !== null && strlen($name) > 100) {
-            throw new InvalidArgumentException('invalid length for "$name" when calling Connections.connectionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid length for "$name" when calling Connections.listConnections, must be smaller than or equal to 100.');
         }
         if ($name !== null && !preg_match("/\\S/", $name)) {
-            throw new InvalidArgumentException("invalid value for \"name\" when calling Connections.connectionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"name\" when calling Connections.listConnections, must conform to the pattern /\\S/.");
         }
         if ($broker !== null && strlen($broker) > 100) {
-            throw new InvalidArgumentException('invalid length for "$broker" when calling Connections.connectionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid length for "$broker" when calling Connections.listConnections, must be smaller than or equal to 100.');
         }
         if ($broker !== null && !preg_match("/\\S/", $broker)) {
-            throw new InvalidArgumentException("invalid value for \"broker\" when calling Connections.connectionsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"broker\" when calling Connections.listConnections, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Connections.connectionsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Connections.listConnections, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Connections.connectionsList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Connections.listConnections, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling Connections.connectionsList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Connections.listConnections, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections';
@@ -4413,7 +4413,7 @@ class Connections
     }
 
     /**
-     * Operation connectionsLock
+     * Operation lockConnection
      *
      * Lock the entries of a connection
      *
@@ -4421,26 +4421,26 @@ class Connections
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input lock_connection_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLock'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsLockWritten|\TradersPost\Model\ConnectionsLockPreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsLock(
+    public function lockConnection(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
-        string $contentType = self::contentTypes['connectionsLock'][0]
+        string $contentType = self::contentTypes['lockConnection'][0]
     ): \TradersPost\Model\ConnectionsLockWritten|\TradersPost\Model\ConnectionsLockPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsLockWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
+        list($response) = $this->lockConnectionWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsLockWithHttpInfo
+     * Operation lockConnectionWithHttpInfo
      *
      * Lock the entries of a connection
      *
@@ -4448,21 +4448,21 @@ class Connections
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLock'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnection'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsLockWritten|\TradersPost\Model\ConnectionsLockPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsLockWithHttpInfo(
+    public function lockConnectionWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
-        string $contentType = self::contentTypes['connectionsLock'][0]
+        string $contentType = self::contentTypes['lockConnection'][0]
     ): array
     {
-        $request = $this->connectionsLockRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
+        $request = $this->lockConnectionRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -4699,7 +4699,7 @@ class Connections
     }
 
     /**
-     * Operation connectionsLockAsync
+     * Operation lockConnectionAsync
      *
      * Lock the entries of a connection
      *
@@ -4707,20 +4707,20 @@ class Connections
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLock'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsLockAsync(
+    public function lockConnectionAsync(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
-        string $contentType = self::contentTypes['connectionsLock'][0]
+        string $contentType = self::contentTypes['lockConnection'][0]
     ): PromiseInterface
     {
-        return $this->connectionsLockAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType)
+        return $this->lockConnectionAsyncWithHttpInfo($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4729,7 +4729,7 @@ class Connections
     }
 
     /**
-     * Operation connectionsLockAsyncWithHttpInfo
+     * Operation lockConnectionAsyncWithHttpInfo
      *
      * Lock the entries of a connection
      *
@@ -4737,21 +4737,21 @@ class Connections
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLock'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsLockAsyncWithHttpInfo(
+    public function lockConnectionAsyncWithHttpInfo(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
-        string $contentType = self::contentTypes['connectionsLock'][0]
+        string $contentType = self::contentTypes['lockConnection'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsLockOutcome';
-        $request = $this->connectionsLockRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
+        $request = $this->lockConnectionRequest($id, $idempotency_key, $dry_run, $lock_connection_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4798,33 +4798,33 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsLock'
+     * Create request for operation 'lockConnection'
      *
      * @param  string $id The id of the connection. (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
      * @param  \TradersPost\Model\LockConnectionInput|null $lock_connection_input (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLock'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnection'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsLockRequest(
+    public function lockConnectionRequest(
         string $id,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
         ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null,
-        string $contentType = self::contentTypes['connectionsLock'][0]
+        string $contentType = self::contentTypes['lockConnection'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionsLock'
+                'Missing the required parameter $id when calling lockConnection'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsLock, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.lockConnection, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/{id}/lock';
@@ -4938,52 +4938,52 @@ class Connections
     }
 
     /**
-     * Operation connectionsLockMany
+     * Operation lockConnections
      *
      * Lock the entries of several connections
      *
      * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLockMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\ConnectionsLockManyWritten|\TradersPost\Model\ConnectionsLockManyPreviewed|\TradersPost\Model\Problem
      */
-    public function connectionsLockMany(
+    public function lockConnections(
         \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsLockMany'][0]
+        string $contentType = self::contentTypes['lockConnections'][0]
     ): \TradersPost\Model\ConnectionsLockManyWritten|\TradersPost\Model\ConnectionsLockManyPreviewed|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionsLockManyWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->lockConnectionsWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionsLockManyWithHttpInfo
+     * Operation lockConnectionsWithHttpInfo
      *
      * Lock the entries of several connections
      *
      * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLockMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnections'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\ConnectionsLockManyWritten|\TradersPost\Model\ConnectionsLockManyPreviewed|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionsLockManyWithHttpInfo(
+    public function lockConnectionsWithHttpInfo(
         \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsLockMany'][0]
+        string $contentType = self::contentTypes['lockConnections'][0]
     ): array
     {
-        $request = $this->connectionsLockManyRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->lockConnectionsRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -5220,26 +5220,26 @@ class Connections
     }
 
     /**
-     * Operation connectionsLockManyAsync
+     * Operation lockConnectionsAsync
      *
      * Lock the entries of several connections
      *
      * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLockMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsLockManyAsync(
+    public function lockConnectionsAsync(
         \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsLockMany'][0]
+        string $contentType = self::contentTypes['lockConnections'][0]
     ): PromiseInterface
     {
-        return $this->connectionsLockManyAsyncWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType)
+        return $this->lockConnectionsAsyncWithHttpInfo($lock_connections_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5248,27 +5248,27 @@ class Connections
     }
 
     /**
-     * Operation connectionsLockManyAsyncWithHttpInfo
+     * Operation lockConnectionsAsyncWithHttpInfo
      *
      * Lock the entries of several connections
      *
      * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLockMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionsLockManyAsyncWithHttpInfo(
+    public function lockConnectionsAsyncWithHttpInfo(
         \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsLockMany'][0]
+        string $contentType = self::contentTypes['lockConnections'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\ConnectionsLockManyOutcome';
-        $request = $this->connectionsLockManyRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->lockConnectionsRequest($lock_connections_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5315,31 +5315,31 @@ class Connections
     }
 
     /**
-     * Create request for operation 'connectionsLockMany'
+     * Create request for operation 'lockConnections'
      *
      * @param  \TradersPost\Model\LockConnectionsInput $lock_connections_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (&#x60;Idempotency-Key-Kept: true&#x60;), and the same key is refused with 409. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionsLockMany'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['lockConnections'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionsLockManyRequest(
+    public function lockConnectionsRequest(
         \TradersPost\Model\LockConnectionsInput $lock_connections_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['connectionsLockMany'][0]
+        string $contentType = self::contentTypes['lockConnections'][0]
     ): Request
     {
         // verify the required parameter 'lock_connections_input' is set
         if ($lock_connections_input === null || (is_array($lock_connections_input) && count($lock_connections_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $lock_connections_input when calling connectionsLockMany'
+                'Missing the required parameter $lock_connections_input when calling lockConnections'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.connectionsLockMany, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Connections.lockConnections, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/connections/lock';

@@ -73,10 +73,10 @@ class Quotes
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'connectionAccountsQuotesGet' => [
+        'getConnectionAccountQuote' => [
             'application/json',
         ],
-        'connectionAccountsQuotesList' => [
+        'listConnectionAccountQuotes' => [
             'application/json',
         ],
     ];
@@ -128,7 +128,7 @@ class Quotes
     }
 
     /**
-     * Operation connectionAccountsQuotesGet
+     * Operation getConnectionAccountQuote
      *
      * Get a quote
      *
@@ -136,26 +136,26 @@ class Quotes
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountQuote'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\Quote|\TradersPost\Model\Problem
      */
-    public function connectionAccountsQuotesGet(
+    public function getConnectionAccountQuote(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountQuote'][0]
     ): \TradersPost\Model\Quote|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsQuotesGetWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType);
+        list($response) = $this->getConnectionAccountQuoteWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsQuotesGetWithHttpInfo
+     * Operation getConnectionAccountQuoteWithHttpInfo
      *
      * Get a quote
      *
@@ -163,21 +163,21 @@ class Quotes
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountQuote'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\Quote|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsQuotesGetWithHttpInfo(
+    public function getConnectionAccountQuoteWithHttpInfo(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountQuote'][0]
     ): array
     {
-        $request = $this->connectionAccountsQuotesGetRequest($id, $symbol, $asset_class, $mode, $contentType);
+        $request = $this->getConnectionAccountQuoteRequest($id, $symbol, $asset_class, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -400,7 +400,7 @@ class Quotes
     }
 
     /**
-     * Operation connectionAccountsQuotesGetAsync
+     * Operation getConnectionAccountQuoteAsync
      *
      * Get a quote
      *
@@ -408,20 +408,20 @@ class Quotes
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountQuote'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsQuotesGetAsync(
+    public function getConnectionAccountQuoteAsync(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountQuote'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsQuotesGetAsyncWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType)
+        return $this->getConnectionAccountQuoteAsyncWithHttpInfo($id, $symbol, $asset_class, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -430,7 +430,7 @@ class Quotes
     }
 
     /**
-     * Operation connectionAccountsQuotesGetAsyncWithHttpInfo
+     * Operation getConnectionAccountQuoteAsyncWithHttpInfo
      *
      * Get a quote
      *
@@ -438,21 +438,21 @@ class Quotes
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountQuote'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsQuotesGetAsyncWithHttpInfo(
+    public function getConnectionAccountQuoteAsyncWithHttpInfo(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountQuote'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\Quote';
-        $request = $this->connectionAccountsQuotesGetRequest($id, $symbol, $asset_class, $mode, $contentType);
+        $request = $this->getConnectionAccountQuoteRequest($id, $symbol, $asset_class, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -499,42 +499,42 @@ class Quotes
     }
 
     /**
-     * Create request for operation 'connectionAccountsQuotesGet'
+     * Create request for operation 'getConnectionAccountQuote'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The symbol, in the formats a signal ticker accepts: a stock or ETF (AAPL), an OCC option contract (TSLA260831C00340000 or TSLA 260831C00340000), a futures root or dated contract (ES, ESZ2026), a crypto pair (BTC-USD) or a forex pair. Names come from &#x60;GET /v1/tickers&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getConnectionAccountQuote'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsQuotesGetRequest(
+    public function getConnectionAccountQuoteRequest(
         string $id,
         string $symbol,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesGet'][0]
+        string $contentType = self::contentTypes['getConnectionAccountQuote'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsQuotesGet'
+                'Missing the required parameter $id when calling getConnectionAccountQuote'
             );
         }
         // verify the required parameter 'symbol' is set
         if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $symbol when calling connectionAccountsQuotesGet'
+                'Missing the required parameter $symbol when calling getConnectionAccountQuote'
             );
         }
         if (strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling Quotes.connectionAccountsQuotesGet, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Quotes.getConnectionAccountQuote, must be smaller than or equal to 64.');
         }
         if (!preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Quotes.connectionAccountsQuotesGet, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Quotes.getConnectionAccountQuote, must conform to the pattern /\\S/.");
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/quote';
@@ -624,7 +624,7 @@ class Quotes
     }
 
     /**
-     * Operation connectionAccountsQuotesList
+     * Operation listConnectionAccountQuotes
      *
      * Get quotes
      *
@@ -632,26 +632,26 @@ class Quotes
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountQuotes'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\QuoteList|\TradersPost\Model\Problem
      */
-    public function connectionAccountsQuotesList(
+    public function listConnectionAccountQuotes(
         string $id,
         string $symbols,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountQuotes'][0]
     ): \TradersPost\Model\QuoteList|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsQuotesListWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType);
+        list($response) = $this->listConnectionAccountQuotesWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsQuotesListWithHttpInfo
+     * Operation listConnectionAccountQuotesWithHttpInfo
      *
      * Get quotes
      *
@@ -659,21 +659,21 @@ class Quotes
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountQuotes'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\QuoteList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsQuotesListWithHttpInfo(
+    public function listConnectionAccountQuotesWithHttpInfo(
         string $id,
         string $symbols,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountQuotes'][0]
     ): array
     {
-        $request = $this->connectionAccountsQuotesListRequest($id, $symbols, $asset_class, $mode, $contentType);
+        $request = $this->listConnectionAccountQuotesRequest($id, $symbols, $asset_class, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -896,7 +896,7 @@ class Quotes
     }
 
     /**
-     * Operation connectionAccountsQuotesListAsync
+     * Operation listConnectionAccountQuotesAsync
      *
      * Get quotes
      *
@@ -904,20 +904,20 @@ class Quotes
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountQuotes'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsQuotesListAsync(
+    public function listConnectionAccountQuotesAsync(
         string $id,
         string $symbols,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountQuotes'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsQuotesListAsyncWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType)
+        return $this->listConnectionAccountQuotesAsyncWithHttpInfo($id, $symbols, $asset_class, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -926,7 +926,7 @@ class Quotes
     }
 
     /**
-     * Operation connectionAccountsQuotesListAsyncWithHttpInfo
+     * Operation listConnectionAccountQuotesAsyncWithHttpInfo
      *
      * Get quotes
      *
@@ -934,21 +934,21 @@ class Quotes
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountQuotes'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsQuotesListAsyncWithHttpInfo(
+    public function listConnectionAccountQuotesAsyncWithHttpInfo(
         string $id,
         string $symbols,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountQuotes'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\QuoteList';
-        $request = $this->connectionAccountsQuotesListRequest($id, $symbols, $asset_class, $mode, $contentType);
+        $request = $this->listConnectionAccountQuotesRequest($id, $symbols, $asset_class, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -995,42 +995,42 @@ class Quotes
     }
 
     /**
-     * Create request for operation 'connectionAccountsQuotesList'
+     * Create request for operation 'listConnectionAccountQuotes'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbols The symbols to quote: a comma separated list of at most 25, each in any form a signal ticker accepts (AAPL, BRK.B, an OCC option such as \&quot;SPY 261120C185\&quot; with the space written as %20 or +, a crypto pair as BTCUSD, BTC-USD or BTC/USD, a futures contract such as MNQU2025). A symbol that cannot be read, or more than 25, is a 422 on &#x60;symbols&#x60;. (required)
      * @param  \TradersPost\Model\TickerAssetClass|null $asset_class Only needed when the symbol alone is ambiguous: which kind of product the symbol is. us_equity (US stocks and ETFs), option (stock options), index (the index itself, such as SPX), index_options (index options such as SPX), futures, crypto, crypto_futures or forex. Left out, it is read from the format of the symbol. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsQuotesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountQuotes'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsQuotesListRequest(
+    public function listConnectionAccountQuotesRequest(
         string $id,
         string $symbols,
         ?\TradersPost\Model\TickerAssetClass $asset_class = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsQuotesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountQuotes'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsQuotesList'
+                'Missing the required parameter $id when calling listConnectionAccountQuotes'
             );
         }
         // verify the required parameter 'symbols' is set
         if ($symbols === null || (is_array($symbols) && count($symbols) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $symbols when calling connectionAccountsQuotesList'
+                'Missing the required parameter $symbols when calling listConnectionAccountQuotes'
             );
         }
         if (strlen($symbols) > 4000) {
-            throw new InvalidArgumentException('invalid length for "$symbols" when calling Quotes.connectionAccountsQuotesList, must be smaller than or equal to 4000.');
+            throw new InvalidArgumentException('invalid length for "$symbols" when calling Quotes.listConnectionAccountQuotes, must be smaller than or equal to 4000.');
         }
         if (!preg_match("/\\S/", $symbols)) {
-            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Quotes.connectionAccountsQuotesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbols\" when calling Quotes.listConnectionAccountQuotes, must conform to the pattern /\\S/.");
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/quotes';

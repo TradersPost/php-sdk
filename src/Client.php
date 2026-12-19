@@ -61,7 +61,7 @@ final class AccountResource
      */
     public function get(): \TradersPost\Model\AccountDetails|\TradersPost\Model\Problem
     {
-        return $this->api->accountGet();
+        return $this->api->getAccount();
     }
 }
 
@@ -82,7 +82,7 @@ final class BrokersResource
      */
     public function get(string $id): \TradersPost\Model\Broker|\TradersPost\Model\Problem
     {
-        return $this->api->brokersGet(id: $id);
+        return $this->api->getBroker(id: $id);
     }
 
     /**
@@ -96,7 +96,7 @@ final class BrokersResource
      */
     public function getCapabilities(string $id, ?\TradersPost\Model\AssetClass $asset_class = null): \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem
     {
-        return $this->api->brokersCapabilitiesGet(id: $id, asset_class: $asset_class);
+        return $this->api->getBrokerCapabilities(id: $id, asset_class: $asset_class);
     }
 
     /**
@@ -110,7 +110,7 @@ final class BrokersResource
      */
     public function list(?int $limit = 25, ?string $cursor = null): \TradersPost\Model\BrokerList|\TradersPost\Model\Problem
     {
-        return $this->api->brokersList(limit: $limit, cursor: $cursor);
+        return $this->api->listBrokers(limit: $limit, cursor: $cursor);
     }
 }
 
@@ -134,7 +134,7 @@ final class ConnectionAccountsResource
      */
     public function delete(string $id, ?\TradersPost\Model\TradingMode $mode = null, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsDeleteWritten|\TradersPost\Model\ConnectionAccountsDeletePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsDelete(id: $id, mode: $mode, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteConnectionAccount(id: $id, mode: $mode, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -149,7 +149,7 @@ final class ConnectionAccountsResource
      */
     public function deleteMany(\TradersPost\Model\ConnectionAccountsInput $connection_accounts_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsDeleteManyWritten|\TradersPost\Model\ConnectionAccountsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsDeleteMany(connection_accounts_input: $connection_accounts_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteConnectionAccounts(connection_accounts_input: $connection_accounts_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -165,7 +165,7 @@ final class ConnectionAccountsResource
      */
     public function disable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null): \TradersPost\Model\ConnectionAccountsDisableWritten|\TradersPost\Model\ConnectionAccountsDisablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsDisable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, connection_account_mode_body_input: $connection_account_mode_body_input);
+        return $this->api->disableConnectionAccount(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, connection_account_mode_body_input: $connection_account_mode_body_input);
     }
 
     /**
@@ -180,7 +180,7 @@ final class ConnectionAccountsResource
      */
     public function disableMany(\TradersPost\Model\ConnectionAccountsInput $connection_accounts_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsDisableManyWritten|\TradersPost\Model\ConnectionAccountsDisableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsDisableMany(connection_accounts_input: $connection_accounts_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableConnectionAccounts(connection_accounts_input: $connection_accounts_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -196,7 +196,7 @@ final class ConnectionAccountsResource
      */
     public function enable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\ConnectionAccountModeBodyInput $connection_account_mode_body_input = null): \TradersPost\Model\ConnectionAccountsEnableWritten|\TradersPost\Model\ConnectionAccountsEnablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsEnable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, connection_account_mode_body_input: $connection_account_mode_body_input);
+        return $this->api->enableConnectionAccount(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, connection_account_mode_body_input: $connection_account_mode_body_input);
     }
 
     /**
@@ -211,7 +211,7 @@ final class ConnectionAccountsResource
      */
     public function enableMany(\TradersPost\Model\ConnectionAccountsInput $connection_accounts_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsEnableManyWritten|\TradersPost\Model\ConnectionAccountsEnableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsEnableMany(connection_accounts_input: $connection_accounts_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableConnectionAccounts(connection_accounts_input: $connection_accounts_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -225,7 +225,7 @@ final class ConnectionAccountsResource
      */
     public function get(string $id, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\ConnectionAccount|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsGet(id: $id, mode: $mode);
+        return $this->api->getConnectionAccount(id: $id, mode: $mode);
     }
 
     /**
@@ -239,7 +239,7 @@ final class ConnectionAccountsResource
      */
     public function getBrokerAccount(string $id, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\BrokerAccount|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsBrokerAccountGet(id: $id, mode: $mode);
+        return $this->api->getConnectionAccountBrokerAccount(id: $id, mode: $mode);
     }
 
     /**
@@ -257,7 +257,7 @@ final class ConnectionAccountsResource
      */
     public function list(?string $connection_id = null, ?\TradersPost\Model\TradingMode $mode = null, ?string $name = null, ?string $broker = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\ConnectionAccountList|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsList(connection_id: $connection_id, mode: $mode, name: $name, broker: $broker, limit: $limit, cursor: $cursor);
+        return $this->api->listConnectionAccounts(connection_id: $connection_id, mode: $mode, name: $name, broker: $broker, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -273,7 +273,7 @@ final class ConnectionAccountsResource
      */
     public function lock(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null): \TradersPost\Model\ConnectionAccountsLockWritten|\TradersPost\Model\ConnectionAccountsLockPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsLock(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, lock_connection_input: $lock_connection_input);
+        return $this->api->lockConnectionAccount(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, lock_connection_input: $lock_connection_input);
     }
 
     /**
@@ -288,7 +288,7 @@ final class ConnectionAccountsResource
      */
     public function lockMany(\TradersPost\Model\LockConnectionsInput $lock_connections_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsLockManyWritten|\TradersPost\Model\ConnectionAccountsLockManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsLockMany(lock_connections_input: $lock_connections_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->lockConnectionAccounts(lock_connections_input: $lock_connections_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -304,7 +304,7 @@ final class ConnectionAccountsResource
      */
     public function reset(string $id, \TradersPost\Model\ResetConnectionAccountInput $reset_connection_account_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsResetWritten|\TradersPost\Model\ConnectionAccountsResetPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsReset(id: $id, reset_connection_account_input: $reset_connection_account_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->resetConnectionAccount(id: $id, reset_connection_account_input: $reset_connection_account_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -319,7 +319,7 @@ final class ConnectionAccountsResource
      */
     public function verify(string $id, ?\TradersPost\Model\TradingMode $mode = null, ?bool $probe = null): \TradersPost\Model\ConnectionVerification|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsVerify(id: $id, mode: $mode, probe: $probe);
+        return $this->api->verifyConnectionAccount(id: $id, mode: $mode, probe: $probe);
     }
 }
 
@@ -342,7 +342,7 @@ final class ConnectionsResource
      */
     public function create(\TradersPost\Model\CreateConnectionInput $create_connection_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsCreatePreviewed|\TradersPost\Model\ConnectionsCreateWritten|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsCreate(create_connection_input: $create_connection_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->createConnection(create_connection_input: $create_connection_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -357,7 +357,7 @@ final class ConnectionsResource
      */
     public function delete(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsDeleteWritten|\TradersPost\Model\ConnectionsDeletePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsDelete(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteConnection(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -372,7 +372,7 @@ final class ConnectionsResource
      */
     public function deleteMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsDeleteManyWritten|\TradersPost\Model\ConnectionsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsDeleteMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteConnections(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -387,7 +387,7 @@ final class ConnectionsResource
      */
     public function disable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsDisableWritten|\TradersPost\Model\ConnectionsDisablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsDisable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableConnection(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -402,7 +402,7 @@ final class ConnectionsResource
      */
     public function disableMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsDisableManyWritten|\TradersPost\Model\ConnectionsDisableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsDisableMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableConnections(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -417,7 +417,7 @@ final class ConnectionsResource
      */
     public function enable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsEnableWritten|\TradersPost\Model\ConnectionsEnablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsEnable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableConnection(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -432,7 +432,7 @@ final class ConnectionsResource
      */
     public function enableMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsEnableManyWritten|\TradersPost\Model\ConnectionsEnableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsEnableMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableConnections(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -445,7 +445,7 @@ final class ConnectionsResource
      */
     public function get(string $id): \TradersPost\Model\Connection|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsGet(id: $id);
+        return $this->api->getConnection(id: $id);
     }
 
     /**
@@ -462,7 +462,7 @@ final class ConnectionsResource
      */
     public function list(?string $name = null, ?string $broker = null, ?bool $enabled = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\ConnectionList|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsList(name: $name, broker: $broker, enabled: $enabled, limit: $limit, cursor: $cursor);
+        return $this->api->listConnections(name: $name, broker: $broker, enabled: $enabled, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -478,7 +478,7 @@ final class ConnectionsResource
      */
     public function lock(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\LockConnectionInput $lock_connection_input = null): \TradersPost\Model\ConnectionsLockWritten|\TradersPost\Model\ConnectionsLockPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsLock(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, lock_connection_input: $lock_connection_input);
+        return $this->api->lockConnection(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, lock_connection_input: $lock_connection_input);
     }
 
     /**
@@ -493,7 +493,7 @@ final class ConnectionsResource
      */
     public function lockMany(\TradersPost\Model\LockConnectionsInput $lock_connections_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionsLockManyWritten|\TradersPost\Model\ConnectionsLockManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionsLockMany(lock_connections_input: $lock_connections_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->lockConnections(lock_connections_input: $lock_connections_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 }
 
@@ -517,7 +517,7 @@ final class OptionsResource
      */
     public function listExpirations(string $id, string $symbol, ?\TradersPost\Model\ExpirationType $expiration_type = null, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOptionsExpirationsList(id: $id, symbol: $symbol, expiration_type: $expiration_type, mode: $mode);
+        return $this->api->listConnectionAccountOptionExpirations(id: $id, symbol: $symbol, expiration_type: $expiration_type, mode: $mode);
     }
 
     /**
@@ -536,7 +536,7 @@ final class OptionsResource
      */
     public function listStrikes(string $id, string $symbol, string $expiration_date, ?\TradersPost\Model\OptionType $option_type = null, ?int $strike_count = null, ?\TradersPost\Model\ExpirationType $expiration_type = null, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOptionsStrikesList(id: $id, symbol: $symbol, expiration_date: $expiration_date, option_type: $option_type, strike_count: $strike_count, expiration_type: $expiration_type, mode: $mode);
+        return $this->api->listConnectionAccountOptionStrikes(id: $id, symbol: $symbol, expiration_date: $expiration_date, option_type: $option_type, strike_count: $strike_count, expiration_type: $expiration_type, mode: $mode);
     }
 }
 
@@ -561,7 +561,7 @@ final class OrdersResource
      */
     public function cancel(string $id, string $order_id, ?\TradersPost\Model\TradingMode $mode = null, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsOrdersCancelWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOrdersCancel(id: $id, order_id: $order_id, mode: $mode, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->cancelConnectionAccountOrder(id: $id, order_id: $order_id, mode: $mode, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -579,7 +579,7 @@ final class OrdersResource
      */
     public function cancelAll(string $id, ?\TradersPost\Model\TradingMode $mode = null, ?string $symbols = null, ?string $asset_classes = null, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsOrdersCancelAllWritten|\TradersPost\Model\ConnectionAccountsOrdersCancelAllPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOrdersCancelAll(id: $id, mode: $mode, symbols: $symbols, asset_classes: $asset_classes, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->cancelAllConnectionAccountOrders(id: $id, mode: $mode, symbols: $symbols, asset_classes: $asset_classes, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -595,7 +595,7 @@ final class OrdersResource
      */
     public function create(string $id, \TradersPost\Model\CreateOrderInput $create_order_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsOrdersCreatePreviewed|\TradersPost\Model\ConnectionAccountsOrdersCreateWritten|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOrdersCreate(id: $id, create_order_input: $create_order_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->createConnectionAccountOrder(id: $id, create_order_input: $create_order_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -610,7 +610,7 @@ final class OrdersResource
      */
     public function get(string $id, string $order_id, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\Order|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOrdersGet(id: $id, order_id: $order_id, mode: $mode);
+        return $this->api->getConnectionAccountOrder(id: $id, order_id: $order_id, mode: $mode);
     }
 
     /**
@@ -629,7 +629,7 @@ final class OrdersResource
      */
     public function list(string $id, ?\TradersPost\Model\TradingMode $mode = null, ?\TradersPost\Model\OrderStatusFilter $status = null, ?string $symbols = null, ?string $asset_classes = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\OrderList|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOrdersList(id: $id, mode: $mode, status: $status, symbols: $symbols, asset_classes: $asset_classes, limit: $limit, cursor: $cursor);
+        return $this->api->listConnectionAccountOrders(id: $id, mode: $mode, status: $status, symbols: $symbols, asset_classes: $asset_classes, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -646,7 +646,7 @@ final class OrdersResource
      */
     public function modify(string $id, string $order_id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\ModifyOrderInput $modify_order_input = null): \TradersPost\Model\ConnectionAccountsOrdersModifyWritten|\TradersPost\Model\ConnectionAccountsOrdersModifyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsOrdersModify(id: $id, order_id: $order_id, idempotency_key: $idempotency_key, dry_run: $dry_run, modify_order_input: $modify_order_input);
+        return $this->api->modifyConnectionAccountOrder(id: $id, order_id: $order_id, idempotency_key: $idempotency_key, dry_run: $dry_run, modify_order_input: $modify_order_input);
     }
 }
 
@@ -672,7 +672,7 @@ final class PositionsResource
      */
     public function close(string $id, string $symbol, ?\TradersPost\Model\TradingMode $mode = null, ?\TradersPost\Model\AssetClass $asset_class = null, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsPositionsCloseWritten|\TradersPost\Model\ConnectionAccountsPositionsClosePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsPositionsClose(id: $id, symbol: $symbol, mode: $mode, asset_class: $asset_class, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->closeConnectionAccountPosition(id: $id, symbol: $symbol, mode: $mode, asset_class: $asset_class, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -690,7 +690,7 @@ final class PositionsResource
      */
     public function closeAll(string $id, ?\TradersPost\Model\TradingMode $mode = null, ?string $symbols = null, ?string $asset_classes = null, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\ConnectionAccountsPositionsCloseAllWritten|\TradersPost\Model\ConnectionAccountsPositionsCloseAllPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsPositionsCloseAll(id: $id, mode: $mode, symbols: $symbols, asset_classes: $asset_classes, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->closeAllConnectionAccountPositions(id: $id, mode: $mode, symbols: $symbols, asset_classes: $asset_classes, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -706,7 +706,7 @@ final class PositionsResource
      */
     public function get(string $id, string $symbol, ?\TradersPost\Model\TradingMode $mode = null, ?\TradersPost\Model\AssetClass $asset_class = null): \TradersPost\Model\Position|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsPositionsGet(id: $id, symbol: $symbol, mode: $mode, asset_class: $asset_class);
+        return $this->api->getConnectionAccountPosition(id: $id, symbol: $symbol, mode: $mode, asset_class: $asset_class);
     }
 
     /**
@@ -725,7 +725,7 @@ final class PositionsResource
      */
     public function list(string $id, ?\TradersPost\Model\TradingMode $mode = null, ?string $symbols = null, ?string $asset_classes = null, ?string $quote_currency = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\PositionList|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsPositionsList(id: $id, mode: $mode, symbols: $symbols, asset_classes: $asset_classes, quote_currency: $quote_currency, limit: $limit, cursor: $cursor);
+        return $this->api->listConnectionAccountPositions(id: $id, mode: $mode, symbols: $symbols, asset_classes: $asset_classes, quote_currency: $quote_currency, limit: $limit, cursor: $cursor);
     }
 }
 
@@ -749,7 +749,7 @@ final class QuotesResource
      */
     public function get(string $id, string $symbol, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\Quote|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsQuotesGet(id: $id, symbol: $symbol, asset_class: $asset_class, mode: $mode);
+        return $this->api->getConnectionAccountQuote(id: $id, symbol: $symbol, asset_class: $asset_class, mode: $mode);
     }
 
     /**
@@ -765,7 +765,7 @@ final class QuotesResource
      */
     public function list(string $id, string $symbols, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?\TradersPost\Model\TradingMode $mode = null): \TradersPost\Model\QuoteList|\TradersPost\Model\Problem
     {
-        return $this->api->connectionAccountsQuotesList(id: $id, symbols: $symbols, asset_class: $asset_class, mode: $mode);
+        return $this->api->listConnectionAccountQuotes(id: $id, symbols: $symbols, asset_class: $asset_class, mode: $mode);
     }
 }
 
@@ -786,7 +786,7 @@ final class SignalsResource
      */
     public function build(\TradersPost\Model\BuildSignalInput $build_signal_input): \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem
     {
-        return $this->api->signalsBuild(build_signal_input: $build_signal_input);
+        return $this->api->buildSignal(build_signal_input: $build_signal_input);
     }
 
     /**
@@ -799,7 +799,7 @@ final class SignalsResource
      */
     public function get(string $id): \TradersPost\Model\Signal|\TradersPost\Model\Problem
     {
-        return $this->api->signalsGet(id: $id);
+        return $this->api->getSignal(id: $id);
     }
 
     /**
@@ -821,7 +821,7 @@ final class SignalsResource
      */
     public function list(?string $strategy_id = null, ?string $webhook_id = null, ?string $symbol = null, ?string $status = null, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?\TradersPost\Model\DateRange $date_range = null, ?string $start = null, ?string $end = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\SignalList|\TradersPost\Model\Problem
     {
-        return $this->api->signalsList(strategy_id: $strategy_id, webhook_id: $webhook_id, symbol: $symbol, status: $status, asset_class: $asset_class, date_range: $date_range, start: $start, end: $end, limit: $limit, cursor: $cursor);
+        return $this->api->listSignals(strategy_id: $strategy_id, webhook_id: $webhook_id, symbol: $symbol, status: $status, asset_class: $asset_class, date_range: $date_range, start: $start, end: $end, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -836,7 +836,7 @@ final class SignalsResource
      */
     public function submit(\TradersPost\Model\SubmitSignalInput $submit_signal_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem
     {
-        return $this->api->signalsSubmit(submit_signal_input: $submit_signal_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->submitSignal(submit_signal_input: $submit_signal_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 }
 
@@ -859,7 +859,7 @@ final class StrategiesResource
      */
     public function create(\TradersPost\Model\CreateStrategyInput $create_strategy_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesCreatePreviewed|\TradersPost\Model\StrategiesCreateWritten|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesCreate(create_strategy_input: $create_strategy_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->createStrategy(create_strategy_input: $create_strategy_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -874,7 +874,7 @@ final class StrategiesResource
      */
     public function delete(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesDeleteWritten|\TradersPost\Model\StrategiesDeletePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesDelete(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteStrategy(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -890,7 +890,7 @@ final class StrategiesResource
      */
     public function deleteAccessMany(string $id, \TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesAccessDeleteManyWritten|\TradersPost\Model\StrategiesAccessDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesAccessDeleteMany(id: $id, ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteStrategyAccesses(id: $id, ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -905,7 +905,7 @@ final class StrategiesResource
      */
     public function deleteMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesDeleteManyWritten|\TradersPost\Model\StrategiesDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesDeleteMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteStrategies(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -920,7 +920,7 @@ final class StrategiesResource
      */
     public function disable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesDisableWritten|\TradersPost\Model\StrategiesDisablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesDisable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableStrategy(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -935,7 +935,7 @@ final class StrategiesResource
      */
     public function disableMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesDisableManyWritten|\TradersPost\Model\StrategiesDisableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesDisableMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableStrategies(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -950,7 +950,7 @@ final class StrategiesResource
      */
     public function enable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesEnableWritten|\TradersPost\Model\StrategiesEnablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesEnable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableStrategy(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -965,7 +965,7 @@ final class StrategiesResource
      */
     public function enableMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesEnableManyWritten|\TradersPost\Model\StrategiesEnableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesEnableMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableStrategies(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -978,7 +978,7 @@ final class StrategiesResource
      */
     public function get(string $id): \TradersPost\Model\Strategy|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesGet(id: $id);
+        return $this->api->getStrategy(id: $id);
     }
 
     /**
@@ -991,7 +991,7 @@ final class StrategiesResource
      */
     public function getWebhook(string $id): \TradersPost\Model\WebhookUrl|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesWebhookGet(id: $id);
+        return $this->api->getStrategyWebhook(id: $id);
     }
 
     /**
@@ -1007,7 +1007,7 @@ final class StrategiesResource
      */
     public function grantAccess(string $id, \TradersPost\Model\GrantStrategyAccessInput $grant_strategy_access_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesAccessGrantWritten|\TradersPost\Model\StrategiesAccessGrantPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesAccessGrant(id: $id, grant_strategy_access_input: $grant_strategy_access_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->grantStrategyAccess(id: $id, grant_strategy_access_input: $grant_strategy_access_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1031,7 +1031,7 @@ final class StrategiesResource
      */
     public function list(?bool $owned = null, ?string $name = null, ?string $symbol = null, ?string $webhook_id = null, ?bool $allow_any_ticker = null, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?bool $enabled = null, ?string $visibility = null, ?\TradersPost\Model\ListOrder $order_by = null, ?string $fields = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\StrategyList|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesList(owned: $owned, name: $name, symbol: $symbol, webhook_id: $webhook_id, allow_any_ticker: $allow_any_ticker, asset_class: $asset_class, enabled: $enabled, visibility: $visibility, order_by: $order_by, fields: $fields, limit: $limit, cursor: $cursor);
+        return $this->api->listStrategies(owned: $owned, name: $name, symbol: $symbol, webhook_id: $webhook_id, allow_any_ticker: $allow_any_ticker, asset_class: $asset_class, enabled: $enabled, visibility: $visibility, order_by: $order_by, fields: $fields, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -1046,7 +1046,7 @@ final class StrategiesResource
      */
     public function listAccess(string $id, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\StrategyAccessList|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesAccessList(id: $id, limit: $limit, cursor: $cursor);
+        return $this->api->listStrategyAccess(id: $id, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -1061,7 +1061,7 @@ final class StrategiesResource
      */
     public function rotateWebhook(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\StrategiesWebhookRotateWritten|\TradersPost\Model\StrategiesWebhookRotatePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesWebhookRotate(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->rotateStrategyWebhook(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1077,7 +1077,7 @@ final class StrategiesResource
      */
     public function update(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\UpdateStrategyInput $update_strategy_input = null): \TradersPost\Model\StrategiesUpdateWritten|\TradersPost\Model\StrategiesUpdatePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->strategiesUpdate(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, update_strategy_input: $update_strategy_input);
+        return $this->api->updateStrategy(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, update_strategy_input: $update_strategy_input);
     }
 }
 
@@ -1098,7 +1098,7 @@ final class StreamingResource
      */
     public function open(?\TradersPost\Model\CreateStreamingSessionInput $create_streaming_session_input = null): \TradersPost\Model\StreamingSession|\TradersPost\Model\Problem
     {
-        return $this->api->streamingSessionsCreate(create_streaming_session_input: $create_streaming_session_input);
+        return $this->api->createStreamingSession(create_streaming_session_input: $create_streaming_session_input);
     }
 }
 
@@ -1120,7 +1120,7 @@ final class SubscriptionsResource
      */
     public function checkLiveReadiness(string $id, ?\TradersPost\Model\CheckLiveReadinessInput $check_live_readiness_input = null): \TradersPost\Model\LiveReadiness|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsLiveReadinessCheck(id: $id, check_live_readiness_input: $check_live_readiness_input);
+        return $this->api->checkSubscriptionLiveReadiness(id: $id, check_live_readiness_input: $check_live_readiness_input);
     }
 
     /**
@@ -1133,7 +1133,7 @@ final class SubscriptionsResource
      */
     public function checkTickerRollover(?string $subscription_id = null): \TradersPost\Model\TickerRolloverCheck|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsTickerRolloverCheck(subscription_id: $subscription_id);
+        return $this->api->checkSubscriptionTickerRollover(subscription_id: $subscription_id);
     }
 
     /**
@@ -1148,7 +1148,7 @@ final class SubscriptionsResource
      */
     public function create(\TradersPost\Model\CreateSubscriptionInput $create_subscription_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsCreatePreviewed|\TradersPost\Model\SubscriptionsCreateWritten|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsCreate(create_subscription_input: $create_subscription_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->createSubscription(create_subscription_input: $create_subscription_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1163,7 +1163,7 @@ final class SubscriptionsResource
      */
     public function delete(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsDeleteWritten|\TradersPost\Model\SubscriptionsDeletePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsDelete(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteSubscription(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1178,7 +1178,7 @@ final class SubscriptionsResource
      */
     public function deleteMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsDeleteManyWritten|\TradersPost\Model\SubscriptionsDeleteManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsDeleteMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->deleteSubscriptions(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1193,7 +1193,7 @@ final class SubscriptionsResource
      */
     public function disable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsDisableWritten|\TradersPost\Model\SubscriptionsDisablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsDisable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableSubscription(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1208,7 +1208,7 @@ final class SubscriptionsResource
      */
     public function disableMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsDisableManyWritten|\TradersPost\Model\SubscriptionsDisableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsDisableMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->disableSubscriptions(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1223,7 +1223,7 @@ final class SubscriptionsResource
      */
     public function enable(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsEnableWritten|\TradersPost\Model\SubscriptionsEnablePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsEnable(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableSubscription(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1238,7 +1238,7 @@ final class SubscriptionsResource
      */
     public function enableMany(\TradersPost\Model\IdsInput $ids_input, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\SubscriptionsEnableManyWritten|\TradersPost\Model\SubscriptionsEnableManyPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsEnableMany(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->enableSubscriptions(ids_input: $ids_input, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1251,7 +1251,7 @@ final class SubscriptionsResource
      */
     public function get(string $id): \TradersPost\Model\Subscription|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsGet(id: $id);
+        return $this->api->getSubscription(id: $id);
     }
 
     /**
@@ -1276,7 +1276,7 @@ final class SubscriptionsResource
      */
     public function list(?string $name = null, ?string $connection_account_id = null, ?\TradersPost\Model\TradingMode $mode = null, ?string $strategy_id = null, ?string $symbol = null, ?bool $owned = null, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?bool $allow_any_ticker = null, ?bool $enabled = null, ?\TradersPost\Model\ListOrder $order_by = null, ?string $fields = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\SubscriptionList|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsList(name: $name, connection_account_id: $connection_account_id, mode: $mode, strategy_id: $strategy_id, symbol: $symbol, owned: $owned, asset_class: $asset_class, allow_any_ticker: $allow_any_ticker, enabled: $enabled, order_by: $order_by, fields: $fields, limit: $limit, cursor: $cursor);
+        return $this->api->listSubscriptions(name: $name, connection_account_id: $connection_account_id, mode: $mode, strategy_id: $strategy_id, symbol: $symbol, owned: $owned, asset_class: $asset_class, allow_any_ticker: $allow_any_ticker, enabled: $enabled, order_by: $order_by, fields: $fields, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -1292,7 +1292,7 @@ final class SubscriptionsResource
      */
     public function update(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\UpdateSubscriptionInput $update_subscription_input = null): \TradersPost\Model\SubscriptionsUpdateWritten|\TradersPost\Model\SubscriptionsUpdatePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->subscriptionsUpdate(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, update_subscription_input: $update_subscription_input);
+        return $this->api->updateSubscription(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, update_subscription_input: $update_subscription_input);
     }
 }
 
@@ -1313,7 +1313,7 @@ final class TickersResource
      */
     public function get(string $id): \TradersPost\Model\Ticker|\TradersPost\Model\Problem
     {
-        return $this->api->tickersGet(id: $id);
+        return $this->api->getTicker(id: $id);
     }
 
     /**
@@ -1333,7 +1333,7 @@ final class TickersResource
      */
     public function list(?string $query = null, ?\TradersPost\Model\Exchange $exchange = null, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?string $connection_account_id = null, ?\TradersPost\Model\TradingMode $mode = null, ?bool $include_contracts = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\TickerList|\TradersPost\Model\Problem
     {
-        return $this->api->tickersList(query: $query, exchange: $exchange, asset_class: $asset_class, connection_account_id: $connection_account_id, mode: $mode, include_contracts: $include_contracts, limit: $limit, cursor: $cursor);
+        return $this->api->listTickers(query: $query, exchange: $exchange, asset_class: $asset_class, connection_account_id: $connection_account_id, mode: $mode, include_contracts: $include_contracts, limit: $limit, cursor: $cursor);
     }
 }
 
@@ -1356,7 +1356,7 @@ final class TradesResource
      */
     public function approve(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\TradesApproveWritten|\TradersPost\Model\TradesApprovePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->tradesApprove(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->approveTrade(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1369,7 +1369,7 @@ final class TradesResource
      */
     public function get(string $id): \TradersPost\Model\Trade|\TradersPost\Model\Problem
     {
-        return $this->api->tradesGet(id: $id);
+        return $this->api->getTrade(id: $id);
     }
 
     /**
@@ -1396,7 +1396,7 @@ final class TradesResource
      */
     public function list(?string $id = null, ?string $connection_account_id = null, ?\TradersPost\Model\TradingMode $mode = null, ?string $strategy_id = null, ?string $subscription_id = null, ?string $signal_id = null, ?string $symbol = null, ?\TradersPost\Model\TradeStatus $status = null, ?\TradersPost\Model\TickerAssetClass $asset_class = null, ?\TradersPost\Model\DateRange $date_range = null, ?string $start = null, ?string $end = null, ?string $fields = null, ?int $limit = 25, ?string $cursor = null): \TradersPost\Model\TradeList|\TradersPost\Model\Problem
     {
-        return $this->api->tradesList(id: $id, connection_account_id: $connection_account_id, mode: $mode, strategy_id: $strategy_id, subscription_id: $subscription_id, signal_id: $signal_id, symbol: $symbol, status: $status, asset_class: $asset_class, date_range: $date_range, start: $start, end: $end, fields: $fields, limit: $limit, cursor: $cursor);
+        return $this->api->listTrades(id: $id, connection_account_id: $connection_account_id, mode: $mode, strategy_id: $strategy_id, subscription_id: $subscription_id, signal_id: $signal_id, symbol: $symbol, status: $status, asset_class: $asset_class, date_range: $date_range, start: $start, end: $end, fields: $fields, limit: $limit, cursor: $cursor);
     }
 
     /**
@@ -1411,7 +1411,7 @@ final class TradesResource
      */
     public function markRead(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\TradesMarkReadWritten|\TradersPost\Model\TradesMarkReadPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->tradesMarkRead(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->markTradeRead(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1426,7 +1426,7 @@ final class TradesResource
      */
     public function reject(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\TradesRejectWritten|\TradersPost\Model\TradesRejectPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->tradesReject(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->rejectTrade(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1441,7 +1441,7 @@ final class TradesResource
      */
     public function retry(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\TradesRetryWritten|\TradersPost\Model\TradesRetryPreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->tradesRetry(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->retryTrade(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1456,7 +1456,7 @@ final class TradesResource
      */
     public function unqueue(string $id, ?string $idempotency_key = null, ?bool $dry_run = false): \TradersPost\Model\TradesUnqueueWritten|\TradersPost\Model\TradesUnqueuePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->tradesUnqueue(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
+        return $this->api->unqueueTrade(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run);
     }
 
     /**
@@ -1472,6 +1472,6 @@ final class TradesResource
      */
     public function update(string $id, ?string $idempotency_key = null, ?bool $dry_run = false, ?\TradersPost\Model\UpdateTradeInput $update_trade_input = null): \TradersPost\Model\TradesUpdateWritten|\TradersPost\Model\TradesUpdatePreviewed|\TradersPost\Model\Problem
     {
-        return $this->api->tradesUpdate(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, update_trade_input: $update_trade_input);
+        return $this->api->updateTrade(id: $id, idempotency_key: $idempotency_key, dry_run: $dry_run, update_trade_input: $update_trade_input);
     }
 }

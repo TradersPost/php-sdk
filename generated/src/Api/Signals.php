@@ -73,16 +73,16 @@ class Signals
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'signalsBuild' => [
+        'buildSignal' => [
             'application/json',
         ],
-        'signalsGet' => [
+        'getSignal' => [
             'application/json',
         ],
-        'signalsList' => [
+        'listSignals' => [
             'application/json',
         ],
-        'signalsSubmit' => [
+        'submitSignal' => [
             'application/json',
         ],
     ];
@@ -134,44 +134,44 @@ class Signals
     }
 
     /**
-     * Operation signalsBuild
+     * Operation buildSignal
      *
      * Build a signal alert
      *
      * @param  \TradersPost\Model\BuildSignalInput $build_signal_input build_signal_input (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['buildSignal'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem
      */
-    public function signalsBuild(
+    public function buildSignal(
         \TradersPost\Model\BuildSignalInput $build_signal_input,
-        string $contentType = self::contentTypes['signalsBuild'][0]
+        string $contentType = self::contentTypes['buildSignal'][0]
     ): \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem
     {
-        list($response) = $this->signalsBuildWithHttpInfo($build_signal_input, $contentType);
+        list($response) = $this->buildSignalWithHttpInfo($build_signal_input, $contentType);
         return $response;
     }
 
     /**
-     * Operation signalsBuildWithHttpInfo
+     * Operation buildSignalWithHttpInfo
      *
      * Build a signal alert
      *
      * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['buildSignal'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\SignalBuild|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function signalsBuildWithHttpInfo(
+    public function buildSignalWithHttpInfo(
         \TradersPost\Model\BuildSignalInput $build_signal_input,
-        string $contentType = self::contentTypes['signalsBuild'][0]
+        string $contentType = self::contentTypes['buildSignal'][0]
     ): array
     {
-        $request = $this->signalsBuildRequest($build_signal_input, $contentType);
+        $request = $this->buildSignalRequest($build_signal_input, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -394,22 +394,22 @@ class Signals
     }
 
     /**
-     * Operation signalsBuildAsync
+     * Operation buildSignalAsync
      *
      * Build a signal alert
      *
      * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['buildSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsBuildAsync(
+    public function buildSignalAsync(
         \TradersPost\Model\BuildSignalInput $build_signal_input,
-        string $contentType = self::contentTypes['signalsBuild'][0]
+        string $contentType = self::contentTypes['buildSignal'][0]
     ): PromiseInterface
     {
-        return $this->signalsBuildAsyncWithHttpInfo($build_signal_input, $contentType)
+        return $this->buildSignalAsyncWithHttpInfo($build_signal_input, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -418,23 +418,23 @@ class Signals
     }
 
     /**
-     * Operation signalsBuildAsyncWithHttpInfo
+     * Operation buildSignalAsyncWithHttpInfo
      *
      * Build a signal alert
      *
      * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['buildSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsBuildAsyncWithHttpInfo(
+    public function buildSignalAsyncWithHttpInfo(
         \TradersPost\Model\BuildSignalInput $build_signal_input,
-        string $contentType = self::contentTypes['signalsBuild'][0]
+        string $contentType = self::contentTypes['buildSignal'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\SignalBuild';
-        $request = $this->signalsBuildRequest($build_signal_input, $contentType);
+        $request = $this->buildSignalRequest($build_signal_input, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -481,23 +481,23 @@ class Signals
     }
 
     /**
-     * Create request for operation 'signalsBuild'
+     * Create request for operation 'buildSignal'
      *
      * @param  \TradersPost\Model\BuildSignalInput $build_signal_input (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsBuild'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['buildSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function signalsBuildRequest(
+    public function buildSignalRequest(
         \TradersPost\Model\BuildSignalInput $build_signal_input,
-        string $contentType = self::contentTypes['signalsBuild'][0]
+        string $contentType = self::contentTypes['buildSignal'][0]
     ): Request
     {
         // verify the required parameter 'build_signal_input' is set
         if ($build_signal_input === null || (is_array($build_signal_input) && count($build_signal_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $build_signal_input when calling signalsBuild'
+                'Missing the required parameter $build_signal_input when calling buildSignal'
             );
         }
 
@@ -590,44 +590,44 @@ class Signals
     }
 
     /**
-     * Operation signalsGet
+     * Operation getSignal
      *
      * Get a signal
      *
      * @param  string $id The id of the signal. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSignal'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\Signal|\TradersPost\Model\Problem
      */
-    public function signalsGet(
+    public function getSignal(
         string $id,
-        string $contentType = self::contentTypes['signalsGet'][0]
+        string $contentType = self::contentTypes['getSignal'][0]
     ): \TradersPost\Model\Signal|\TradersPost\Model\Problem
     {
-        list($response) = $this->signalsGetWithHttpInfo($id, $contentType);
+        list($response) = $this->getSignalWithHttpInfo($id, $contentType);
         return $response;
     }
 
     /**
-     * Operation signalsGetWithHttpInfo
+     * Operation getSignalWithHttpInfo
      *
      * Get a signal
      *
      * @param  string $id The id of the signal. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSignal'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\Signal|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function signalsGetWithHttpInfo(
+    public function getSignalWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['signalsGet'][0]
+        string $contentType = self::contentTypes['getSignal'][0]
     ): array
     {
-        $request = $this->signalsGetRequest($id, $contentType);
+        $request = $this->getSignalRequest($id, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -794,22 +794,22 @@ class Signals
     }
 
     /**
-     * Operation signalsGetAsync
+     * Operation getSignalAsync
      *
      * Get a signal
      *
      * @param  string $id The id of the signal. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsGetAsync(
+    public function getSignalAsync(
         string $id,
-        string $contentType = self::contentTypes['signalsGet'][0]
+        string $contentType = self::contentTypes['getSignal'][0]
     ): PromiseInterface
     {
-        return $this->signalsGetAsyncWithHttpInfo($id, $contentType)
+        return $this->getSignalAsyncWithHttpInfo($id, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -818,23 +818,23 @@ class Signals
     }
 
     /**
-     * Operation signalsGetAsyncWithHttpInfo
+     * Operation getSignalAsyncWithHttpInfo
      *
      * Get a signal
      *
      * @param  string $id The id of the signal. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsGetAsyncWithHttpInfo(
+    public function getSignalAsyncWithHttpInfo(
         string $id,
-        string $contentType = self::contentTypes['signalsGet'][0]
+        string $contentType = self::contentTypes['getSignal'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\Signal';
-        $request = $this->signalsGetRequest($id, $contentType);
+        $request = $this->getSignalRequest($id, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -881,23 +881,23 @@ class Signals
     }
 
     /**
-     * Create request for operation 'signalsGet'
+     * Create request for operation 'getSignal'
      *
      * @param  string $id The id of the signal. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function signalsGetRequest(
+    public function getSignalRequest(
         string $id,
-        string $contentType = self::contentTypes['signalsGet'][0]
+        string $contentType = self::contentTypes['getSignal'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling signalsGet'
+                'Missing the required parameter $id when calling getSignal'
             );
         }
 
@@ -958,7 +958,7 @@ class Signals
     }
 
     /**
-     * Operation signalsList
+     * Operation listSignals
      *
      * List signals
      *
@@ -972,13 +972,13 @@ class Signals
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSignals'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\SignalList|\TradersPost\Model\Problem
      */
-    public function signalsList(
+    public function listSignals(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
@@ -989,15 +989,15 @@ class Signals
         ?string $end = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['signalsList'][0]
+        string $contentType = self::contentTypes['listSignals'][0]
     ): \TradersPost\Model\SignalList|\TradersPost\Model\Problem
     {
-        list($response) = $this->signalsListWithHttpInfo($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
+        list($response) = $this->listSignalsWithHttpInfo($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
         return $response;
     }
 
     /**
-     * Operation signalsListWithHttpInfo
+     * Operation listSignalsWithHttpInfo
      *
      * List signals
      *
@@ -1011,13 +1011,13 @@ class Signals
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSignals'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\SignalList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function signalsListWithHttpInfo(
+    public function listSignalsWithHttpInfo(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
@@ -1028,10 +1028,10 @@ class Signals
         ?string $end = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['signalsList'][0]
+        string $contentType = self::contentTypes['listSignals'][0]
     ): array
     {
-        $request = $this->signalsListRequest($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
+        $request = $this->listSignalsRequest($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1226,7 +1226,7 @@ class Signals
     }
 
     /**
-     * Operation signalsListAsync
+     * Operation listSignalsAsync
      *
      * List signals
      *
@@ -1240,12 +1240,12 @@ class Signals
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSignals'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsListAsync(
+    public function listSignalsAsync(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
@@ -1256,10 +1256,10 @@ class Signals
         ?string $end = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['signalsList'][0]
+        string $contentType = self::contentTypes['listSignals'][0]
     ): PromiseInterface
     {
-        return $this->signalsListAsyncWithHttpInfo($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType)
+        return $this->listSignalsAsyncWithHttpInfo($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1268,7 +1268,7 @@ class Signals
     }
 
     /**
-     * Operation signalsListAsyncWithHttpInfo
+     * Operation listSignalsAsyncWithHttpInfo
      *
      * List signals
      *
@@ -1282,12 +1282,12 @@ class Signals
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSignals'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsListAsyncWithHttpInfo(
+    public function listSignalsAsyncWithHttpInfo(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
@@ -1298,11 +1298,11 @@ class Signals
         ?string $end = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['signalsList'][0]
+        string $contentType = self::contentTypes['listSignals'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\SignalList';
-        $request = $this->signalsListRequest($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
+        $request = $this->listSignalsRequest($strategy_id, $webhook_id, $symbol, $status, $asset_class, $date_range, $start, $end, $limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1349,7 +1349,7 @@ class Signals
     }
 
     /**
-     * Create request for operation 'signalsList'
+     * Create request for operation 'listSignals'
      *
      * @param  string|null $strategy_id Only the signals sent to the webhooks of this strategy. (optional)
      * @param  string|null $webhook_id Only the signals sent to this webhook. (optional)
@@ -1361,12 +1361,12 @@ class Signals
      * @param  string|null $end The end of a &#x60;custom&#x60; &#x60;date_range&#x60;, in the same form as &#x60;start&#x60;. (optional)
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listSignals'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function signalsListRequest(
+    public function listSignalsRequest(
         ?string $strategy_id = null,
         ?string $webhook_id = null,
         ?string $symbol = null,
@@ -1377,41 +1377,41 @@ class Signals
         ?string $end = null,
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['signalsList'][0]
+        string $contentType = self::contentTypes['listSignals'][0]
     ): Request
     {
         if ($strategy_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $strategy_id)) {
-            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling Signals.signalsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"strategy_id\" when calling Signals.listSignals, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($webhook_id !== null && !preg_match("/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/", $webhook_id)) {
-            throw new InvalidArgumentException("invalid value for \"webhook_id\" when calling Signals.signalsList, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
+            throw new InvalidArgumentException("invalid value for \"webhook_id\" when calling Signals.listSignals, must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
         if ($symbol !== null && strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling Signals.signalsList, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Signals.listSignals, must be smaller than or equal to 64.');
         }
         if ($symbol !== null && !preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Signals.signalsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Signals.listSignals, must conform to the pattern /\\S/.");
         }
         if ($start !== null && strlen($start) > 40) {
-            throw new InvalidArgumentException('invalid length for "$start" when calling Signals.signalsList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$start" when calling Signals.listSignals, must be smaller than or equal to 40.');
         }
         if ($start !== null && !preg_match("/\\S/", $start)) {
-            throw new InvalidArgumentException("invalid value for \"start\" when calling Signals.signalsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"start\" when calling Signals.listSignals, must conform to the pattern /\\S/.");
         }
         if ($end !== null && strlen($end) > 40) {
-            throw new InvalidArgumentException('invalid length for "$end" when calling Signals.signalsList, must be smaller than or equal to 40.');
+            throw new InvalidArgumentException('invalid length for "$end" when calling Signals.listSignals, must be smaller than or equal to 40.');
         }
         if ($end !== null && !preg_match("/\\S/", $end)) {
-            throw new InvalidArgumentException("invalid value for \"end\" when calling Signals.signalsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"end\" when calling Signals.listSignals, must conform to the pattern /\\S/.");
         }
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Signals.signalsList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Signals.listSignals, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Signals.signalsList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Signals.listSignals, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling Signals.signalsList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Signals.listSignals, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/signals';
@@ -1563,52 +1563,52 @@ class Signals
     }
 
     /**
-     * Operation signalsSubmit
+     * Operation submitSignal
      *
      * Submit a signal
      *
      * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitSignal'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem
      */
-    public function signalsSubmit(
+    public function submitSignal(
         \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['signalsSubmit'][0]
+        string $contentType = self::contentTypes['submitSignal'][0]
     ): \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem
     {
-        list($response) = $this->signalsSubmitWithHttpInfo($submit_signal_input, $idempotency_key, $dry_run, $contentType);
+        list($response) = $this->submitSignalWithHttpInfo($submit_signal_input, $idempotency_key, $dry_run, $contentType);
         return $response;
     }
 
     /**
-     * Operation signalsSubmitWithHttpInfo
+     * Operation submitSignalWithHttpInfo
      *
      * Submit a signal
      *
      * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitSignal'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\SignalsSubmitPreviewed|\TradersPost\Model\SignalsSubmitWritten|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function signalsSubmitWithHttpInfo(
+    public function submitSignalWithHttpInfo(
         \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['signalsSubmit'][0]
+        string $contentType = self::contentTypes['submitSignal'][0]
     ): array
     {
-        $request = $this->signalsSubmitRequest($submit_signal_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->submitSignalRequest($submit_signal_input, $idempotency_key, $dry_run, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1859,26 +1859,26 @@ class Signals
     }
 
     /**
-     * Operation signalsSubmitAsync
+     * Operation submitSignalAsync
      *
      * Submit a signal
      *
      * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsSubmitAsync(
+    public function submitSignalAsync(
         \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['signalsSubmit'][0]
+        string $contentType = self::contentTypes['submitSignal'][0]
     ): PromiseInterface
     {
-        return $this->signalsSubmitAsyncWithHttpInfo($submit_signal_input, $idempotency_key, $dry_run, $contentType)
+        return $this->submitSignalAsyncWithHttpInfo($submit_signal_input, $idempotency_key, $dry_run, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1887,27 +1887,27 @@ class Signals
     }
 
     /**
-     * Operation signalsSubmitAsyncWithHttpInfo
+     * Operation submitSignalAsyncWithHttpInfo
      *
      * Submit a signal
      *
      * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function signalsSubmitAsyncWithHttpInfo(
+    public function submitSignalAsyncWithHttpInfo(
         \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['signalsSubmit'][0]
+        string $contentType = self::contentTypes['submitSignal'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\SignalsSubmitPreviewed';
-        $request = $this->signalsSubmitRequest($submit_signal_input, $idempotency_key, $dry_run, $contentType);
+        $request = $this->submitSignalRequest($submit_signal_input, $idempotency_key, $dry_run, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1954,31 +1954,31 @@ class Signals
     }
 
     /**
-     * Create request for operation 'signalsSubmit'
+     * Create request for operation 'submitSignal'
      *
      * @param  \TradersPost\Model\SubmitSignalInput $submit_signal_input (required)
      * @param  string|null $idempotency_key Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  bool|null $dry_run When true, nothing is changed. The response says what would happen. Exactly &#x60;true&#x60;, &#x60;false&#x60;, &#x60;1&#x60; or &#x60;0&#x60;; any other value is &#x60;422&#x60; &#x60;validation_failed&#x60;. (optional, default to false)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['signalsSubmit'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['submitSignal'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function signalsSubmitRequest(
+    public function submitSignalRequest(
         \TradersPost\Model\SubmitSignalInput $submit_signal_input,
         ?string $idempotency_key = null,
         ?bool $dry_run = false,
-        string $contentType = self::contentTypes['signalsSubmit'][0]
+        string $contentType = self::contentTypes['submitSignal'][0]
     ): Request
     {
         // verify the required parameter 'submit_signal_input' is set
         if ($submit_signal_input === null || (is_array($submit_signal_input) && count($submit_signal_input) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $submit_signal_input when calling signalsSubmit'
+                'Missing the required parameter $submit_signal_input when calling submitSignal'
             );
         }
         if ($idempotency_key !== null && strlen($idempotency_key) > 255) {
-            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Signals.signalsSubmit, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$idempotency_key" when calling Signals.submitSignal, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/signals';

@@ -73,10 +73,10 @@ class Options
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'connectionAccountsOptionsExpirationsList' => [
+        'listConnectionAccountOptionExpirations' => [
             'application/json',
         ],
-        'connectionAccountsOptionsStrikesList' => [
+        'listConnectionAccountOptionStrikes' => [
             'application/json',
         ],
     ];
@@ -128,7 +128,7 @@ class Options
     }
 
     /**
-     * Operation connectionAccountsOptionsExpirationsList
+     * Operation listConnectionAccountOptionExpirations
      *
      * List the option expirations of an underlying
      *
@@ -136,26 +136,26 @@ class Options
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionExpirations'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem
      */
-    public function connectionAccountsOptionsExpirationsList(
+    public function listConnectionAccountOptionExpirations(
         string $id,
         string $symbol,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionExpirations'][0]
     ): \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsOptionsExpirationsListWithHttpInfo($id, $symbol, $expiration_type, $mode, $contentType);
+        list($response) = $this->listConnectionAccountOptionExpirationsWithHttpInfo($id, $symbol, $expiration_type, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsOptionsExpirationsListWithHttpInfo
+     * Operation listConnectionAccountOptionExpirationsWithHttpInfo
      *
      * List the option expirations of an underlying
      *
@@ -163,21 +163,21 @@ class Options
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionExpirations'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\OptionExpirations|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsOptionsExpirationsListWithHttpInfo(
+    public function listConnectionAccountOptionExpirationsWithHttpInfo(
         string $id,
         string $symbol,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionExpirations'][0]
     ): array
     {
-        $request = $this->connectionAccountsOptionsExpirationsListRequest($id, $symbol, $expiration_type, $mode, $contentType);
+        $request = $this->listConnectionAccountOptionExpirationsRequest($id, $symbol, $expiration_type, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -400,7 +400,7 @@ class Options
     }
 
     /**
-     * Operation connectionAccountsOptionsExpirationsListAsync
+     * Operation listConnectionAccountOptionExpirationsAsync
      *
      * List the option expirations of an underlying
      *
@@ -408,20 +408,20 @@ class Options
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionExpirations'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsOptionsExpirationsListAsync(
+    public function listConnectionAccountOptionExpirationsAsync(
         string $id,
         string $symbol,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionExpirations'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsOptionsExpirationsListAsyncWithHttpInfo($id, $symbol, $expiration_type, $mode, $contentType)
+        return $this->listConnectionAccountOptionExpirationsAsyncWithHttpInfo($id, $symbol, $expiration_type, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -430,7 +430,7 @@ class Options
     }
 
     /**
-     * Operation connectionAccountsOptionsExpirationsListAsyncWithHttpInfo
+     * Operation listConnectionAccountOptionExpirationsAsyncWithHttpInfo
      *
      * List the option expirations of an underlying
      *
@@ -438,21 +438,21 @@ class Options
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionExpirations'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsOptionsExpirationsListAsyncWithHttpInfo(
+    public function listConnectionAccountOptionExpirationsAsyncWithHttpInfo(
         string $id,
         string $symbol,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionExpirations'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\OptionExpirations';
-        $request = $this->connectionAccountsOptionsExpirationsListRequest($id, $symbol, $expiration_type, $mode, $contentType);
+        $request = $this->listConnectionAccountOptionExpirationsRequest($id, $symbol, $expiration_type, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -499,42 +499,42 @@ class Options
     }
 
     /**
-     * Create request for operation 'connectionAccountsOptionsExpirationsList'
+     * Create request for operation 'listConnectionAccountOptionExpirations'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsExpirationsList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionExpirations'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsOptionsExpirationsListRequest(
+    public function listConnectionAccountOptionExpirationsRequest(
         string $id,
         string $symbol,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsExpirationsList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionExpirations'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsOptionsExpirationsList'
+                'Missing the required parameter $id when calling listConnectionAccountOptionExpirations'
             );
         }
         // verify the required parameter 'symbol' is set
         if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $symbol when calling connectionAccountsOptionsExpirationsList'
+                'Missing the required parameter $symbol when calling listConnectionAccountOptionExpirations'
             );
         }
         if (strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling Options.connectionAccountsOptionsExpirationsList, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Options.listConnectionAccountOptionExpirations, must be smaller than or equal to 64.');
         }
         if (!preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Options.connectionAccountsOptionsExpirationsList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Options.listConnectionAccountOptionExpirations, must conform to the pattern /\\S/.");
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/options/expirations';
@@ -624,7 +624,7 @@ class Options
     }
 
     /**
-     * Operation connectionAccountsOptionsStrikesList
+     * Operation listConnectionAccountOptionStrikes
      *
      * List the option strikes of an expiration
      *
@@ -635,13 +635,13 @@ class Options
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionStrikes'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem
      */
-    public function connectionAccountsOptionsStrikesList(
+    public function listConnectionAccountOptionStrikes(
         string $id,
         string $symbol,
         string $expiration_date,
@@ -649,15 +649,15 @@ class Options
         ?int $strike_count = null,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionStrikes'][0]
     ): \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem
     {
-        list($response) = $this->connectionAccountsOptionsStrikesListWithHttpInfo($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
+        list($response) = $this->listConnectionAccountOptionStrikesWithHttpInfo($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
         return $response;
     }
 
     /**
-     * Operation connectionAccountsOptionsStrikesListWithHttpInfo
+     * Operation listConnectionAccountOptionStrikesWithHttpInfo
      *
      * List the option strikes of an expiration
      *
@@ -668,13 +668,13 @@ class Options
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionStrikes'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\OptionStrikes|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function connectionAccountsOptionsStrikesListWithHttpInfo(
+    public function listConnectionAccountOptionStrikesWithHttpInfo(
         string $id,
         string $symbol,
         string $expiration_date,
@@ -682,10 +682,10 @@ class Options
         ?int $strike_count = null,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionStrikes'][0]
     ): array
     {
-        $request = $this->connectionAccountsOptionsStrikesListRequest($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
+        $request = $this->listConnectionAccountOptionStrikesRequest($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -908,7 +908,7 @@ class Options
     }
 
     /**
-     * Operation connectionAccountsOptionsStrikesListAsync
+     * Operation listConnectionAccountOptionStrikesAsync
      *
      * List the option strikes of an expiration
      *
@@ -919,12 +919,12 @@ class Options
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionStrikes'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsOptionsStrikesListAsync(
+    public function listConnectionAccountOptionStrikesAsync(
         string $id,
         string $symbol,
         string $expiration_date,
@@ -932,10 +932,10 @@ class Options
         ?int $strike_count = null,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionStrikes'][0]
     ): PromiseInterface
     {
-        return $this->connectionAccountsOptionsStrikesListAsyncWithHttpInfo($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType)
+        return $this->listConnectionAccountOptionStrikesAsyncWithHttpInfo($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -944,7 +944,7 @@ class Options
     }
 
     /**
-     * Operation connectionAccountsOptionsStrikesListAsyncWithHttpInfo
+     * Operation listConnectionAccountOptionStrikesAsyncWithHttpInfo
      *
      * List the option strikes of an expiration
      *
@@ -955,12 +955,12 @@ class Options
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionStrikes'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function connectionAccountsOptionsStrikesListAsyncWithHttpInfo(
+    public function listConnectionAccountOptionStrikesAsyncWithHttpInfo(
         string $id,
         string $symbol,
         string $expiration_date,
@@ -968,11 +968,11 @@ class Options
         ?int $strike_count = null,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionStrikes'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\OptionStrikes';
-        $request = $this->connectionAccountsOptionsStrikesListRequest($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
+        $request = $this->listConnectionAccountOptionStrikesRequest($id, $symbol, $expiration_date, $option_type, $strike_count, $expiration_type, $mode, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1019,7 +1019,7 @@ class Options
     }
 
     /**
-     * Create request for operation 'connectionAccountsOptionsStrikesList'
+     * Create request for operation 'listConnectionAccountOptionStrikes'
      *
      * @param  string $id The id of the connection account. (required)
      * @param  string $symbol The underlying whose option chain to read: a stock or ETF ticker (SPY) or an index (SPX). A futures, crypto or forex symbol has no option chain here. Write it as the ticker is named (&#x60;AAPL&#x60;, &#x60;SPX&#x60;): &#x60;GET /v1/tickers&#x60; lists the names TradersPost knows, and you only need it to look one up. (required)
@@ -1028,12 +1028,12 @@ class Options
      * @param  int|null $strike_count How many strikes to return: the rows nearest the current price of the underlying, both sides, listed by price (a call and a put list the same strikes; an index can list a price under two roots, each is a row). Defaults to 12 rows (not 6 prices a side), at most 200. (optional)
      * @param  \TradersPost\Model\ExpirationType|null $expiration_type Only expirations of this type, judged by calendar: zero_dte expires today; daily is Monday to Thursday; weekly is a Friday that is not the monthly; monthly is the third Friday of the month; end_of_month is the last trading day of a month that does not end a quarter; quarterly is the last trading day of March, June, September or December; leaps expires a year or more from today. Left out, every type (zero_dte, daily, weekly, monthly, end_of_month, quarterly, leaps). A broker that cannot narrow by type returns every date. (optional)
      * @param  \TradersPost\Model\TradingMode|null $mode Which side of the connection account to use: &#x60;paper&#x60; or &#x60;live&#x60;. Only needed for a legacy connection that has both a paper and a live account, where it is never defaulted. Otherwise leave it out. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['connectionAccountsOptionsStrikesList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listConnectionAccountOptionStrikes'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function connectionAccountsOptionsStrikesListRequest(
+    public function listConnectionAccountOptionStrikesRequest(
         string $id,
         string $symbol,
         string $expiration_date,
@@ -1041,41 +1041,41 @@ class Options
         ?int $strike_count = null,
         ?\TradersPost\Model\ExpirationType $expiration_type = null,
         ?\TradersPost\Model\TradingMode $mode = null,
-        string $contentType = self::contentTypes['connectionAccountsOptionsStrikesList'][0]
+        string $contentType = self::contentTypes['listConnectionAccountOptionStrikes'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling connectionAccountsOptionsStrikesList'
+                'Missing the required parameter $id when calling listConnectionAccountOptionStrikes'
             );
         }
         // verify the required parameter 'symbol' is set
         if ($symbol === null || (is_array($symbol) && count($symbol) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $symbol when calling connectionAccountsOptionsStrikesList'
+                'Missing the required parameter $symbol when calling listConnectionAccountOptionStrikes'
             );
         }
         if (strlen($symbol) > 64) {
-            throw new InvalidArgumentException('invalid length for "$symbol" when calling Options.connectionAccountsOptionsStrikesList, must be smaller than or equal to 64.');
+            throw new InvalidArgumentException('invalid length for "$symbol" when calling Options.listConnectionAccountOptionStrikes, must be smaller than or equal to 64.');
         }
         if (!preg_match("/\\S/", $symbol)) {
-            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Options.connectionAccountsOptionsStrikesList, must conform to the pattern /\\S/.");
+            throw new InvalidArgumentException("invalid value for \"symbol\" when calling Options.listConnectionAccountOptionStrikes, must conform to the pattern /\\S/.");
         }
         // verify the required parameter 'expiration_date' is set
         if ($expiration_date === null || (is_array($expiration_date) && count($expiration_date) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $expiration_date when calling connectionAccountsOptionsStrikesList'
+                'Missing the required parameter $expiration_date when calling listConnectionAccountOptionStrikes'
             );
         }
         if (!preg_match("/^\\d{4}-\\d{2}-\\d{2}$/", $expiration_date)) {
-            throw new InvalidArgumentException("invalid value for \"expiration_date\" when calling Options.connectionAccountsOptionsStrikesList, must conform to the pattern /^\\d{4}-\\d{2}-\\d{2}$/.");
+            throw new InvalidArgumentException("invalid value for \"expiration_date\" when calling Options.listConnectionAccountOptionStrikes, must conform to the pattern /^\\d{4}-\\d{2}-\\d{2}$/.");
         }
         if ($strike_count !== null && $strike_count > 200) {
-            throw new InvalidArgumentException('invalid value for "$strike_count" when calling Options.connectionAccountsOptionsStrikesList, must be smaller than or equal to 200.');
+            throw new InvalidArgumentException('invalid value for "$strike_count" when calling Options.listConnectionAccountOptionStrikes, must be smaller than or equal to 200.');
         }
         if ($strike_count !== null && $strike_count < 1) {
-            throw new InvalidArgumentException('invalid value for "$strike_count" when calling Options.connectionAccountsOptionsStrikesList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$strike_count" when calling Options.listConnectionAccountOptionStrikes, must be bigger than or equal to 1.');
         }
 
         $resourcePath = '/v1/connection-accounts/{id}/options/strikes';

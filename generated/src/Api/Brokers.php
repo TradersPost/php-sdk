@@ -73,13 +73,13 @@ class Brokers
 
     /** @var array<string,string[]> $contentTypes **/
     public const contentTypes = [
-        'brokersCapabilitiesGet' => [
+        'getBroker' => [
             'application/json',
         ],
-        'brokersGet' => [
+        'getBrokerCapabilities' => [
             'application/json',
         ],
-        'brokersList' => [
+        'listBrokers' => [
             'application/json',
         ],
     ];
@@ -131,48 +131,416 @@ class Brokers
     }
 
     /**
-     * Operation brokersCapabilitiesGet
+     * Operation getBroker
+     *
+     * Get a broker
+     *
+     * @param  string $id The id of the broker. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBroker'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return \TradersPost\Model\Broker|\TradersPost\Model\Problem
+     */
+    public function getBroker(
+        string $id,
+        string $contentType = self::contentTypes['getBroker'][0]
+    ): \TradersPost\Model\Broker|\TradersPost\Model\Problem
+    {
+        list($response) = $this->getBrokerWithHttpInfo($id, $contentType);
+        return $response;
+    }
+
+    /**
+     * Operation getBrokerWithHttpInfo
+     *
+     * Get a broker
+     *
+     * @param  string $id The id of the broker. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBroker'] to see the possible values for this operation
+     *
+     * @throws ApiException on non-2xx response or if the response body is not in the expected format
+     * @throws InvalidArgumentException
+     * @return array{0: \TradersPost\Model\Broker|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
+     */
+    public function getBrokerWithHttpInfo(
+        string $id,
+        string $contentType = self::contentTypes['getBroker'][0]
+    ): array
+    {
+        $request = $this->getBrokerRequest($id, $contentType);
+
+        try {
+            $options = $this->createHttpClientOption();
+            try {
+                $response = $this->client->send($request, $options);
+            } catch (RequestException $e) {
+                $eResponse = $this->getExceptionResponse($e);
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    $eResponse?->getHeaders(),
+                    $eResponse ? (string) $eResponse->getBody() : null
+                );
+            } catch (NetworkExceptionInterface $e) {
+                throw new ApiException(
+                    "[{$e->getCode()}] {$e->getMessage()}",
+                    (int) $e->getCode(),
+                    null,
+                    null
+                );
+            }
+
+            $statusCode = $response->getStatusCode();
+
+            switch($statusCode) {
+                case 200:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Broker',
+                        $request,
+                        $response,
+                    );
+                case 401:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 402:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 403:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 404:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 429:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 500:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+                case 503:
+                    return $this->handleResponseWithDataType(
+                        '\TradersPost\Model\Problem',
+                        $request,
+                        $response,
+                    );
+            }
+
+            if ($statusCode < 200 || $statusCode > 299) {
+                throw new ApiException(
+                    sprintf(
+                        '[%d] Error connecting to the API (%s)',
+                        $statusCode,
+                        (string) $request->getUri()
+                    ),
+                    $statusCode,
+                    $response->getHeaders(),
+                    (string) $response->getBody()
+                );
+            }
+
+            return $this->handleResponseWithDataType(
+                '\TradersPost\Model\Broker',
+                $request,
+                $response,
+            );
+        } catch (ApiException $e) {
+            switch ($e->getCode()) {
+                case 200:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Broker',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 401:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 402:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 403:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 404:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 429:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 500:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+                case 503:
+                    $data = ObjectSerializer::deserialize(
+                        $e->getResponseBody(),
+                        '\TradersPost\Model\Problem',
+                        $e->getResponseHeaders()
+                    );
+                    $e->setResponseObject($data);
+                    throw $e;
+            }
+        
+            throw $e;
+        }
+    }
+
+    /**
+     * Operation getBrokerAsync
+     *
+     * Get a broker
+     *
+     * @param  string $id The id of the broker. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBroker'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getBrokerAsync(
+        string $id,
+        string $contentType = self::contentTypes['getBroker'][0]
+    ): PromiseInterface
+    {
+        return $this->getBrokerAsyncWithHttpInfo($id, $contentType)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getBrokerAsyncWithHttpInfo
+     *
+     * Get a broker
+     *
+     * @param  string $id The id of the broker. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBroker'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return PromiseInterface
+     */
+    public function getBrokerAsyncWithHttpInfo(
+        string $id,
+        string $contentType = self::contentTypes['getBroker'][0]
+    ): PromiseInterface
+    {
+        $returnType = '\TradersPost\Model\Broker';
+        $request = $this->getBrokerRequest($id, $contentType);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
+                        $content = $response->getBody(); //stream goes to serializer
+                    } else {
+                        $content = (string) $response->getBody();
+                        if ($returnType !== 'string') {
+                            $content = json_decode($content);
+                        }
+                    }
+
+                    return [
+                        ObjectSerializer::deserialize($content, $returnType, []),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    $response = $this->getExceptionResponse($exception);
+                    if ($response === null) {
+                        throw new ApiException(
+                            "[{$exception->getCode()}] {$exception->getMessage()}",
+                            (int) $exception->getCode(),
+                            null,
+                            null
+                        );
+                    }
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        (string) $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getBroker'
+     *
+     * @param  string $id The id of the broker. (required)
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBroker'] to see the possible values for this operation
+     *
+     * @throws InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    public function getBrokerRequest(
+        string $id,
+        string $contentType = self::contentTypes['getBroker'][0]
+    ): Request
+    {
+        // verify the required parameter 'id' is set
+        if ($id === null || (is_array($id) && count($id) === 0)) {
+            throw new InvalidArgumentException(
+                'Missing the required parameter $id when calling getBroker'
+            );
+        }
+
+        $resourcePath = '/v1/brokers/{id}';
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+
+
+        // path params
+        if ($id !== null) {
+            $resourcePath = str_replace(
+                '{id}',
+                ObjectSerializer::toPathValue($id),
+                $resourcePath
+            );
+        }
+
+
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json', 'application/problem+json', ],
+            $contentType,
+            $multipart
+        );
+
+
+        // this endpoint requires OAuth (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        // this endpoint requires Bearer authentication (access token)
+        if (!empty($this->config->getAccessToken())) {
+            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
+        }
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        $operationHost = $this->config->getHost();
+        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
+        return new Request(
+            'GET',
+            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getBrokerCapabilities
      *
      * Get what a broker supports
      *
      * @param  string $id The id of the broker. (required)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrokerCapabilities'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem
      */
-    public function brokersCapabilitiesGet(
+    public function getBrokerCapabilities(
         string $id,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $contentType = self::contentTypes['getBrokerCapabilities'][0]
     ): \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem
     {
-        list($response) = $this->brokersCapabilitiesGetWithHttpInfo($id, $asset_class, $contentType);
+        list($response) = $this->getBrokerCapabilitiesWithHttpInfo($id, $asset_class, $contentType);
         return $response;
     }
 
     /**
-     * Operation brokersCapabilitiesGetWithHttpInfo
+     * Operation getBrokerCapabilitiesWithHttpInfo
      *
      * Get what a broker supports
      *
      * @param  string $id The id of the broker. (required)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrokerCapabilities'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\BrokerCapabilities|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function brokersCapabilitiesGetWithHttpInfo(
+    public function getBrokerCapabilitiesWithHttpInfo(
         string $id,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $contentType = self::contentTypes['getBrokerCapabilities'][0]
     ): array
     {
-        $request = $this->brokersCapabilitiesGetRequest($id, $asset_class, $contentType);
+        $request = $this->getBrokerCapabilitiesRequest($id, $asset_class, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -353,24 +721,24 @@ class Brokers
     }
 
     /**
-     * Operation brokersCapabilitiesGetAsync
+     * Operation getBrokerCapabilitiesAsync
      *
      * Get what a broker supports
      *
      * @param  string $id The id of the broker. (required)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrokerCapabilities'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersCapabilitiesGetAsync(
+    public function getBrokerCapabilitiesAsync(
         string $id,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $contentType = self::contentTypes['getBrokerCapabilities'][0]
     ): PromiseInterface
     {
-        return $this->brokersCapabilitiesGetAsyncWithHttpInfo($id, $asset_class, $contentType)
+        return $this->getBrokerCapabilitiesAsyncWithHttpInfo($id, $asset_class, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -379,25 +747,25 @@ class Brokers
     }
 
     /**
-     * Operation brokersCapabilitiesGetAsyncWithHttpInfo
+     * Operation getBrokerCapabilitiesAsyncWithHttpInfo
      *
      * Get what a broker supports
      *
      * @param  string $id The id of the broker. (required)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrokerCapabilities'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersCapabilitiesGetAsyncWithHttpInfo(
+    public function getBrokerCapabilitiesAsyncWithHttpInfo(
         string $id,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $contentType = self::contentTypes['getBrokerCapabilities'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\BrokerCapabilities';
-        $request = $this->brokersCapabilitiesGetRequest($id, $asset_class, $contentType);
+        $request = $this->getBrokerCapabilitiesRequest($id, $asset_class, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -444,25 +812,25 @@ class Brokers
     }
 
     /**
-     * Create request for operation 'brokersCapabilitiesGet'
+     * Create request for operation 'getBrokerCapabilities'
      *
      * @param  string $id The id of the broker. (required)
      * @param  \TradersPost\Model\AssetClass|null $asset_class Narrow the capabilities (order types, time in force, order classes, bracket orders, trailing stops and trailing stop legs, extended hours, quotes, shorting, fractional quantity) to one asset class: us_equity, futures, option, index_options, crypto, crypto_futures, forex. Left out, the capabilities of the broker as a whole. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersCapabilitiesGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['getBrokerCapabilities'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function brokersCapabilitiesGetRequest(
+    public function getBrokerCapabilitiesRequest(
         string $id,
         ?\TradersPost\Model\AssetClass $asset_class = null,
-        string $contentType = self::contentTypes['brokersCapabilitiesGet'][0]
+        string $contentType = self::contentTypes['getBrokerCapabilities'][0]
     ): Request
     {
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling brokersCapabilitiesGet'
+                'Missing the required parameter $id when calling getBrokerCapabilities'
             );
         }
 
@@ -533,416 +901,48 @@ class Brokers
     }
 
     /**
-     * Operation brokersGet
-     *
-     * Get a broker
-     *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return \TradersPost\Model\Broker|\TradersPost\Model\Problem
-     */
-    public function brokersGet(
-        string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
-    ): \TradersPost\Model\Broker|\TradersPost\Model\Problem
-    {
-        list($response) = $this->brokersGetWithHttpInfo($id, $contentType);
-        return $response;
-    }
-
-    /**
-     * Operation brokersGetWithHttpInfo
-     *
-     * Get a broker
-     *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
-     *
-     * @throws ApiException on non-2xx response or if the response body is not in the expected format
-     * @throws InvalidArgumentException
-     * @return array{0: \TradersPost\Model\Broker|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
-     */
-    public function brokersGetWithHttpInfo(
-        string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
-    ): array
-    {
-        $request = $this->brokersGetRequest($id, $contentType);
-
-        try {
-            $options = $this->createHttpClientOption();
-            try {
-                $response = $this->client->send($request, $options);
-            } catch (RequestException $e) {
-                $eResponse = $this->getExceptionResponse($e);
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    $eResponse?->getHeaders(),
-                    $eResponse ? (string) $eResponse->getBody() : null
-                );
-            } catch (NetworkExceptionInterface $e) {
-                throw new ApiException(
-                    "[{$e->getCode()}] {$e->getMessage()}",
-                    (int) $e->getCode(),
-                    null,
-                    null
-                );
-            }
-
-            $statusCode = $response->getStatusCode();
-
-            switch($statusCode) {
-                case 200:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Broker',
-                        $request,
-                        $response,
-                    );
-                case 401:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 402:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 403:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 404:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 429:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 500:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-                case 503:
-                    return $this->handleResponseWithDataType(
-                        '\TradersPost\Model\Problem',
-                        $request,
-                        $response,
-                    );
-            }
-
-            if ($statusCode < 200 || $statusCode > 299) {
-                throw new ApiException(
-                    sprintf(
-                        '[%d] Error connecting to the API (%s)',
-                        $statusCode,
-                        (string) $request->getUri()
-                    ),
-                    $statusCode,
-                    $response->getHeaders(),
-                    (string) $response->getBody()
-                );
-            }
-
-            return $this->handleResponseWithDataType(
-                '\TradersPost\Model\Broker',
-                $request,
-                $response,
-            );
-        } catch (ApiException $e) {
-            switch ($e->getCode()) {
-                case 200:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Broker',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 401:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 402:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 403:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 404:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 429:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 500:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-                case 503:
-                    $data = ObjectSerializer::deserialize(
-                        $e->getResponseBody(),
-                        '\TradersPost\Model\Problem',
-                        $e->getResponseHeaders()
-                    );
-                    $e->setResponseObject($data);
-                    throw $e;
-            }
-        
-            throw $e;
-        }
-    }
-
-    /**
-     * Operation brokersGetAsync
-     *
-     * Get a broker
-     *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function brokersGetAsync(
-        string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
-    ): PromiseInterface
-    {
-        return $this->brokersGetAsyncWithHttpInfo($id, $contentType)
-            ->then(
-                function ($response) {
-                    return $response[0];
-                }
-            );
-    }
-
-    /**
-     * Operation brokersGetAsyncWithHttpInfo
-     *
-     * Get a broker
-     *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return PromiseInterface
-     */
-    public function brokersGetAsyncWithHttpInfo(
-        string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
-    ): PromiseInterface
-    {
-        $returnType = '\TradersPost\Model\Broker';
-        $request = $this->brokersGetRequest($id, $contentType);
-
-        return $this->client
-            ->sendAsync($request, $this->createHttpClientOption())
-            ->then(
-                function ($response) use ($returnType) {
-                    if (in_array($returnType, ['\SplFileObject', '\Psr\Http\Message\StreamInterface'])) {
-                        $content = $response->getBody(); //stream goes to serializer
-                    } else {
-                        $content = (string) $response->getBody();
-                        if ($returnType !== 'string') {
-                            $content = json_decode($content);
-                        }
-                    }
-
-                    return [
-                        ObjectSerializer::deserialize($content, $returnType, []),
-                        $response->getStatusCode(),
-                        $response->getHeaders()
-                    ];
-                },
-                function ($exception) {
-                    $response = $this->getExceptionResponse($exception);
-                    if ($response === null) {
-                        throw new ApiException(
-                            "[{$exception->getCode()}] {$exception->getMessage()}",
-                            (int) $exception->getCode(),
-                            null,
-                            null
-                        );
-                    }
-                    $statusCode = $response->getStatusCode();
-                    throw new ApiException(
-                        sprintf(
-                            '[%d] Error connecting to the API (%s)',
-                            $statusCode,
-                            $exception->getRequest()->getUri()
-                        ),
-                        $statusCode,
-                        $response->getHeaders(),
-                        (string) $response->getBody()
-                    );
-                }
-            );
-    }
-
-    /**
-     * Create request for operation 'brokersGet'
-     *
-     * @param  string $id The id of the broker. (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersGet'] to see the possible values for this operation
-     *
-     * @throws InvalidArgumentException
-     * @return \GuzzleHttp\Psr7\Request
-     */
-    public function brokersGetRequest(
-        string $id,
-        string $contentType = self::contentTypes['brokersGet'][0]
-    ): Request
-    {
-        // verify the required parameter 'id' is set
-        if ($id === null || (is_array($id) && count($id) === 0)) {
-            throw new InvalidArgumentException(
-                'Missing the required parameter $id when calling brokersGet'
-            );
-        }
-
-        $resourcePath = '/v1/brokers/{id}';
-        $queryParams = [];
-        $headerParams = [];
-        $httpBody = '';
-        $multipart = false;
-
-
-
-        // path params
-        if ($id !== null) {
-            $resourcePath = str_replace(
-                '{id}',
-                ObjectSerializer::toPathValue($id),
-                $resourcePath
-            );
-        }
-
-
-        $headers = $this->headerSelector->selectHeaders(
-            ['application/json', 'application/problem+json', ],
-            $contentType,
-            $multipart
-        );
-
-
-        // this endpoint requires OAuth (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        // this endpoint requires Bearer authentication (access token)
-        if (!empty($this->config->getAccessToken())) {
-            $headers['Authorization'] = 'Bearer ' . $this->config->getAccessToken();
-        }
-
-        $defaultHeaders = [];
-        if ($this->config->getUserAgent()) {
-            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
-        }
-
-        $headers = array_merge(
-            $defaultHeaders,
-            $headerParams,
-            $headers
-        );
-
-        $operationHost = $this->config->getHost();
-        $query = ObjectSerializer::buildQuery($queryParams, PHP_QUERY_RFC3986, $this->config);
-        return new Request(
-            'GET',
-            $operationHost . $resourcePath . ($query ? "?{$query}" : ''),
-            $headers,
-            $httpBody
-        );
-    }
-
-    /**
-     * Operation brokersList
+     * Operation listBrokers
      *
      * List brokers
      *
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrokers'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return \TradersPost\Model\BrokerList|\TradersPost\Model\Problem
      */
-    public function brokersList(
+    public function listBrokers(
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
+        string $contentType = self::contentTypes['listBrokers'][0]
     ): \TradersPost\Model\BrokerList|\TradersPost\Model\Problem
     {
-        list($response) = $this->brokersListWithHttpInfo($limit, $cursor, $contentType);
+        list($response) = $this->listBrokersWithHttpInfo($limit, $cursor, $contentType);
         return $response;
     }
 
     /**
-     * Operation brokersListWithHttpInfo
+     * Operation listBrokersWithHttpInfo
      *
      * List brokers
      *
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrokers'] to see the possible values for this operation
      *
      * @throws ApiException on non-2xx response or if the response body is not in the expected format
      * @throws InvalidArgumentException
      * @return array{0: \TradersPost\Model\BrokerList|\TradersPost\Model\Problem, 1: int, 2: array<string, string[]>} [response data, HTTP status code, HTTP response headers]
      */
-    public function brokersListWithHttpInfo(
+    public function listBrokersWithHttpInfo(
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
+        string $contentType = self::contentTypes['listBrokers'][0]
     ): array
     {
-        $request = $this->brokersListRequest($limit, $cursor, $contentType);
+        $request = $this->listBrokersRequest($limit, $cursor, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1123,24 +1123,24 @@ class Brokers
     }
 
     /**
-     * Operation brokersListAsync
+     * Operation listBrokersAsync
      *
      * List brokers
      *
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrokers'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersListAsync(
+    public function listBrokersAsync(
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
+        string $contentType = self::contentTypes['listBrokers'][0]
     ): PromiseInterface
     {
-        return $this->brokersListAsyncWithHttpInfo($limit, $cursor, $contentType)
+        return $this->listBrokersAsyncWithHttpInfo($limit, $cursor, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1149,25 +1149,25 @@ class Brokers
     }
 
     /**
-     * Operation brokersListAsyncWithHttpInfo
+     * Operation listBrokersAsyncWithHttpInfo
      *
      * List brokers
      *
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrokers'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return PromiseInterface
      */
-    public function brokersListAsyncWithHttpInfo(
+    public function listBrokersAsyncWithHttpInfo(
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
+        string $contentType = self::contentTypes['listBrokers'][0]
     ): PromiseInterface
     {
         $returnType = '\TradersPost\Model\BrokerList';
-        $request = $this->brokersListRequest($limit, $cursor, $contentType);
+        $request = $this->listBrokersRequest($limit, $cursor, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1214,29 +1214,29 @@ class Brokers
     }
 
     /**
-     * Create request for operation 'brokersList'
+     * Create request for operation 'listBrokers'
      *
      * @param  int|null $limit How many items one page holds. (optional, default to 25)
      * @param  string|null $cursor The cursor a previous page returned as &#x60;next_cursor&#x60;. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['brokersList'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['listBrokers'] to see the possible values for this operation
      *
      * @throws InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function brokersListRequest(
+    public function listBrokersRequest(
         ?int $limit = 25,
         ?string $cursor = null,
-        string $contentType = self::contentTypes['brokersList'][0]
+        string $contentType = self::contentTypes['listBrokers'][0]
     ): Request
     {
         if ($limit !== null && $limit > 100) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Brokers.brokersList, must be smaller than or equal to 100.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Brokers.listBrokers, must be smaller than or equal to 100.');
         }
         if ($limit !== null && $limit < 1) {
-            throw new InvalidArgumentException('invalid value for "$limit" when calling Brokers.brokersList, must be bigger than or equal to 1.');
+            throw new InvalidArgumentException('invalid value for "$limit" when calling Brokers.listBrokers, must be bigger than or equal to 1.');
         }
         if ($cursor !== null && strlen($cursor) > 255) {
-            throw new InvalidArgumentException('invalid length for "$cursor" when calling Brokers.brokersList, must be smaller than or equal to 255.');
+            throw new InvalidArgumentException('invalid length for "$cursor" when calling Brokers.listBrokers, must be smaller than or equal to 255.');
         }
 
         $resourcePath = '/v1/brokers';
