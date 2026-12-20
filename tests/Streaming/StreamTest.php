@@ -19,7 +19,10 @@ use TradersPost\Streaming\Message\ErrorMessage;
 use TradersPost\Streaming\Message\Goodbye;
 use TradersPost\Streaming\Message\Hello;
 use TradersPost\Streaming\Message\Message;
+use TradersPost\Streaming\Message\OrderEvent;
+use TradersPost\Streaming\Message\PositionEvent;
 use TradersPost\Streaming\Message\Quote;
+use TradersPost\Streaming\Message\Snapshot;
 use TradersPost\Streaming\Message\Closed;
 use TradersPost\Streaming\Message\Connected;
 use TradersPost\Streaming\Message\Connecting;
@@ -89,6 +92,33 @@ final class StreamTest extends TestCase
         self::assertSame(['sub_0'], $quote->subscriptions());
         self::assertSame('2026-01-02T15:04:06Z', $quote->ts());
         self::assertSame(1, $quote->data()['future_field']);
+    }
+
+    public function testTheFramesOfTheRealGatewayArriveTypedThroughAStream(): void
+    {
+        $frames = array_values(array_filter(TypedMessageTest::realFrames(), static fn (array $f): bool => $f['type'] !== 'quote'));
+        $connector = new FakeConnector($this->gateway(static function (array $op, FakeConnection $c) use ($frames): void {
+            if ($op['op'] === 'subscribe') {
+                foreach ($frames as $frame) {
+                    $c->serverSend($frame);
+                }
+            }
+        }));
+
+        $got = $this->read($this->stream([Subscription::orders()], $connector), static fn (Message $m): bool => $m instanceof PositionEvent);
+        $messages = self::server($got);
+
+        $orders = array_values(array_filter($messages, static fn (Message $m): bool => $m instanceof OrderEvent));
+        self::assertSame(['created', 'updated', 'replaced', 'canceled', 'filled'], array_map(static fn (OrderEvent $m): ?string => $m->event(), $orders));
+        self::assertSame(array_map(static fn (OrderEvent $m): string => $m->order()['status'], $orders), array_map(static fn (OrderEvent $m): ?string => $m->toOrder()?->getStatus()?->value, $orders));
+        self::assertNotNull($orders[count($orders) - 1]->fill());
+        $snapshots = array_values(array_filter($messages, static fn (Message $m): bool => $m instanceof Snapshot));
+        self::assertCount(2, $snapshots);
+        self::assertNotSame([], $snapshots[0]->orders());
+        self::assertNotSame([], $snapshots[1]->positions());
+        $position = end($messages);
+        self::assertInstanceOf(PositionEvent::class, $position);
+        self::assertSame('BTC-USD', $position->toPosition()?->symbol);
     }
 
     public function testAReconnectOpensANewSessionSubscribesAgainAndSaysSo(): void

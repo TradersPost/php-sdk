@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace TradersPost\Streaming\Message;
 
-use TradersPost\Model\Position;
-
-/** A position changed (`closed` is true in it when the position is gone). */
+/** A position changed: the position after the change (`closed` is true in it when the position is gone). */
 final class PositionEvent extends AccountMessage
 {
     public function seq(): ?int
@@ -21,6 +19,8 @@ final class PositionEvent extends AccountMessage
     }
 
     /**
+     * The `data` of the frame as it came.
+     *
      * @return array<string, mixed>
      */
     public function position(): array
@@ -28,10 +28,10 @@ final class PositionEvent extends AccountMessage
         return Fields::map($this->raw, 'data');
     }
 
-    /** The position as the model `positions()->get()` returns (`side`, `quantity` and `averageEntryPrice`), or null for a frame of another shape. */
-    public function toPosition(): ?Position
+    /** The change as a `PositionChange` (symbol, side, quantity, `closed` and a nullable average entry price), or null for a frame of another shape. */
+    public function toPosition(): ?PositionChange
     {
-        return Typed::position($this->position());
+        return PositionChange::fromArray($this->position());
     }
 
     /** True when the position is gone. */

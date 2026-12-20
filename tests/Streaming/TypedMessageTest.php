@@ -11,6 +11,7 @@ use TradersPost\Streaming\Endpoint;
 use TradersPost\Streaming\Message\MessageFactory;
 use TradersPost\Streaming\Message\OrderEvent;
 use TradersPost\Streaming\Message\PositionEvent;
+use TradersPost\Streaming\Message\Quote;
 use TradersPost\Streaming\Message\Snapshot;
 
 /** The frames of the streaming guide, read as the models of the REST API. */
@@ -44,18 +45,72 @@ final class TypedMessageTest extends TestCase
         self::assertSame('a_status_of_next_year', $future->order()['status'], 'the raw value is still in the frame');
     }
 
-    public function testAPositionFrameIsThePositionModel(): void
+    public function testAPositionFrameIsAPositionChange(): void
     {
         $message = MessageFactory::make(Endpoint::Trading, ['type' => 'position', 'ts' => '2026-01-02T15:04:05.482Z', 'subscriptions' => ['sub_2'], 'stream' => 'positions', 'seq' => 18, 'data' => ['symbol' => 'TSLA', 'asset_class' => 'us_equity', 'side' => 'short', 'quantity' => '-5', 'closed' => false, 'average_entry_price' => '248.1']] + self::SOURCE);
 
         self::assertInstanceOf(PositionEvent::class, $message);
         $position = $message->toPosition();
         self::assertNotNull($position);
-        self::assertSame('TSLA', $position->getSymbol());
-        self::assertSame(PositionSide::SHORT, $position->getSide());
-        self::assertSame('-5', $position->getQuantity());
-        self::assertSame('248.1', $position->getAverageEntryPrice());
+        self::assertSame('TSLA', $position->symbol);
+        self::assertSame(PositionSide::SHORT, $position->side);
+        self::assertSame('-5', $position->quantity);
+        self::assertSame('248.1', $position->averageEntryPrice);
+        self::assertFalse($position->closed);
         self::assertFalse($message->closed());
+    }
+
+    /** @return list<array<string, mixed>> */
+    public static function realFrames(): array
+    {
+        /** @var list<array<string, mixed>> $frames */
+        $frames = json_decode((string) file_get_contents(__DIR__ . '/fixtures/real-frames.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        return $frames;
+    }
+
+    public function testEveryRealFrameTypeDecodesFromItsData(): void
+    {
+        $seen = [];
+
+        foreach (self::realFrames() as $frame) {
+            $message = MessageFactory::make($frame['type'] === 'quote' ? Endpoint::Market : Endpoint::Trading, $frame);
+            $seen[] = $message::class . ($frame['event'] ?? '');
+
+            if ($message instanceof OrderEvent) {
+                $order = $message->toOrder();
+                self::assertNotNull($order, 'the order of an `order` frame is its `data`');
+                self::assertSame($frame['data']['id'], $order->getId());
+                self::assertSame($frame['data']['id'], $message->orderId());
+                self::assertSame($frame['event'], $message->event());
+                self::assertSame($frame['seq'], $message->seq());
+                self::assertNotSame(OrderStatus::UNKNOWN_DEFAULT_OPEN_API, $order->getStatus());
+                self::assertSame($frame['data']['status'], $order->getStatus()?->value);
+                self::assertSame($frame['data']['quantity'], $order->getQuantity());
+                self::assertSame($frame['data']['limit_price'], $order->getLimitPrice());
+                self::assertSame($frame['connection_account_id'], $message->connectionAccountId());
+                self::assertSame(isset($frame['fill']), $message->fill() !== null);
+            } elseif ($message instanceof PositionEvent) {
+                $change = $message->toPosition();
+                self::assertNotNull($change, 'the change of a `position` frame is its `data`');
+                self::assertSame($frame['data']['symbol'], $change->symbol);
+                self::assertSame($frame['data']['quantity'], $change->quantity);
+                self::assertNull($change->averageEntryPrice, 'the broker did not say');
+                self::assertSame($frame['data']['closed'], $change->closed);
+            } elseif ($message instanceof Snapshot) {
+                self::assertSame(count($frame['data']), count($message->items()));
+                self::assertCount(count($frame['data']), $frame['stream'] === 'orders' ? $message->orders() : $message->positions());
+                self::assertNotSame([], $message->items());
+            } else {
+                self::assertInstanceOf(Quote::class, $message);
+                self::assertSame($frame['data']['symbol'], $message->symbol());
+            }
+        }
+
+        self::assertContains(OrderEvent::class . 'filled', $seen);
+        self::assertContains(OrderEvent::class . 'replaced', $seen);
+        self::assertContains(PositionEvent::class, $seen);
+        self::assertSame(2, count(array_keys($seen, Snapshot::class)));
     }
 
     public function testSnapshotsHoldTheModelsOfTheirStream(): void
