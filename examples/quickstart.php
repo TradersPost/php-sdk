@@ -9,6 +9,6 @@ $client = new Client();
 
 $strategies = $client->strategies()->list(owned: true);
 
-foreach ($strategies->getData() as $strategy) {
+foreach ($strategies->getData() ?? [] as $strategy) {
     echo $strategy->getId(), ' ', $strategy->getName(), "\n";
 }

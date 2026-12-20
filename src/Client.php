@@ -11,6 +11,7 @@ use TradersPost\Exception\ConfigurationException;
 use TradersPost\Internal\Guard;
 use TradersPost\Internal\Outcome;
 use TradersPost\Internal\Transport;
+use TradersPost\Streaming\SessionSettings;
 
 /** The TradersPost API: one method per group of operations (`$client->strategies()->list()`). Type against this to mock the client. */
 interface ClientInterface
@@ -81,6 +82,7 @@ class Client implements ClientInterface
     private readonly SubscriptionsResource $subscriptions;
     private readonly TickersResource $tickers;
     private readonly TradesResource $trades;
+    private readonly SessionSettings $streamingSession;
 
     /**
      * @param string|null     $token           a personal API token or an OAuth access token; the environment variable TRADERSPOST_TOKEN when omitted
@@ -126,6 +128,8 @@ class Client implements ClientInterface
             $configuration->setUserAgent($configuration->getUserAgent() . ' ' . $userAgentSuffix);
         }
 
+        $this->streamingSession = new SessionSettings(rtrim($baseUrl, '/'), $token, $configuration->getUserAgent(), $maxRetries);
+
         $transport = new Transport(
             $httpClient ?? new \GuzzleHttp\Client(['timeout' => $timeout, 'connect_timeout' => min($timeout, 10.0)]),
             $maxRetries,
@@ -147,6 +151,12 @@ class Client implements ClientInterface
         $this->subscriptions = new SubscriptionsResource(new Api\Subscriptions($transport, $configuration));
         $this->tickers = new TickersResource(new Api\Tickers($transport, $configuration));
         $this->trades = new TradesResource(new Api\Trades($transport, $configuration));
+    }
+
+    /** What `Streaming\Stream` opens its sessions with, on the event loop and not through the blocking HTTP client: the base URL, token and retry count of this client. @internal */
+    public function streamingSession(): SessionSettings
+    {
+        return $this->streamingSession;
     }
 
     /** {@inheritDoc} */

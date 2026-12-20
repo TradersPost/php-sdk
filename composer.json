@@ -23,7 +23,12 @@
         "psr/http-message": "^1.1 || ^2.0"
     },
     "require-dev": {
+        "amphp/websocket-client": "^2.0",
+        "amphp/websocket-server": "^4.0",
         "phpunit/phpunit": "^10.5 || ^11.0"
+    },
+    "suggest": {
+        "amphp/websocket-client": "^2.0 to stream quotes, orders and positions over WebSockets (the Stream class)"
     },
     "autoload": {
         "psr-4": {

@@ -57,3 +57,4 @@ jobs:
         run: |
           node contract/check-readme.js README.md examples/quickstart.php php
           php -l examples/quickstart.php
+          php -l examples/streaming.php

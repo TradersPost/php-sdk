@@ -172,7 +172,7 @@ final class Transport implements ClientInterface
     }
 
     /** Seconds: what `Retry-After` asks for (at most 30), else the backoff. */
-    private static function delay(ResponseInterface $response, int $attempt): float
+    public static function delay(ResponseInterface $response, int $attempt): float
     {
         $header = $response->getHeaderLine('Retry-After');
 
@@ -186,7 +186,7 @@ final class Transport implements ClientInterface
     }
 
     /** Seconds: 0.5, 1, 2, 4, 8 at most, each between its half and its whole. */
-    private static function backoff(int $attempt): float
+    public static function backoff(int $attempt): float
     {
         return min(0.5 * 2 ** $attempt, 8.0) * (0.5 + mt_rand() / mt_getrandmax() / 2);
     }

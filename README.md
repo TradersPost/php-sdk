@@ -52,7 +52,7 @@ $client = new Client();
 
 $strategies = $client->strategies()->list(owned: true);
 
-foreach ($strategies->getData() as $strategy) {
+foreach ($strategies->getData() ?? [] as $strategy) {
     echo $strategy->getId(), ' ', $strategy->getName(), "\n";
 }
 ```
@@ -252,6 +252,88 @@ as `null`, so a fake needs only the fields your code reads.
 
 To test the SDK's own behavior (retries, errors) with your code, inject a PSR-18 client that answers what you script:
 `new Client('test-token', httpClient: $stub)`; the SDK's [`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a ten-line example.
+
+## Streaming
+
+Real-time quotes, orders and positions arrive over WebSockets, as typed messages in a plain `foreach`. The WebSocket package is optional,
+so a project that only calls the REST API does not install it:
+
+```bash
+composer require amphp/websocket-client
+```
+
+```php
+<?php
+
+use Amp\DeferredCancellation;
+use Revolt\EventLoop;
+use TradersPost\Client;
+use TradersPost\Streaming\Message\OrderEvent;
+use TradersPost\Streaming\Message\Quote;
+use TradersPost\Streaming\Message\Reconnected;
+use TradersPost\Streaming\Message\Snapshot;
+use TradersPost\Streaming\Stream;
+use TradersPost\Streaming\StreamException;
+use TradersPost\Streaming\Subscription;
+
+// The token comes from the environment variable TRADERSPOST_TOKEN, like every call of the client.
+$client = new Client();
+
+// One socket for quotes and one for orders and positions; each is opened only if you subscribe to something it carries.
+$stream = Stream::open($client, [
+    Subscription::quotes(['AAPL', 'MSFT'], minIntervalMs: 250),
+    Subscription::trade(),
+]);
+
+// Ctrl+C ends the loop cleanly and closes both sockets.
+$cancel = new DeferredCancellation();
+EventLoop::onSignal(SIGINT, static fn () => $cancel->cancel());
+
+try {
+    foreach ($stream->messages($cancel->getCancellation()) as $message) {
+        match (true) {
+            $message instanceof Quote => printf("%s bid %s ask %s\n", $message->symbol(), $message->bid(), $message->ask()),
+            $message instanceof OrderEvent => printf("order %s: %s\n", $message->orderId() ?? '?', $message->event()),
+            $message instanceof Snapshot => printf("snapshot of %s: %d items\n", $message->stream(), count($message->items())),
+            // The connection was replaced: what you hold may be stale until the snapshots that follow arrive.
+            $message instanceof Reconnected => printf("%s reconnected\n", $message->endpoint->value),
+            default => null,
+        };
+    }
+} catch (StreamException $e) {
+    // An endpoint cannot be reconnected (access removed, replaced by a newer connection ...): $e->reason says why.
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+```
+
+A `Stream` runs on the [Revolt](https://revolt.run) event loop (amphp), so it is for scripts and workers run from the command line, not
+for PHP-FPM or other request-per-process runtimes. Without the package, `Stream::open()` throws a `StreamingDependencyException` that
+says `composer require amphp/websocket-client`.
+
+- Quotes use the market endpoint and orders and positions the trading endpoint: a stream opens only the sockets its subscriptions need.
+  `Subscription::quotes()`, `orders()`, `positions()` and `trade()` (both) take the accounts, symbols and filters of the
+  [streaming guide](https://docs.traderspost.io/developer-resources/public-api-streaming).
+- Messages are `Hello`, `Subscribed`, `Quote`, `OrderEvent`, `PositionEvent`, `Snapshot`, `AccountStatus`, `SourceStatus`,
+  `AccessChanged`, `Goodbye`, `ErrorMessage`, `Reconnected` (made by the SDK) and `Unknown`. A message type or field the SDK does not
+  know never ends a stream: it is an `Unknown`, or just in `$message->raw`. Decimals stay strings, as in the REST API.
+- The stream opens a new session for every connection (a ticket works once), subscribes after every `hello`, pings every 20 seconds,
+  replaces a connection that was silent for 60 seconds, renews the session before it ends without dropping the socket, and reconnects
+  with a back-off (1, 2, 4 ... 30 seconds plus jitter) that honours `goodbye.reconnect_after_ms` and `Retry-After`. After a reconnect you
+  get a `Reconnected`, then the new snapshots: replace what you hold.
+- Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection)
+  throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects
+  after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`.
+- `$stream->stop()` or the `Cancellation` you pass to `messages()` ends the loop, closes the sockets and interrupts any back-off at once.
+- The queue between the socket and your loop is bounded (`StreamOptions::$queueSize`, 1000). A loop that cannot keep up stops the socket
+  being read; the server then cuts the connection (4509) and the stream reconnects with fresh snapshots. Nothing is dropped without a
+  `Reconnected`.
+- A token or ticket is never in an exception message.
+- The session calls (at each connection and renewal) go through amphp/http-client, so they never block the loop: pings, the silence
+  watchdog and the other endpoint keep running while one is pending. They send your `Client`'s token, base URL and User-Agent, and follow
+  its rules for a write: one `Idempotency-Key` for every try, a retry after a 429, a 503 with `Retry-After` or a request that never left
+  (up to `maxRetries`), and the same exceptions. A `Client` built with your own PSR-18 `httpClient` is not used for them: for a proxy
+  or a private CA pass an `Amp\Http\Client\HttpClient` as the `httpClient` argument of `Stream::open()`. For tests, `Stream` takes a `Connector` and a `Clock`: see `tests/Streaming` for an in-memory gateway.
 
 ## Versioning
 
