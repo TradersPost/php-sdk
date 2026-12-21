@@ -167,7 +167,7 @@ $options = new StreamOptions(gatewayUrl: 'wss://stream.dev.example.test');
 A stack with its own certificate authority needs that CA trusted by the HTTP clients: see [Gateway host, private CA and amphp](#gateway-host-private-ca-and-amphp).
 Both the REST calls (Guzzle `verify`) and the stream (session call and WebSocket socket, one amphp `HttpClient`) are tested against local TLS servers signed by a throwaway CA.
 
-### Pagination
+## Pagination
 
 A list method answers one page. Its `listAll` twin (`$client->strategies()->listAll(...)`, `$client->subscriptions()->listAll(...)`, ...) takes the same filters and returns a `Generator` over the items of every page: it follows `next_cursor` for you and fetches the next page only when the loop needs it. `limit` sets the size of a page.
 
@@ -187,7 +187,7 @@ answers what would happen.
 ```php
 $preview = $client->strategies()->previewEnable('strategy-id');
 
-foreach ($preview->getWouldChange() as $strategy) {
+foreach ($preview->getWouldChange() ?? [] as $strategy) {
     echo 'would enable ', $strategy->getName(), "\n";
 }
 
@@ -327,7 +327,7 @@ Models are built with named arguments, so a typo is an error: `new Strategy(id: 
 as `null`, so a fake needs only the fields your code reads.
 
 To test the SDK's own behavior (errors, `retryAfter`) with your code, inject a PSR-18 client that answers what you script:
-`new Client('test-token', httpClient: $stub)`; the SDK's [`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a ten-line example.
+`new Client('test-token', httpClient: $stub)`; the SDK's [`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a short example.
 
 ## Streaming
 
@@ -403,8 +403,7 @@ says `composer require amphp/websocket-client`.
 - Connection state arrives as messages too, made by the SDK (all extend `StateMessage`): `Connecting(attempt)` before every try,
   `Connected(connection)` once the server said `hello`, `Closed(code)` when a connected socket ends, and `Reconnecting(attempt, delay,
   closeCode, reason)` before every wait, **including when the session could not be opened** (a 503, a refused connection), so a stream
-  that cannot connect is never silent. They match the `connecting`, `connected`, `reconnecting` and `closed` of the Go, Rust, TypeScript
-  and Python SDKs (`attempt` counts from 1 and starts again after a connection that stayed up).
+  that cannot connect is never silent. `attempt` counts from 1 and starts again after a connection that stayed up.
 - Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection)
   throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects
   after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`, except a 401 (an expired ticket), which gets exactly one more try with a fresh session: a second 401 in a row ends the stream, and the count starts again after a connection that reached `hello`.
