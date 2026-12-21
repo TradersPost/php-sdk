@@ -1,0 +1,193 @@
+<?php
+
+declare(strict_types=1);
+
+namespace TradersPost\Exception;
+
+use Psr\Http\Message\ResponseInterface;
+use Throwable;
+use TradersPost\ApiException;
+use TradersPost\Model\Problem;
+use TradersPost\ObjectSerializer;
+
+/**
+ * The API answered with a failure: catch this to catch every answer that is not a success. Its subclasses name the common statuses
+ * (`BadRequestException` 400 and `ValidationException` 422, `AuthenticationException` 401, `PaymentRequiredException` 402,
+ * `PermissionException` 403, `NotFoundException` 404, `ConflictException` 409, `RateLimitException` 429, `ServerException` 5xx); any
+ * other status (405, 410, 413 ...) is an `ApiErrorException` itself, never lost.
+ *
+ * - `$status` is the HTTP status, and `getCode()` too;
+ * - `$problemCode` is the API's stable problem code (`not_found`, `validation_failed`, `rate_limited`, ...), when the API sent one;
+ * - `getMessage()` is the `detail` of the problem (its `title` when there is no detail), nothing else of the answer;
+ * - `$problem` is the parsed `application/problem+json` body, when there was one;
+ * - `$headers` are all the response headers, as the server sent them, and `$body` is the raw body;
+ * - `$requestId` is the id to quote to TradersPost support (from the problem or the `X-Request-Id` header);
+ * - `$retryAfter` is the seconds the API asked to wait (a `Retry-After` of delta-seconds or an HTTP date), null when it did not.
+ *
+ * See `TradersPostException` for `isRetryable()`, `$outcomeUnknown` and `$idempotencyKey`.
+ */
+class ApiErrorException extends TradersPostException
+{
+    /** @param array<array<string>> $headers the response headers, by name as the server sent it */
+    public function __construct(
+        string $message,
+        public readonly int $status = 0,
+        public readonly ?string $problemCode = null,
+        public readonly ?Problem $problem = null,
+        public readonly ?string $requestId = null,
+        public readonly ?float $retryAfter = null,
+        public readonly array $headers = [],
+        bool $retryable = false,
+        ?Throwable $previous = null,
+        public readonly string $body = '',
+        ?string $idempotencyKey = null,
+        bool $outcomeUnknown = false,
+    ) {
+        parent::__construct($message, $previous, $retryable, $outcomeUnknown, $idempotencyKey, $status);
+    }
+
+    /**
+     * The exception for a response that is not a success: the subclass of its status, with what the problem body says.
+     *
+     * @param string      $method         the HTTP method of the call, which decides what `isRetryable()` and `$outcomeUnknown` say
+     * @param bool        $brokerWrite    whether the call sends an order or closes a position at the broker (see `judge()`)
+     * @param string|null $idempotencyKey the key that was sent with the call
+     *
+     * @internal
+     */
+    public static function fromResponse(ResponseInterface $response, string $method = 'GET', bool $brokerWrite = false, ?string $idempotencyKey = null): self
+    {
+        $status = $response->getStatusCode();
+        $body   = (string) $response->getBody();
+        $data   = json_decode($body, true);
+        $data   = is_array($data) ? $data : [];
+        $detail = $data['detail'] ?? null;
+        $title  = $data['title'] ?? null;
+        $code   = $data['code'] ?? null;
+        $id     = $data['request_id'] ?? null;
+
+        $message = is_string($detail) && $detail !== '' ? $detail : (is_string($title) && $title !== '' ? $title : 'HTTP ' . $status);
+        $request = $response->getHeaderLine('X-Request-Id');
+        [$retryable, $unknown] = self::judge($method, $response, $brokerWrite);
+
+        $arguments = [
+            'message'        => $message,
+            'status'         => $status,
+            'problemCode'    => is_string($code) ? $code : null,
+            'problem'        => self::problemOf($body, $data),
+            'requestId'      => is_string($id) && $id !== '' ? $id : ($request !== '' ? $request : null),
+            'retryAfter'     => self::retryAfterOf($response->getHeaderLine('Retry-After')),
+            'headers'        => $response->getHeaders(),
+            'retryable'      => $retryable,
+            'body'           => $body,
+            'idempotencyKey' => $idempotencyKey,
+            'outcomeUnknown' => $unknown,
+        ];
+
+        return match (true) {
+            $status === 400 => new BadRequestException(...$arguments),
+            $status === 401 => new AuthenticationException(...$arguments),
+            $status === 402 => new PaymentRequiredException(...$arguments),
+            $status === 403 => new PermissionException(...$arguments),
+            $status === 404 => new NotFoundException(...$arguments),
+            $status === 409 => new ConflictException(...$arguments),
+            $status === 422 => new ValidationException(...$arguments),
+            $status === 429 => new RateLimitException(...$arguments),
+            $status >= 500 => new ServerException(...$arguments),
+            default => new self(...$arguments),
+        };
+    }
+
+    /** The exception for what the generated client raised on its own: an answer it could not read. @internal */
+    public static function fromGenerated(ApiException $exception): self
+    {
+        $status = (int) $exception->getCode();
+
+        return new self(
+            $status > 0 ? 'The API answered HTTP ' . $status . ' with something this SDK could not read.' : 'The answer of the API could not be read.',
+            $status,
+            previous: $exception,
+        );
+    }
+
+    /** Whether the API kept the Idempotency-Key of the failed call: the same key is refused with 409, send the call again with a new one. */
+    public function isKeyKept(): bool
+    {
+        foreach ($this->headers as $name => $values) {
+            if (strtolower((string) $name) === 'idempotency-key-kept') {
+                return strtolower((string) ($values[0] ?? '')) === 'true';
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * What a failed answer to a call of this method says about sending it again: `[retryable, outcomeUnknown]`, never both true.
+     *
+     * A read is safe to repeat after a 429, 502, 503 or 504. A write only when it cannot have been applied: after a 429, or a 503 that
+     * carries `Retry-After` and does not say the outcome is unknown (`outcome_unknown`, `Idempotency-Key-Kept`). A write that sends an
+     * order or closes a position at the broker ($brokerWrite: create, modify or cancel an order, cancel all orders, close or close all positions) is safe to
+     * repeat only after a 429, the API's own rate limit: nothing reached the broker. A missed order beats a duplicate one.
+     *
+     * The outcome of a write is unknown after a 408, a 502 or 504, a 503 without `Retry-After`, any 5xx that says so
+     * (`outcome_unknown` in the body, `Idempotency-Key-Kept: true`), and, for a broker write, any 5xx. Never for a read and never for
+     * any other 4xx.
+     *
+     * @return array{bool, bool}
+     *
+     * @internal
+     */
+    public static function judge(string $method, ResponseInterface $response, bool $brokerWrite = false): array
+    {
+        $status = $response->getStatusCode();
+        $write  = ! in_array(strtoupper($method), ['GET', 'HEAD', 'OPTIONS'], true);
+        $body   = json_decode((string) $response->getBody(), true);
+        $says   = (is_array($body) && ($body['outcome_unknown'] ?? false) === true) || strtolower($response->getHeaderLine('Idempotency-Key-Kept')) === 'true';
+
+        $unknown = $write && (
+            $status === 408
+            || in_array($status, [502, 504], true)
+            || ($status === 503 && (! $response->hasHeader('Retry-After') || $says))
+            || ($status >= 500 && ($says || $brokerWrite))
+        );
+
+        $retryable = in_array($status, [429, 502, 503, 504], true)
+            && ! ($brokerWrite && $status !== 429)
+            && ! ($write && $status !== 429 && ($status !== 503 || ! $response->hasHeader('Retry-After')))
+            && ! $says;
+
+        return [$retryable && ! $unknown, $unknown];
+    }
+
+    /** @param array<mixed> $data */
+    private static function problemOf(string $body, array $data): ?Problem
+    {
+        if ($data === []) {
+            return null;
+        }
+
+        try {
+            $problem = ObjectSerializer::deserialize(json_decode($body), Problem::class);
+        } catch (Throwable) {
+            return null;
+        }
+
+        return $problem instanceof Problem ? $problem : null;
+    }
+
+    private static function retryAfterOf(string $header): ?float
+    {
+        if ($header === '') {
+            return null;
+        }
+
+        if (ctype_digit($header)) {
+            return (float) $header;
+        }
+
+        $date = strtotime($header);
+
+        return $date === false ? null : (float) max(0, $date - time());
+    }
+}
