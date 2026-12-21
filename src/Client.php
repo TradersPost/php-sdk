@@ -49,7 +49,7 @@ use TradersPost\Streaming\SessionSettings;
 class Client implements ClientInterface
 {
     /** The version of this SDK, as the User-Agent says. */
-    public const VERSION = '0.2.0';
+    public const VERSION = '0.3.0';
 
     private ?AccountResource $account = null;
     private ?BrokersResource $brokers = null;
