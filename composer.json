@@ -11,7 +11,7 @@
     "homepage": "https://docs.traderspost.io",
     "license": "Apache-2.0",
     "support": {
-        "issues": "https://github.com/TradersPost/traderspost-php/issues",
+        "issues": "https://github.com/TradersPost/traderspost-php-sdk/issues",
         "docs": "https://docs.traderspost.io"
     },
     "require": {

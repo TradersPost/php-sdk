@@ -11,7 +11,7 @@ use TradersPost\Model\SignalError;
  * 422: the request is well formed but a value is refused (an argument the client itself refuses is an `InvalidArgumentException`). `errors()` says which field
  * and why; it is empty for a business refusal (`order_refused` ...), whose reason is `getMessage()` and `$problemCode`.
  */
-class ValidationException extends BadRequestException
+class ValidationException extends ApiErrorException
 {
     /** @return list<FieldError|SignalError> a `FieldError` (`getField()`, `getMessage()`) for a refused field, a `SignalError` for a refused signal */
     public function errors(): array

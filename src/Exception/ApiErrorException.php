@@ -123,16 +123,18 @@ class ApiErrorException extends TradersPostException
     }
 
     /**
-     * What a failed answer to a call of this method says about sending it again: `[retryable, outcomeUnknown]`, never both true.
+     * What a failed answer to a call of this method says about sending it again: `[retryable, outcomeUnknown]`, never both true. This is the
+     * one rule of all nine SDKs (the Python SDK's `_advice` is its reference).
      *
-     * A read is safe to repeat after a 429, 502, 503 or 504. A write only when it cannot have been applied: after a 429, or a 503 that
-     * carries `Retry-After` and does not say the outcome is unknown (`outcome_unknown`, `Idempotency-Key-Kept`). A write that sends an
-     * order or closes a position at the broker ($brokerWrite: create, modify or cancel an order, cancel all orders, close or close all positions) is safe to
-     * repeat only after a 429, the API's own rate limit: nothing reached the broker. A missed order beats a duplicate one.
+     * A 429 may be repeated by anyone: the API's own rate limit applied nothing. A read may also be repeated after a 502, 503 or 504 and its
+     * outcome is never unknown. A write may be repeated only where it cannot have been applied: a 503 that carries `Retry-After` and says
+     * neither `outcome_unknown` in its body nor `Idempotency-Key-Kept: true`. The outcome of a write is unknown where it may have been
+     * applied and nothing says it was not: a 408, a bare 502, 503 or 504, and a 503 that says so. Any other answer (a plain 500 included) is
+     * neither: the API answered and the call can be judged by its status.
      *
-     * The outcome of a write is unknown after a 408, a 502 or 504, a 503 without `Retry-After`, any 5xx that says so
-     * (`outcome_unknown` in the body, `Idempotency-Key-Kept: true`), and, for a broker write, any 5xx. Never for a read and never for
-     * any other 4xx.
+     * A write that sends an order or closes a position at the broker ($brokerWrite: create, modify or cancel an order, cancel all orders,
+     * close or close all positions) is repeatable only after a 429: any 5xx and a 408 leave its outcome unknown, whatever `Retry-After` or the
+     * body says. A missed order beats a duplicate one.
      *
      * @return array{bool, bool}
      *
@@ -141,23 +143,29 @@ class ApiErrorException extends TradersPostException
     public static function judge(string $method, ResponseInterface $response, bool $brokerWrite = false): array
     {
         $status = $response->getStatusCode();
-        $write  = ! in_array(strtoupper($method), ['GET', 'HEAD', 'OPTIONS'], true);
-        $body   = json_decode((string) $response->getBody(), true);
-        $says   = (is_array($body) && ($body['outcome_unknown'] ?? false) === true) || strtolower($response->getHeaderLine('Idempotency-Key-Kept')) === 'true';
 
-        $unknown = $write && (
-            $status === 408
-            || in_array($status, [502, 504], true)
-            || ($status === 503 && (! $response->hasHeader('Retry-After') || $says))
-            || ($status >= 500 && ($says || $brokerWrite))
-        );
+        if ($status === 429) {
+            return [true, false];
+        }
 
-        $retryable = in_array($status, [429, 502, 503, 504], true)
-            && ! ($brokerWrite && $status !== 429)
-            && ! ($write && $status !== 429 && ($status !== 503 || ! $response->hasHeader('Retry-After')))
-            && ! $says;
+        if (in_array(strtoupper($method), ['GET', 'HEAD', 'OPTIONS'], true)) {
+            return [in_array($status, [502, 503, 504], true), false];
+        }
 
-        return [$retryable && ! $unknown, $unknown];
+        if ($brokerWrite && ($status >= 500 || $status === 408)) {
+            return [false, true];
+        }
+
+        if (in_array($status, [502, 503, 504], true)) {
+            $body   = json_decode((string) $response->getBody(), true);
+            $says   = is_array($body) && ($body['outcome_unknown'] ?? false) === true;
+            $kept   = strtolower($response->getHeaderLine('Idempotency-Key-Kept')) === 'true';
+            $repeat = $status === 503 && $response->hasHeader('Retry-After') && ! $says && ! $kept;
+
+            return [$repeat, ! $repeat];
+        }
+
+        return [false, $status === 408];
     }
 
     /** @param array<mixed> $data */

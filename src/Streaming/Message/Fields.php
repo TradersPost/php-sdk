@@ -35,17 +35,9 @@ final class Fields
     {
         $value = $data[$key] ?? null;
 
-        if (!is_array($value)) {
-            return [];
-        }
-
-        $map = [];
-
-        foreach ($value as $k => $v) {
-            $map[(string) $k] = $v;
-        }
-
-        return $map;
+        // a decoded JSON object already is the map: PHP turns a numeric key back into an int, so casting each key copied it for nothing
+        /** @var array<string, mixed> */
+        return is_array($value) ? $value : [];
     }
 
     /**
@@ -64,13 +56,8 @@ final class Fields
 
         foreach ($value as $item) {
             if (is_array($item)) {
-                $map = [];
-
-                foreach ($item as $k => $v) {
-                    $map[(string) $k] = $v;
-                }
-
-                $maps[] = $map;
+                /** @var array<string, mixed> $item */
+                $maps[] = $item;
             }
         }
 

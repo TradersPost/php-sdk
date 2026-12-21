@@ -46,9 +46,11 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - name: Start the contract mock of the API
         timeout-minutes: 5
+        shell: bash
         run: |
           nohup node contract/server.js 8089 > mock.log 2>&1 &
           for _ in $(seq 1 50); do curl -fsS http://127.0.0.1:8089/__requests >/dev/null && exit 0; sleep 0.2; done
+          cat mock.log
           echo 'the contract mock did not start' >&2
           exit 1
       - name: The contract tests run against the mock (they skip without it)
@@ -82,9 +84,8 @@ jobs:
         run: |
           node contract/check-readme.js README.md examples/quickstart.php php
           if [ -n "$TRADERSPOST_STRICT" ]; then
-            for f in examples/quickstart.php examples/streaming.php; do php -d error_reporting=E_ALL -d display_errors=1 -l "$f"; done | { grep -v '^No syntax errors' || true; } | tee lint.txt
+            for f in examples/*.php; do php -d error_reporting=E_ALL -d display_errors=1 -l "$f"; done | { grep -v '^No syntax errors' || true; } | tee lint.txt
             test ! -s lint.txt
           else
-            php -l examples/quickstart.php
-            php -l examples/streaming.php
+            for f in examples/*.php; do php -l "$f"; done
           fi

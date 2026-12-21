@@ -44,8 +44,9 @@ final class Transport implements ClientInterface
     /** @param array<string, mixed> $options */
     public function send(RequestInterface $request, array $options = []): ResponseInterface
     {
-        $write  = ! in_array(strtoupper($request->getMethod()), self::WRITE_FREE, true);
-        $broker = self::brokerWrite($request);
+        $write   = ! in_array(strtoupper($request->getMethod()), self::WRITE_FREE, true);
+        $broker  = self::brokerWrite($request);
+        $preview = self::isPreview($request);
 
         $call = Guard::take();
 
@@ -54,12 +55,12 @@ final class Transport implements ClientInterface
         }
 
         if ($call?->idempotencyKey !== null) {
-            if (! $write) {
-                throw new InvalidArgumentException('An idempotency key is for a write: this call is a read.');
+            if (! $write || $preview) {
+                throw new InvalidArgumentException('An idempotency key is for a write: this call is ' . ($write ? 'a preview, which changes nothing.' : 'a read.'));
             }
 
             $request = $request->withHeader('Idempotency-Key', $call->idempotencyKey);
-        } elseif ($write && ! $request->hasHeader('Idempotency-Key')) {
+        } elseif ($write && ! $preview && ! $request->hasHeader('Idempotency-Key')) {
             $request = $request->withHeader('Idempotency-Key', self::uuid());
         }
 
@@ -165,6 +166,14 @@ final class Transport implements ClientInterface
             'DELETE' => preg_match('~/v1/connection-accounts/[^/]+/(orders|positions)(/[^/]+)?$~', $path) === 1,
             default => false,
         };
+    }
+
+    /** Whether the call is a dry run (`dry_run=true`): it changes nothing, so it has no idempotency key. */
+    private static function isPreview(RequestInterface $request): bool
+    {
+        parse_str($request->getUri()->getQuery(), $query);
+
+        return in_array($query['dry_run'] ?? null, ['true', '1'], true);
     }
 
     /** Whether the failure is a deadline that passed: a curl timeout (error 28) or a client that says it timed out. */

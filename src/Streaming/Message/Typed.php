@@ -46,9 +46,8 @@ final class Typed
         }
 
         try {
-            $object = json_decode(json_encode($data, JSON_THROW_ON_ERROR), false, 512, JSON_THROW_ON_ERROR);
-            $model = ObjectSerializer::deserialize($object, $class);
-        } catch (InvalidArgumentException | TypeError | \JsonException) {
+            $model = ObjectSerializer::deserialize($data, $class);
+        } catch (InvalidArgumentException | TypeError) {
             return null; // a frame of a shape this version does not read: `$message->raw` still has it
         }
 

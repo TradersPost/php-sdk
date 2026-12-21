@@ -49,23 +49,25 @@ use TradersPost\Streaming\SessionSettings;
 class Client implements ClientInterface
 {
     /** The version of this SDK, as the User-Agent says. */
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
 
-    private readonly AccountResource $account;
-    private readonly BrokersResource $brokers;
-    private readonly ConnectionAccountsResource $connectionAccounts;
-    private readonly ConnectionsResource $connections;
-    private readonly OptionsResource $options;
-    private readonly OrdersResource $orders;
-    private readonly PositionsResource $positions;
-    private readonly QuotesResource $quotes;
-    private readonly SignalsResource $signals;
-    private readonly StrategiesResource $strategies;
-    private readonly StreamingResource $streaming;
-    private readonly SubscriptionsResource $subscriptions;
-    private readonly TickersResource $tickers;
-    private readonly TradesResource $trades;
+    private ?AccountResource $account = null;
+    private ?BrokersResource $brokers = null;
+    private ?ConnectionAccountsResource $connectionAccounts = null;
+    private ?ConnectionsResource $connections = null;
+    private ?OptionsResource $options = null;
+    private ?OrdersResource $orders = null;
+    private ?PositionsResource $positions = null;
+    private ?QuotesResource $quotes = null;
+    private ?SignalsResource $signals = null;
+    private ?StrategiesResource $strategies = null;
+    private ?StreamingResource $streaming = null;
+    private ?SubscriptionsResource $subscriptions = null;
+    private ?TickersResource $tickers = null;
+    private ?TradesResource $trades = null;
     private readonly SessionSettings $streamingSession;
+    private readonly Transport $transport;
+    private readonly Configuration $configuration;
 
     /**
      * @param string|null     $token           a personal API token or an OAuth access token; the environment variable TRADERSPOST_TOKEN when omitted
@@ -107,25 +109,12 @@ class Client implements ClientInterface
 
         $this->streamingSession = new SessionSettings(rtrim($baseUrl, '/'), $token, $configuration->getUserAgent(), $gatewayUrl === null || trim($gatewayUrl) === '' ? null : $gatewayUrl);
 
-        $transport = new Transport(
+        // the resources are made when first asked for: a process that calls two groups of the API loads two of them
+        $this->configuration = $configuration;
+        $this->transport     = new Transport(
             $httpClient ?? new \GuzzleHttp\Client(['timeout' => $timeout, 'connect_timeout' => min($timeout, 10.0)]),
             $onResponse === null ? null : $onResponse(...),
         );
-
-        $this->account = new AccountResource(new Api\Account($transport, $configuration));
-        $this->brokers = new BrokersResource(new Api\Brokers($transport, $configuration));
-        $this->connectionAccounts = new ConnectionAccountsResource(new Api\ConnectionAccounts($transport, $configuration));
-        $this->connections = new ConnectionsResource(new Api\Connections($transport, $configuration));
-        $this->options = new OptionsResource(new Api\Options($transport, $configuration));
-        $this->orders = new OrdersResource(new Api\Orders($transport, $configuration));
-        $this->positions = new PositionsResource(new Api\Positions($transport, $configuration));
-        $this->quotes = new QuotesResource(new Api\Quotes($transport, $configuration));
-        $this->signals = new SignalsResource(new Api\Signals($transport, $configuration));
-        $this->strategies = new StrategiesResource(new Api\Strategies($transport, $configuration));
-        $this->streaming = new StreamingResource(new Api\Streaming($transport, $configuration));
-        $this->subscriptions = new SubscriptionsResource(new Api\Subscriptions($transport, $configuration));
-        $this->tickers = new TickersResource(new Api\Tickers($transport, $configuration));
-        $this->trades = new TradesResource(new Api\Trades($transport, $configuration));
     }
 
     /**
@@ -176,85 +165,85 @@ class Client implements ClientInterface
     /** {@inheritDoc} */
     public function account(): AccountResourceInterface
     {
-        return $this->account;
+        return $this->account ??= new AccountResource(new Api\Account($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function brokers(): BrokersResourceInterface
     {
-        return $this->brokers;
+        return $this->brokers ??= new BrokersResource(new Api\Brokers($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function connectionAccounts(): ConnectionAccountsResourceInterface
     {
-        return $this->connectionAccounts;
+        return $this->connectionAccounts ??= new ConnectionAccountsResource(new Api\ConnectionAccounts($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function connections(): ConnectionsResourceInterface
     {
-        return $this->connections;
+        return $this->connections ??= new ConnectionsResource(new Api\Connections($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function options(): OptionsResourceInterface
     {
-        return $this->options;
+        return $this->options ??= new OptionsResource(new Api\Options($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function orders(): OrdersResourceInterface
     {
-        return $this->orders;
+        return $this->orders ??= new OrdersResource(new Api\Orders($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function positions(): PositionsResourceInterface
     {
-        return $this->positions;
+        return $this->positions ??= new PositionsResource(new Api\Positions($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function quotes(): QuotesResourceInterface
     {
-        return $this->quotes;
+        return $this->quotes ??= new QuotesResource(new Api\Quotes($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function signals(): SignalsResourceInterface
     {
-        return $this->signals;
+        return $this->signals ??= new SignalsResource(new Api\Signals($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function strategies(): StrategiesResourceInterface
     {
-        return $this->strategies;
+        return $this->strategies ??= new StrategiesResource(new Api\Strategies($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function streaming(): StreamingResourceInterface
     {
-        return $this->streaming;
+        return $this->streaming ??= new StreamingResource(new Api\Streaming($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function subscriptions(): SubscriptionsResourceInterface
     {
-        return $this->subscriptions;
+        return $this->subscriptions ??= new SubscriptionsResource(new Api\Subscriptions($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function tickers(): TickersResourceInterface
     {
-        return $this->tickers;
+        return $this->tickers ??= new TickersResource(new Api\Tickers($this->transport, $this->configuration));
     }
 
     /** {@inheritDoc} */
     public function trades(): TradesResourceInterface
     {
-        return $this->trades;
+        return $this->trades ??= new TradesResource(new Api\Trades($this->transport, $this->configuration));
     }
 }
 

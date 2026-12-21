@@ -43,13 +43,13 @@ final class DocumentationTest extends TestCase
             }
 
             foreach (self::constructions($tokens) as [$class, $names, $arrayStyle]) {
-                self::assertFalse($arrayStyle, sprintf('%s:%d: `new %s([...])` builds a model from an array; use named arguments', basename($path), $line, $class));
-
                 $model = 'TradersPost\\Model\\' . $class;
 
                 if (!class_exists($model)) {
-                    continue;
+                    continue; // not a model of this package (a Guzzle client takes an array of options)
                 }
+
+                self::assertFalse($arrayStyle, sprintf('%s:%d: `new %s([...])` builds a model from an array; use named arguments', basename($path), $line, $class));
 
                 $parameters = array_map(static fn (\ReflectionParameter $p): string => $p->getName(), (new ReflectionClass($model))->getConstructor()?->getParameters() ?? []);
 
@@ -62,28 +62,92 @@ final class DocumentationTest extends TestCase
 
     public function testTheQuickstartExampleRunsAgainstTheContractMock(): void
     {
+        self::assertNotSame('', trim(self::runExample('quickstart.php')), 'the example lists the strategies of the mock');
+    }
+
+    public function testTheDryRunExampleListsStrategiesAndPreviewsAnOrderAgainstTheContractMock(): void
+    {
+        $output = self::runExample('dry-run-order.php', ['TRADERSPOST_CONNECTION_ACCOUNT_ID' => '9a4c2e17-3d58-4b60-a1f9-7c0e5d8b3a26']);
+
+        self::assertStringContainsString('would place', $output);
+    }
+
+    /**
+     * Runs an example with its client pointed at the mock: the SDK reads no base URL from the environment, so the harness adds it.
+     *
+     * @param array<string, string> $variables
+     */
+    private static function runExample(string $example, array $variables = []): string
+    {
         $baseUrl = getenv('CONTRACT_BASE_URL');
 
         if ($baseUrl === false || $baseUrl === '') {
-            $this->markTestSkipped('CONTRACT_BASE_URL is not set: start `node contract/server.js` and set it to run the examples');
+            self::markTestSkipped('CONTRACT_BASE_URL is not set: start `node contract/server.js` and set it to run the examples');
         }
 
-        $before = getenv('TRADERSPOST_TOKEN');
-        putenv('TRADERSPOST_TOKEN=contract-test-token');
-        // the SDK reads no base URL from the environment: the harness points the example's client at the mock
-        $code = (string) file_get_contents(__DIR__ . '/../examples/quickstart.php');
-        $code = str_replace(['<?php', "__DIR__ . '/../vendor/autoload.php'", 'new Client()'], ['', var_export(__DIR__ . '/../vendor/autoload.php', true), 'new Client(baseUrl: ' . var_export($baseUrl, true) . ')'], $code);
+        $variables += ['TRADERSPOST_TOKEN' => 'contract-test-token'];
+        $before = [];
+
+        foreach ($variables as $name => $value) {
+            $before[$name] = getenv($name);
+            putenv($name . '=' . $value);
+        }
+
+        $code = (string) file_get_contents(__DIR__ . '/../examples/' . $example);
+        // an example that ends the process on a failure fails this test instead
+        $code = str_replace(['<?php', "__DIR__ . '/../vendor/autoload.php'", 'new Client()', 'exit(1);'], ['', var_export(__DIR__ . '/../vendor/autoload.php', true), 'new Client(baseUrl: ' . var_export($baseUrl, true) . ')', "throw new \\RuntimeException('the example failed');"], $code);
         ob_start();
 
         try {
             eval($code);
-            $output = (string) ob_get_contents();
+
+            return (string) ob_get_contents();
         } finally {
             ob_end_clean();
-            putenv($before === false ? 'TRADERSPOST_TOKEN' : 'TRADERSPOST_TOKEN=' . $before);
+
+            foreach ($before as $name => $value) {
+                putenv($value === false ? $name : $name . '=' . $value);
+            }
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function examples(): iterable
+    {
+        foreach (glob(__DIR__ . '/../examples/*.php') ?: [] as $file) {
+            yield basename($file) => [$file];
+        }
+    }
+
+    /** An example that names a class or a constructor argument the package no longer has is a build failure, not a surprise for a reader. */
+    #[DataProvider('examples')]
+    public function testEveryExampleImportsClassesThatExistAndBuildsThemWithTheirOwnArguments(string $file): void
+    {
+        $source = (string) file_get_contents($file);
+        $tokens = token_get_all($source, TOKEN_PARSE);
+
+        preg_match_all('/^use ([A-Za-z\\\\]+);$/m', $source, $uses);
+        self::assertNotSame([], $uses[1]);
+
+        foreach ($uses[1] as $name) {
+            self::assertTrue(class_exists($name) || interface_exists($name) || enum_exists($name), sprintf('%s: `use %s` names nothing', basename($file), $name));
         }
 
-        self::assertNotSame('', trim($output), 'the example lists the strategies of the mock');
+        foreach (self::constructions($tokens) as [$class, $names, $arrayStyle]) {
+            $full = current(array_filter($uses[1], static fn (string $u): bool => str_ends_with($u, '\\' . $class)));
+
+            if (!is_string($full) || !str_starts_with($full, 'TradersPost\\') || !class_exists($full)) {
+                continue;
+            }
+
+            self::assertFalse($arrayStyle, $class . ' is built with named arguments');
+
+            $parameters = array_map(static fn (\ReflectionParameter $p): string => $p->getName(), (new ReflectionClass($full))->getConstructor()?->getParameters() ?? []);
+
+            foreach ($names as $name) {
+                self::assertContains($name, $parameters, sprintf('%s: %s has no constructor argument `%s`', basename($file), $class, $name));
+            }
+        }
     }
 
     public function testEveryExampleParses(): void

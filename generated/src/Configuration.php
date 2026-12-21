@@ -115,7 +115,7 @@ class Configuration
      *
      * @var string
      */
-    protected string $userAgent = 'traderspost-php/0.1.0';
+    protected string $userAgent = 'traderspost-php/0.2.0';
 
     /**
      * Debug switch (default set to false)
