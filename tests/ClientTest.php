@@ -275,7 +275,7 @@ final class ClientTest extends TestCase
         $this->assertSame('Bearer token', $http->requests[0]->getHeaderLine('Authorization'));
         $this->assertFalse($http->requests[1]->hasHeader('X-Trace-Id'), 'the options of one call do not stay on the next');
 
-        foreach (['Authorization', 'content-type', 'Accept', 'Idempotency-Key'] as $name) {
+        foreach (['Authorization', 'content-type', 'Accept', 'User-Agent', 'Idempotency-Key'] as $name) {
             try {
                 new RequestOptions(headers: [$name => 'x']);
                 $this->fail($name);
@@ -438,7 +438,9 @@ final class ClientTest extends TestCase
             }
         }
 
-        $this->assertInstanceOf(BadRequestException::class, new ValidationException('x', 422), '422 is a kind of 400');
+        $this->assertNotInstanceOf(BadRequestException::class, new ValidationException('x', 422), '422 is a sibling of 400, not a kind of it');
+        $this->assertInstanceOf(ApiErrorException::class, new ValidationException('x', 422));
+        $this->assertInstanceOf(ApiErrorException::class, new BadRequestException('x', 400));
     }
 
     /** @return iterable<string, array{string, int, array<string, string>, string, bool, bool}> method, status, headers, body, retryable, outcomeUnknown */
@@ -460,7 +462,8 @@ final class ClientTest extends TestCase
         yield 'write 504' => ['DELETE', 504, [], '{}', false, true];
         yield 'write 408' => ['PUT', 408, [], '{}', false, true];
         yield 'write 500' => ['POST', 500, [], '{}', false, false];
-        yield 'write 500 saying outcome_unknown' => ['POST', 500, [], $unknown, false, true];
+        yield 'write 500 saying outcome_unknown' => ['POST', 500, [], $unknown, false, false];
+        yield 'read 503 saying outcome_unknown' => ['GET', 503, [], $unknown, true, false];
         yield 'write 400' => ['POST', 400, [], '{}', false, false];
         yield 'write 409' => ['POST', 409, ['Idempotency-Key-Kept' => 'true'], '{}', false, false];
         yield 'write 422' => ['PATCH', 422, [], '{}', false, false];

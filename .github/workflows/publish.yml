@@ -1,0 +1,45 @@
+# Publishes this SDK to Packagist when a release is published in this repository (the release a TradersPost SDK release creates with its
+# tag vX.Y.Z), or by hand from the Actions tab with the tag to publish. Packagist has no upload either: it reads the tags of this repository through its GitHub hook. This job waits until Packagist lists the release. The package is generated: this file comes
+# from the TradersPost repository, so change it there, not here.
+#
+# A published version is never replaced, so the job first checks that the tag is the version the package says it is.
+name: Publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag to publish, such as v0.3.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-${{ inputs.tag || github.event.release.tag_name }}
+  cancel-in-progress: false
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  publish:
+    name: Packagist lists the release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ env.TAG }}
+      - name: Wait until Packagist lists the release
+        run: |
+          version="${TAG#v}"
+          for _ in $(seq 1 30); do
+            if curl -fsS https://repo.packagist.org/p2/traderspost/sdk.json | jq -e --arg v "$version" '.packages["traderspost/sdk"] | any(.version == $v)' > /dev/null; then exit 0; fi
+            sleep 30
+          done
+          echo "Packagist does not list traderspost/sdk $version: is the repository submitted, with its hook?" >&2
+          exit 1

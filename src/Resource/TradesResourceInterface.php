@@ -15,7 +15,7 @@ interface TradesResourceInterface
      * To see what it would do without changing anything, call {@see previewApprove()}.
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A preview (`dry_run=true`) changes nothing and reserves no key, so send none with it. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  \TradersPost\RequestOptions|null $options this call's timeout, idempotency key (a write), extra headers and response callback
      *
      * @throws \TradersPost\Exception\TradersPostException
@@ -104,7 +104,7 @@ interface TradesResourceInterface
      * To see what it would do without changing anything, call {@see previewMarkRead()}.
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
+     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A preview (`dry_run=true`) changes nothing and reserves no key, so send none with it. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
      * @param  \TradersPost\RequestOptions|null $options this call's timeout, idempotency key (a write), extra headers and response callback
      *
      * @throws \TradersPost\Exception\TradersPostException
@@ -131,7 +131,7 @@ interface TradesResourceInterface
      * To see what it would do without changing anything, call {@see previewReject()}.
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
+     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A preview (`dry_run=true`) changes nothing and reserves no key, so send none with it. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
      * @param  \TradersPost\RequestOptions|null $options this call's timeout, idempotency key (a write), extra headers and response callback
      *
      * @throws \TradersPost\Exception\TradersPostException
@@ -158,7 +158,7 @@ interface TradesResourceInterface
      * To see what it would do without changing anything, call {@see previewRetry()}.
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
+     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A preview (`dry_run=true`) changes nothing and reserves no key, so send none with it. A call that is refused (a 4xx answer) does not use the key up. Any other failure keeps it, and the same key is then refused with 409: read the state, and only then send the change again with a new key. (optional)
      * @param  \TradersPost\RequestOptions|null $options this call's timeout, idempotency key (a write), extra headers and response callback
      *
      * @throws \TradersPost\Exception\TradersPostException
@@ -185,7 +185,7 @@ interface TradesResourceInterface
      * To see what it would do without changing anything, call {@see previewUnqueue()}.
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
+     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A preview (`dry_run=true`) changes nothing and reserves no key, so send none with it. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
      * @param  \TradersPost\RequestOptions|null $options this call's timeout, idempotency key (a write), extra headers and response callback
      *
      * @throws \TradersPost\Exception\TradersPostException
@@ -212,7 +212,7 @@ interface TradesResourceInterface
      * To see what it would do without changing anything, call {@see previewUpdate()}.
      *
      * @param  string $id The id of the trade. (required)
-     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
+     * @param  string|null $idempotencyKey Optional. Send a key if you may retry this request: a retry with the same key and request gets the first answer back and does nothing twice. Without a key a retried request is executed again. Kept for 24 hours. A preview (`dry_run=true`) changes nothing and reserves no key, so send none with it. A call that fails does not use the key up: the same key runs again. The exception is a lost database connection, which may have saved the change: the answer then says the key is kept (`Idempotency-Key-Kept: true`), and the same key is refused with 409. (optional)
      * @param  \TradersPost\Model\UpdateTradeInput|null $body body (optional)
      * @param  \TradersPost\RequestOptions|null $options this call's timeout, idempotency key (a write), extra headers and response callback
      *

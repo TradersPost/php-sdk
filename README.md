@@ -3,28 +3,18 @@
 The PHP client for the [TradersPost API](https://docs.traderspost.io). Use it to
 read and change your account, strategies, subscriptions, orders and positions from PHP code.
 
-| | |
+| Property | Value |
 |---|---|
 | Package | `traderspost/sdk` (Packagist) |
 | Requires | PHP 8.1 or newer, any PSR-18 HTTP client (Guzzle is the default) |
 | API | `https://api.traderspost.io`, version 1 (`/v1`) |
-| Status | **Preview.** Not published to Packagist yet. |
+| Status | **Preview.** Version 0.2.0 is published to Packagist. |
 
 ## Install
 
-Until the package is on Packagist, point Composer at the repository in your `composer.json`, then require it:
-
-```json
-{
-    "repositories": [{ "type": "vcs", "url": "https://github.com/TradersPost/traderspost-php" }]
-}
-```
-
 ```bash
-composer require traderspost/sdk:dev-main
+composer require traderspost/sdk
 ```
-
-Once published: `composer require traderspost/sdk`.
 
 ## Authentication
 
@@ -34,9 +24,14 @@ Every call sends `Authorization: Bearer <token>`. A token is one of:
 - an **OAuth access token**, which a trader's approval gives your app, for the accounts that approved it.
 
 A token acts for one account and carries the scopes it was given. Live trading needs `write:trading:live`; the default scopes
-cover reading, configuration and paper trading. Keep tokens out of source control: read them from the environment.
-`new Client()` reads the environment variable `TRADERSPOST_TOKEN`, and calls the production API unless you pass `baseUrl:` (the SDK reads no other environment variable, so a stray `TRADERSPOST_BASE_URL` cannot redirect your token): **pass it before you run the quick start against a development or staging host**, or the token goes to production; without a token (passed or in the environment) it throws a
-`ConfigurationException` at once, and never sends an empty bearer.
+cover reading, configuration and paper trading. Keep tokens out of source control: read them from the environment. When you
+pass no token, `new Client()` reads `TRADERSPOST_TOKEN`; with neither, building the client throws a `ConfigurationException`,
+and no call ever sends an empty bearer.
+
+**The default API is production.** Unless you point it elsewhere with `baseUrl:`, the client talks to `https://api.traderspost.io`, and a token for a live account trades with real money: set it before you run an example against a
+development or staging host, or the token goes to production. The only environment variable the client reads for its
+settings is `TRADERSPOST_TOKEN`: no variable changes the address, so a stray one cannot send your token to another server.
+A token without `write:trading:live` cannot place a live order whatever the address.
 
 ## Quick start
 
@@ -58,12 +53,13 @@ foreach ($strategies->getData() ?? [] as $strategy) {
 ```
 
 [`examples/quickstart.php`](examples/quickstart.php) is this snippet, and CI compiles it.
+[`examples/dry-run-order.php`](examples/dry-run-order.php) lists strategies, then previews an order.
 
 ## The client
 
-`new TradersPost\Client()` is the entry point. It has one method per group of the API (`account()`, `strategies()`, `orders()`,
-`connectionAccounts()`, ...) with one method per operation, named for what it does. Parameters are camelCase and are named
-arguments, so `list(owned: true)` is part of the API.
+`new TradersPost\Client()` is the entry point. It has one method per group of the API (`account()`, `brokers()`, `connectionAccounts()`, `connections()`, `options()`, `orders()`, `positions()`, `quotes()`, `signals()`, `strategies()`, `streaming()`, `subscriptions()`, `tickers()` and `trades()`) with one method per operation, named for what it does: the name the `tp` command line gives the operation.
+
+Path parameters come first; everything after them (a body, a filter, `idempotencyKey`, `options`) is best passed as a named argument, in camelCase, so `list(owned: true)` is part of the API.
 
 ```php
 $account = $client->account()->get();
@@ -76,9 +72,10 @@ $order = $client->orders()->create($connectionAccountId, new CreateOrderInput(
 $enabled = $client->strategies()->enable('strategy-id');
 ```
 
-Requests and responses are the models of `TradersPost\Model` (`StrategyList`, ...). A model is built with named arguments (a field left out is not sent) and every getter returns `null` for a field that is not there. Decimal amounts such as `quantity` and
-prices are **strings**, so nothing is rounded on the way. `TradersPost\Client` and the resources (`TradersPost\Resource\StrategiesResource`,
-...) are plain, non-final classes that implement `TradersPost\ClientInterface` and `TradersPost\Resource\StrategiesResourceInterface`, ...
+Requests and responses are the models of `TradersPost\Model` (`StrategyList`, ...). A model is built with named arguments (a field left
+out is not sent) and every getter returns `null` for a field that is not there. Decimal amounts such as `quantity` and prices are
+**strings**, so nothing is rounded on the way. `TradersPost\Client` and the resources (`TradersPost\Resource\StrategiesResource`, ...) are
+plain, non-final classes that implement `TradersPost\ClientInterface` and `TradersPost\Resource\StrategiesResourceInterface`, ...
 Everything under `TradersPost\Api`, `TradersPost\Internal`, `TradersPost\Configuration`, `TradersPost\ObjectSerializer` and
 `TradersPost\ApiException` is generated or internal plumbing: do not depend on it.
 
@@ -99,77 +96,72 @@ $client = new Client(
 - `httpClient` is any [PSR-18](https://www.php-fig.org/psr/psr-18/) client: your Guzzle client (with its proxy, TLS or middleware
   settings), Symfony's `Psr18Client`, or a test double. It keeps its own timeouts: `timeout` applies only to the default client.
   The package still installs Guzzle, because it is the default client and the generated code builds on its interfaces.
-- `onResponse` is called with every answer received, a success or not, and the request: read `X-Request-Id`, `RateLimit-*` or
-  `Idempotent-Replayed` of a call that succeeded (`fn ($response) => $log->info($response->getHeaderLine('Idempotent-Replayed'))`).
-- `TradersPost\Client::VERSION` is the version of the SDK, as the User-Agent says.
+
+The same in every SDK:
+
+- **Token.** Pass it as `token:`, or set `TRADERSPOST_TOKEN`; [Authentication](#authentication) says what happens with neither.
+- **Production by default.** The client calls `https://api.traderspost.io` unless you set `baseUrl:`; [Another environment](#another-environment-development-and-testing) shows the options and the opt-in helper that read an address.
+- **Gateway.** `gatewayUrl:` moves the streams only (a path on it, such as a proxy at `/tp`, is kept in front of the stream path); left out, a stream connects to the address its streaming session names. The ticket is sent to that host: name only one you trust.
+- **Timeout.** 30 seconds by default, for the headers and the body of one request.
+- **Sharing.** A client holds no state that a call changes, so create one and reuse it for every call of the process. PHP closes the connections when the client is destroyed; there is nothing to `close()`.
+
+## Types
+
+Requests and answers are typed models. In every SDK ids are strings (a broker's order id is not a UUID: pass a model's `id` back as it
+is), decimal amounts such as prices and quantities are strings in the answers, so no digit is lost, and a value the API adds to an enum
+later never fails reading an answer ([Versioning](#versioning)). How a request writes a decimal is under [Decimals](#decimals). PHP spells the rest as follows.
+
+- Pass what a model's `getId()` returned straight back (`$client->orders()->get($accountId, $order->getId())`).
+  The getters of a model are nullable, so a strict static analyser asks you to check for `null` first.
+- For an enum value this version of the SDK does not know (see Versioning), `$model->hasUnknownValue('asset_class')` is true and
+  `$model->rawValue('asset_class')` is the string the server sent.
 - Parameters that take a comma separated list (`symbols`, `assetClasses`) also take an array: `symbols: ['AAPL', 'MSFT']`. The
   `start` and `end` of a `dateRange: DateRange::CUSTOM` take a `DateTimeInterface` (sent as RFC 3339) or an RFC 3339 string. The
   `id` of an object that another one hangs on is named for it (`orders()->list($connectionAccountId)`). A body you leave out is sent as `{}`.
-- A client holds no state that a call changes, so create one and reuse it for every call of the process. PHP closes the connections
-  when the client is destroyed; there is nothing to `close()`.
-
-### Options of one call
-
-The last argument of every operation, `options: new RequestOptions(...)`, sets what one call needs and nothing else:
-
-```php
-use TradersPost\RequestOptions;
-
-$orders = $client->orders()->list(
-    $connectionAccountId,
-    options: new RequestOptions(
-        timeout: 5.0,                            // seconds for this call, instead of the client's
-        headers: ['X-Trace-Id' => 'abc-123'],    // extra headers; never Authorization, Content-Type, Accept or Idempotency-Key
-        onResponse: fn ($response, $request) => null,   // sees the answer of this call, after the client's own onResponse
-    ),
-);
-
-$client->strategies()->enable($id, options: new RequestOptions(idempotencyKey: 'my-key'));
-```
-
-`idempotencyKey` is for writes (a read refuses it with an `InvalidArgumentException`). `listAll()` passes the options to every page. The
-`timeout` is enforced when the client sends through Guzzle (the default, or a Guzzle client you give); another PSR-18 client keeps its own
-timeouts. PHP has no standard cancellation handle, so there is none: stop a call with its `timeout`, and the SDK never retries.
-
-### Ids, enums and decimals
-
-- Ids are strings, as the API sends them: pass what a model's `getId()` returned straight back (`$client->orders()->get($accountId, $order->getId())`).
-  The getters of a model are nullable, so a strict static analyser asks you to check for `null` first.
-- An enum value this version of the SDK does not know does not fail the call: the getter answers the enum's `UNRECOGNIZED`
-  case, `$model->hasUnknownValue('asset_class')` is true and `$model->rawValue('asset_class')` is the string the server sent, which is also
-  what is sent back if you send the model again.
-- Decimals (prices, quantities) are strings with the exact digits (`'0.30000000000000004'`). A float or an integer is not accepted
-  (a `TypeError`), and so is anything but a plain decimal such as `1e3` or `1,5`, so no digit is lost on the way.
 - Types named `...Written`, `...Previewed` and `...Outcome` are the wrappers of a dry run: the client returns the result or the preview
   itself, so you never name them. They are marked `@internal`; PHP cannot enforce that (a static analyser or your IDE does), so do not type against them.
 
 ## Another environment (development and testing)
 
-Without any configuration the client talks to production. To point it at another environment (a development or staging stack) use one of
-three explicit ways; the plain constructor never reads the URL variables, so a stray variable cannot send your token to another server.
+A client talks to production unless you say otherwise ([Authentication](#authentication)). Pointing it elsewhere is always explicit, in one of
+three ways, and the SDK never reads an address from the environment on its own.
+
+1. **Options**: `baseUrl:` for the API and `gatewayUrl:` for the stream gateway (see [Configuration](#configuration)).
+2. **The opt-in helper** `Client::fromEnv()` reads `TRADERSPOST_TOKEN`, `TRADERSPOST_BASE_URL` and `TRADERSPOST_GATEWAY_URL`, and nothing else, when you call it. An argument you pass wins over its variable. An empty variable counts as unset. It is for development, tests and the CI of your own app; a customer-facing app uses the plain constructor.
+3. **A private certificate authority** (a development stack with its own CA): the HTTP clients must trust that CA: see [Gateway host, private CA and amphp](#gateway-host-private-ca-and-amphp). Both the REST calls (Guzzle `verify`) and the stream (session call and WebSocket socket, one amphp `HttpClient`) are tested against local TLS servers signed by a throwaway CA.
+
+Trust the CA rather than turning certificate verification off: the token travels in every request.
 
 ```php
+<?php
+
+// Points the client at a development or staging stack with a private certificate authority. Nothing here runs against the API.
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use GuzzleHttp\Client as Guzzle;
 use TradersPost\Client;
 use TradersPost\Streaming\StreamOptions;
 
-// 1. Options
-$client = new Client(token: 'dev-token', baseUrl: 'https://api.dev.example.test', gatewayUrl: 'wss://stream.dev.example.test');
+// 1. Options: the address is only ever what you pass. The REST calls trust the CA through the HTTP client you give.
+$client = new Client(
+    token: 'tp_pat_dev',
+    baseUrl: 'https://api.dev.example.test',
+    gatewayUrl: 'wss://stream.dev.example.test',
+    httpClient: new Guzzle(['timeout' => 30.0, 'verify' => '/path/to/dev-ca.pem']),
+);
 
-// 2. The opt-in helper: reads TRADERSPOST_TOKEN, TRADERSPOST_BASE_URL and TRADERSPOST_GATEWAY_URL, and nothing else.
-//    An argument you pass wins over its variable; an empty variable counts as unset.
-$client = Client::fromEnv();
+// 2. For development, tests and the CI of your own app: the variables TRADERSPOST_TOKEN, TRADERSPOST_BASE_URL and TRADERSPOST_GATEWAY_URL,
+//    read only when you call fromEnv (an argument still wins; an empty variable is not set).
+$fromTheEnvironment = Client::fromEnv(httpClient: new Guzzle(['timeout' => 30.0, 'verify' => '/path/to/dev-ca.pem']));
 
-// 3. For one stream only, the gateway option (it wins over the client's gatewayUrl)
-$options = new StreamOptions(gatewayUrl: 'wss://stream.dev.example.test');
+// 3. For one stream only, the gateway option wins over the client's gatewayUrl. A path on a gateway is kept as a prefix.
+$options = new StreamOptions(gatewayUrl: 'wss://stream.dev.example.test/tp');
 ```
-
-`Client::fromEnv()` is for development, tests and the CI of your own application: a customer-facing application uses the plain constructor.
-A stack with its own certificate authority needs that CA trusted by the HTTP clients: see [Gateway host, private CA and amphp](#gateway-host-private-ca-and-amphp).
-Both the REST calls (Guzzle `verify`) and the stream (session call and WebSocket socket, one amphp `HttpClient`) are tested against local TLS servers signed by a throwaway CA.
 
 ## Pagination
 
-A list method answers one page. Its `listAll` twin (`$client->strategies()->listAll(...)`, `$client->subscriptions()->listAll(...)`, ...) takes the same filters and returns a `Generator` over the items of every page: it follows `next_cursor` for you and fetches the next page only when the loop needs it. `limit` sets the size of a page.
+A list call answers one page: `getData()` holds the items and `getPagination()->getNextCursor()` the cursor of the next page. To walk every item without handling cursors, use the `listAll` twin of a list method (`$client->strategies()->listAll(...)`, `$client->subscriptions()->listAll(...)`, ...), which takes the same filters and returns a `Generator` over the items of every page. It requests a page only when the loop needs one, so you can stop early and the requests stop with you: nothing is read ahead, and no helper collects everything (each page is one request, so you decide how many to make). It keeps the filters you set, `limit` sets the size of a page, and the walk ends when the API says there is no next page or a page repeats its cursor. An error from the API throws from the loop.
 
 ```php
 foreach ($client->strategies()->listAll(owned: true, limit: 100) as $strategy) {
@@ -179,10 +171,44 @@ foreach ($client->strategies()->listAll(owned: true, limit: 100) as $strategy) {
 
 To walk the pages yourself, pass `cursor:` to `list()` with the `next_cursor` of the page before.
 
+## Per-call options
+
+The options of a call apply to that call only; the client is untouched.
+
+The last argument of every operation, `options: new RequestOptions(...)`, sets what one call needs and nothing else:
+
+| Option | Meaning |
+|---|---|
+| `timeout:` | This call's deadline, for the headers **and** the body, instead of the client's. In seconds. It is enforced when the client sends through Guzzle (the default, or a Guzzle client you give); another PSR-18 client keeps its own timeouts. |
+| `idempotencyKey:` | A write only: the key this call is sent with, instead of the random one. A read or a preview given one is an invalid-argument error, since a key means nothing there. A read or a preview refuses it with an `InvalidArgumentException`. |
+| `headers:` | Extra request headers for this call (a trace id). `Authorization`, `Content-Type`, `Accept`, `User-Agent` and `Idempotency-Key` are the SDK's (add to the User-Agent with the client's own option): naming one is an invalid-argument error, and nothing is sent. Naming one of them is an `InvalidArgumentException`. |
+| `onResponse:` | A callback that receives the status, the headers and the request id of the final answer, an error answer included. It receives the response and the request of this call, after the client's own `onResponse`. |
+| Cancelling: none | PHP has no standard cancellation handle: stop a call with its `timeout`. |
+
+```php
+use TradersPost\RequestOptions;
+
+$orders = $client->orders()->list(
+    $connectionAccountId,
+    options: new RequestOptions(
+        timeout: 5.0,                            // seconds for this call, instead of the client's
+        headers: ['X-Trace-Id' => 'abc-123'],    // extra headers; never Authorization, Content-Type, Accept, User-Agent or Idempotency-Key
+        onResponse: fn ($response, $request) => null,   // sees the answer of this call, after the client's own onResponse
+    ),
+);
+
+$client->strategies()->enable($id, options: new RequestOptions(idempotencyKey: 'my-key'));
+```
+
+`listAll()` passes the options to every page request. There is no per-call retry option: the SDK never retries.
+
 ## Dry runs
 
-An operation that can be previewed is two methods. `enable()` does it and answers the result; `previewEnable()` changes nothing and
-answers what would happen.
+An operation that changes something and can be previewed comes as two methods: `enable()` does it and answers what
+it came to, and `previewEnable()` sends the same request as a dry run (`dry_run=true`), changes **nothing** and answers
+what the call would do. The API wraps a dry run as `{dry_run, result, preview}`; the SDK takes the member out for you, so a preview
+is a model of its own (such as `StrategyTogglePreview`), never an envelope you have to take apart. A preview needs the same scopes
+as the write. It changes nothing, so it takes no idempotency key.
 
 ```php
 $preview = $client->strategies()->previewEnable('strategy-id');
@@ -195,46 +221,34 @@ $result = $client->strategies()->enable('strategy-id');
 echo $result->getChanged() ? "enabled\n" : "was enabled already\n";
 ```
 
+A preview takes no idempotency key: it sends none of its own, and a `RequestOptions` with an `idempotencyKey` passed to one is refused with an `InvalidArgumentException` before anything is sent.
+[`examples/dry-run-order.php`](examples/dry-run-order.php) previews an order and handles the errors.
+
 ## Errors
 
 Every failed call throws a subclass of `TradersPost\Exception\TradersPostException`; catch that one to catch them all.
 
-| Exception | When |
-|---|---|
-| `TradersPostException` | the root: catch it to catch every failure |
-| `ApiErrorException` | the API answered with an error: any status not listed below is this class itself; `$status`, `$problemCode`, `$problem`, `$requestId`, `$retryAfter`, `$headers`, `$body` |
-| `BadRequestException` | 400, for example an invalid cursor; read `$problemCode` |
-| `ValidationException` | 422 (a kind of `BadRequestException`): `errors()` lists each refused field and why (empty for a business refusal such as `order_refused`: see `$problemCode`) |
-| `AuthenticationException` | 401: the token is missing, wrong, expired or revoked |
-| `PaymentRequiredException` | 402: the plan does not include the API |
-| `PermissionException` | 403: a scope or the account; `requiredScopes()` |
-| `NotFoundException` | 404 |
-| `ConflictException` | 409 |
-| `RateLimitException` | 429: `$retryAfter` seconds |
-| `ServerException` | 5xx |
-| `ConnectionException` | no answer: unreachable or a broken connection |
-| `TimeoutException` | no answer in time (a kind of failure with no HTTP status) |
-| `ConfigurationException` | the client was built without a token, or with an option out of range |
-| `InvalidArgumentException` | the client refused to send an argument that is out of range or incomplete: nothing was sent |
+API errors share the branch `ApiErrorException`, with a subclass for each status in the table below; any other status is `ApiErrorException` itself, so no refusal is lost. Connection, timeout, configuration and invalid-argument errors are outside that branch: nothing answered, or nothing was sent.
 
-`ConnectionException`, `TimeoutException`, `ConfigurationException` and `InvalidArgumentException` are not `ApiErrorException`s: they have no status.
-
-Every exception has `isRetryable()` and `$outcomeUnknown`, and they are never both true. `$outcomeUnknown` is true only for a write (POST, PUT, PATCH, DELETE), and only when it may have been applied. The exact rule:
-
-1. The request was sent and no answer came: a `TimeoutException` or `ConnectionException` after the request left (a connection that was refused, an unresolved host or a failed TLS handshake means it never left: not unknown).
-2. The API answered 408, 502 or 504.
-3. The API answered 503 without a `Retry-After` header, or with one and also the `outcome_unknown` flag in the problem body or `Idempotency-Key-Kept: true`.
-4. The API answered any other 5xx and says `outcome_unknown` (problem body) or `Idempotency-Key-Kept: true`.
-5. The call is an order or position write (placing, changing or cancelling an order, cancelling all orders, closing a position or all positions) and the answer is any 5xx or 408, whatever `Retry-After` or the body says. This is the one rule of every TradersPost SDK: a failure on our side cannot tell whether the request had already reached the broker, and a duplicate order costs money while a missed one only costs a look, so the SDK never advises repeating it (`isRetryable()` is false).
-
-A read is never outcome-unknown. 429 is never outcome-unknown (nothing was applied). When `$outcomeUnknown` is true, read the state first, or repeat the write with the same `$idempotencyKey`, which is safe whatever happened. `isRetryable()` is true for a read that failed in transit or with 502, 503 or 504, a 429, a write that was never sent, and a 503 with `Retry-After`; it is a hint only: the SDK never retries.
-
-An `ApiErrorException` carries `$status` (the HTTP status; `getCode()` too), `$problemCode` (the API's stable code: `not_found`, `validation_failed`,
-`rate_limited`, ...), `getMessage()` (the problem's `detail`, nothing else of the answer), `$problem` (the parsed
-`application/problem+json`, a `TradersPost\Model\Problem`), `$requestId` (quote it to support), `$retryAfter` (float seconds, from delta-seconds or an HTTP date; null when absent), `$headers` (all of them), `$body` (the raw body), `$idempotencyKey` (the key sent with a write; null for a read), `getPrevious()` (the cause of a `ConnectionException` or `TimeoutException`), and
-`isRetryable()` and `isKeyKept()`. `isRetryable()` is only a hint: true where sending the same call again is safe (with the same key for a write), false for a write that may have been applied. The SDK never retries. `isKeyKept()` says the API kept the `Idempotency-Key` of the failed call: send the call again with a new key.
+| Status | Exception | When |
+|---|---|---|
+| 400 | `BadRequestException` | the request is malformed (a cursor that is not one, a body that is not JSON) |
+| 401 | `AuthenticationException` | the token is missing, wrong, expired or revoked |
+| 402 | `PaymentRequiredException` | the plan does not include it |
+| 403 | `PermissionException` | the token lacks a scope (`requiredScopes()` names them), or the account may not do this |
+| 404 | `NotFoundException` | there is no such thing on this account |
+| 409 | `ConflictException` | the call conflicts with the state, or its `Idempotency-Key` is in use by a call still running (`idempotency_in_progress`) |
+| 422 | `ValidationException` | a value is refused: `errors()` lists each field and why; the list is empty when the whole request is refused (`order_refused`, `idempotency_key_reused`), so switch on the code |
+| 429 | `RateLimitException` | too many requests; `$retryAfter` says how long the API asks to wait |
+| 5xx | `ServerException` | the API or a broker behind it failed |
+| any other (405, 410, 413, ...) | `ApiErrorException` itself | a refusal without a kind of its own |
+| none | `ConnectionException` | no answer: refused, reset, DNS, TLS |
+| none | `TimeoutException` | the deadline passed, before the headers or while the body was read |
+| none | `ConfigurationException` | the client was built without a token, or with an option that cannot work: nothing was sent |
+| none | `InvalidArgumentException` | an argument the client refuses before sending it: nothing was sent |
 
 ```php
+use TradersPost\Exception\ApiErrorException;
 use TradersPost\Exception\NotFoundException;
 use TradersPost\Exception\RateLimitException;
 use TradersPost\Exception\TradersPostException;
@@ -253,18 +267,48 @@ try {
     echo "no such connection account\n";
 } catch (RateLimitException $e) {
     echo 'limited, the API asks for ', $e->retryAfter, " s\n";
-} catch (TradersPostException $e) {
+} catch (ApiErrorException $e) {
     error_log($e->problemCode . ' ' . $e->requestId . ' ' . $e->getMessage());
+} catch (TradersPostException $e) {
+    error_log($e->getMessage()); // no answer, a timeout, an argument the SDK refused
 }
 ```
 
-## Failures and idempotency
+What an error holds (the status, the headers, the body and the problem only when the API answered):
 
-The SDK never retries a call: handle a failure yourself. Every exception carries what you need to decide (`$status`, `$headers`, `$body`, `$requestId`, `$retryAfter`, `$idempotencyKey`), and `isRetryable()` is a hint of whether sending the same call again is safe.
+| Member | Holds |
+|---|---|
+| `$status` | the HTTP status (`getCode()` too) |
+| `$problemCode` | the API's stable problem code (`not_found`, `validation_failed`, `rate_limited`, ...): switch on it, not on the message |
+| `getMessage()` | what happened in a sentence: the problem's `detail`, else its `title`. It never holds anything else of the answer. |
+| `$problem` | the parsed `application/problem+json` body |
+| `$requestId` | the id to quote to TradersPost support (the problem's, else the `X-Request-Id` header) |
+| `$retryAfter` | how long the API asked to wait, from `Retry-After` as seconds or as an HTTP date (a float of seconds; `null` when absent) |
+| `$headers` | all the headers of the answer |
+| `$body` | the body of the answer exactly as it came |
+| `$idempotencyKey` | for a write, the `Idempotency-Key` it was sent with (yours, or the one the SDK made), also when no answer came; empty for a read |
+| `isRetryable()` | advice: whether sending the same call again is safe (below) |
+| `$outcomeUnknown` | whether a write may have been applied (below) |
 
-Every write (POST, PUT, PATCH, DELETE) is sent with an `Idempotency-Key` header: a random UUID for the call, or the key you pass
-(`enable($id, idempotencyKey: 'my-key')`). The exception of a failed write carries the key that was sent: repeat the write with it and the API
-applies it at most once.
+`$status`, `$problemCode`, `$problem` (a `TradersPost\Model\Problem`), `$requestId`, `$retryAfter`, `$headers` and `$body` are on `ApiErrorException` and its subclasses; `$idempotencyKey` (`null` for a read), `isRetryable()` and `$outcomeUnknown` are on every exception, and `getPrevious()` is the cause of a `ConnectionException` or a `TimeoutException`. `ApiErrorException` also has `isKeyKept()`: true when the API kept the `Idempotency-Key` of the failed call: the same key is then refused with a `409`, so read the state first and only then send the call again, with a new key. `ValidationException::errors()` returns a `FieldError` (`getField()`, `getMessage()`) for each refused field and a `SignalError` for a refused signal; it is empty for a business refusal such as `order_refused`: see `$problemCode`. A `BadRequestException` (400) is, for example, an invalid cursor; `ValidationException` (422) is its sibling, not a subclass, so catch both when you want every refusal of a request.
+
+`ConnectionException`, `TimeoutException`, `ConfigurationException` and `InvalidArgumentException` are not `ApiErrorException`s: they have no status. A `ConfigurationException` is raised by `new Client()` for a missing token or an option out of range, an `InvalidArgumentException` for an argument that is out of range or incomplete.
+
+`retryable` is advice only: the SDK never retries a call, you decide. **`outcome_unknown`** is true only for a write that may have been applied and for which there is no definitive answer; [Retries and idempotency](#retries-and-idempotency) says when, and what to do then.
+
+## Retries and idempotency
+
+**The SDK never retries a call: handle a failure yourself.** One call is one request: no repeat, no backoff, no sleeping on `Retry-After`, and no
+option to turn retries on. Whether to repeat a call, when and how many times is yours to decide. A timeout, a `429`, a `5xx` or a lost connection
+fails the call at once with an error (`TradersPostException`), and it holds what you need to decide (see [Errors](#errors)). A `ConnectionException` or a `TimeoutException` (no answer) has the cause in `getPrevious()`. The timeout covers
+the whole answer, headers and body.
+
+Every write (`POST`, `PUT`, `PATCH`, `DELETE`) carries an `Idempotency-Key`: a random UUID for each call, or yours (`enable($id, idempotencyKey: 'my-key')`). The error of a
+failed write names the key it was sent with (`$e->idempotencyKey`). To repeat a write, send it again with the **same** key: the API answers the first
+result if the call was applied and applies it once if not, so nothing is done twice. A new key is a new call. The API keeps a key for 24 hours and answers a
+repeated key with the first result and the header `Idempotent-Replayed: true`. A call that failed before anything was applied does not use its key up. When
+the answer says the key is kept (`Idempotency-Key-Kept: true`) the call may have been applied: the same key is refused with a `409`
+`idempotency_in_progress` until the first call is settled, so read the state first. A missed order is better than a duplicate one.
 
 ```php
 use TradersPost\Exception\RateLimitException;
@@ -277,78 +321,84 @@ try {
 }
 ```
 
-Whether to repeat is yours to judge. A missed order is better than a duplicate one: after a 502, a 503 without `Retry-After`, a 504, a timeout or a
-lost connection a write may have been applied, so read the state first (`isRetryable()` is false), or repeat it with the same key, which is safe
-whatever happened.
+`isRetryable()` is **advice only**, and the SDK never acts on it. It is true only where repeating the same call (a write: with the same idempotency key)
+is safe:
 
-## Testing your code
+- A read: after a `429`, `502`, `503` or `504`, and when no answer came (a timeout included).
+- A write: only after a `429`, after a `503` that carries `Retry-After` and does not say `outcome_unknown` or `Idempotency-Key-Kept: true`, and after a
+  connection that failed before the request was sent (host not found, connection refused).
+- A write that reaches a broker (placing, modifying or cancelling an order, cancelling all orders, closing a position, closing all positions, and the
+  previews of them): only after a `429` (the API's own rate limit, nothing reached the broker) or a connection that failed before the request was sent,
+  never after a `503`.
+- It is false for a write after a bare `502`, `503` or `504`, a timeout, a lost connection or a body that stalled (it may have been applied: read the
+  state, then decide), and for every other `4xx`.
 
-Type against `TradersPost\ClientInterface` and the resource interfaces and mock them, or give the real client a test double of the
-network. Neither needs a server.
+`$outcomeUnknown` is true only for a **write** that may have been applied, with no definitive answer: a timeout, a lost connection or a stalled body
+after the request was sent, a `408`, a bare `502`, `503` or `504` (a `503` without `Retry-After`, or one that says `outcome_unknown` or
+`Idempotency-Key-Kept: true`); a `500` or any other `5xx` never counts on its own for a write that does not reach a broker. For a write that reaches a broker (the list above) any `5xx` (`500`, `502`, `503` with or without `Retry-After`, `504`)
+and a `408` leave the outcome unknown, whatever `Retry-After` or the body say: the API cannot tell whether the order reached the broker. It is never true for
+a read, for a `429`, for a `4xx` other than `408`, or for a failure before the request was sent, and never together with the advice to retry. **When the
+outcome is unknown the call may have been applied: read the state, or repeat it with the same idempotency key; never repeat it with a new key.**
+A `409` `idempotency_in_progress` on that repeat means the first call is not settled yet: read the state, or ask again later with the same key.
+
+## The HTTP answer
+
+A call answers the model, not the HTTP response. To read how the API answered (the status, the headers such as the rate limit, the request id to quote when you ask for help, and whether a repeated write was answered from its saved result by its `Idempotency-Key`), pass `onResponse` to the `Client` for every call, or in the `RequestOptions` of one call. It is called with every answer received, a success or not, and the request:
 
 ```php
-use PHPUnit\Framework\TestCase;
-use TradersPost\ClientInterface;
-use TradersPost\Exception\NotFoundException;
-use TradersPost\Resource\StrategiesResourceInterface;
-
-/** Your code: it takes the interface, so a test passes a mock. */
-final class StrategyNames
-{
-    public function __construct(private readonly ClientInterface $client)
-    {
-    }
-
-    public function of(string $id): ?string
-    {
-        try {
-            return $this->client->strategies()->get($id)->getName();
-        } catch (NotFoundException) {
-            return null;
-        }
-    }
-}
-
-final class StrategyNamesTest extends TestCase
-{
-    public function testAMissingStrategyHasNoName(): void
-    {
-        $strategies = $this->createMock(StrategiesResourceInterface::class);
-        $strategies->method('get')->willThrowException(new NotFoundException('No such strategy.', 404, 'not_found'));
-        $client = $this->createMock(ClientInterface::class);
-        $client->method('strategies')->willReturn($strategies);
-
-        $this->assertNull((new StrategyNames($client))->of('missing'));
-    }
-}
+$client = new Client(onResponse: fn ($response) => $log->info($response->getHeaderLine('Idempotent-Replayed')));
 ```
 
-Models are built with named arguments, so a typo is an error: `new Strategy(id: 's-1', name: 'Momentum')`. A field you leave out reads
-as `null`, so a fake needs only the fields your code reads.
+The response is a PSR-7 `ResponseInterface`: read `X-Request-Id`, `RateLimit-*` or `Idempotent-Replayed` with `getHeaderLine()`. The callback of the client runs before the one of the call.
 
-To test the SDK's own behavior (errors, `retryAfter`) with your code, inject a PSR-18 client that answers what you script:
-`new Client('test-token', httpClient: $stub)`; the SDK's [`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a short example.
+A call that fails gives you an error that carries the status, the headers and the request id (see Errors).
+
+## Decimals
+
+Money, quantities and prices are decimal strings on the wire and stay strings in every answer, so no digit is rounded or lost (`"190.45"`). The API takes a plain decimal in a request: digits, an optional minus sign and a fraction, no exponent. A request takes the string with the exact digits (`'0.30000000000000004'`). A float or an integer is not accepted (a `TypeError`), and neither is anything but a plain decimal such as `1e3` or `1,5`, so no digit is lost on the way.
+
+Do not build an amount from a binary float: `0.1 + 0.2` is not `0.3`.
 
 ## Streaming
 
-Real-time quotes, orders and positions arrive over WebSockets, as typed messages in a plain `foreach`. The WebSocket package is optional,
-so a project that only calls the REST API does not install it:
+Streaming gives you real-time **quotes, orders and positions** over WebSockets, as typed messages. It speaks the protocol of the
+[streaming guide](https://docs.traderspost.io/docs/developer-resources/public-api-streaming), and a stream only reads: it never places,
+changes or cancels an order. Decimals are strings, as everywhere in the SDK.
+
+The API has two endpoints, one for market data and one for trading, and the token needs the scope of each one you use:
+
+| Endpoint | Carries | Scope |
+|---|---|---|
+| market | `quotes` | `stream:market` |
+| trading | `orders` and `positions` | `stream:trading` |
+
+A **session** (`POST /v1/streaming/sessions`) lists the endpoints your token may use with one single-use **ticket** for each, the
+`accounts` it can carry (with the `channels` each may receive) and the `limits` of your plan. The SDK opens a session for every connection,
+connects each socket with its ticket, subscribes, and opens only the sockets your subscriptions need: quotes use the market endpoint,
+orders and positions the trading endpoint. A plan allows a few connections for each endpoint (the `limits` of the session say how many), and
+a newer connection beyond that closes the oldest with `4409`.
+
+Messages arrive as typed objects in a plain `foreach`. The WebSocket package is optional, so a project that only calls the REST API does not install it:
 
 ```bash
 composer require amphp/websocket-client
 ```
 
+Quotes, on the market endpoint:
+
 ```php
 <?php
+
+// Needs the WebSocket package: composer require amphp/websocket-client
+// Run it from the command line (php examples/stream-quotes.php), not under PHP-FPM.
+
+require __DIR__ . '/../vendor/autoload.php';
 
 use Amp\DeferredCancellation;
 use Revolt\EventLoop;
 use TradersPost\Client;
-use TradersPost\Streaming\Message\OrderEvent;
 use TradersPost\Streaming\Message\Quote;
-use TradersPost\Streaming\Message\Reconnected;
 use TradersPost\Streaming\Message\Reconnecting;
-use TradersPost\Streaming\Message\Snapshot;
 use TradersPost\Streaming\Stream;
 use TradersPost\Streaming\StreamException;
 use TradersPost\Streaming\Subscription;
@@ -356,13 +406,9 @@ use TradersPost\Streaming\Subscription;
 // The token comes from the environment variable TRADERSPOST_TOKEN, like every call of the client.
 $client = new Client();
 
-// One socket for quotes and one for orders and positions; each is opened only if you subscribe to something it carries.
-$stream = Stream::open($client, [
-    Subscription::quotes(['AAPL', 'MSFT'], minIntervalMs: 250),
-    Subscription::trade(),
-]);
+$stream = Stream::open($client, [Subscription::quotes(['AAPL', 'BTC-USD'], minIntervalMs: 250)]);
 
-// Ctrl+C ends the loop cleanly and closes both sockets.
+// Ctrl+C ends the loop cleanly and closes the socket.
 $cancel = new DeferredCancellation();
 EventLoop::onSignal(SIGINT, static fn () => $cancel->cancel());
 
@@ -370,17 +416,61 @@ try {
     foreach ($stream->messages($cancel->getCancellation()) as $message) {
         match (true) {
             $message instanceof Quote => printf("%s bid %s ask %s\n", $message->symbol(), $message->bid(), $message->ask()),
-            $message instanceof OrderEvent => printf("order %s: %s\n", $message->orderId() ?? '?', $message->event()),
-            $message instanceof Snapshot => printf("snapshot of %s: %d items\n", $message->stream(), count($message->items())),
-            // The connection was replaced: what you hold may be stale until the snapshots that follow arrive.
-            $message instanceof Reconnected => printf("%s reconnected\n", $message->endpoint->value),
-            // Not connected: the session could not be opened (a 503, say) or the socket ended. The next try is in delay() seconds.
-            $message instanceof Reconnecting => printf("%s: %s, attempt %d in %.1f s\n", $message->endpoint->value, $message->reason(), $message->attempt(), $message->delay()),
+            // Not connected: the session could not be opened or the socket ended. The next try is in delay() seconds.
+            $message instanceof Reconnecting => printf("reconnecting in %.1f s\n", $message->delay()),
             default => null,
         };
     }
 } catch (StreamException $e) {
-    // An endpoint cannot be reconnected (access removed, replaced by a newer connection ...): $e->reason says why.
+    // The endpoint cannot be reconnected (access removed, a token without the scope ...): $e->reason says why.
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+```
+
+Orders and positions, on the trading endpoint, with the snapshots that follow a reconnect:
+
+```php
+<?php
+
+// Needs the WebSocket package: composer require amphp/websocket-client
+// Run it from the command line (php examples/stream-orders.php), not under PHP-FPM.
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Amp\DeferredCancellation;
+use Revolt\EventLoop;
+use TradersPost\Client;
+use TradersPost\Streaming\Message\OrderEvent;
+use TradersPost\Streaming\Message\PositionEvent;
+use TradersPost\Streaming\Message\Reconnected;
+use TradersPost\Streaming\Message\Snapshot;
+use TradersPost\Streaming\Stream;
+use TradersPost\Streaming\StreamException;
+use TradersPost\Streaming\Subscription;
+
+$client = new Client();
+
+// Orders and positions of every account the token can read.
+$stream = Stream::open($client, [Subscription::trade()]);
+
+// Ctrl+C ends the loop cleanly and closes the socket.
+$cancel = new DeferredCancellation();
+EventLoop::onSignal(SIGINT, static fn () => $cancel->cancel());
+
+try {
+    foreach ($stream->messages($cancel->getCancellation()) as $message) {
+        match (true) {
+            $message instanceof Snapshot => printf("snapshot of %s: %d items\n", $message->stream(), count($message->items())),
+            $message instanceof OrderEvent => printf("order %s: %s\n", $message->orderId() ?? '?', $message->event()),
+            $message instanceof PositionEvent => printf("position %s: %s\n", $message->toPosition()?->symbol ?? '?', $message->closed() ? 'closed' : 'changed'),
+            // The connection was replaced: what you hold may be stale until the snapshots that follow arrive.
+            $message instanceof Reconnected => printf("%s reconnected\n", $message->endpoint->value),
+            default => null,
+        };
+    }
+} catch (StreamException $e) {
+    // The endpoint cannot be reconnected (access removed, replaced by a newer connection ...): $e->reason says why.
     fwrite(STDERR, $e->getMessage() . "\n");
     exit(1);
 }
@@ -390,51 +480,150 @@ A `Stream` runs on the [Revolt](https://revolt.run) event loop (amphp), so it is
 for PHP-FPM or other request-per-process runtimes. Without the package, `Stream::open()` throws a `StreamingDependencyException` that
 says `composer require amphp/websocket-client`.
 
-- Quotes use the market endpoint and orders and positions the trading endpoint: a stream opens only the sockets its subscriptions need.
-  `Subscription::quotes()`, `orders()`, `positions()` and `trade()` (both) take the accounts, symbols and filters of the
-  [streaming guide](https://docs.traderspost.io/developer-resources/public-api-streaming).
-- **A TradersPost Paper account streams quotes, like any other account.** It is listed in `Hello::accounts()` with `channels` `["quotes"]` only
-  (`broker_slug` `traderspost`), and its quotes arrive tagged with its `connection_account_id` (`Quote::source()`), for `accounts: 'all'` or the
-  account named by its id. A token whose only streamable account is a Paper account (with `stream:market`) gets a market-only session. A token with
-  no connection at all gets one too, with `accounts` empty. TradersPost's own feeds stay available by name: `Hello::sources()` lists them
-  (`massive`, `traderspost`), and `Subscription::quotes(['AAPL'], sources: ['massive'])` reads one (a subscription that names only `sources` sends no
-  `accounts`; add `accounts: 'all'` to read both). `Subscribed::sources()` lists each feed with its `state`, `Quote::source()` says where a quote came
-  from, and `SourceStatus` tells when a feed is down.
-- **Orders and positions need a broker account that streams** (a broker's own paper account works). A TradersPost Paper account carries quotes only,
-  and naming it for `orders()` or `positions()` is refused by the gateway (`insufficient_scope`), so poll the REST orders and positions for it. A session with
-  no trading endpoint (the token lacks `stream:trading`, or none of its accounts carries orders and positions) makes a stream that subscribes to `orders()`,
-  `positions()` or `trade()` end with a `StreamException` (`StopReason::NoScope`, endpoint `trading`, "The session has no trading endpoint ...") instead of waiting.
-  A token with only `stream:trading` and nothing that streams orders or positions gets no session: `422` `no_streamable_accounts`, as a `ValidationException`.
-- Messages are `Hello`, `Subscribed`, `Quote`, `OrderEvent`, `PositionEvent`, `Snapshot`, `AccountStatus`, `SourceStatus`,
-  `AccessChanged`, `Goodbye`, `ErrorMessage`, `Connecting`, `Connected`, `Reconnecting`, `Closed`, `Reconnected` (these six are made by the SDK) and `Unknown`. A message type or field the SDK does not
-  know never ends a stream: it is an `Unknown`, or just in `$message->raw`. Decimals stay strings, as in the REST API.
-- The stream opens a new session for every connection (a ticket works once; a stream on both endpoints shares the session of its first two connections, so it opens one), subscribes after every `hello`, pings every 20 seconds,
-  replaces a connection that was silent for 60 seconds, renews the session before it ends without dropping the socket, and reconnects
-  with a back-off (1, 2, 4 ... 30 seconds plus jitter, and never less than one second, even after a clean close or a `goodbye` of 0 ms) that honours `goodbye.reconnect_after_ms` and `Retry-After` as a minimum. The back-off starts again only after a connection stayed up for 30 seconds. A session is renewed at most once a second. After a reconnect you
-  get a `Reconnected`, then the new snapshots: replace what you hold.
-- Connection state arrives as messages too, made by the SDK (all extend `StateMessage`): `Connecting(attempt)` before every try,
-  `Connected(connection)` once the server said `hello`, `Closed(code)` when a connected socket ends, and `Reconnecting(attempt, delay,
-  closeCode, reason)` before every wait, **including when the session could not be opened** (a 503, a refused connection), so a stream
-  that cannot connect is never silent. `attempt` counts from 1 and starts again after a connection that stayed up.
-- Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection)
-  throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects
-  after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`, except a 401 (an expired ticket), which gets exactly one more try with a fresh session: a second 401 in a row ends the stream, and the count starts again after a connection that reached `hello`.
-- `$stream->stop()` or the `Cancellation` you pass to `messages()` ends the loop, closes the sockets and interrupts any back-off at once.
-- The queue between the socket and your loop is bounded (`StreamOptions::$queueSize`, 1000). A loop that cannot keep up stops the socket
-  being read; the server then cuts the connection (4509) and the stream reconnects with fresh snapshots. Nothing is dropped without a
-  `Reconnected`.
-- A token or ticket is never in an exception message.
-- The session calls (at each connection and renewal) go through amphp/http-client, so they never block the loop: pings, the silence
-  watchdog and the other endpoint keep running while one is pending. They send your `Client`'s token, base URL and User-Agent, and follow
-  the same exceptions. A failed session call is not retried by the call: the stream's own back-off opens the next session, under a new
-  `Idempotency-Key`. A `Client` built with your own PSR-18 `httpClient` is not used for them: for a proxy
-  or a private CA pass an `Amp\Http\Client\HttpClient` as the `httpClient` argument of `Stream::open()` (see below). For tests, `Stream` takes a `Connector` and a `Clock`: see `tests/Streaming` for an in-memory gateway.
+Messages are `Hello`, `Subscribed`, `Quote`, `OrderEvent`, `PositionEvent`, `Snapshot`, `AccountStatus`, `SourceStatus`, `AccessChanged`, `Goodbye`, `ErrorMessage`, `Connecting`, `Connected`, `Reconnecting`, `Closed`, `Reconnected` (these five are made by the SDK) and `Unknown`. A message type or field the SDK does not know never ends a stream: it is an `Unknown`, or just in `$message->raw`. Decimals stay strings, as in the REST API.
+
+### Subscriptions
+
+A subscription names what to watch:
+
+- `quotes` take `symbols`, and optionally `minIntervalMs`: at most one quote of a symbol in that many milliseconds (the latest one).
+- `orders` and `positions` take the `accounts` to follow, and can be narrowed by asset class and, for orders, by event.
+- `accounts` is `"all"` (the default, accounts added later included) or a list of connection account ids.
+- `sources` are TradersPost's own market data feeds (`massive`, `traderspost`: the `hello` lists them) for `quotes`. They are not accounts,
+  they need no account at all, and naming only `sources` leaves `accounts` out.
+
+Every subscription is sent again after each reconnect, so you subscribe once. A subscription over the limits of your plan is refused.
+
+`Subscription::quotes()`, `orders()`, `positions()` and `trade()` (both) take the accounts, symbols and filters of the subscription, for example `Subscription::quotes(['AAPL', 'MSFT'], minIntervalMs: 250)`.
+
+### TradersPost Paper accounts
+
+A TradersPost Paper account is an account like any other, and it **streams quotes only**: its `channels` are `["quotes"]`, there is no
+orders or positions stream for it, and naming it for them is refused by the gateway with `insufficient_scope`. A token whose only streamable
+account is a Paper account (with `stream:market`) therefore gets a **market-only session**: the market endpoint, no trading endpoint. Its
+quotes arrive tagged with the Paper account's id, for `accounts` `"all"` or for its id. `sources` stay available to name TradersPost's own
+feeds. For orders and positions, stream a broker account that carries them (a broker's own paper account works), or poll the REST API
+for the Paper account.
+
+A subscription to orders or positions on a session with no trading endpoint (the token lacks `stream:trading`, or none of its accounts
+carries orders and positions) is never retried: the stream ends at once, without connecting, with an error that says the session has no
+trading endpoint. A token with only `stream:trading` and no account that streams orders or positions has no session at all: the API
+answers `422` `no_streamable_accounts`.
+
+A Paper account is listed in `Hello::accounts()` with `channels` `["quotes"]` only (`broker_slug` `traderspost`), and its quotes arrive tagged with its `connection_account_id` (`Quote::source()`), for `accounts: 'all'` or the account named by its id. A token with no connection at all gets a market-only session too, with `accounts` empty. TradersPost's own feeds stay available by name: `Hello::sources()` lists them (`massive`, `traderspost`), and `Subscription::quotes(['AAPL'], sources: ['massive'])` reads one (a subscription that names only `sources` sends no `accounts`; add `accounts: 'all'` to read both). `Subscribed::sources()` lists each feed with its `state`, `Quote::source()` says where a quote came from, and `SourceStatus` tells when a feed is down.
+
+A stream that subscribes to `orders()`, `positions()` or `trade()` on a session with no trading endpoint ends with a `StreamException` (`StopReason::NoScope`, endpoint `trading`, "The session has no trading endpoint ...") instead of waiting. A token with only `stream:trading` and nothing that streams orders or positions gets no session: `422` `no_streamable_accounts`, as a `ValidationException`. Poll the REST orders and positions for a Paper account.
+
+### Staying connected
+
+You read messages; the stream does the rest, for each socket on its own:
+
+- **A new session for every connection**, because a ticket works once. It connects with the subprotocol `traderspost.v1` and the ticket,
+  waits for `hello`, and subscribes. The market and the trading socket that connect together share one session request (it holds a ticket
+  for each endpoint); a reconnect always opens a session of its own.
+- **It notices a dead connection**: a `ping` every 20 seconds, and 60 seconds with nothing received end the socket and reconnect.
+- **It renews the session** (about 15 minutes long) with `reauthorize` three minutes before it ends, using a new session's ticket, without
+  dropping the socket. A renewal that fails is not asked again at once: the socket ends with its session and the reconnect opens the next.
+- **It reconnects with a back-off**: before attempt `n` it waits `min(30 s, 1 s * 2^n)` plus up to a second of jitter, and starts again
+  from the first wait only after a connection stayed up for 30 seconds. It never waits less than one second, even after a clean
+  close, a `goodbye` of 0 ms or a `Retry-After` of 0, so a server that closes at once cannot make a tight loop. `goodbye.reconnect_after_ms`
+  (with jitter) and the `Retry-After` of a refused session or handshake (seconds or a date, honored in full up to an hour) can only make the
+  wait longer. Closing the stream ends a wait at once.
+- **It tells you what it does**: every SDK reports a reconnect in its own messages, so a stream that cannot connect is never silent.
+
+Delivery is at most once and there is no replay. After every reconnect the trading stream begins with new **snapshots** of orders and
+positions: replace what you hold with a snapshot, do not merge it (a large state arrives in chunks that share a `seq`). Quotes have no
+snapshots: the next quote replaces the last. Each order and position event carries a `seq` that rises by one for each account and stream,
+so a `seq` that skips means you missed something: ask for new snapshots.
+
+Connection state arrives as messages too, made by the SDK (all extend `StateMessage`): `Connecting(attempt)` before every try, `Connected(connection)` once the server said `hello`, `Closed(code)` when a connected socket ends, and `Reconnecting(attempt, delay, closeCode, reason)` before every wait, **including when the session could not be opened** (a 503, a refused connection), so a stream that cannot connect is never silent. `attempt` counts from 1 and starts again after a connection that stayed up. After a reconnect you get a `Reconnected`, then the new snapshots: replace what you hold. A stream on both endpoints shares the session of its first two connections, so it opens one. A session is renewed at most once a second.
+
+The session calls (at each connection and renewal) go through amphp/http-client, so they never block the loop: pings, the silence watchdog and the other endpoint keep running while one is pending. They send your `Client`'s token, base URL and User-Agent, and follow the same exceptions. A failed session call is not retried by the call: the stream's own back-off opens the next session, under a new `Idempotency-Key`. A `Client` built with your own PSR-18 `httpClient` is not used for them: for a proxy or a private CA pass an `Amp\Http\Client\HttpClient` as the `httpClient` argument of `Stream::open()` (see below).
+
+### Close codes and refusals
+
+| Close | Means | The stream |
+|---|---|---|
+| `4403` | access removed (a revoked token, a lost scope) | stops with an error, no retry |
+| `4400` | protocol error | stops with an error, no retry |
+| `4410` | idle: nothing subscribed, or no ping answered | ends that endpoint for good |
+| `4409` | a newer connection of yours replaced this one | ends that endpoint, unless you ask to reconnect: two programs that share a token would otherwise replace each other for ever |
+| any other (`1006`, `4401`, `4408`, `4429`, `4500`, `4503`, `4509`...) | the connection ended | reconnects with the back-off, new session |
+
+A session the API refuses with any 4xx but 408 and 429 (a revoked token, a missing scope, streaming not enabled, no streamable account),
+and a WebSocket handshake refused with such a 4xx, end the stream with that error: asking again gets the same answer. A 429, a 5xx, a
+refused connection and a lost one are waited out and tried again. The one exception is a handshake refused with `401` (an expired or used
+ticket): it gets one more try with a fresh session, a second `401` in a row ends the stream, and a connection that reached `hello` gives the
+retry back.
+
+Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection) throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`.
+
+### Slow readers
+
+Quotes are conflated by design: you get the latest quote of a symbol, not every tick (ticks of one symbol within about 16 ms arrive as the
+latest, and `minIntervalMs` paces them further). Between the socket and your code there is a bounded queue of 1000 messages.
+Orders, positions and snapshots are never dropped silently. A reader that stays far behind is handled by the server, which sends only the latest quote
+of each symbol and, at a backlog of about 2 MiB, closes the socket with `4509`; the stream reconnects and the snapshots bring you up to date.
+
+The queue (`StreamOptions::$queueSize`, 1000) is bounded. A loop that cannot keep up stops the socket being read; the server then cuts the connection (4509) and the stream reconnects with fresh snapshots. Nothing is dropped without a `Reconnected`.
+
+### Closing
+
+Close the stream when you are done: it closes the sockets with `1000`, ends every wait and releases its tasks or threads. Closing it twice
+is safe. A ticket or a token is never written to an error message, a message or a log.
+
+`$stream->stop()` or the `Cancellation` you pass to `messages()` ends the loop, closes the sockets and interrupts any back-off at once.
+
+### Messages
+
+| Class | `type` | Read with |
+|---|---|---|
+| `Hello` | `hello` | `sessionId()`, `expiresAt()`, `accounts()`, `sources()` |
+| `Subscribed` | `subscribed` | `requestId()` (`s1`, `s2` ... in the order of your subscriptions), `subscriptionId()`, `sources()`, `rejectedSymbols()` |
+| `Quote` | `quote` | `symbol()`, `bid()`, `ask()`, `last()`, `mark()`, `status()` (strings), `source()`, `data()` |
+| `OrderEvent` | `order` | `event()`, `orderId()`, `toOrder()` (a `TradersPost\Model\Order`), `order()` (the frame's array), `fill()`, `seq()`, `connectionAccountId()`, `mode()`, `brokerSlug()` |
+| `PositionEvent` | `position` | `toPosition()` (a `PositionChange`: `symbol`, `side`, `quantity`, `closed`, `averageEntryPrice`, null when the broker does not say), `position()` (the frame's `data` array), `closed()`, `seq()` and the account accessors |
+| `Snapshot` | `snapshot` | `stream()`, `reason()`, `asOf()`, `part()` and `parts()`, `orders()` or `positions()` (models), `items()` (the frames' arrays) |
+| `AccountStatus`, `SourceStatus` | `account.status`, `source.status` | `state()` (raw string) and `knownState()` (a `StreamState`, null for a state the SDK does not know), `reason()` |
+| `AccessChanged` | `access.changed` | `grantVersion()` |
+| `Goodbye` | `goodbye` | `reason()`, `reconnectAfterMs()` |
+| `ErrorMessage` | `error` | `code()`, `message()`, `requestId()` |
+| `Connecting` | made by the SDK (`client.connecting`) | `attempt()` |
+| `Connected` | made by the SDK (`client.connected`) | `connection()` |
+| `Reconnecting` | made by the SDK (`client.reconnecting`) | `attempt()`, `delay()` (seconds), `closeCode()`, `reason()` |
+| `Closed` | made by the SDK (`client.closed`) | `code()` |
+| `Reconnected` | made by the SDK | `connection()`, `previousCloseCode()` |
+| `Unknown` | any other type | `$message->raw` |
+
+The frames of the [streaming guide](https://docs.traderspost.io/docs/developer-resources/public-api-streaming#example-frames) arrive as these objects: an `order` frame is an `OrderEvent` whose `toOrder()` is the `Order` model that `orders()->get()` returns (its `getStatus()` is an `OrderStatus`, `UNRECOGNIZED` for a status this version does not know), a `position` frame is a `PositionEvent` whose `toPosition()` is a `PositionChange` (the position after the change, `closed` true when it is gone; not a full `Position`: it has no profit or loss and its entry price may be null), and a `snapshot` frame is a `Snapshot` whose `orders()` or `positions()` are lists of `Order` and `Position` models.
+
+```php
+if ($message instanceof OrderEvent) {
+    $order = $message->toOrder();                 // TradersPost\Model\Order
+    printf("%s %s %s of %s\n", $order->getSymbol(), $order->getStatus()?->value, $order->getFilledQuantity(), $order->getQuantity());
+} elseif ($message instanceof PositionEvent) {
+    $change = $message->toPosition();             // TradersPost\Streaming\Message\PositionChange
+    printf("%s %s %s%s\n", $change->symbol, $change->side->value, $change->quantity, $change->closed ? ' (closed)' : '');
+} elseif ($message instanceof Snapshot) {
+    $held = $message->stream() === 'orders' ? $message->orders() : $message->positions(); // replace what you hold with these
+}
+```
+
+Every message has `$endpoint` (`Endpoint::Market` or `Endpoint::Trading`), `$raw` (the decoded JSON), `type()` and `ts()`. `pong` and `reauthorized` are the stream's own and are not delivered.
+
+### Options and other WebSocket libraries
+
+`new StreamOptions(...)` sets `queueSize`, `pingInterval`, `silenceTimeout`, `renewLead`, `stableAfter`, `reconnectOnReplaced`, `gatewayUrl` and `maxAttempts` (after that many failed connects in a row the stream throws `StopReason::GaveUp`; the default is to keep trying). The defaults are the ones of the streaming guide: change them only in a test.
+
+The WebSocket library has no subprotocol option, so the subprotocol goes in the `Sec-WebSocket-Protocol` header with the ticket in `Authorization: Bearer`. TLS verifies the server against the system CA bundle, and nothing turns that off: for a private CA or a proxy, give `Stream::open()` an `Amp\Http\Client\HttpClient` as `httpClient` (below), or build your own `Amp\Websocket\Client\WebsocketConnector` and pass `new AmpConnector($yourConnector)` as the `connector`.
+
+`Connector` and `Connection` are small interfaces: implement them to use another WebSocket library or an in-memory fake, and give `Stream` a `Clock` to replace the wait of a back-off with a virtual one. The SDK's own tests do both.
 
 ### Gateway host, private CA and amphp
 
 - **Another gateway host** (a local or staging gateway, a proxy): `new StreamOptions(gatewayUrl: 'https://gateway.internal:8443')` makes
-  every socket connect there; the scheme, host and port of the address the session names are replaced and its path is kept. The REST
-  calls still go to the client's `baseUrl`.
+  every socket connect there: the scheme, host and port of the address the session names are replaced by the gateway's, and a path on
+  the gateway (a proxy at `/tp`) is kept as a prefix in front of the path the session names. The REST calls still go to the client's `baseUrl`.
 - **A private CA**, in the three places that make a TLS connection:
   1. the REST calls: the `httpClient` of the `Client`. Guzzle: `new GuzzleHttp\Client(['verify' => '/etc/ssl/internal-ca.pem'])`.
   2. the session calls of a `Stream` (they do not use the `Client`'s `httpClient`), and 3. its WebSocket sockets: one
@@ -476,16 +665,89 @@ $client = new Client(
   write `isRetryable()` is false: read the state of the order, or send it again with the same `idempotencyKey`, which is safe whatever happened.
   The SDK repeats nothing either way.
 
-## Versioning
+## Testing your code
 
-The SDK follows [semantic versioning](https://semver.org/). Before 1.0 a minor version may change the API. The API itself is
-versioned in its path (`/v1`); a new member in an answer is not a breaking change, and the models ignore what they do not know.
+Code that uses the SDK is tested without a network, at one of two levels:
+
+- **Put a double in place of the client**, or of the one group of calls your code uses, and the test decides what each call answers.
+- **Keep the real client and replace its transport**: inject a PSR-18 client that answers what you script (`new Client('test-token', httpClient: $stub)`). The SDK's own code (decoding, errors, `retryable`, `outcome_unknown`) then
+  runs against the answers you script, and nothing leaves the process.
+
+Whichever you use, a good test double never reaches the network (a test needs no real token: any non-empty string builds a client); answers the
+calls the test scripted and fails on any other, so a test never reaches the network by accident; and can answer a call with a failure built the way the
+SDK builds one (a status, a code, `retry after`, the `retryable` and `outcome_unknown` advice), so the code that handles a failure is tested too. The SDK never retries, so a scripted failure is one call: a test of your own retry counts the calls itself.
+
+Type against `TradersPost\ClientInterface` and the resource interfaces and mock them. Neither needs a server.
+
+```php
+use PHPUnit\Framework\TestCase;
+use TradersPost\ClientInterface;
+use TradersPost\Exception\NotFoundException;
+use TradersPost\Resource\StrategiesResourceInterface;
+
+/** Your code: it takes the interface, so a test passes a mock. */
+final class StrategyNames
+{
+    public function __construct(private readonly ClientInterface $client)
+    {
+    }
+
+    public function of(string $id): ?string
+    {
+        try {
+            return $this->client->strategies()->get($id)->getName();
+        } catch (NotFoundException) {
+            return null;
+        }
+    }
+}
+
+final class StrategyNamesTest extends TestCase
+{
+    public function testAMissingStrategyHasNoName(): void
+    {
+        $strategies = $this->createMock(StrategiesResourceInterface::class);
+        $strategies->method('get')->willThrowException(new NotFoundException('No such strategy.', 404, 'not_found'));
+        $client = $this->createMock(ClientInterface::class);
+        $client->method('strategies')->willReturn($strategies);
+
+        $this->assertNull((new StrategyNames($client))->of('missing'));
+    }
+}
+```
+
+Models are built with named arguments, so a typo is an error: `new Strategy(id: 's-1', name: 'Momentum')`. A field you leave out reads
+as `null`, so a fake needs only the fields your code reads.
+
+To test the SDK's own behavior (errors, `retryAfter`) with your code, give the real client the PSR-18 stub; the SDK's
+[`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a ten-line example. To test against the real API, use a TradersPost Paper account and a token made with the **Paper trading** preset.
 
 ## Safe trading
 
-- Preview a write before you send it with the `preview...()` method of the operation.
-- Send your own `Idempotency-Key` on an order you may repeat from another process: the same key and request answers the first result and places nothing twice.
-- Errors are `application/problem+json` (RFC 9457) with a stable `code`.
+- **Preview a write before you send it.** An operation that can be previewed has a `preview` twin that changes nothing and answers
+  what the write would do (`previewCreate()` next to `create()`); see [Dry runs](#dry-runs).
+- **Send your own idempotency key on every order you may repeat.** Every write carries an `Idempotency-Key`: a random one the client
+  makes, or yours (`idempotencyKey: 'signal-4711'` as a named argument, or in `RequestOptions`). The same key and the same request answer the first result and place nothing
+  twice (the API keeps a key for 24 hours), so a program that restarts after an unknown outcome repeats the order with the key it
+  used. A new call with a new key is a new order.
+- **Decimal amounts (quantities, prices) are strings**, so nothing is rounded on the way; see [Decimals](#decimals).
+- **Errors are `application/problem+json`** (RFC 9457) with a stable `code` (`$e->problemCode`): switch on it, never on
+  the message.
+- **The SDK never retries a call.** It sends each call once; the `retryable` and `outcome_unknown` flags of an error are advice for you to act
+  on, spelled as the language does (see [Retries and idempotency](#retries-and-idempotency)).
+
+## Versioning
+
+The SDK follows [semantic versioning](https://semver.org): a patch release never changes the API. While it is in preview (`0.x`) a
+minor version may change the API, so pin the minor version you use; every release is listed in the releases of the repository.
+
+The API it talks to is versioned in the path (`/v1`), and a new version of this SDK never changes what `/v1` does. `/v1` changes only
+in ways that keep working code working: a new member in an answer and a new value of an enumeration are not breaking changes, so the SDK
+reads them instead of failing.
+
+The models ignore a member they do not know. An enum value they do not know is the enum's `UNRECOGNIZED` case, and `$model->rawValue()` keeps the text the API sent, which is also what is sent back if you send the model again.
+
+`TradersPost\Client::VERSION` is the version of the SDK, as the User-Agent says.
 
 ## Documentation
 

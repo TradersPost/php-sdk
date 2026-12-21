@@ -16,7 +16,7 @@ use TradersPost\Exception\InvalidArgumentException;
  * - `$idempotencyKey`: the `Idempotency-Key` of a write, instead of the automatic one. A call that is not a write refuses it with an
  *   `InvalidArgumentException`: a read has no key.
  * - `$headers`: extra request headers, such as a trace id (`['X-Trace-Id' => 'abc']`). They never replace `Authorization`,
- *   `Content-Type`, `Accept` or `Idempotency-Key`: naming one of them is an `InvalidArgumentException` (use `$idempotencyKey`).
+ *   `Content-Type`, `Accept`, `User-Agent` or `Idempotency-Key`: naming one of them is an `InvalidArgumentException` (use `$idempotencyKey`).
  * - `$onResponse`: `fn (ResponseInterface $response, RequestInterface $request): void`, called with the final answer of this call,
  *   a success or not, to read its status, headers and `X-Request-Id`. It runs after the client's own `onResponse`.
  *
@@ -25,7 +25,7 @@ use TradersPost\Exception\InvalidArgumentException;
  */
 final class RequestOptions
 {
-    private const FIXED = ['authorization', 'content-type', 'accept', 'idempotency-key'];
+    private const FIXED = ['authorization', 'content-type', 'accept', 'user-agent', 'idempotency-key'];
 
     public readonly ?Closure $onResponse;
 
