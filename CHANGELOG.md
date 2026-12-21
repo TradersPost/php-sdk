@@ -1,0 +1,21 @@
+# Changelog
+
+What changed in this SDK, newest first.
+
+## Unreleased
+
+### 2026-12-21 (API description 9b82f676c0e3)
+
+**Breaking changes**
+
+- Quotes naming only sources no longer ask for all accounts: Subscription::quotes with sources and no accounts argument used to send accounts all as well. It now sends the sources alone, as the other SDKs do. Pass accounts all to take both. Subscribed gains a sources method.
+
+**New**
+
+- TradersPost Paper accounts stream quotes: A TradersPost Paper account now streams quotes like any other account: it is listed in the session's accounts with the quotes channel, and its quotes arrive tagged with its id. With the market scope a session opens even when no account carries orders or positions, with only the market endpoint. Orders and positions still need a broker account that streams.
+
+**Fixed**
+
+- A missing trading endpoint is explained: Asking for orders or positions when the session has no trading endpoint now says why: the token lacks the trading scope or no account carries orders and positions. It used to blame only the scope.
+- The READMEs match the code: The README of each SDK is corrected where it described something the code no longer does: supported versions, error classes, streaming helpers and links to the documentation.
+

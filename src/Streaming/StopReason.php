@@ -16,7 +16,7 @@ enum StopReason: string
     /** Close code 4409: a newer connection of the same credential replaced this one. Reconnecting would replace that one in turn. */
     case Replaced = 'replaced';
 
-    /** The token has no scope for this endpoint, so the session carries no ticket for it. */
+    /** The session carries no ticket for this endpoint: the token has no scope for it, or (trading) none of its accounts carries orders and positions (TradersPost Paper carries quotes only). A session with no trading endpoint is still good for quotes. */
     case NoScope = 'no_scope';
 
     /** The server refused the WebSocket upgrade with a status another try cannot change (a 4xx other than 401, 408 and 429). */

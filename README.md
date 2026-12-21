@@ -167,7 +167,7 @@ $options = new StreamOptions(gatewayUrl: 'wss://stream.dev.example.test');
 A stack with its own certificate authority needs that CA trusted by the HTTP clients: see [Gateway host, private CA and amphp](#gateway-host-private-ca-and-amphp).
 Both the REST calls (Guzzle `verify`) and the stream (session call and WebSocket socket, one amphp `HttpClient`) are tested against local TLS servers signed by a throwaway CA.
 
-### Pagination
+## Pagination
 
 A list method answers one page. Its `listAll` twin (`$client->strategies()->listAll(...)`, `$client->subscriptions()->listAll(...)`, ...) takes the same filters and returns a `Generator` over the items of every page: it follows `next_cursor` for you and fetches the next page only when the loop needs it. `limit` sets the size of a page.
 
@@ -187,7 +187,7 @@ answers what would happen.
 ```php
 $preview = $client->strategies()->previewEnable('strategy-id');
 
-foreach ($preview->getWouldChange() as $strategy) {
+foreach ($preview->getWouldChange() ?? [] as $strategy) {
     echo 'would enable ', $strategy->getName(), "\n";
 }
 
@@ -327,7 +327,7 @@ Models are built with named arguments, so a typo is an error: `new Strategy(id: 
 as `null`, so a fake needs only the fields your code reads.
 
 To test the SDK's own behavior (errors, `retryAfter`) with your code, inject a PSR-18 client that answers what you script:
-`new Client('test-token', httpClient: $stub)`; the SDK's [`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a ten-line example.
+`new Client('test-token', httpClient: $stub)`; the SDK's [`tests/StubHttpClient.php`](tests/StubHttpClient.php) is a short example.
 
 ## Streaming
 
@@ -393,6 +393,18 @@ says `composer require amphp/websocket-client`.
 - Quotes use the market endpoint and orders and positions the trading endpoint: a stream opens only the sockets its subscriptions need.
   `Subscription::quotes()`, `orders()`, `positions()` and `trade()` (both) take the accounts, symbols and filters of the
   [streaming guide](https://docs.traderspost.io/developer-resources/public-api-streaming).
+- **A TradersPost Paper account streams quotes, like any other account.** It is listed in `Hello::accounts()` with `channels` `["quotes"]` only
+  (`broker_slug` `traderspost`), and its quotes arrive tagged with its `connection_account_id` (`Quote::source()`), for `accounts: 'all'` or the
+  account named by its id. A token whose only streamable account is a Paper account (with `stream:market`) gets a market-only session. A token with
+  no connection at all gets one too, with `accounts` empty. TradersPost's own feeds stay available by name: `Hello::sources()` lists them
+  (`massive`, `traderspost`), and `Subscription::quotes(['AAPL'], sources: ['massive'])` reads one (a subscription that names only `sources` sends no
+  `accounts`; add `accounts: 'all'` to read both). `Subscribed::sources()` lists each feed with its `state`, `Quote::source()` says where a quote came
+  from, and `SourceStatus` tells when a feed is down.
+- **Orders and positions need a broker account that streams** (a broker's own paper account works). A TradersPost Paper account carries quotes only,
+  and naming it for `orders()` or `positions()` is refused by the gateway (`insufficient_scope`), so poll the REST orders and positions for it. A session with
+  no trading endpoint (the token lacks `stream:trading`, or none of its accounts carries orders and positions) makes a stream that subscribes to `orders()`,
+  `positions()` or `trade()` end with a `StreamException` (`StopReason::NoScope`, endpoint `trading`, "The session has no trading endpoint ...") instead of waiting.
+  A token with only `stream:trading` and nothing that streams orders or positions gets no session: `422` `no_streamable_accounts`, as a `ValidationException`.
 - Messages are `Hello`, `Subscribed`, `Quote`, `OrderEvent`, `PositionEvent`, `Snapshot`, `AccountStatus`, `SourceStatus`,
   `AccessChanged`, `Goodbye`, `ErrorMessage`, `Connecting`, `Connected`, `Reconnecting`, `Closed`, `Reconnected` (these six are made by the SDK) and `Unknown`. A message type or field the SDK does not
   know never ends a stream: it is an `Unknown`, or just in `$message->raw`. Decimals stay strings, as in the REST API.
@@ -403,8 +415,7 @@ says `composer require amphp/websocket-client`.
 - Connection state arrives as messages too, made by the SDK (all extend `StateMessage`): `Connecting(attempt)` before every try,
   `Connected(connection)` once the server said `hello`, `Closed(code)` when a connected socket ends, and `Reconnecting(attempt, delay,
   closeCode, reason)` before every wait, **including when the session could not be opened** (a 503, a refused connection), so a stream
-  that cannot connect is never silent. They match the `connecting`, `connected`, `reconnecting` and `closed` of the Go, Rust, TypeScript
-  and Python SDKs (`attempt` counts from 1 and starts again after a connection that stayed up).
+  that cannot connect is never silent. `attempt` counts from 1 and starts again after a connection that stayed up.
 - Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection)
   throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects
   after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`, except a 401 (an expired ticket), which gets exactly one more try with a fresh session: a second 401 in a row ends the stream, and the count starts again after a connection that reached `hello`.

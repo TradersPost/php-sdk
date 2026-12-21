@@ -20,16 +20,21 @@ final class Subscription
     /**
      * @param list<string>                                      $symbols       as the REST routes spell them (`AAPL`, `BTC-USD`, `ESZ2026`)
      * @param ?int                                              $minIntervalMs at most one quote per symbol in that many milliseconds (0 to 60000)
-     * @param 'all'|list<string|array<string, string>>          $accounts      `all`, connection account ids, or `['connection_account_id' => ..., 'mode' => 'paper']`
-     * @param list<string>                                      $sources       TradersPost's own market data feeds (`massive`)
+     * @param 'all'|list<string|array<string, string>>|null     $accounts      `all`, connection account ids, or `['connection_account_id' => ..., 'mode' => 'paper']`; left out (null) it is `all`, unless you name `$sources`, when no account is read
+     * @param list<string>                                      $sources       TradersPost's own market data feeds, as `hello.sources` lists them (`massive`, `traderspost`); they are named feeds, not accounts
+     *                                                                         (a TradersPost Paper account streams quotes without naming one). Name `accounts: 'all'` as well to read your accounts' quotes too.
      */
-    public static function quotes(array $symbols, ?int $minIntervalMs = null, string|array $accounts = 'all', array $sources = []): self
+    public static function quotes(array $symbols, ?int $minIntervalMs = null, string|array|null $accounts = null, array $sources = []): self
     {
         if ($symbols === []) {
             throw new InvalidArgumentException('Name at least one symbol.');
         }
 
-        $command = ['op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => $symbols, 'accounts' => $accounts];
+        $command = ['op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => $symbols];
+
+        if ($accounts !== null || $sources === []) {
+            $command['accounts'] = $accounts ?? 'all';
+        }
 
         if ($minIntervalMs !== null) {
             $command['min_interval_ms'] = $minIntervalMs;

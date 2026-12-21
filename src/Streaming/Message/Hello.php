@@ -34,6 +34,9 @@ final class Hello extends Message
     }
 
     /**
+     * TradersPost's own market data feeds (`source`, `channels`) this socket may take, on the market endpoint; empty on the trading endpoint.
+     * They are named feeds, not accounts: a TradersPost Paper account is an account that streams quotes without naming one.
+     *
      * @return list<array<string, mixed>>
      */
     public function sources(): array

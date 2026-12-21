@@ -175,7 +175,11 @@ final class EndpointLoop
         $target = $this->endpoint === Endpoint::Market ? $endpoints?->getMarket() : $endpoints?->getTrading();
 
         if ($target === null) {
-            throw new StreamException(sprintf('The token has no scope for the %s endpoint.', $this->endpoint->value), $this->endpoint, StopReason::NoScope);
+            $why = $this->endpoint === Endpoint::Market
+                ? 'the token lacks the stream:market scope'
+                : 'the token lacks the stream:trading scope, or none of its accounts carries orders and positions (a TradersPost Paper account carries quotes only; a broker\'s own paper account streams orders), so poll the REST orders and positions';
+
+            throw new StreamException(sprintf('The session has no %s endpoint: %s.', $this->endpoint->value, $why), $this->endpoint, StopReason::NoScope);
         }
 
         return $target;
