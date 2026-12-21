@@ -25,10 +25,17 @@ jobs:
     timeout-minutes: 30
     env:
       CONTRACT_BASE_URL: http://127.0.0.1:8089
+      # Pinned versions are strict (a warning, notice or deprecation fails); the newest, unpinned one is not, so a new PHP release cannot block a merge.
+      TRADERSPOST_STRICT: ${{ matrix.strict }}
     strategy:
       fail-fast: false
       matrix:
         php: ['8.1', '8.3', '8.4']
+        include:
+          - php: '8.1'
+            strict: '1'
+          - php: '8.3'
+            strict: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
       - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
@@ -48,18 +55,36 @@ jobs:
         timeout-minutes: 5
         run: |
           test -n "$CONTRACT_BASE_URL"
-          vendor/bin/phpunit --stop-on-failure
+          if [ -n "$TRADERSPOST_STRICT" ]; then
+            vendor/bin/phpunit --stop-on-failure --fail-on-deprecation --fail-on-notice
+          else
+            vendor/bin/phpunit --stop-on-failure
+          fi
       - name: Syntax of every file
         timeout-minutes: 5
         run: |
-          find src generated -name '*.php' -print0 | xargs -0 -n50 php -l | { grep -v '^No syntax errors' || true; } | tee syntax.txt
+          ini=''
+          if [ -n "$TRADERSPOST_STRICT" ]; then ini='-d error_reporting=E_ALL -d display_errors=1 -d display_startup_errors=1'; fi
+          # shellcheck disable=SC2086
+          find src generated tests -name '*.php' -print0 | xargs -0 -n50 php $ini -l | { grep -v '^No syntax errors' || true; } | tee syntax.txt
           test ! -s syntax.txt
       - name: The package follows PSR-4 to the letter (one type a file, named for it, in the namespace of its directory)
         run: composer dump-autoload --optimize --strict-psr
       - name: The classes autoload
-        run: php -r 'require "vendor/autoload.php"; new TradersPost\Client("token"); echo "autoload ok\n";'
+        run: |
+          if [ -n "$TRADERSPOST_STRICT" ]; then
+            php -d error_reporting=E_ALL -d display_errors=1 -d display_startup_errors=1 -r 'require "vendor/autoload.php"; new TradersPost\Client("token"); echo "autoload ok\n";' | tee autoload.txt
+            test "$(cat autoload.txt)" = 'autoload ok'
+          else
+            php -r 'require "vendor/autoload.php"; new TradersPost\Client("token"); echo "autoload ok\n";'
+          fi
       - name: The README quick start is the example, and the example is valid PHP
         run: |
           node contract/check-readme.js README.md examples/quickstart.php php
-          php -l examples/quickstart.php
-          php -l examples/streaming.php
+          if [ -n "$TRADERSPOST_STRICT" ]; then
+            for f in examples/quickstart.php examples/streaming.php; do php -d error_reporting=E_ALL -d display_errors=1 -l "$f"; done | { grep -v '^No syntax errors' || true; } | tee lint.txt
+            test ! -s lint.txt
+          else
+            php -l examples/quickstart.php
+            php -l examples/streaming.php
+          fi

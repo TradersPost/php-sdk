@@ -9,6 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Revolt\EventLoop;
 use TradersPost\Exception\AuthenticationException;
 use TradersPost\Exception\ServerException;
+use TradersPost\Model\StreamChannel;
 use TradersPost\Model\StreamingSession;
 use TradersPost\ObjectSerializer;
 use TradersPost\Streaming\ConnectFailed;
@@ -731,6 +732,113 @@ final class StreamTest extends TestCase
         }
     }
 
+    private const PAPER = ['connection_account_id' => '8f2b6d41-3c7e-4a90-9d15-2e6a4b7c1f03', 'mode' => 'paper', 'broker_slug' => 'traderspost', 'platform_broker_slug' => 'traderspost'];
+
+    public function testAPaperAccountStreamsQuotesOnAMarketOnlySession(): void
+    {
+        $paper = ['name' => 'Paper', 'channels' => ['quotes']] + self::PAPER;
+        $connector = new FakeConnector(function (FakeConnection $c, int $i) use ($paper): void {
+            $c->onCommand = static function (array $op, FakeConnection $c): void {
+                if (($op['op'] ?? null) === 'subscribe') {
+                    $c->serverSend(['type' => 'subscribed', 'id' => $op['id'], 'subscription_id' => 'sub_0', 'channels' => ['quotes'], 'accounts' => [self::PAPER]]);
+                    $c->serverSend(['type' => 'quote', 'subscriptions' => ['sub_0'], 'source' => self::PAPER, 'data' => ['symbol' => 'AAPL', 'bid' => '190.10', 'ask' => '190.12', 'status' => 'realtime'], 'ts' => '2026-01-02T15:04:06Z']);
+                }
+            };
+            $c->serverSend(['type' => 'hello', 'protocol' => 'traderspost.stream.v1', 'session_id' => 'ses_fake', 'expires_at' => gmdate('Y-m-d\TH:i:s\Z', (int) ($this->clock->now() + 10_000_000)), 'heartbeat_interval_ms' => 25000, 'accounts' => [$paper], 'sources' => [['source' => 'massive', 'channels' => ['quotes']], ['source' => 'traderspost', 'channels' => ['quotes']]]]);
+        });
+        $session = $this->session(++$this->sessions, trading: false, accounts: [$paper]); // the Paper account carries quotes only: no trading endpoint
+        $accounts = $session->getAccounts();
+        self::assertCount(1, $accounts);
+        self::assertSame([StreamChannel::QUOTES], $accounts[0]->getChannels());
+
+        $stream = new Stream(fn (): StreamingSession => $session, [Subscription::quotes(['AAPL'], accounts: 'all')], $this->options(), $connector, $this->clock);
+
+        $got = $this->read($stream, static fn (Message $m): bool => $m instanceof Quote);
+
+        self::assertSame(['wss://stream.test/market'], array_column($connector->calls, 'url'));
+        self::assertSame(['id' => 's1', 'op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => ['AAPL'], 'accounts' => 'all'], $connector->connections[0]->sent[0]);
+
+        $server = self::server($got);
+        self::assertInstanceOf(Hello::class, $server[0]);
+        self::assertSame([self::PAPER['connection_account_id']], array_column($server[0]->accounts(), 'connection_account_id'));
+        self::assertSame([['quotes']], array_column($server[0]->accounts(), 'channels'));
+        self::assertSame('traderspost', $server[0]->accounts()[0]['broker_slug']);
+        $quote = end($got);
+        self::assertInstanceOf(Quote::class, $quote);
+        self::assertSame(self::PAPER['connection_account_id'], $quote->source()['connection_account_id']);
+        self::assertSame('190.10', $quote->bid());
+    }
+
+    public function testAMarketOnlySessionDeliversQuotesFromANamedSource(): void
+    {
+        $connector = new FakeConnector(function (FakeConnection $c, int $i): void {
+            $c->onCommand = static function (array $op, FakeConnection $c): void {
+                if (($op['op'] ?? null) === 'subscribe') {
+                    $c->serverSend(['type' => 'subscribed', 'id' => $op['id'], 'subscription_id' => 'sub_0', 'channels' => ['quotes'], 'accounts' => [], 'sources' => [['source' => 'massive', 'state' => 'active']]]);
+                    $c->serverSend(['type' => 'quote', 'subscriptions' => ['sub_0'], 'source' => ['source' => 'massive'], 'data' => ['symbol' => 'AAPL', 'bid' => '190.10', 'ask' => '190.12', 'status' => 'realtime'], 'ts' => '2026-01-02T15:04:06Z']);
+                }
+            };
+            $c->serverSend(['type' => 'hello', 'protocol' => 'traderspost.stream.v1', 'session_id' => 'ses_fake', 'expires_at' => gmdate('Y-m-d\TH:i:s\Z', (int) ($this->clock->now() + 10_000_000)), 'heartbeat_interval_ms' => 25000, 'accounts' => [], 'sources' => [['source' => 'massive', 'channels' => ['quotes']], ['source' => 'traderspost', 'channels' => ['quotes']]]]);
+        });
+        $stream = new Stream(
+            fn (): StreamingSession => $this->session(++$this->sessions, trading: false),
+            [Subscription::quotes(['AAPL'], sources: ['massive'])],
+            $this->options(),
+            $connector,
+            $this->clock,
+        );
+
+        $got = $this->read($stream, static fn (Message $m): bool => $m instanceof Quote);
+
+        self::assertSame(['wss://stream.test/market'], array_column($connector->calls, 'url'));
+        self::assertSame(['id' => 's1', 'op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => ['AAPL'], 'sources' => ['massive']], $connector->connections[0]->sent[0], 'naming only sources sends no accounts');
+
+        $server = self::server($got);
+        self::assertInstanceOf(Hello::class, $server[0]);
+        self::assertSame(['massive', 'traderspost'], array_column($server[0]->sources(), 'source'));
+        self::assertInstanceOf(Subscribed::class, $server[1]);
+        self::assertSame([['source' => 'massive', 'state' => 'active']], $server[1]->sources());
+        $quote = end($got);
+        self::assertInstanceOf(Quote::class, $quote);
+        self::assertSame(['source' => 'massive'], $quote->source());
+    }
+
+    public function testQuotesNameAccountsAndSourcesTogetherOnlyWhenAsked(): void
+    {
+        self::assertSame(['id' => 's1', 'op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => ['AAPL'], 'accounts' => 'all'], Subscription::quotes(['AAPL'])->command('s1'));
+        self::assertSame(['id' => 's1', 'op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => ['AAPL'], 'accounts' => 'all', 'sources' => ['massive']], Subscription::quotes(['AAPL'], accounts: 'all', sources: ['massive'])->command('s1'));
+        self::assertSame(['id' => 's1', 'op' => 'subscribe', 'channels' => ['quotes'], 'symbols' => ['AAPL'], 'sources' => ['traderspost']], Subscription::quotes(['AAPL'], sources: ['traderspost'])->command('s1'));
+    }
+
+    public function testOrdersOnASessionWithNoTradingEndpointEndTheStreamWithAClearError(): void
+    {
+        $connector = new FakeConnector($this->gateway());
+        $stream = new Stream(
+            fn (): StreamingSession => $this->session(++$this->sessions, trading: false),
+            [Subscription::quotes(['AAPL'], sources: ['massive']), Subscription::trade()],
+            $this->options(),
+            $connector,
+            $this->clock,
+        );
+        $this->guard(5.0, $stream->stop(...));
+
+        try {
+            foreach ($stream as $_) {
+            }
+            self::fail('Expected a StreamException.');
+        } catch (StreamException $e) {
+            self::assertSame(StopReason::NoScope, $e->reason);
+            self::assertSame(Endpoint::Trading, $e->endpoint);
+            self::assertStringContainsString('The session has no trading endpoint', $e->getMessage());
+            self::assertStringContainsString('none of its accounts carries orders and positions', $e->getMessage());
+            self::assertStringContainsString('quotes only', $e->getMessage());
+            self::assertStringNotContainsString('cannot stream', $e->getMessage());
+            self::assertStringNotContainsString('SECRET', $e->getMessage());
+        }
+
+        self::assertNotContains('wss://stream.test/trading', array_column($connector->calls, 'url'));
+    }
+
     public function testARefusedHandshakeNeverPutsTheTicketInTheError(): void
     {
         $stream = $this->stream([Subscription::quotes(['AAPL'])], new FakeConnector(static function (): void {
@@ -825,7 +933,8 @@ final class StreamTest extends TestCase
         return new StreamOptions(...($overrides + ['pingInterval' => 7.0, 'silenceTimeout' => 1e9, 'random' => static fn (): float => 0.0]));
     }
 
-    private function session(int $number, bool $market = true, bool $trading = true): StreamingSession
+    /** @param list<array<string, mixed>> $accounts */
+    private function session(int $number, bool $market = true, bool $trading = true, array $accounts = []): StreamingSession
     {
         $endpoints = [];
 
@@ -836,7 +945,7 @@ final class StreamTest extends TestCase
         }
 
         $session = ObjectSerializer::deserialize(
-            json_decode((string) json_encode(['subprotocol' => 'traderspost.v1', 'endpoints' => $endpoints, 'accounts' => [], 'limits' => ['max_connections' => 2, 'max_subscriptions' => 25, 'max_symbols' => 100, 'max_message_bytes' => 16384]])),
+            json_decode((string) json_encode(['subprotocol' => 'traderspost.v1', 'endpoints' => $endpoints, 'accounts' => $accounts, 'limits' => ['max_connections' => 2, 'max_subscriptions' => 25, 'max_symbols' => 100, 'max_message_bytes' => 16384]])),
             StreamingSession::class,
         );
         self::assertInstanceOf(StreamingSession::class, $session);

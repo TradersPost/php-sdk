@@ -25,6 +25,16 @@ final class Subscribed extends Message
     }
 
     /**
+     * The market data feeds the subscription named, each with its `state` (`active` or `unavailable`).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function sources(): array
+    {
+        return Fields::maps($this->raw, 'sources');
+    }
+
+    /**
      * Symbols that were not subscribed and why (`invalid_symbol`).
      *
      * @return list<array<string, mixed>>
