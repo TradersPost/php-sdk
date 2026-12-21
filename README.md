@@ -8,7 +8,7 @@ read and change your account, strategies, subscriptions, orders and positions fr
 | Package | `traderspost/sdk` (Packagist) |
 | Requires | PHP 8.1 or newer, any PSR-18 HTTP client (Guzzle is the default) |
 | API | `https://api.traderspost.io`, version 1 (`/v1`) |
-| Status | **Preview.** Version 0.2.0 is published to Packagist. |
+| Status | **Preview.** Version 0.3.0 is published to Packagist. |
 
 ## Install
 
