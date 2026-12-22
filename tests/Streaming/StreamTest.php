@@ -7,7 +7,9 @@ namespace TradersPost\Tests\Streaming;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Revolt\EventLoop;
+use Throwable;
 use TradersPost\Exception\AuthenticationException;
+use TradersPost\Exception\RateLimitException;
 use TradersPost\Exception\ServerException;
 use TradersPost\Model\StreamChannel;
 use TradersPost\Model\StreamingSession;
@@ -202,13 +204,25 @@ final class StreamTest extends TestCase
         self::assertCount(1, $connector->calls, 'renewed without dropping the socket');
     }
 
-    public function testAFailedRenewalReplacesTheConnection(): void
+    /** @return iterable<string, array{Throwable, float}> */
+    public static function transientRenewalFailures(): iterable
     {
-        $connector = new FakeConnector($this->gateway(expiresIn: 300.0));
+        yield '503' => [new ServerException('down', 503), 30.0];
+        yield '429 with Retry-After' => [new RateLimitException('slow', 429, retryAfter: 100.0), 100.0];
+    }
+
+    #[DataProvider('transientRenewalFailures')]
+    public function testAFailedRenewalKeepsTheSocketAndIsRepeatedLater(Throwable $failure, float $wait): void
+    {
+        $connector = new FakeConnector($this->gateway(static function (array $op, FakeConnection $c): void {
+            if ($op['op'] === 'reauthorize') {
+                $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'RENEWED']]);
+            }
+        }, expiresIn: 300.0));
         $stream = new Stream(
-            function (): StreamingSession {
+            function () use ($failure): StreamingSession {
                 if (++$this->sessions === 2) {
-                    throw new ServerException('down', 503);
+                    throw $failure;
                 }
 
                 return $this->session($this->sessions);
@@ -219,10 +233,39 @@ final class StreamTest extends TestCase
             $this->clock,
         );
 
-        $got = $this->read($stream, static fn (Message $m): bool => $m instanceof Reconnected);
+        $this->read($stream, static fn (Message $m): bool => $m instanceof Quote);
 
-        self::assertInstanceOf(Reconnected::class, end($got));
-        self::assertCount(2, $connector->calls);
+        self::assertSame(3, $this->sessions);
+        self::assertCount(1, $connector->calls, 'the socket is kept');
+        self::assertContains($wait, $this->clock->sleeps);
+    }
+
+    public function testARenewalThatCannotWorkIsNotRepeatedAndKeepsTheSocket(): void
+    {
+        $pings = 0;
+        $connector = new FakeConnector($this->gateway(static function (array $op, FakeConnection $c) use (&$pings): void {
+            if ($op['op'] === 'ping' && ++$pings === 100) {
+                $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'LATER']]);
+            }
+        }, expiresIn: 300.0));
+        $stream = new Stream(
+            function (): StreamingSession {
+                if (++$this->sessions > 1) {
+                    throw new AuthenticationException('revoked', 401);
+                }
+
+                return $this->session($this->sessions);
+            },
+            [Subscription::quotes(['AAPL'])],
+            $this->options(['renewLead' => 180.0]),
+            $connector,
+            $this->clock,
+        );
+
+        $this->read($stream, static fn (Message $m): bool => $m instanceof Quote);
+
+        self::assertSame(2, $this->sessions);
+        self::assertCount(1, $connector->calls);
     }
 
     /** @return iterable<string, array{int, StopReason}> */
@@ -462,7 +505,7 @@ final class StreamTest extends TestCase
         self::assertCount(2, $connector->calls);
     }
 
-    public function testASessionThatIsDueAgainIsRenewedAtMostOnceASecond(): void
+    public function testASessionShorterThanTheRenewLeadIsRenewedAtHalfItsLifeAndNeverInALoop(): void
     {
         $connector = new FakeConnector(function (FakeConnection $c, int $i): void {
             $this->gateway(expiresIn: 100.0)($c, $i);
@@ -475,10 +518,11 @@ final class StreamTest extends TestCase
                     return;
                 }
 
-                // the server keeps answering with a session that ends within `renewLead`: due again at once
-                $c->serverSend(['type' => 'reauthorized', 'id' => $op['id'], 'expires_at' => gmdate('Y-m-d\TH:i:s\Z', (int) $this->clock->now() + 100)]);
+                // the server keeps answering with a session shorter than `renewLead`, the second one over already
+                $lasts = ++$renewals === 2 ? -5 : 100;
+                $c->serverSend(['type' => 'reauthorized', 'id' => $op['id'], 'expires_at' => gmdate('Y-m-d\TH:i:s\Z', (int) $this->clock->now() + $lasts)]);
 
-                if (++$renewals === 3) {
+                if ($renewals === 3) {
                     $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'THIRD']]);
                 }
             };
@@ -486,8 +530,36 @@ final class StreamTest extends TestCase
 
         $this->read($this->stream([Subscription::quotes(['AAPL'])], $connector, ['renewLead' => 180.0]), static fn (Message $m): bool => $m instanceof Quote);
 
-        self::assertSame(1, count(array_keys($this->clock->sleeps, 0.0, true)), 'only the first renewal is due at once; the next ones wait at least a second');
-        self::assertContains(1.0, $this->clock->sleeps);
+        $waits = $this->clock->backoffs();
+        self::assertEqualsWithDelta(50.0, $waits[0], 8.0, 'half of the life, not at once');
+        self::assertEqualsWithDelta(50.0, $waits[1], 8.0);
+        self::assertSame(10.0, $waits[2], 'ten seconds for a session that is over');
+    }
+
+    public function testAConsumerSlowerThanTheSilenceTimeoutDoesNotMakeALiveSocketLookSilent(): void
+    {
+        $connector = new FakeConnector($this->gateway(static function (array $op, FakeConnection $c): void {
+            if ($op['op'] === 'subscribe') {
+                for ($i = 1; $i <= 5; ++$i) {
+                    $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'AAPL', 'last' => (string) $i]]);
+                }
+            }
+        }));
+        $stream = $this->stream([Subscription::quotes(['AAPL'])], $connector, ['queueSize' => 1, 'silenceTimeout' => 20.0]);
+        $slept = false;
+        $closed = false;
+
+        $this->read($stream, static function (Message $m) use (&$slept, &$closed, $connector): bool {
+            if ($m instanceof Quote && !$slept) {
+                $slept = true;
+                delay(0.05); // the reader waits on the full queue while the ping timer goes round (7 virtual seconds a turn)
+                $closed = $connector->connections[0]->isClosed();
+            }
+
+            return $m instanceof Quote && $m->last() === '5';
+        });
+
+        self::assertFalse($closed, 'a socket that waits for its consumer is not silent');
     }
 
     public function testRetryAfterOfARefusedHandshakeIsHonoured(): void
@@ -503,6 +575,21 @@ final class StreamTest extends TestCase
         $this->read($this->stream([Subscription::quotes(['AAPL'])], $connector, ['random' => static fn (): float => 0.5]), static fn (Message $m): bool => $m instanceof Subscribed);
 
         self::assertSame([2.5], $this->clock->backoffs());
+    }
+
+    public function testAHostileRetryAfterIsHonouredForAtMostAnHour(): void
+    {
+        $connector = new FakeConnector(function (FakeConnection $c, int $i): void {
+            if ($i === 0) {
+                throw new HandshakeFailed(503, 315360000);
+            }
+
+            ($this->gateway())($c, $i);
+        });
+
+        $this->read($this->stream([Subscription::quotes(['AAPL'])], $connector, ['random' => static fn (): float => 0.5]), static fn (Message $m): bool => $m instanceof Subscribed);
+
+        self::assertSame([3600.5], $this->clock->backoffs());
     }
 
     public function testTheBackoffGrowsAndStartsAgainAfterAStableConnection(): void
@@ -976,6 +1063,123 @@ final class StreamTest extends TestCase
                 }
             };
             $c->serverSend(['type' => 'hello', 'protocol' => 'traderspost.stream.v1', 'session_id' => 'ses_fake', 'expires_at' => gmdate('Y-m-d\TH:i:s\Z', (int) ($this->clock->now() + $expiresIn)), 'heartbeat_interval_ms' => 25000, 'accounts' => [], 'sources' => []]);
+        };
+    }
+
+    public function testARefusedSubscriptionWithNoOtherOneEndsTheStreamAfterItsMessage(): void
+    {
+        $connector = new FakeConnector($this->refusing(['s1']));
+        $stream = $this->stream([Subscription::quotes(['AAPL'])], $connector);
+        $seen = [];
+
+        try {
+            foreach ($stream as $message) {
+                $seen[] = $message;
+            }
+            self::fail('The iteration should have thrown.');
+        } catch (StreamException $e) {
+            self::assertSame(StopReason::SubscriptionRefused, $e->reason);
+            self::assertSame(Endpoint::Market, $e->endpoint);
+            self::assertSame('s1', $e->requestId);
+            self::assertStringContainsString('s1', $e->getMessage());
+            self::assertStringContainsString('limit_exceeded', $e->getMessage());
+        }
+
+        $served = self::server($seen);
+        self::assertInstanceOf(ErrorMessage::class, end($served));
+        self::assertCount(1, $connector->calls, 'no reconnect');
+    }
+
+    public function testARefusedSubscriptionBesideALiveOneIsOnlyAMessage(): void
+    {
+        $connector = new FakeConnector($this->refusing(['s1']));
+        $stream = $this->stream([Subscription::quotes(['AAPL']), Subscription::quotes(['MSFT'])], $connector);
+
+        $got = self::server($this->read($stream, static fn (Message $m): bool => $m instanceof Subscribed));
+
+        self::assertSame(['hello', 'error', 'subscribed'], array_map(static fn (Message $m): string => $m->type(), $got));
+    }
+
+    public function testEverySubscriptionRefusedEndsTheStream(): void
+    {
+        $connector = new FakeConnector($this->refusing(['s1', 's2']));
+        $stream = $this->stream([Subscription::quotes(['AAPL']), Subscription::quotes(['MSFT'])], $connector);
+
+        try {
+            iterator_to_array($stream->messages(), false);
+            self::fail('The iteration should have thrown.');
+        } catch (StreamException $e) {
+            self::assertSame('s2', $e->requestId);
+        }
+    }
+
+    public function testARefusalOnOneEndpointLeavesTheStreamToTheOther(): void
+    {
+        $connector = new FakeConnector($this->gateway(static function (array $op, FakeConnection $c): void {
+            if (($op['channels'] ?? []) === ['quotes']) {
+                $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'AAPL']]);
+            }
+        }));
+        // the trading endpoint answers its subscribe with a refusal and no `subscribed`
+        $connector = new FakeConnector(function (FakeConnection $c, int $i): void {
+            $c->onCommand = static function (array $op, FakeConnection $c): void {
+                if ($op['op'] !== 'subscribe') {
+                    return;
+                }
+
+                if ($op['channels'] === ['quotes']) {
+                    $c->serverSend(['type' => 'subscribed', 'id' => $op['id'], 'subscription_id' => 'sub_q', 'channels' => ['quotes'], 'accounts' => []]);
+                    $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'AAPL']]);
+                } else {
+                    $c->serverSend(['type' => 'error', 'id' => $op['id'], 'code' => 'not_found', 'message' => 'Unknown account.']);
+                }
+            };
+            $c->serverSend(['type' => 'hello', 'session_id' => 'ses', 'accounts' => [], 'sources' => []]);
+        });
+        $stream = $this->stream([Subscription::quotes(['AAPL']), Subscription::orders()], $connector);
+
+        $types = [];
+        $this->read($stream, static function (Message $m) use (&$types): bool {
+            $types[$m->type()] = true;
+
+            return isset($types['quote'], $types['error']);
+        });
+
+        self::assertArrayHasKey('error', $types);
+    }
+
+    public function testAnErrorThatAnswersNoSubscribeKeepsTheStream(): void
+    {
+        $connector = new FakeConnector($this->gateway(static function (array $op, FakeConnection $c): void {
+            if ($op['op'] === 'ping') {
+                $c->serverSend(['type' => 'error', 'id' => $op['id'], 'code' => 'internal_error', 'message' => 'No.']);
+                $c->serverSend(['type' => 'quote', 'data' => ['symbol' => 'AAPL']]);
+            }
+        }));
+
+        $got = $this->read($this->stream([Subscription::quotes(['AAPL'])], $connector), static fn (Message $m): bool => $m instanceof Quote);
+
+        self::assertInstanceOf(Quote::class, end($got));
+    }
+
+    /**
+     * A gateway that refuses the subscribe commands named and accepts the others.
+     *
+     * @param list<string> $ids
+     */
+    private function refusing(array $ids): \Closure
+    {
+        return function (FakeConnection $c) use ($ids): void {
+            $c->onCommand = static function (array $op, FakeConnection $c) use ($ids): void {
+                if ($op['op'] !== 'subscribe') {
+                    return;
+                }
+
+                in_array($op['id'], $ids, true)
+                    ? $c->serverSend(['type' => 'error', 'id' => $op['id'], 'code' => 'limit_exceeded', 'message' => 'Too many symbols.'])
+                    : $c->serverSend(['type' => 'subscribed', 'id' => $op['id'], 'subscription_id' => 'sub_' . $op['id'], 'channels' => $op['channels'], 'accounts' => []]);
+            };
+            $c->serverSend(['type' => 'hello', 'session_id' => 'ses', 'accounts' => [], 'sources' => []]);
         };
     }
 

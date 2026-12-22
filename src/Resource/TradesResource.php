@@ -40,6 +40,10 @@ class TradesResource implements TradesResourceInterface
     /** {@inheritDoc} */
     public function list(?string $tradeId = null, ?string $connectionAccountId = null, ?\TradersPost\Model\TradingMode $mode = null, ?string $strategyId = null, ?string $subscriptionId = null, ?string $signalId = null, ?string $symbol = null, ?\TradersPost\Model\TradeStatus $status = null, ?\TradersPost\Model\AssetClass $assetClass = null, ?\TradersPost\Model\DateRange $dateRange = null, \DateTimeInterface|string|null $start = null, \DateTimeInterface|string|null $end = null, array|string|null $fields = null, ?int $limit = 25, ?string $cursor = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\TradeList
     {
+        if ($fields === '' || (is_array($fields) && implode(',', $fields) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('fields is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         return Outcome::model(Guard::run(fn () => $this->api->listTrades(id: $tradeId, connection_account_id: $connectionAccountId, mode: $mode, strategy_id: $strategyId, subscription_id: $subscriptionId, signal_id: $signalId, symbol: $symbol, status: $status, asset_class: $assetClass, date_range: $dateRange, start: $start instanceof \DateTimeInterface ? $start->format(\DateTimeInterface::RFC3339) : $start, end: $end instanceof \DateTimeInterface ? $end->format(\DateTimeInterface::RFC3339) : $end, fields: is_array($fields) ? implode(',', $fields) : $fields, limit: $limit, cursor: $cursor), $options), \TradersPost\Model\TradeList::class);
     }
 

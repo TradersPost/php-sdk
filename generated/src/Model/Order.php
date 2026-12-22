@@ -81,6 +81,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         'extended_hours' => 'bool',
         'client_order_id' => 'string',
         'order_class' => '\TradersPost\Model\OrderClass',
+        'underlying_symbol' => 'string',
+        'strike_price' => 'string',
         'option_type' => '\TradersPost\Model\OptionType',
         'expiration_date' => 'string',
         'average_fill_price' => 'string',
@@ -127,6 +129,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         'extended_hours' => null,
         'client_order_id' => null,
         'order_class' => null,
+        'underlying_symbol' => null,
+        'strike_price' => null,
         'option_type' => null,
         'expiration_date' => null,
         'average_fill_price' => null,
@@ -173,6 +177,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         'extended_hours' => false,
         'client_order_id' => true,
         'order_class' => false,
+        'underlying_symbol' => true,
+        'strike_price' => true,
         'option_type' => true,
         'expiration_date' => true,
         'average_fill_price' => true,
@@ -289,6 +295,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         'extended_hours' => 'extended_hours',
         'client_order_id' => 'client_order_id',
         'order_class' => 'order_class',
+        'underlying_symbol' => 'underlying_symbol',
+        'strike_price' => 'strike_price',
         'option_type' => 'option_type',
         'expiration_date' => 'expiration_date',
         'average_fill_price' => 'average_fill_price',
@@ -335,6 +343,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         'extended_hours' => 'setExtendedHours',
         'client_order_id' => 'setClientOrderId',
         'order_class' => 'setOrderClass',
+        'underlying_symbol' => 'setUnderlyingSymbol',
+        'strike_price' => 'setStrikePrice',
         'option_type' => 'setOptionType',
         'expiration_date' => 'setExpirationDate',
         'average_fill_price' => 'setAverageFillPrice',
@@ -381,6 +391,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         'extended_hours' => 'getExtendedHours',
         'client_order_id' => 'getClientOrderId',
         'order_class' => 'getOrderClass',
+        'underlying_symbol' => 'getUnderlyingSymbol',
+        'strike_price' => 'getStrikePrice',
         'option_type' => 'getOptionType',
         'expiration_date' => 'getExpirationDate',
         'average_fill_price' => 'getAverageFillPrice',
@@ -509,6 +521,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      * @param bool|null $extendedHours True when the order may trade before and after the regular session.
      * @param string|null|null $clientOrderId The client order id the order was sent with: the caller's, or the one TradersPost derived from the Idempotency-Key. Null for a draft, which has none until it is sent, and when the broker has none.
      * @param \TradersPost\Model\OrderClass|null $orderClass simple (one order), bracket (the entry with a take profit and a stop loss), oto (the entry with one exit) or oco.
+     * @param string|null|null $underlyingSymbol The symbol of the instrument an option is on. Null for any other order.
+     * @param string|null|null $strikePrice The strike price of an option. A decimal string. Null for any other order.
      * @param \TradersPost\Model\OptionType|null|null $optionType call or put, for an option. Null otherwise.
      * @param string|null|null $expirationDate The expiration day of an option, as YYYY-MM-DD. Null for any other order.
      * @param string|null|null $averageFillPrice What the filled quantity filled at. Null until something fills.
@@ -549,6 +563,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         ?bool $extendedHours = null,
         ?string $clientOrderId = null,
         ?\TradersPost\Model\OrderClass $orderClass = null,
+        ?string $underlyingSymbol = null,
+        ?string $strikePrice = null,
         ?\TradersPost\Model\OptionType $optionType = null,
         ?string $expirationDate = null,
         ?string $averageFillPrice = null,
@@ -588,6 +604,8 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         $this->container['extended_hours'] = $extendedHours;
         $this->container['client_order_id'] = $clientOrderId;
         $this->container['order_class'] = $orderClass;
+        $this->container['underlying_symbol'] = $underlyingSymbol;
+        $this->container['strike_price'] = $strikePrice;
         $this->container['option_type'] = $optionType;
         $this->container['expiration_date'] = $expirationDate;
         $this->container['average_fill_price'] = $averageFillPrice;
@@ -676,6 +694,12 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         }
         if ($this->container['order_class'] === null) {
             $invalidProperties[] = "'order_class' can't be null";
+        }
+        if ($this->container['underlying_symbol'] === null && !$this->isNullableSetToNull('underlying_symbol')) {
+            $invalidProperties[] = "'underlying_symbol' is required";
+        }
+        if ($this->container['strike_price'] === null && !$this->isNullableSetToNull('strike_price')) {
+            $invalidProperties[] = "'strike_price' is required";
         }
         if ($this->container['option_type'] === null && !$this->isNullableSetToNull('option_type')) {
             $invalidProperties[] = "'option_type' is required";
@@ -1394,6 +1418,76 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable order_class cannot be null');
         }
         $this->container['order_class'] = $order_class;
+
+        return $this;
+    }
+
+    /**
+     * Gets underlying_symbol
+     *
+     * @return string|null|null
+     */
+    public function getUnderlyingSymbol(): ?string
+    {
+        return $this->container['underlying_symbol'] ?? null;
+    }
+
+    /**
+     * Sets underlying_symbol
+     *
+     * @param string|null $underlying_symbol The symbol of the instrument an option is on. Null for any other order.
+     *
+     * @return $this
+     */
+    public function setUnderlyingSymbol(?string $underlying_symbol): static
+    {
+        unset($this->rawEnums['underlying_symbol']);
+        if (is_null($underlying_symbol)) {
+            array_push($this->openAPINullablesSetToNull, 'underlying_symbol');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('underlying_symbol', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['underlying_symbol'] = $underlying_symbol;
+
+        return $this;
+    }
+
+    /**
+     * Gets strike_price
+     *
+     * @return string|null|null
+     */
+    public function getStrikePrice(): ?string
+    {
+        return $this->container['strike_price'] ?? null;
+    }
+
+    /**
+     * Sets strike_price
+     *
+     * @param string|null $strike_price The strike price of an option. A decimal string. Null for any other order.
+     *
+     * @return $this
+     */
+    public function setStrikePrice(?string $strike_price): static
+    {
+        unset($this->rawEnums['strike_price']);
+        if (is_null($strike_price)) {
+            array_push($this->openAPINullablesSetToNull, 'strike_price');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('strike_price', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['strike_price'] = $strike_price;
 
         return $this;
     }

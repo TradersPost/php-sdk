@@ -36,7 +36,7 @@ use function Amp\async;
  * again after every reconnect, a `ping` every 20 seconds and a reconnect after 60 seconds of silence, the session renewed before it ends
  * without dropping the socket, and reconnects with a back-off that honours `goodbye.reconnect_after_ms` and `Retry-After`. It ends
  * the iteration on an idle close (4410), and throws `StreamException` where reconnecting would be wrong (4403 access removed, 4400 protocol
- * error, 4409 replaced).
+ * error, 4409 replaced), and where the server refused a subscription and no other one is left (`StopReason::SubscriptionRefused`).
  *
  * Backpressure: a bounded queue holds `StreamOptions::$queueSize` messages. When your loop is slower than the socket, the queue fills, the
  * socket stops being read, and the server cuts a consumer that stays behind (close code 4509): the stream reconnects and a `Reconnected`
@@ -98,6 +98,8 @@ final class Stream implements IteratorAggregate
     {
         if ($client instanceof Client) {
             $options = ($options ?? new StreamOptions())->withDefaultGateway($client->streamingSession()->gatewayUrl);
+            $caFile = $client->streamingSession()->caFile;
+            $httpClient ??= $caFile === null ? null : AmpTls::trusting($caFile);
             $opener = new SessionOpener($client->streamingSession(), $httpClient);
             $openSession = static fn (?Cancellation $cancellation = null): StreamingSession => $opener->open($cancellation);
         } else {
@@ -156,6 +158,12 @@ final class Stream implements IteratorAggregate
             return ($first ??= async(fn (): StreamingSession => ($this->openSession)($cancel)))->await();
         };
 
+        $ledger = new SubscriptionLedger();
+
+        foreach ($this->byEndpoint as $name => $subscriptions) {
+            $ledger->add(Endpoint::from($name), array_map(static fn (int $index): string => 's' . ($index + 1), array_keys($subscriptions)));
+        }
+
         foreach ($this->byEndpoint as $name => $subscriptions) {
             $fresh = new \stdClass(); // this endpoint's own flag: whether its first connection still takes the shared session
             $fresh->first = count($this->byEndpoint) > 1;
@@ -168,7 +176,7 @@ final class Stream implements IteratorAggregate
 
                 return ($this->openSession)($c);
             };
-            $loop = new EndpointLoop(Endpoint::from($name), $open, $subscriptions, $connector, $clock, $this->options);
+            $loop = new EndpointLoop(Endpoint::from($name), $open, $subscriptions, $connector, $clock, $this->options, $ledger);
 
             async(function () use ($loop, $cancel, $emit, $queue, &$running): void {
                 try {

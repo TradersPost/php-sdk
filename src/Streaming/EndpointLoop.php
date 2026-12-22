@@ -11,6 +11,7 @@ use Amp\DeferredCancellation;
 use DateTimeImmutable;
 use Throwable;
 use TradersPost\Exception\ApiErrorException;
+use TradersPost\Exception\TokenProviderException;
 use TradersPost\Exception\TradersPostException;
 use TradersPost\Model\StreamingEndpoint;
 use TradersPost\Model\StreamingSession;
@@ -36,6 +37,14 @@ final class EndpointLoop
     /** Seconds: the least that passes between the end of a connection (or a failed attempt) and the next one. */
     private const MIN_WAIT = 1.0;
 
+    /** Seconds: the soonest a session is renewed after it starts or is renewed. */
+    private const MIN_RENEW_WAIT = 10.0;
+
+    /** Seconds: the wait after the first renewal that failed, which doubles up to `MAX_RENEW_RETRY`. */
+    private const RENEW_RETRY = 30.0;
+
+    private const MAX_RENEW_RETRY = 300.0;
+
     /**
      * @param \Closure(?Cancellation): StreamingSession $openSession `POST /v1/streaming/sessions`
      * @param list<Subscription>           $subscriptions sent after every `hello`: a subscription belongs to the connection that made it
@@ -47,6 +56,7 @@ final class EndpointLoop
         private readonly Connector $connector,
         private readonly Clock $clock,
         private readonly StreamOptions $options,
+        private readonly SubscriptionLedger $ledger,
     ) {
     }
 
@@ -65,8 +75,10 @@ final class EndpointLoop
         $previousCode = null;
         $unauthorized = 0; // consecutive handshakes refused with 401
         $emitted = $emit;
-        $emit = static function (Message $m) use ($emitted, &$unauthorized): void {
+        $greeted = false; // some connection has said `hello`
+        $emit = static function (Message $m) use ($emitted, &$unauthorized, &$greeted): void {
             if ($m instanceof Connected) {
+                $greeted = true;
                 $unauthorized = 0; // the connection reached `hello`
             }
 
@@ -79,6 +91,8 @@ final class EndpointLoop
             $code = null;
             $wait = null;
             $reason = 'closed';
+
+            $error = null;
 
             try {
                 $emit(Connecting::of($this->endpoint, $attempt + 1));
@@ -94,6 +108,11 @@ final class EndpointLoop
             } catch (CancelledException) {
                 return;
             } catch (TradersPostException $e) {
+                // a provider that fails a stream that never connected ends it: once connected it is retried, like any other failure to connect
+                if ($e instanceof TokenProviderException && !$greeted) {
+                    throw $e;
+                }
+
                 $status = $e instanceof ApiErrorException ? $e->status : 0;
                 $retryAfter = $e instanceof ApiErrorException ? $e->retryAfter : null;
 
@@ -102,7 +121,9 @@ final class EndpointLoop
                 }
 
                 $wait = $retryAfter === null ? null : Backoff::afterRetryAfter((int) ceil($retryAfter), $this->options->random);
-                $reason = sprintf('the session could not be opened (%s)', $status === 0 ? 'no answer' : 'HTTP ' . $status);
+                $cause = $e instanceof TokenProviderException ? 'the token provider failed' : ($status === 0 ? 'no answer' : 'HTTP ' . $status);
+                $reason = sprintf('the session could not be opened (%s)', $cause);
+                $error  = $e;
             } catch (HandshakeFailed $e) {
                 if ($e->status === 403) {
                     throw new StreamException(sprintf('%s: access was refused.', $this->endpoint->value), $this->endpoint, StopReason::AccessRemoved, null, $e);
@@ -121,7 +142,9 @@ final class EndpointLoop
                 $retry = in_array($e->status, [429, 503], true) ? $e->retryAfter : null;
                 $wait = $retry === null ? null : Backoff::afterRetryAfter($retry, $this->options->random);
                 $reason = sprintf('the WebSocket handshake was refused (HTTP %d)', $e->status);
-            } catch (ConnectFailed) {
+                $error  = $e;
+            } catch (ConnectFailed $e) {
+                $error = $e;
                 // refused, DNS, TLS: back off like any other failure
                 $reason = 'the connection failed (refused, DNS or TLS)';
             }
@@ -129,6 +152,8 @@ final class EndpointLoop
             $this->stopIfFinal($code);
 
             if ($code === 4410) {
+                $this->ledger->closed($this->endpoint);
+
                 return;
             }
 
@@ -143,7 +168,7 @@ final class EndpointLoop
             // Never sooner than a second, even after a clean close or a `reconnect_after_ms` of 0, and never sooner than the exponential
             // back-off of the failures in a row: what the server asked for (`Retry-After`, `goodbye`) can only lengthen it.
             $delay = max(self::MIN_WAIT, $wait ?? 0.0, Backoff::delay($attempt, $this->options->random));
-            $emit(Reconnecting::of($this->endpoint, $attempt + 1, $delay, $code, $reason));
+            $emit(Reconnecting::of($this->endpoint, $attempt + 1, $delay, $code, $reason, $error));
 
             try {
                 $this->clock->sleep($delay, $cancel);
@@ -167,6 +192,31 @@ final class EndpointLoop
         if ($reason !== null) {
             throw new StreamException(sprintf('%s: %s (close code %d).', $this->endpoint->value, $reason[1], (int) $code), $this->endpoint, $reason[0], $code);
         }
+    }
+
+    /**
+     * @param array<string, mixed> $error an `error` frame, which was delivered
+     *
+     * @throws StreamException when it refused the last subscription of the stream
+     */
+    private function stopIfNothingIsLeft(array $error): void
+    {
+        $requestId = Fields::string($error, 'id') ?? '';
+
+        if (!$this->ledger->refusedTheLast($this->endpoint, $requestId)) {
+            return;
+        }
+
+        $subscription = $this->subscriptions[(int) substr($requestId, 1) - 1]->command($requestId);
+        $what = implode(' and ', (array) ($subscription['channels'] ?? []));
+        $symbols = (array) ($subscription['symbols'] ?? []);
+
+        throw new StreamException(
+            sprintf('%s: the subscription %s (%s%s) was refused with %s: %s No other subscription is live.', $this->endpoint->value, $requestId, $what, $symbols === [] ? '' : ' of ' . implode(', ', $symbols), Fields::string($error, 'code') ?? 'no code', rtrim(Fields::string($error, 'message') ?? 'no message', '.') . '.'),
+            $this->endpoint,
+            StopReason::SubscriptionRefused,
+            requestId: $requestId,
+        );
     }
 
     private function target(StreamingSession $session): StreamingEndpoint
@@ -198,6 +248,19 @@ final class EndpointLoop
         $reconnectAfter = null;
         $renewal = null;
         $renewals = 0;
+        $delivering = false;
+
+        // A full queue makes `emit` wait for the reader: that time is not the socket being silent.
+        $deliver = function (Message $message) use ($emit, &$delivering, &$lastSeen): void {
+            $delivering = true;
+
+            try {
+                $emit($message);
+            } finally {
+                $delivering = false;
+                $lastSeen = $this->clock->now();
+            }
+        };
 
         $schedule = function (string $expiresAt) use ($connection, $cancel, &$renewal, &$renewals): void {
             $renewal?->cancel();
@@ -210,33 +273,21 @@ final class EndpointLoop
 
             $renewal = new DeferredCancellation();
             $stop = new CompositeCancellation($cancel, $renewal->getCancellation());
-            // a session that is already due again (an `expires_at` within `renewLead`) is renewed at most once a second, not in a tight loop
-            $wait = max($renewals > 0 ? self::MIN_WAIT : 0.0, $expires - $this->clock->now() - $this->options->renewLead);
+            // `renewLead` ahead of the end, but never sooner than half the time left or ten seconds from now: a session that lasts
+            // less than `renewLead` (or a client clock that runs ahead) must not be renewed in a loop
+            $left = $expires - $this->clock->now();
+            $wait = max($left - $this->options->renewLead, $left / 2, self::MIN_RENEW_WAIT);
             $id = 'r' . ++$renewals;
 
-            async(function () use ($connection, $stop, $wait, $id): void {
-                try {
-                    $this->clock->sleep($wait, $stop);
-                    $ticket = $this->target(($this->openSession)($stop))->getTicket();
-
-                    if (!$connection->isClosed() && $ticket !== null) {
-                        $connection->send(json_encode(['op' => 'reauthorize', 'id' => $id, 'ticket' => $ticket], JSON_THROW_ON_ERROR));
-                    }
-                } catch (CancelledException) {
-                    // renewed already, or the connection ended
-                } catch (Throwable) {
-                    // A renewal that fails must not escape the timer: the connection is replaced instead, with a new session.
-                    $connection->close(1000);
-                }
-            })->ignore();
+            async(fn () => $this->renew($connection, $stop, $wait, $id))->ignore();
         };
 
-        async(function () use ($connection, $cancel, &$lastSeen): void {
+        async(function () use ($connection, $cancel, &$lastSeen, &$delivering): void {
             try {
                 while (true) {
                     $this->clock->sleep($this->options->pingInterval, $cancel);
 
-                    if ($this->clock->now() - $lastSeen > $this->options->silenceTimeout) {
+                    if (!$delivering && $this->clock->now() - $lastSeen > $this->options->silenceTimeout) {
                         $connection->close(1000); // dead: receive() ends and the loop reconnects
 
                         return;
@@ -269,10 +320,10 @@ final class EndpointLoop
                         continue 2;
 
                     case 'hello':
-                        $emit(Connected::of($this->endpoint, $number));
+                        $deliver(Connected::of($this->endpoint, $number));
 
                         if ($number > 1) {
-                            $emit(Reconnected::of($this->endpoint, $number, $previousCode));
+                            $deliver(Reconnected::of($this->endpoint, $number, $previousCode));
                         }
 
                         foreach ($this->subscriptions as $index => $subscription) {
@@ -289,18 +340,75 @@ final class EndpointLoop
 
                         break;
 
+                    case 'subscribed':
+                        $this->ledger->accepted($this->endpoint, Fields::string($data, 'id') ?? '', Fields::string($data, 'subscription_id'));
+
+                        break;
+
+                    case 'unsubscribed':
+                        $this->ledger->ended($this->endpoint, Fields::string($data, 'subscription_id') ?? '');
+
+                        break;
+
                     default:
                         break;
                 }
 
-                $emit(MessageFactory::make($this->endpoint, $data));
+                $deliver(MessageFactory::make($this->endpoint, $data));
+
+                if (Fields::string($data, 'type') === 'error') {
+                    $this->stopIfNothingIsLeft($data);
+                }
             }
         } finally {
+            $this->ledger->disconnected($this->endpoint);
             $ended->cancel();
             $renewal?->cancel();
             $connection->close(1000);
         }
 
         return [$connection->closeCode(), $reconnectAfter];
+    }
+
+    /**
+     * Sends `reauthorize` with the ticket of a new session after `$wait` seconds. A session call that fails keeps the socket: it is tried
+     * again later (30 s, doubling to 5 minutes, or what `Retry-After` asks, an hour at most), unless no other try can change the answer,
+     * when the session runs out and the reconnect meets it.
+     */
+    private function renew(Connection $connection, Cancellation $stop, float $wait, string $id): void
+    {
+        $retry = self::RENEW_RETRY;
+
+        try {
+            while (true) {
+                $this->clock->sleep($wait, $stop);
+
+                try {
+                    $ticket = $this->target(($this->openSession)($stop))->getTicket();
+
+                    break;
+                } catch (CancelledException $e) {
+                    throw $e;
+                } catch (StreamException) {
+                    return; // the session has no such endpoint any more
+                } catch (Throwable $e) {
+                    $status = $e instanceof ApiErrorException ? $e->status : 0;
+
+                    if ($status >= 400 && $status < 500 && $status !== 408 && $status !== 429) {
+                        return;
+                    }
+
+                    $asked = $e instanceof ApiErrorException ? min((float) $e->retryAfter, (float) Backoff::LONGEST_RETRY_AFTER) : 0.0;
+                    $wait = max($retry, $asked);
+                    $retry = min($retry * 2, self::MAX_RENEW_RETRY);
+                }
+            }
+
+            if (!$connection->isClosed() && $ticket !== null) {
+                $connection->send(json_encode(['op' => 'reauthorize', 'id' => $id, 'ticket' => $ticket], JSON_THROW_ON_ERROR));
+            }
+        } catch (CancelledException) {
+            // renewed already, or the connection ended
+        }
     }
 }

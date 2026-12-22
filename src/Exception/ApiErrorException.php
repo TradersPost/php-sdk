@@ -52,10 +52,11 @@ class ApiErrorException extends TradersPostException
      * @param string      $method         the HTTP method of the call, which decides what `isRetryable()` and `$outcomeUnknown` say
      * @param bool        $brokerWrite    whether the call sends an order or closes a position at the broker (see `judge()`)
      * @param string|null $idempotencyKey the key that was sent with the call
+     * @param bool        $preview        whether the call is a dry run, whose outcome is never unknown
      *
      * @internal
      */
-    public static function fromResponse(ResponseInterface $response, string $method = 'GET', bool $brokerWrite = false, ?string $idempotencyKey = null): self
+    public static function fromResponse(ResponseInterface $response, string $method = 'GET', bool $brokerWrite = false, ?string $idempotencyKey = null, bool $preview = false): self
     {
         $status = $response->getStatusCode();
         $body   = (string) $response->getBody();
@@ -69,6 +70,14 @@ class ApiErrorException extends TradersPostException
         $message = is_string($detail) && $detail !== '' ? $detail : (is_string($title) && $title !== '' ? $title : 'HTTP ' . $status);
         $request = $response->getHeaderLine('X-Request-Id');
         [$retryable, $unknown] = self::judge($method, $response, $brokerWrite);
+
+        // What the answer to a write says is believed on any status; a read changes nothing, and neither does a preview.
+        if ($preview) {
+            $unknown = false;
+        } elseif (! in_array(strtoupper($method), ['GET', 'HEAD', 'OPTIONS'], true) && (($data['outcome_unknown'] ?? false) === true || ($status === 409 && $code === 'idempotency_in_progress'))) {
+            // A key in progress or kept (409) does not say whether the first call was applied.
+            [$retryable, $unknown] = [false, true];
+        }
 
         $arguments = [
             'message'        => $message,
@@ -129,8 +138,9 @@ class ApiErrorException extends TradersPostException
      * A 429 may be repeated by anyone: the API's own rate limit applied nothing. A read may also be repeated after a 502, 503 or 504 and its
      * outcome is never unknown. A write may be repeated only where it cannot have been applied: a 503 that carries `Retry-After` and says
      * neither `outcome_unknown` in its body nor `Idempotency-Key-Kept: true`. The outcome of a write is unknown where it may have been
-     * applied and nothing says it was not: a 408, a bare 502, 503 or 504, and a 503 that says so. Any other answer (a plain 500 included) is
-     * neither: the API answered and the call can be judged by its status.
+     * applied and nothing says it was not: a 408, a bare 502, 503 or 504, and a 503 that says so. Any other status (a plain 500 included) is
+     * neither: the API answered and the call can be judged by its status. `fromResponse()` adds the one rule that is not about the status:
+     * a write whose answer says `outcome_unknown` is unknown on any.
      *
      * A write that sends an order or closes a position at the broker ($brokerWrite: create, modify or cancel an order, cancel all orders,
      * close or close all positions) is repeatable only after a 429: any 5xx and a 408 leave its outcome unknown, whatever `Retry-After` or the
@@ -190,12 +200,14 @@ class ApiErrorException extends TradersPostException
             return null;
         }
 
+        // Ten years at most: a hostile or absurd number is not a wait anyone can honour.
         if (ctype_digit($header)) {
-            return (float) $header;
+            return min((float) $header, 315360000.0);
         }
 
-        $date = strtotime($header);
+        // An HTTP date starts with the name of the day: strtotime() would read "-5" as a time zone.
+        $date = preg_match('/^[A-Za-z]{3,9},? /', $header) === 1 ? strtotime($header) : false;
 
-        return $date === false ? null : (float) max(0, $date - time());
+        return $date === false ? null : (float) min(max(0, $date - time()), 315360000);
     }
 }
