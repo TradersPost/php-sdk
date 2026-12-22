@@ -27,9 +27,9 @@ final class OneRuleTest extends TestCase
     }
 
     /** @param array<string, string> $headers */
-    private static function failure(callable $call, int $status, array $headers = []): ApiErrorException
+    private static function failure(callable $call, int $status, array $headers = [], string $body = '{}'): ApiErrorException
     {
-        $http = new StubHttpClient(new Response($status, $headers, '{}'));
+        $http = new StubHttpClient(new Response($status, $headers, $body));
 
         try {
             $call(new Client('token', httpClient: $http));
@@ -72,6 +72,86 @@ final class OneRuleTest extends TestCase
 
         $this->assertTrue($e->isRetryable());
         $this->assertFalse($e->outcomeUnknown);
+    }
+
+    /** @return iterable<string, array{\Closure(Client): mixed, int}> */
+    public static function saidUnknown(): iterable
+    {
+        foreach ([400, 409, 422, 429, 500, 503] as $status) {
+            yield 'a write answered ' . $status => [static fn (Client $c) => $c->strategies()->enable('strategy-1'), $status];
+        }
+    }
+
+    #[DataProvider('saidUnknown')]
+    public function testAnAnswerThatSaysTheOutcomeIsUnknownIsBelievedOnAnyStatus(\Closure $call, int $status): void
+    {
+        $e = self::failure($call, $status, ['Retry-After' => '1'], '{"outcome_unknown":true}');
+
+        $this->assertTrue($e->outcomeUnknown);
+        $this->assertFalse($e->isRetryable());
+    }
+
+    /** @return iterable<string, array{int, string}> */
+    public static function previews(): iterable
+    {
+        yield 'a broker that failed' => [502, '{}'];
+        yield 'a body that says unknown' => [422, '{"outcome_unknown":true}'];
+        yield 'a plain 500' => [500, '{}'];
+    }
+
+    #[DataProvider('previews')]
+    public function testAPreviewIsNeverOutcomeUnknown(int $status, string $body): void
+    {
+        $e = self::failure(static fn (Client $c) => $c->orders()->previewCreate('account-1', self::order()), $status, body: $body);
+
+        $this->assertFalse($e->outcomeUnknown);
+    }
+
+    public function testAPreviewThatLosesItsConnectionIsNotOutcomeUnknown(): void
+    {
+        $http = new StubHttpClient(new class ('reset') extends \RuntimeException implements \Psr\Http\Client\ClientExceptionInterface {
+        });
+
+        try {
+            (new Client('token', httpClient: $http))->orders()->previewCreate('account-1', self::order());
+            $this->fail('the call should have failed');
+        } catch (TradersPostException $e) {
+            $this->assertFalse($e->outcomeUnknown);
+        }
+    }
+
+    /** @return iterable<string, array{\Closure(Client): mixed}> */
+    public static function emptyIds(): iterable
+    {
+        yield 'a read' => [static fn (Client $c) => $c->orders()->get('account-1', '')];
+        yield 'a cancel' => [static fn (Client $c) => $c->orders()->cancel('account-1', '')];
+        yield 'a blank account' => [static fn (Client $c) => $c->orders()->cancelAll('')];
+    }
+
+    #[DataProvider('emptyIds')]
+    public function testAnEmptyPathIdIsRefusedBeforeAnythingIsSent(\Closure $call): void
+    {
+        $http = new StubHttpClient();
+
+        try {
+            $call(new Client('token', httpClient: $http));
+            $this->fail('the call should have been refused');
+        } catch (InvalidArgumentException $e) {
+            $this->assertStringContainsString('empty', $e->getMessage());
+        }
+
+        $this->assertSame([], $http->requests);
+    }
+
+    public function testARefusedArgumentIsNamedAsThePublicMethodNamesIt(): void
+    {
+        try {
+            (new Client('token', httpClient: new StubHttpClient()))->options()->listStrikes('account-1', 'AAPL', 'someday');
+            $this->fail('the call should have been refused');
+        } catch (InvalidArgumentException $e) {
+            $this->assertStringStartsWith('expirationDate must ', $e->getMessage());
+            $this->assertStringNotContainsString('Options.', $e->getMessage());
+        }
     }
 
     #[DataProvider('statuses')]

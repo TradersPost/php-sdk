@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TradersPost\Streaming\Message;
 
+use Throwable;
 use TradersPost\Streaming\Endpoint;
 
 /**
@@ -12,9 +13,20 @@ use TradersPost\Streaming\Endpoint;
  */
 final class Reconnecting extends StateMessage
 {
-    public static function of(Endpoint $endpoint, int $attempt, float $delay, ?int $closeCode, string $reason): self
+    private ?Throwable $error = null;
+
+    public static function of(Endpoint $endpoint, int $attempt, float $delay, ?int $closeCode, string $reason, ?Throwable $error = null): self
     {
-        return new self($endpoint, ['type' => 'client.reconnecting', 'attempt' => $attempt, 'delay' => $delay, 'close_code' => $closeCode, 'reason' => $reason]);
+        $message        = new self($endpoint, ['type' => 'client.reconnecting', 'attempt' => $attempt, 'delay' => $delay, 'close_code' => $closeCode, 'reason' => $reason]);
+        $message->error = $error;
+
+        return $message;
+    }
+
+    /** What was thrown when the session or the connection could not be opened, with its `getPrevious()`; null for a socket that was closed. */
+    public function error(): ?Throwable
+    {
+        return $this->error;
     }
 
     /** 1 for the first wait since the last stable connection. */

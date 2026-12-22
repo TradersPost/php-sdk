@@ -65,8 +65,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         'side' => '\TradersPost\Model\PositionSide',
         'quantity' => 'string',
         'average_entry_price' => 'string',
+        'current_price' => 'string',
         'unrealized_pl' => 'string',
-        'market_value' => 'string'
+        'market_value' => 'string',
+        'underlying_symbol' => 'string',
+        'strike_price' => 'string',
+        'option_type' => '\TradersPost\Model\OptionType',
+        'expiration_date' => 'string'
     ];
 
     /**
@@ -80,8 +85,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         'side' => null,
         'quantity' => null,
         'average_entry_price' => null,
+        'current_price' => null,
         'unrealized_pl' => null,
-        'market_value' => null
+        'market_value' => null,
+        'underlying_symbol' => null,
+        'strike_price' => null,
+        'option_type' => null,
+        'expiration_date' => null
     ];
 
     /**
@@ -95,8 +105,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         'side' => false,
         'quantity' => false,
         'average_entry_price' => false,
+        'current_price' => true,
         'unrealized_pl' => false,
-        'market_value' => false
+        'market_value' => false,
+        'underlying_symbol' => true,
+        'strike_price' => true,
+        'option_type' => true,
+        'expiration_date' => true
     ];
 
     /**
@@ -180,8 +195,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         'side' => 'side',
         'quantity' => 'quantity',
         'average_entry_price' => 'average_entry_price',
+        'current_price' => 'current_price',
         'unrealized_pl' => 'unrealized_pl',
-        'market_value' => 'market_value'
+        'market_value' => 'market_value',
+        'underlying_symbol' => 'underlying_symbol',
+        'strike_price' => 'strike_price',
+        'option_type' => 'option_type',
+        'expiration_date' => 'expiration_date'
     ];
 
     /**
@@ -195,8 +215,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         'side' => 'setSide',
         'quantity' => 'setQuantity',
         'average_entry_price' => 'setAverageEntryPrice',
+        'current_price' => 'setCurrentPrice',
         'unrealized_pl' => 'setUnrealizedPl',
-        'market_value' => 'setMarketValue'
+        'market_value' => 'setMarketValue',
+        'underlying_symbol' => 'setUnderlyingSymbol',
+        'strike_price' => 'setStrikePrice',
+        'option_type' => 'setOptionType',
+        'expiration_date' => 'setExpirationDate'
     ];
 
     /**
@@ -210,8 +235,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         'side' => 'getSide',
         'quantity' => 'getQuantity',
         'average_entry_price' => 'getAverageEntryPrice',
+        'current_price' => 'getCurrentPrice',
         'unrealized_pl' => 'getUnrealizedPl',
-        'market_value' => 'getMarketValue'
+        'market_value' => 'getMarketValue',
+        'underlying_symbol' => 'getUnderlyingSymbol',
+        'strike_price' => 'getStrikePrice',
+        'option_type' => 'getOptionType',
+        'expiration_date' => 'getExpirationDate'
     ];
 
     /**
@@ -307,8 +337,13 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      * @param \TradersPost\Model\PositionSide|null $side long or short.
      * @param string|null $quantity The size of the position, always positive. A decimal string.
      * @param string|null $averageEntryPrice The average price the position was entered at. A decimal string.
+     * @param string|null|null $currentPrice The price of one unit at the broker when the position was read. Null when the broker gives none. A decimal string.
      * @param string|null $unrealizedPl The profit or loss on the position at the broker's current price. Negative for a loss. A decimal string.
      * @param string|null $marketValue What the position is worth at the broker's current price. A decimal string.
+     * @param string|null|null $underlyingSymbol The symbol of the instrument an option is on. Null for a position that is not an option.
+     * @param string|null|null $strikePrice The strike price of an option. A decimal string. Null for a position that is not an option.
+     * @param \TradersPost\Model\OptionType|null|null $optionType call or put, for an option. Null otherwise.
+     * @param string|null|null $expirationDate The expiration day of an option, as YYYY-MM-DD. Null for a position that is not an option.
      */
     public function __construct(
         ?string $symbol = null,
@@ -316,16 +351,26 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\PositionSide $side = null,
         ?string $quantity = null,
         ?string $averageEntryPrice = null,
+        ?string $currentPrice = null,
         ?string $unrealizedPl = null,
-        ?string $marketValue = null
+        ?string $marketValue = null,
+        ?string $underlyingSymbol = null,
+        ?string $strikePrice = null,
+        ?\TradersPost\Model\OptionType $optionType = null,
+        ?string $expirationDate = null
     ) {
         $this->container['symbol'] = $symbol;
         $this->container['asset_class'] = $assetClass;
         $this->container['side'] = $side;
         $this->container['quantity'] = $quantity;
         $this->container['average_entry_price'] = $averageEntryPrice;
+        $this->container['current_price'] = $currentPrice;
         $this->container['unrealized_pl'] = $unrealizedPl;
         $this->container['market_value'] = $marketValue;
+        $this->container['underlying_symbol'] = $underlyingSymbol;
+        $this->container['strike_price'] = $strikePrice;
+        $this->container['option_type'] = $optionType;
+        $this->container['expiration_date'] = $expirationDate;
     }
 
     /**
@@ -350,11 +395,26 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if ($this->container['average_entry_price'] === null) {
             $invalidProperties[] = "'average_entry_price' can't be null";
         }
+        if ($this->container['current_price'] === null && !$this->isNullableSetToNull('current_price')) {
+            $invalidProperties[] = "'current_price' is required";
+        }
         if ($this->container['unrealized_pl'] === null) {
             $invalidProperties[] = "'unrealized_pl' can't be null";
         }
         if ($this->container['market_value'] === null) {
             $invalidProperties[] = "'market_value' can't be null";
+        }
+        if ($this->container['underlying_symbol'] === null && !$this->isNullableSetToNull('underlying_symbol')) {
+            $invalidProperties[] = "'underlying_symbol' is required";
+        }
+        if ($this->container['strike_price'] === null && !$this->isNullableSetToNull('strike_price')) {
+            $invalidProperties[] = "'strike_price' is required";
+        }
+        if ($this->container['option_type'] === null && !$this->isNullableSetToNull('option_type')) {
+            $invalidProperties[] = "'option_type' is required";
+        }
+        if ($this->container['expiration_date'] === null && !$this->isNullableSetToNull('expiration_date')) {
+            $invalidProperties[] = "'expiration_date' is required";
         }
         return $invalidProperties;
     }
@@ -509,6 +569,41 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
     }
 
     /**
+     * Gets current_price
+     *
+     * @return string|null|null
+     */
+    public function getCurrentPrice(): ?string
+    {
+        return $this->container['current_price'] ?? null;
+    }
+
+    /**
+     * Sets current_price
+     *
+     * @param string|null $current_price The price of one unit at the broker when the position was read. Null when the broker gives none. A decimal string.
+     *
+     * @return $this
+     */
+    public function setCurrentPrice(?string $current_price): static
+    {
+        unset($this->rawEnums['current_price']);
+        if (is_null($current_price)) {
+            array_push($this->openAPINullablesSetToNull, 'current_price');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('current_price', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['current_price'] = $current_price;
+
+        return $this;
+    }
+
+    /**
      * Gets unrealized_pl
      *
      * @return string|null
@@ -560,6 +655,146 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable market_value cannot be null');
         }
         $this->container['market_value'] = $market_value;
+
+        return $this;
+    }
+
+    /**
+     * Gets underlying_symbol
+     *
+     * @return string|null|null
+     */
+    public function getUnderlyingSymbol(): ?string
+    {
+        return $this->container['underlying_symbol'] ?? null;
+    }
+
+    /**
+     * Sets underlying_symbol
+     *
+     * @param string|null $underlying_symbol The symbol of the instrument an option is on. Null for a position that is not an option.
+     *
+     * @return $this
+     */
+    public function setUnderlyingSymbol(?string $underlying_symbol): static
+    {
+        unset($this->rawEnums['underlying_symbol']);
+        if (is_null($underlying_symbol)) {
+            array_push($this->openAPINullablesSetToNull, 'underlying_symbol');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('underlying_symbol', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['underlying_symbol'] = $underlying_symbol;
+
+        return $this;
+    }
+
+    /**
+     * Gets strike_price
+     *
+     * @return string|null|null
+     */
+    public function getStrikePrice(): ?string
+    {
+        return $this->container['strike_price'] ?? null;
+    }
+
+    /**
+     * Sets strike_price
+     *
+     * @param string|null $strike_price The strike price of an option. A decimal string. Null for a position that is not an option.
+     *
+     * @return $this
+     */
+    public function setStrikePrice(?string $strike_price): static
+    {
+        unset($this->rawEnums['strike_price']);
+        if (is_null($strike_price)) {
+            array_push($this->openAPINullablesSetToNull, 'strike_price');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('strike_price', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['strike_price'] = $strike_price;
+
+        return $this;
+    }
+
+    /**
+     * Gets option_type
+     *
+     * @return \TradersPost\Model\OptionType|null|null
+     */
+    public function getOptionType(): ?\TradersPost\Model\OptionType
+    {
+        return $this->container['option_type'] ?? null;
+    }
+
+    /**
+     * Sets option_type
+     *
+     * @param \TradersPost\Model\OptionType|null $option_type call or put, for an option. Null otherwise.
+     *
+     * @return $this
+     */
+    public function setOptionType(?\TradersPost\Model\OptionType $option_type): static
+    {
+        unset($this->rawEnums['option_type']);
+        if (is_null($option_type)) {
+            array_push($this->openAPINullablesSetToNull, 'option_type');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('option_type', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['option_type'] = $option_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets expiration_date
+     *
+     * @return string|null|null
+     */
+    public function getExpirationDate(): ?string
+    {
+        return $this->container['expiration_date'] ?? null;
+    }
+
+    /**
+     * Sets expiration_date
+     *
+     * @param string|null $expiration_date The expiration day of an option, as YYYY-MM-DD. Null for a position that is not an option.
+     *
+     * @return $this
+     */
+    public function setExpirationDate(?string $expiration_date): static
+    {
+        unset($this->rawEnums['expiration_date']);
+        if (is_null($expiration_date)) {
+            array_push($this->openAPINullablesSetToNull, 'expiration_date');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('expiration_date', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['expiration_date'] = $expiration_date;
 
         return $this;
     }

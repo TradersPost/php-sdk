@@ -103,6 +103,36 @@ final class ContractTest extends TestCase
         $this->assertMatchesRegularExpression('/^[0-9a-f-]{36}$/', $seen[0]['headers']['idempotency-key']);
     }
 
+    public function testAWriteAnsweredIdempotencyInProgressHasAnUnknownOutcomeAndNamesItsKey(): void
+    {
+        $strategies = $this->client(self::TOKEN)->strategies();
+
+        foreach (['00000000-0000-0000-0000-00000000a409', '00000000-0000-0000-0000-00000000b409'] as $id) {
+            try {
+                $strategies->enable($id, idempotencyKey: 'key-123');
+                $this->fail('the call should have been refused');
+            } catch (ConflictException $e) {
+                $this->assertSame('idempotency_in_progress', $e->problemCode);
+                $this->assertTrue($e->outcomeUnknown);
+                $this->assertFalse($e->isRetryable());
+                $this->assertSame('key-123', $e->idempotencyKey);
+            }
+        }
+
+        foreach ([
+            static fn () => $strategies->previewEnable('00000000-0000-0000-0000-00000000a409'),
+            static fn () => $strategies->get('00000000-0000-0000-0000-00000000a409'),
+            static fn () => $strategies->enable('00000000-0000-0000-0000-000000000409'),
+        ] as $call) {
+            try {
+                $call();
+                $this->fail('the call should have been refused');
+            } catch (ConflictException $e) {
+                $this->assertFalse($e->outcomeUnknown);
+            }
+        }
+    }
+
     public function testPreviewEnableAnswersThePreview(): void
     {
         $preview = $this->client(self::TOKEN)->strategies()->previewEnable('strat-1');

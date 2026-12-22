@@ -9,8 +9,10 @@ namespace TradersPost;
 use Psr\Http\Client\ClientInterface as HttpClient;
 use TradersPost\Api;
 use TradersPost\Exception\ConfigurationException;
+use TradersPost\Internal\CaFile;
 use TradersPost\Internal\Guard;
 use TradersPost\Internal\Outcome;
+use TradersPost\Internal\TokenSource;
 use TradersPost\Internal\Transport;
 use TradersPost\Resource\AccountResource;
 use TradersPost\Resource\BrokersResource;
@@ -49,7 +51,7 @@ use TradersPost\Streaming\SessionSettings;
 class Client implements ClientInterface
 {
     /** The version of this SDK, as the User-Agent says. */
-    public const VERSION = '0.3.1';
+    public const VERSION = '0.4.0';
 
     private ?AccountResource $account = null;
     private ?BrokersResource $brokers = null;
@@ -70,15 +72,17 @@ class Client implements ClientInterface
     private readonly Configuration $configuration;
 
     /**
-     * @param string|null     $token           a personal API token or an OAuth access token; the environment variable TRADERSPOST_TOKEN when omitted
+     * @param string|null     $token           a personal API token or an OAuth access token; the environment variable TRADERSPOST_TOKEN when omitted. Not together with `$tokenProvider`
      * @param string|null     $baseUrl         the API to call, https://api.traderspost.io when omitted; never read from the environment, so a stray variable cannot send your token to another server
      * @param float           $timeout         seconds a request may take, when no `$httpClient` is given (a given client keeps its own timeouts)
      * @param HttpClient|null $httpClient      the PSR-18 client that sends the requests (a Guzzle client, a test double ...); Guzzle by default
      * @param string|null     $userAgentSuffix appended to the User-Agent header, to tell your application apart
      * @param (callable(\Psr\Http\Message\ResponseInterface, \Psr\Http\Message\RequestInterface): void)|null $onResponse      `fn (ResponseInterface $response, RequestInterface $request): void`, called with every answer received, to read `X-Request-Id`, `RateLimit-*` or `Idempotent-Replayed` of a success
      * @param string|null     $gatewayUrl      where the streaming gateway is when it is not where the streaming session says (a development or staging gateway); a `StreamOptions::$gatewayUrl` of a stream wins; never read from the environment by this constructor
+     * @param (callable(): string)|null $tokenProvider returns the current access token, in place of `$token`: called before every request and before every streaming session is opened, and never cached. It does not refresh anything by itself
+     * @param string|null     $caFile          a PEM bundle of the certificate authorities to trust (a private CA), for the default HTTP client and for streams; a given `$httpClient` keeps its own TLS settings
      *
-     * @throws ConfigurationException when there is no token or an option is out of range
+     * @throws ConfigurationException when there is no token, both a token and a provider, or an option is out of range
      */
     public function __construct(
         ?string $token = null,
@@ -88,12 +92,26 @@ class Client implements ClientInterface
         ?string $userAgentSuffix = null,
         ?callable $onResponse = null,
         ?string $gatewayUrl = null,
+        ?callable $tokenProvider = null,
+        ?string $caFile = null,
     ) {
-        $token ??= getenv('TRADERSPOST_TOKEN') ?: null;
-
-        if ($token === null || trim($token) === '') {
-            throw new ConfigurationException('No token: pass one to the client or set the environment variable TRADERSPOST_TOKEN.');
+        if ($token !== null && $tokenProvider !== null) {
+            throw new ConfigurationException('Pass a token or a tokenProvider, not both.');
         }
+
+        if ($tokenProvider === null) {
+            $token ??= getenv('TRADERSPOST_TOKEN') ?: null;
+
+            if ($token === null || trim($token) === '') {
+                throw new ConfigurationException('No token: pass one to the client or set the environment variable TRADERSPOST_TOKEN.');
+            }
+
+            if (! TokenSource::sendable($token)) {
+                throw new ConfigurationException('The token holds a line break or another character that cannot be sent.');
+            }
+        }
+
+        $caFile = CaFile::check($caFile);
 
         if ($timeout <= 0) {
             throw new ConfigurationException('timeout must be positive.');
@@ -101,20 +119,33 @@ class Client implements ClientInterface
 
         $baseUrl ??= 'https://api.traderspost.io';
 
-        $configuration = (new Configuration())->setAccessToken($token)->setHost(rtrim($baseUrl, '/'));
+        $configuration = (new Configuration())->setHost(rtrim($baseUrl, '/'));
+
+        if ($token !== null) {
+            $configuration->setAccessToken($token);
+        }
 
         if ($userAgentSuffix !== null && $userAgentSuffix !== '') {
             $configuration->setUserAgent($configuration->getUserAgent() . ' ' . $userAgentSuffix);
         }
 
-        $this->streamingSession = new SessionSettings(rtrim($baseUrl, '/'), $token, $configuration->getUserAgent(), $gatewayUrl === null || trim($gatewayUrl) === '' ? null : $gatewayUrl);
+        $tokens = $tokenProvider === null ? TokenSource::fixed((string) $token) : TokenSource::provided($tokenProvider);
+        $this->streamingSession = new SessionSettings(rtrim($baseUrl, '/'), $tokens, $configuration->getUserAgent(), $gatewayUrl === null || trim($gatewayUrl) === '' ? null : $gatewayUrl, $caFile);
 
         // the resources are made when first asked for: a process that calls two groups of the API loads two of them
         $this->configuration = $configuration;
+        $guzzle              = ['timeout' => $timeout, 'connect_timeout' => min($timeout, 10.0)] + ($caFile === null ? [] : ['verify' => $caFile]);
         $this->transport     = new Transport(
-            $httpClient ?? new \GuzzleHttp\Client(['timeout' => $timeout, 'connect_timeout' => min($timeout, 10.0)]),
+            $httpClient ?? new \GuzzleHttp\Client($guzzle),
             $onResponse === null ? null : $onResponse(...),
+            $tokenProvider === null ? null : $tokens,
         );
+    }
+
+    /** @return array<string, string> the token is left out, so a dump of the client never shows it */
+    public function __debugInfo(): array
+    {
+        return ['baseUrl' => $this->streamingSession->baseUrl];
     }
 
     /**
@@ -138,6 +169,8 @@ class Client implements ClientInterface
         ?string $userAgentSuffix = null,
         ?callable $onResponse = null,
         ?string $gatewayUrl = null,
+        ?callable $tokenProvider = null,
+        ?string $caFile = null,
     ): self {
         $variable = static function (string $name): ?string {
             $value = getenv($name);
@@ -146,13 +179,15 @@ class Client implements ClientInterface
         };
 
         return new self(
-            $token ?? $variable('TRADERSPOST_TOKEN'),
+            $token ?? ($tokenProvider === null ? $variable('TRADERSPOST_TOKEN') : null),
             $baseUrl ?? $variable('TRADERSPOST_BASE_URL'),
             $timeout,
             $httpClient,
             $userAgentSuffix,
             $onResponse,
             $gatewayUrl ?? $variable('TRADERSPOST_GATEWAY_URL'),
+            $tokenProvider,
+            $caFile,
         );
     }
 

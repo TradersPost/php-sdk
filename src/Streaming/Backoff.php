@@ -7,6 +7,9 @@ namespace TradersPost\Streaming;
 /** The reconnect waits of the streaming guide. */
 final class Backoff
 {
+    /** A `Retry-After` is honoured up to this (one hour): a hostile one of ten years must not stall the stream. */
+    public const LONGEST_RETRY_AFTER = 3600;
+
     /**
      * `min(30 s, 1 s x 2^attempt)` plus up to a second of jitter.
      *
@@ -29,12 +32,12 @@ final class Backoff
     }
 
     /**
-     * What `Retry-After` asks of a refused handshake (503 or 429): that many seconds, plus a little jitter.
+     * What `Retry-After` asks of a refused handshake (503 or 429): that many seconds (an hour at most), plus a little jitter.
      *
      * @param \Closure(): float $random a number in [0, 1)
      */
     public static function afterRetryAfter(int $seconds, \Closure $random): float
     {
-        return $seconds + $random();
+        return min($seconds, self::LONGEST_RETRY_AFTER) + $random();
     }
 }
