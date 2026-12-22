@@ -12,7 +12,9 @@ use Amp\Socket\ConnectContext;
 use GuzzleHttp\Client as Guzzle;
 use PHPUnit\Framework\TestCase;
 use TradersPost\Client;
+use TradersPost\Exception\ConfigurationException;
 use TradersPost\Exception\ConnectionException;
+use TradersPost\OAuth\OAuth;
 use TradersPost\Streaming\Message\Message;
 use TradersPost\Streaming\Message\Quote;
 use TradersPost\Streaming\Stream;
@@ -125,6 +127,58 @@ final class PrivateCaTest extends TestCase
         } finally {
             $sessions->stop();
             $gateway->stop();
+        }
+    }
+
+    public function testTheCaFileOfTheClientIsTrustedByTheCallsTheOAuthHelpersAndTheStream(): void
+    {
+        $port = $this->httpsServer(2);
+        $this->assertSame('Wage Capital', (new Client('token', 'https://127.0.0.1:' . $port, caFile: $this->ca->caFile))->account()->get()->getName());
+
+        $port    = $this->httpsServer(2);
+        $oauth   = new OAuth('https://127.0.0.1:' . $port, clientId: 'app', caFile: $this->ca->caFile);
+        $this->assertSame([], $oauth->protectedResource()->authorizationServers);
+
+        $gateway = new AmpGateway();
+        $gateway->certificate = $this->ca->server;
+        $gateway->start();
+        $sessions = new SessionServer('wss://localhost.invalid/stream/market');
+        $sessions->certificate = $this->ca->server;
+        $sessions->start();
+
+        try {
+            $client = new Client('token', $sessions->baseUrl(), gatewayUrl: 'https://127.0.0.1:' . $gateway->port, caFile: $this->ca->caFile);
+            $stream = Stream::open($client, [Subscription::quotes(['AAPL'])], new StreamOptions(pingInterval: 5.0));
+            $this->guard(10.0, $stream->stop(...));
+            $quote = null;
+
+            foreach ($stream->messages() as $message) {
+                if ($message instanceof Quote) {
+                    $quote = $message;
+                    $stream->stop();
+                }
+            }
+
+            $this->assertInstanceOf(Quote::class, $quote);
+            $this->assertCount(1, $sessions->requests);
+        } finally {
+            $sessions->stop();
+            $gateway->stop();
+        }
+    }
+
+    public function testACaFileThatCannotBeReadIsRefusedWhenTheClientIsBuiltAndAnEmptyOneIsUnset(): void
+    {
+        new Client('token', caFile: '');
+        new OAuth(caFile: '');
+
+        foreach ([static fn () => new Client('token', caFile: '/no/such/ca.pem'), static fn () => new OAuth(caFile: '/no/such/ca.pem')] as $build) {
+            try {
+                $build();
+                $this->fail('a CA file that is not there is a mistake of the configuration');
+            } catch (ConfigurationException $e) {
+                $this->assertStringContainsString('caFile', $e->getMessage());
+            }
         }
     }
 

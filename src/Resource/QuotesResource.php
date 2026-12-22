@@ -26,6 +26,10 @@ class QuotesResource implements QuotesResourceInterface
     /** {@inheritDoc} */
     public function list(string $connectionAccountId, array|string $symbols, ?\TradersPost\Model\TickerAssetClass $assetClass = null, ?\TradersPost\Model\TradingMode $mode = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\QuoteList
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         return Outcome::model(Guard::run(fn () => $this->api->listConnectionAccountQuotes(id: $connectionAccountId, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_class: $assetClass, mode: $mode), $options), \TradersPost\Model\QuoteList::class);
     }
 }

@@ -34,6 +34,14 @@ class OrdersResource implements OrdersResourceInterface
     /** {@inheritDoc} */
     public function cancelAll(string $connectionAccountId, ?\TradersPost\Model\TradingMode $mode = null, array|string|null $symbols = null, array|string|null $assetClasses = null, ?string $idempotencyKey = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\OrdersCancel
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
+        if ($assetClasses === '' || (is_array($assetClasses) && implode(',', $assetClasses) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('assetClasses is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         $outcome = Guard::run(fn () => $this->api->cancelAllConnectionAccountOrders(id: $connectionAccountId, mode: $mode, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_classes: is_array($assetClasses) ? implode(',', $assetClasses) : $assetClasses, idempotency_key: $idempotencyKey, dry_run: null), $options);
         return Outcome::result($outcome, \TradersPost\Model\ConnectionAccountsOrdersCancelAllWritten::class, \TradersPost\Model\OrdersCancel::class);
     }
@@ -41,6 +49,14 @@ class OrdersResource implements OrdersResourceInterface
     /** {@inheritDoc} */
     public function previewCancelAll(string $connectionAccountId, ?\TradersPost\Model\TradingMode $mode = null, array|string|null $symbols = null, array|string|null $assetClasses = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\OrdersCancelPreview
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
+        if ($assetClasses === '' || (is_array($assetClasses) && implode(',', $assetClasses) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('assetClasses is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         $outcome = Guard::run(fn () => $this->api->cancelAllConnectionAccountOrders(id: $connectionAccountId, mode: $mode, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_classes: is_array($assetClasses) ? implode(',', $assetClasses) : $assetClasses, dry_run: true), $options);
         return Outcome::preview($outcome, \TradersPost\Model\ConnectionAccountsOrdersCancelAllPreviewed::class, \TradersPost\Model\OrdersCancelPreview::class);
     }
@@ -68,6 +84,14 @@ class OrdersResource implements OrdersResourceInterface
     /** {@inheritDoc} */
     public function list(string $connectionAccountId, ?\TradersPost\Model\TradingMode $mode = null, ?\TradersPost\Model\OrderStatusFilter $status = null, array|string|null $symbols = null, array|string|null $assetClasses = null, ?int $limit = 25, ?string $cursor = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\OrderList
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
+        if ($assetClasses === '' || (is_array($assetClasses) && implode(',', $assetClasses) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('assetClasses is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         return Outcome::model(Guard::run(fn () => $this->api->listConnectionAccountOrders(id: $connectionAccountId, mode: $mode, status: $status, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_classes: is_array($assetClasses) ? implode(',', $assetClasses) : $assetClasses, limit: $limit, cursor: $cursor), $options), \TradersPost\Model\OrderList::class);
     }
 

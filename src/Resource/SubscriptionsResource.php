@@ -136,6 +136,10 @@ class SubscriptionsResource implements SubscriptionsResourceInterface
     /** {@inheritDoc} */
     public function list(?string $name = null, ?string $connectionAccountId = null, ?\TradersPost\Model\TradingMode $mode = null, ?string $strategyId = null, ?string $symbol = null, ?bool $owned = null, ?\TradersPost\Model\AssetClass $assetClass = null, ?bool $allowAnyTicker = null, ?bool $enabled = null, ?\TradersPost\Model\ListOrderBy $orderBy = null, array|string|null $fields = null, ?int $limit = 25, ?string $cursor = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\SubscriptionList
     {
+        if ($fields === '' || (is_array($fields) && implode(',', $fields) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('fields is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         return Outcome::model(Guard::run(fn () => $this->api->listSubscriptions(name: $name, connection_account_id: $connectionAccountId, mode: $mode, strategy_id: $strategyId, symbol: $symbol, owned: $owned, asset_class: $assetClass, allow_any_ticker: $allowAnyTicker, enabled: $enabled, order_by: $orderBy, fields: is_array($fields) ? implode(',', $fields) : $fields, limit: $limit, cursor: $cursor), $options), \TradersPost\Model\SubscriptionList::class);
     }
 

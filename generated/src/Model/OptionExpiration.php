@@ -286,7 +286,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @param string|null $expirationDate The expiration date, as YYYY-MM-DD.
      * @param \TradersPost\Model\ExpirationType|null $type zero_dte, daily, weekly, monthly, end_of_month, quarterly or leaps, judged by calendar.
-     * @param int|null $daysToExpiration How many days from today the contract expires.
+     * @param int|null $daysToExpiration Calendar days from today in New York to the date: 0 expires today.
      * @param string[]|null $roots The option roots listed on that date: an index has several (SPX on its monthly cycle, SPXW otherwise).
      */
     public function __construct(
@@ -401,7 +401,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
     /**
      * Sets days_to_expiration
      *
-     * @param int $days_to_expiration How many days from today the contract expires.
+     * @param int $days_to_expiration Calendar days from today in New York to the date: 0 expires today.
      *
      * @return $this
      */

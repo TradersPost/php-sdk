@@ -46,11 +46,12 @@ final class SessionOpener
      */
     public function open(?Cancellation $cancellation = null): StreamingSession
     {
-        $this->http ??= HttpClientBuilder::buildDefault();
+        $this->http ??= $this->settings->caFile === null ? HttpClientBuilder::buildDefault() : AmpTls::trusting($this->settings->caFile);
+        $token = $this->settings->tokens->token();
         $key = Transport::uuid();
 
         $request = new Request(rtrim($this->settings->baseUrl, '/') . '/v1/streaming/sessions', 'POST');
-        $request->setHeader('Authorization', 'Bearer ' . $this->settings->token);
+        $request->setHeader('Authorization', 'Bearer ' . $token);
         $request->setHeader('User-Agent', $this->settings->userAgent);
         $request->setHeader('Accept', 'application/json');
         $request->setHeader('Content-Type', 'application/json');

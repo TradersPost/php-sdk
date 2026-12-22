@@ -28,7 +28,7 @@ final class Outcome
     public static function model(mixed $answer, string $class): object
     {
         if (! $answer instanceof $class) {
-            throw new TradersPostException('The API answered something else than the ' . $class . ' it should have.');
+            throw Guard::unreadable('The API answered something else than the ' . $class . ' it should have.');
         }
 
         return $answer;
@@ -47,7 +47,7 @@ final class Outcome
     public static function result(mixed $outcome, string $class, string $result): object
     {
         if (! $outcome instanceof $class) {
-            throw new TradersPostException('The API answered a preview where it should have written the change.');
+            throw Guard::unreadable('The API answered a preview where it should have written the change.');
         }
 
         return self::member($outcome, 'getResult', $result);
@@ -66,7 +66,7 @@ final class Outcome
     public static function preview(mixed $outcome, string $class, string $preview): object
     {
         if (! $outcome instanceof $class) {
-            throw new TradersPostException('The API changed something where it should only have previewed the change.');
+            throw Guard::unreadable('The API changed something where it should only have previewed the change.');
         }
 
         return self::member($outcome, 'getPreview', $preview);
@@ -84,7 +84,7 @@ final class Outcome
         $value = $outcome->{$getter}();
 
         if (! $value instanceof $class) {
-            throw new TradersPostException('The API answered something else than the ' . $class . ' it should have.');
+            throw Guard::unreadable('The API answered something else than the ' . $class . ' it should have.');
         }
 
         return $value;

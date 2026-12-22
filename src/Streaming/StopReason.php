@@ -22,6 +22,9 @@ enum StopReason: string
     /** The server refused the WebSocket upgrade with a status another try cannot change (a 4xx other than 401, 408 and 429). */
     case Refused = 'refused';
 
+    /** The server refused a subscription with an `error`, and no other subscription of the stream is accepted or pending. */
+    case SubscriptionRefused = 'subscription_refused';
+
     /** The connection kept failing and `StreamOptions::$maxAttempts` was reached. */
     case GaveUp = 'gave_up';
 }

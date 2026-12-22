@@ -4,15 +4,19 @@ declare(strict_types=1);
 
 namespace TradersPost\Tests\Streaming;
 
+use Amp\Cancellation;
 use PHPUnit\Framework\TestCase;
 use Revolt\EventLoop;
 use TradersPost\Client;
 use TradersPost\Exception\AuthenticationException;
+use TradersPost\Streaming\Clock;
 use TradersPost\Streaming\Message\Message;
 use TradersPost\Streaming\Message\Subscribed;
 use TradersPost\Streaming\Stream;
 use TradersPost\Streaming\StreamOptions;
 use TradersPost\Streaming\Subscription;
+
+use function Amp\delay;
 
 /** The session call of a stream, against a local HTTP server and the loopback gateway: it must not stop the loop, and it follows the client's rules. */
 final class SessionOpenerTest extends TestCase
@@ -41,7 +45,19 @@ final class SessionOpenerTest extends TestCase
     public function testPingsKeepFlowingWhileTheRenewalsSessionRequestIsPending(): void
     {
         $this->sessions->delays[1] = 0.5; // the renewal's request is slow
-        $stream = $this->stream(new StreamOptions(pingInterval: 0.05, renewLead: 899.5));
+        // real time, but for the renewal (ten seconds at the soonest), which this clock makes due after half a second
+        $clock = new class () implements Clock {
+            public function now(): float
+            {
+                return microtime(true);
+            }
+
+            public function sleep(float $seconds, ?Cancellation $cancellation = null): void
+            {
+                delay($seconds >= 10.0 ? 0.5 : $seconds, true, $cancellation);
+            }
+        };
+        $stream = $this->stream(new StreamOptions(pingInterval: 0.05), $clock);
         $this->guard(15.0, $stream->stop(...));
         $poll = EventLoop::repeat(0.05, function () use ($stream): void {
             if (isset($this->sessions->requests[1]) && $this->sessions->requests[1]['answered'] > 0.0 && microtime(true) - $this->sessions->requests[1]['answered'] > 0.2) {
@@ -122,7 +138,7 @@ final class SessionOpenerTest extends TestCase
         $this->readUntilSubscribed($this->stream(new StreamOptions()));
     }
 
-    private function stream(StreamOptions $options, ?FakeClock $clock = null): Stream
+    private function stream(StreamOptions $options, ?Clock $clock = null): Stream
     {
         $client = new Client('secret-token', baseUrl: $this->sessions->baseUrl(), userAgentSuffix: 'suffix/1');
 

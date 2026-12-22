@@ -14,14 +14,16 @@ use Throwable;
  *   subclasses (`NotFoundException`, `RateLimitException` ...);
  * - no answer: `ConnectionException` (refused, reset, DNS, TLS) and `TimeoutException` (the deadline passed), both keep the cause in
  *   `getPrevious()`;
- * - and mistakes of the caller, raised before anything is sent: `ConfigurationException` and `InvalidArgumentException`.
+ * - and mistakes of the caller, raised before anything is sent: `ConfigurationException` and `InvalidArgumentException`;
  *
  * The SDK never retries a call: what to do with a failure is yours to decide. Two flags help:
  *
  * - `isRetryable()` is advice: true where sending the same call again cannot do harm (with the same `$idempotencyKey` for a write);
  * - `$outcomeUnknown` is true only for a write that may have been applied and that the SDK has no definitive answer for (a timeout or
- *   a lost connection after the request was sent, a bare 502, 503 or 504). When it is true the call may have been applied: read the
+ *   a lost connection after the request was sent, a cancellation, a 2xx that could not be read, a bare 502, 503 or 504). When it is true the call may have been applied: read the
  *   state, or repeat it with the same idempotency key; never repeat it with a new key.
+ *   A write answered 409 `idempotency_in_progress` (its key is in progress or kept) is unknown too: that answer does not say
+ *   whether the first call was applied.
  *
  * `isRetryable()` and `$outcomeUnknown` are never both true. `$idempotencyKey` is the key that was sent with a write (null for a read).
  */

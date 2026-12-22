@@ -34,6 +34,14 @@ class PositionsResource implements PositionsResourceInterface
     /** {@inheritDoc} */
     public function closeAll(string $connectionAccountId, ?\TradersPost\Model\TradingMode $mode = null, array|string|null $symbols = null, array|string|null $assetClasses = null, ?string $idempotencyKey = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\PositionsClose
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
+        if ($assetClasses === '' || (is_array($assetClasses) && implode(',', $assetClasses) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('assetClasses is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         $outcome = Guard::run(fn () => $this->api->closeAllConnectionAccountPositions(id: $connectionAccountId, mode: $mode, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_classes: is_array($assetClasses) ? implode(',', $assetClasses) : $assetClasses, idempotency_key: $idempotencyKey, dry_run: null), $options);
         return Outcome::result($outcome, \TradersPost\Model\ConnectionAccountsPositionsCloseAllWritten::class, \TradersPost\Model\PositionsClose::class);
     }
@@ -41,6 +49,14 @@ class PositionsResource implements PositionsResourceInterface
     /** {@inheritDoc} */
     public function previewCloseAll(string $connectionAccountId, ?\TradersPost\Model\TradingMode $mode = null, array|string|null $symbols = null, array|string|null $assetClasses = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\PositionsClosePreview
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
+        if ($assetClasses === '' || (is_array($assetClasses) && implode(',', $assetClasses) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('assetClasses is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         $outcome = Guard::run(fn () => $this->api->closeAllConnectionAccountPositions(id: $connectionAccountId, mode: $mode, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_classes: is_array($assetClasses) ? implode(',', $assetClasses) : $assetClasses, dry_run: true), $options);
         return Outcome::preview($outcome, \TradersPost\Model\ConnectionAccountsPositionsCloseAllPreviewed::class, \TradersPost\Model\PositionsClosePreview::class);
     }
@@ -54,6 +70,14 @@ class PositionsResource implements PositionsResourceInterface
     /** {@inheritDoc} */
     public function list(string $connectionAccountId, ?\TradersPost\Model\TradingMode $mode = null, array|string|null $symbols = null, array|string|null $assetClasses = null, ?\TradersPost\Model\QuoteCurrency $quoteCurrency = null, ?int $limit = 25, ?string $cursor = null, ?\TradersPost\RequestOptions $options = null): \TradersPost\Model\PositionList
     {
+        if ($symbols === '' || (is_array($symbols) && implode(',', $symbols) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('symbols is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
+        if ($assetClasses === '' || (is_array($assetClasses) && implode(',', $assetClasses) === '')) {
+            throw new \TradersPost\Exception\InvalidArgumentException('assetClasses is empty, which would be sent as no filter at all: pass null to leave it out.');
+        }
+
         return Outcome::model(Guard::run(fn () => $this->api->listConnectionAccountPositions(id: $connectionAccountId, mode: $mode, symbols: is_array($symbols) ? implode(',', $symbols) : $symbols, asset_classes: is_array($assetClasses) ? implode(',', $assetClasses) : $assetClasses, quote_currency: $quoteCurrency, limit: $limit, cursor: $cursor), $options), \TradersPost\Model\PositionList::class);
     }
 

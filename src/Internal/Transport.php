@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TradersPost\Internal;
 
+use Amp\CancelledException;
 use Closure;
 use GuzzleHttp\ClientInterface;
 use GuzzleHttp\ClientInterface as GuzzleClient;
@@ -11,10 +12,12 @@ use GuzzleHttp\Exception\ConnectException;
 use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7\Request;
+use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface as HttpClient;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
 use Throwable;
 use TradersPost\Exception\ApiErrorException;
 use TradersPost\Exception\ConnectionException;
@@ -38,6 +41,7 @@ final class Transport implements ClientInterface
     public function __construct(
         private readonly HttpClient $http,
         private readonly ?Closure $onResponse = null,
+        private readonly ?TokenSource $tokens = null,
     ) {
     }
 
@@ -49,6 +53,8 @@ final class Transport implements ClientInterface
         $preview = self::isPreview($request);
 
         $call = Guard::take();
+
+        self::requireIds($request);
 
         foreach ($call?->headers ?? [] as $name => $value) {
             $request = $request->withHeader((string) $name, $value);
@@ -67,22 +73,44 @@ final class Transport implements ClientInterface
         $key = $request->getHeaderLine('Idempotency-Key');
         $key = $key === '' ? null : $key;
 
+        // asked once for this request, before anything is sent: a failure is not an unknown outcome
+        if ($this->tokens !== null) {
+            $request = $request->withHeader('Authorization', 'Bearer ' . $this->tokens->token());
+        }
+
+        if ($broker) {
+            $request = self::withoutNulls($request);
+        }
+
         if ($request->getBody()->isSeekable()) {
             $request->getBody()->rewind();
         }
 
         try {
-            // a call's own timeout reaches Guzzle as its `timeout` (the whole request) and `connect_timeout`; another PSR-18 client keeps its own
+            // a call's own timeout reaches Guzzle as its `timeout` (the whole request) and `connect_timeout`; another PSR-18 client keeps its own.
+            // No redirect is followed, as `sendRequest()` follows none: a call is sent once.
             $response = $call?->timeout !== null && $this->http instanceof GuzzleClient
-                ? $this->http->send($request, ['timeout' => $call->timeout, 'connect_timeout' => min($call->timeout, 10.0), 'http_errors' => false])
+                ? $this->http->send($request, ['timeout' => $call->timeout, 'connect_timeout' => min($call->timeout, 10.0), 'http_errors' => false, 'allow_redirects' => false])
                 : $this->http->sendRequest($request);
+        } catch (CancelledException $e) {
+            if (! $write || $preview) {
+                throw $e;
+            }
+
+            // the request may be on the wire: a write that is applied has no known outcome
+            throw new ConnectionException('The call was cancelled before the TradersPost API answered.', previous: $e, outcomeUnknown: true, idempotencyKey: $key);
         } catch (ClientExceptionInterface $e) {
             $notSent = self::notSent($e);
             $message = 'Could not get an answer from the TradersPost API: ' . $e->getMessage();
             // a read is safe to repeat; a write only when the request never left, otherwise it may have been applied
-            $arguments = ['previous' => $e, 'retryable' => ! $write || $notSent, 'outcomeUnknown' => $write && ! $notSent, 'idempotencyKey' => $key];
+            $arguments = ['previous' => $e, 'retryable' => ! $write || $notSent, 'outcomeUnknown' => $write && ! $preview && ! $notSent, 'idempotencyKey' => $key];
 
             throw self::timedOut($e) ? new TimeoutException($message, ...$arguments) : new ConnectionException($message, ...$arguments);
+        }
+
+        // noted before the hooks run: what they throw after an applied write must not read as a call that was not sent
+        if ($write && ! $preview && $response->getStatusCode() < 300) {
+            Guard::answered($response->getStatusCode(), $key);
         }
 
         if ($this->onResponse !== null) {
@@ -94,10 +122,36 @@ final class Transport implements ClientInterface
         }
 
         if ($response->getStatusCode() < 300) {
-            return $response;
+            return $write && ! $preview ? self::applied($response, $key) : $response;
         }
 
-        throw ApiErrorException::fromResponse($response, $request->getMethod(), $broker, $key);
+        throw ApiErrorException::fromResponse($response, $request->getMethod(), $broker, $key, $preview);
+    }
+
+    /**
+     * The 2xx answer to a write that is applied, which has to be a JSON object: anything else (a page of a proxy, a body cut short,
+     * nothing) leaves the outcome of the write unknown.
+     *
+     * @throws ApiErrorException when the answer cannot be read
+     */
+    private static function applied(ResponseInterface $response, ?string $key): ResponseInterface
+    {
+        $previous = null;
+
+        try {
+            $body = (string) $response->getBody();
+        } catch (RuntimeException $e) {
+            [$body, $previous] = ['', $e];
+        }
+
+        if (! is_object(json_decode($body))) {
+            $status = $response->getStatusCode();
+            $id     = $response->getHeaderLine('X-Request-Id');
+
+            throw new ApiErrorException('The API answered HTTP ' . $status . ' with something this SDK could not read.', $status, requestId: $id === '' ? null : $id, headers: $response->getHeaders(), previous: $previous, body: $body, idempotencyKey: $key, outcomeUnknown: true);
+        }
+
+        return $response->withBody(Utils::streamFor($body));
     }
 
     /** @param array<string, mixed> $options */
@@ -152,6 +206,41 @@ final class Transport implements ClientInterface
     }
 
     /**
+     * The body of an order without its null members: a member set to null and one left unset are the same order, so a repeat with its
+     * idempotency key sends the same bytes. (In a strategy setting null does say something, and those calls are not at a broker.)
+     */
+    private static function withoutNulls(RequestInterface $request): RequestInterface
+    {
+        $body = (string) $request->getBody();
+        $data = json_decode($body);
+
+        if (! $data instanceof \stdClass) {
+            return $request;
+        }
+
+        $encoded = json_encode(self::dropNulls($data), JSON_THROW_ON_ERROR);
+
+        return $encoded === $body ? $request : $request->withBody(Utils::streamFor($encoded));
+    }
+
+    private static function dropNulls(mixed $value): mixed
+    {
+        if ($value instanceof \stdClass) {
+            $object = new \stdClass();
+
+            foreach (get_object_vars($value) as $name => $member) {
+                if ($member !== null) {
+                    $object->{$name} = self::dropNulls($member);
+                }
+            }
+
+            return $object;
+        }
+
+        return is_array($value) ? array_map(self::dropNulls(...), $value) : $value;
+    }
+
+    /**
      * Whether the call sends an order or closes positions at a broker: create, modify or cancel an order, cancel all orders, close or
      * close all positions. Such a call is advised as repeatable only after a 429 or a failure before it was sent; a 503 that carries
      * `Retry-After` does not make it safe, and any 5xx or a 408 leaves its outcome unknown.
@@ -166,6 +255,21 @@ final class Transport implements ClientInterface
             'DELETE' => preg_match('~/v1/connection-accounts/[^/]+/(orders|positions)(/[^/]+)?$~', $path) === 1,
             default => false,
         };
+    }
+
+    /**
+     * An empty id would call another route: `DELETE .../orders/` is not the cancel of one order.
+     *
+     * @throws InvalidArgumentException
+     */
+    private static function requireIds(RequestInterface $request): void
+    {
+        $path = $request->getUri()->getPath();
+        $at   = strpos($path, '/v1/');
+
+        if ($at !== false && in_array('', explode('/', substr($path, $at + 4)), true)) {
+            throw new InvalidArgumentException('An id in the path of this call is empty.');
+        }
     }
 
     /** Whether the call is a dry run (`dry_run=true`): it changes nothing, so it has no idempotency key. */

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace TradersPost\Tests;
 
+use GuzzleHttp\Handler\MockHandler;
+use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\NetworkExceptionInterface;
@@ -34,6 +36,7 @@ use TradersPost\Model\SignalStatusFilter;
 use TradersPost\Model\OrderType;
 use TradersPost\Resource\StrategiesResource;
 use TradersPost\Resource\StrategiesResourceInterface;
+use TypeError;
 
 /** The client against a test double of the network: no mock server needed. */
 final class ClientTest extends TestCase
@@ -462,7 +465,7 @@ final class ClientTest extends TestCase
         yield 'write 504' => ['DELETE', 504, [], '{}', false, true];
         yield 'write 408' => ['PUT', 408, [], '{}', false, true];
         yield 'write 500' => ['POST', 500, [], '{}', false, false];
-        yield 'write 500 saying outcome_unknown' => ['POST', 500, [], $unknown, false, false];
+        yield 'write 500 saying outcome_unknown' => ['POST', 500, [], $unknown, false, true];
         yield 'read 503 saying outcome_unknown' => ['GET', 503, [], $unknown, true, false];
         yield 'write 400' => ['POST', 400, [], '{}', false, false];
         yield 'write 409' => ['POST', 409, ['Idempotency-Key-Kept' => 'true'], '{}', false, false];
@@ -582,6 +585,66 @@ final class ClientTest extends TestCase
                 $this->assertNotInstanceOf(ApiErrorException::class, $e);
             }
         }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function unreadableAnswers(): iterable
+    {
+        yield 'HTML' => ['<html>Bad gateway</html>'];
+        yield 'truncated JSON' => ['{"dry_run":false,"result":{'];
+        yield 'an empty body' => [''];
+        yield 'a list' => ['[]'];
+        yield 'another shape' => ['{}'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unreadableAnswers')]
+    public function testAWriteAnsweredWithA2xxThatCannotBeReadHasAnUnknownOutcomeAndItsKey(string $body): void
+    {
+        $http = new StubHttpClient(new Response(200, ['Content-Type' => 'application/json'], $body));
+
+        try {
+            (new Client('token', httpClient: $http))->strategies()->enable('strat-1');
+            $this->fail('the call should have failed');
+        } catch (TradersPostException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+            $this->assertSame($http->requests[0]->getHeaderLine('Idempotency-Key'), $e->idempotencyKey);
+        }
+    }
+
+    public function testAReadOrAPreviewAnsweredWithAnUnreadable2xxHasNoUnknownOutcome(): void
+    {
+        $answer = new Response(200, ['Content-Type' => 'application/json'], '<html></html>');
+        $client = new Client('token', httpClient: new StubHttpClient($answer, $answer));
+
+        foreach ([static fn () => $client->account()->get(), static fn () => $client->strategies()->previewEnable('strat-1')] as $call) {
+            try {
+                $call();
+                $this->fail('the call should have failed');
+            } catch (TradersPostException $e) {
+                $this->assertFalse($e->outcomeUnknown);
+            }
+        }
+    }
+
+    public function testAWriteCancelledByTheCallerIsASdkErrorWithAnUnknownOutcomeAndItsKey(): void
+    {
+        $cancelled = new \Amp\CancelledException();
+        $http      = new StubHttpClient($cancelled);
+
+        try {
+            (new Client('token', httpClient: $http))->strategies()->enable('strat-1');
+            $this->fail('the call should have failed');
+        } catch (TradersPostException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+            $this->assertSame($http->requests[0]->getHeaderLine('Idempotency-Key'), $e->idempotencyKey);
+            $this->assertSame($cancelled, $e->getPrevious());
+        }
+
+        // a read changes nothing: the cancellation goes on as it is
+        $this->expectException(\Amp\CancelledException::class);
+        (new Client('token', httpClient: new StubHttpClient($cancelled)))->account()->get();
     }
 
     public function testLocalMistakesAreOutsideTheApiBranch(): void
@@ -955,6 +1018,61 @@ final class ClientTest extends TestCase
             $this->assertSame(['header-id'], $e->headers['X-Request-Id']);
             $this->assertInstanceOf(TradersPostException::class, $e);
         }
+    }
+
+    public function testACallWithItsOwnTimeoutFollowsNoRedirectSoAWriteIsNeverSentAgain(): void
+    {
+        $sent = new MockHandler([new Response(307, ['Location' => 'https://elsewhere.test/v1/again']), new Response(200, [], '{}')]);
+        $http = new \GuzzleHttp\Client(['handler' => HandlerStack::create($sent)]);
+
+        try {
+            (new Client('token', httpClient: $http))->orders()->cancelAll('account', options: new RequestOptions(timeout: 5.0));
+            $this->fail('the redirect is not an answer');
+        } catch (ApiErrorException $e) {
+            $this->assertSame(307, $e->status);
+        }
+
+        $this->assertCount(1, $sent, 'the second answer was never asked for');
+    }
+
+    public function testATypeErrorOfAHookAfterAnAppliedWriteIsNotAnArgumentThatWasRefused(): void
+    {
+        $http   = new StubHttpClient(new Response(200, [], '{"dry_run":false,"result":{},"preview":null}'));
+        $client = new Client('token', httpClient: $http, onResponse: static function (): void {
+            throw new TypeError('a mistake in the hook');
+        });
+
+        try {
+            $client->orders()->cancelAll('account', options: new RequestOptions(idempotencyKey: 'k'));
+            $this->fail('the hook threw');
+        } catch (TradersPostException $e) {
+            $this->assertTrue($e->outcomeUnknown, $e::class);
+            $this->assertSame('k', $e->idempotencyKey);
+        }
+    }
+
+    public function testAnEmptyListFilterIsRefusedSoItNeverMeansEverything(): void
+    {
+        $http   = new StubHttpClient();
+        $client = new Client('token', httpClient: $http);
+        $calls  = [
+            static fn () => $client->orders()->cancelAll('account', symbols: []),
+            static fn () => $client->orders()->previewCancelAll('account', assetClasses: []),
+            static fn () => $client->positions()->closeAll('account', symbols: ''),
+            static fn () => $client->positions()->closeAll('account', assetClasses: ['']),
+            static fn () => $client->positions()->previewCloseAll('account', symbols: []),
+        ];
+
+        foreach ($calls as $call) {
+            try {
+                $call();
+                $this->fail('an empty filter was accepted');
+            } catch (InvalidArgumentException $e) {
+                $this->assertStringContainsString('is empty', $e->getMessage());
+            }
+        }
+
+        $this->assertSame([], $http->requests, 'nothing was sent');
     }
 
     public function testTheRequestIdFallsBackToTheHeaderAndTheMessageToTheStatus(): void

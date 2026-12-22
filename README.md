@@ -8,7 +8,7 @@ read and change your account, strategies, subscriptions, orders and positions fr
 | Package | `traderspost/sdk` (Packagist) |
 | Requires | PHP 8.1 or newer, any PSR-18 HTTP client (Guzzle is the default) |
 | API | `https://api.traderspost.io`, version 1 (`/v1`) |
-| Status | **Preview.** Version 0.3.1 is published to Packagist. |
+| Status | **Preview.** Version 0.4.0 is published to Packagist. |
 
 ## Install
 
@@ -32,6 +32,174 @@ and no call ever sends an empty bearer.
 development or staging host, or the token goes to production. The only environment variable the client reads for its
 settings is `TRADERSPOST_TOKEN`: no variable changes the address, so a stray one cannot send your token to another server.
 A token without `write:trading:live` cannot place a live order whatever the address.
+
+## Sign in with OAuth
+
+An app that acts for other people asks each person to approve it instead of asking for their tokens: the OAuth 2.1 authorization code
+flow with PKCE (`S256`), which the API supports with refresh tokens and apps that register themselves. The result is an OAuth access
+token for [Authentication](#authentication): the account of the person who approved, and the scopes they approved.
+`OAuth` has one call for each step and needs neither a token nor a client. It sends nothing for the steps that need no server.
+
+1. **Make the helpers** with your app: `new OAuth(clientId: $clientId)`. An app is a client id you registered (`$oauth->register($name, $redirectUris)`), or the
+   `https` address of a file it hosts (`ClientMetadataDocument` writes it). A server other than production says where its sign-in
+   page is: read it with `$oauth->discover()` and give it to the helpers with `$oauth->withMetadata($metadata)`. Reading it checks that
+   the server's `issuer` is exactly the address you asked, character for character. The helpers use `https` for every address; plain
+   `http` is accepted only for `localhost`, `127.0.0.1` and `[::1]`.
+2. **Build the authorization request** with `$oauth->newAuthorizationRequest($redirectUri, $scopes)`: the address to send the person to, the redirect address you
+   registered, and the scopes you ask for (`Scope` and `Scope::defaults()`; leave them out and the request names none, which the API reads as the
+   two read scopes only; the helpers' default set, which you pass yourself, is read, configuration, paper trading and the two streams,
+   never live trading). It returns `url`, `state` and `codeVerifier`. Keep the state and the
+   code verifier on your server, in the person's session, **never in the address or the browser**.
+3. **Send the person to the address.** They sign in to TradersPost and approve or refuse.
+4. **Read the redirect** with `OAuth::parseCallback($callbackUrl, $state, $issuer)`: it gives the code only when the state is the one you kept and the answer
+   comes from the authorization server you asked (the `iss` of RFC 9207). A redirect that repeats `state`, `iss` or `code` is refused.
+   When the person said no, or anything is wrong, it raises `OAuthException`, and the code is not used.
+5. **Trade the code for tokens** with `$oauth->exchange($code, $redirectUri, $codeVerifier)` and the code verifier. A code works once: using it twice is an
+   `invalid_grant` that also revokes the tokens it gave. If the call ends in a connection or timeout error, the server may already have
+   spent the code: start the sign-in again rather than send it twice.
+6. **Use the access token** as the token of the client, where you would pass a personal API token ([Authentication](#authentication)).
+7. **Renew it** with `$oauth->refresh($refreshToken)` before it ends (`$tokens->expired($marginSeconds)`, the margin in seconds says when). The refresh token changes at each renewal:
+   **store the new one**, and keep the tokens like passwords. A renewal may ask for fewer scopes than the approval gave, never more.
+   After a connection or timeout error the old refresh token may already be spent, and sending a spent one again revokes the whole
+   grant: if the renewal fails that way, sign the person in again instead of retrying with it.
+   A program that renews by itself (a token provider) therefore forgets the refresh token before it sends it, and keeps the new tokens in
+   memory before it stores them, so a failure of either step never sends a spent token.
+
+The tokens come back as `TokenSet`. The SDK does not store them, does not renew them by itself and does not listen for the
+redirect: your app does, in the way its kind of app does it (a web page, a command line tool on a loopback address, a private-use
+address scheme on a phone). Printing a `TokenSet` or turning it into JSON (`json_encode`, `JSON.stringify`) leaves the
+tokens out on purpose (`serialize()` refuses it too), so store the access token, the refresh token, the expiry and the scopes yourself
+(in an encrypted store, like a password) and rebuild the `TokenSet` from them with `new TokenSet($accessToken, 'Bearer', $refreshToken, $scopes, $expiresAt)`.
+The default client uses curl (`ext-curl`, now a requirement of the package), so the timeout covers the whole call, headers included, and an answer over 1 MiB is refused as it arrives. PHP 8.2 and later hide the arguments that carry secrets from stack traces; PHP 8.1 ignores that, so keep `zend.exception_ignore_args=On` (the production default) there.
+
+**A server-side app with a secret** (a confidential app) passes it to the helpers (`clientSecret: $secret` (sent in the body; add `clientAuth: ClientAuthMethod::CLIENT_SECRET_BASIC` for HTTP Basic)), which send it in the body of the
+token request, or as HTTP Basic when you choose that: never both. Keep the secret out of source control, as for a token. A public app (a program people
+install, a single-page app) has no secret and relies on PKCE.
+
+**Errors.** Every refusal of an OAuth endpoint is `OAuthException`, and it is not an error of a call of the API. It carries
+`errorCode`, `description`, `status`, `retryAfter` and `challenge`: `invalid_grant` (a code or refresh token that is used, expired or revoked: sign the person in again),
+`invalid_client` (a wrong secret), `invalid_scope`, `invalid_target`, and `temporarily_unavailable` with the wait it asks for when the
+token endpoint's limit of 30 requests a minute for each app and address is passed. A server that cannot be reached is the connection or
+timeout error of the SDK, as for any call. The helpers never follow a redirect, because a token request carries a secret: an answer that is
+a redirect is a `bad_response`. If you give the helpers your own HTTP client, it must not follow redirects either.
+
+```php
+<?php
+
+// The sign-in of an app, step by step, against a stand-in server: the credentials are made up and nothing leaves this program.
+// In your app, leave out `httpClient:`, keep the state and the code verifier in the person's session between steps 2 and 4, and send the
+// person to `$request->url`.
+// Run: php examples/oauth.php
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use GuzzleHttp\Psr7\Response;
+use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use TradersPost\Client;
+use TradersPost\Exception\ConnectionException;
+use TradersPost\Exception\TimeoutException;
+use TradersPost\OAuth\OAuth;
+use TradersPost\OAuth\OAuthException;
+use TradersPost\OAuth\Scope;
+
+// Answers the token endpoint like the real one: a code works for the first token, a refresh token renews it.
+$fakeServer = new class () implements ClientInterface {
+    private int $issued = 0;
+
+    public function sendRequest(RequestInterface $request): ResponseInterface
+    {
+        ++$this->issued;
+
+        return new Response(200, ['Content-Type' => 'application/json'], json_encode([
+            'access_token'  => 'example-access-' . $this->issued,
+            'token_type'    => 'Bearer',
+            'expires_in'    => 3600,
+            'refresh_token' => 'example-refresh-' . $this->issued,
+            'scope'         => 'read:account read:trading',
+        ], JSON_THROW_ON_ERROR));
+    }
+};
+
+$redirectUri = 'https://app.example/callback';
+$issuer      = 'https://api.traderspost.io';
+
+// 1. Make the helpers with your app. They need no token and no client.
+$oauth = new OAuth(clientId: 'my-app', clientSecret: 'fake-client-secret', httpClient: $fakeServer);
+
+// 2. Build the authorization request: keep state and code verifier on your server (in the person's session), send the person to url.
+$request = $oauth->newAuthorizationRequest($redirectUri, Scope::defaults());
+$session = ['state' => $request->state, 'codeVerifier' => $request->codeVerifier];
+
+echo 'send the person to ', $request->url, "\n";
+
+// 3. The person approves, and the server sends them back to $redirectUri. Here is that address, made up.
+$callback = $redirectUri . '?code=example-code&state=' . rawurlencode($session['state']) . '&iss=' . rawurlencode($issuer);
+
+try {
+    // 4. Read the redirect: the code comes only when the state is yours and the answer is from the server you asked.
+    $code = OAuth::parseCallback($callback, $session['state'], $issuer);
+
+    // 5. Trade the code for tokens. A code works once.
+    $tokens = $oauth->exchange($code, $redirectUri, $session['codeVerifier']);
+
+    // 6. Use the access token: it acts for the person who approved, within the scopes they approved.
+    $client = new Client($tokens->accessToken);
+
+    echo 'signed in with ', implode(' ', $tokens->scopes), '; the client is a ', $client::class, "\n";
+
+    // 7. Renew when the access token is (nearly) expired, and store the new refresh token: it changes at each renewal. The margin is in
+    // seconds; this one is larger than the 3600 s of the fake token, so the example takes the renewal path (use a minute or so in your app).
+    if ($tokens->expired(7200) && $tokens->refreshToken !== null) {
+        $tokens = $oauth->refresh($tokens->refreshToken);
+
+        echo 'renewed, with ', implode(' ', $tokens->scopes), "\n";
+    }
+} catch (OAuthException $e) { // the person said no (access_denied), a wrong state, a refused code
+    fwrite(STDERR, $e->errorCode . ': ' . $e->description . "\n");
+    exit(1);
+} catch (ConnectionException | TimeoutException $e) { // no answer
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}
+```
+
+[`examples/oauth.php`](examples/oauth.php) runs against a fake HTTP client, so it sends nothing.
+
+**A token that changes while the program runs.** `tokenProvider:` takes the place of `token:`: the client calls it before every request and
+before every streaming session, keeps no value and refreshes nothing. Keep the `TokenSet`, refresh it when it has `expired()` and return
+`accessToken`. A refresh token works once, and sending a spent one revokes the grant: forget it before you send it (a refresh that fails
+may have spent it, so the person signs in again), and keep the new tokens in memory before you store them (a store that fails leaves the
+program with the good ones). Processes that share one token need a lock around these steps.
+
+```php
+$unsent = $tokens->refreshToken; // the refresh token that was never sent
+
+$client = new Client(tokenProvider: function () use ($oauth, &$tokens, &$unsent, $save): string {
+    if ($tokens->expired(60)) {
+        $spent  = $unsent ?? throw new RuntimeException('Sign in again: there is no refresh token that is safe to send.');
+        $unsent = null; // never sent twice
+        $tokens = $oauth->refresh($spent); // in memory first
+        $unsent = $tokens->refreshToken;
+
+        try {
+            $save($tokens); // your storage
+        } catch (Throwable $error) {
+            error_log('The new tokens are not stored: ' . $error->getMessage());
+        }
+    }
+
+    return $tokens->accessToken;
+});
+```
+
+A provider that throws or returns an empty token fails the call with a `TokenProviderException` (a `ConfigurationException`, with what your
+code threw as `getPrevious()`) before anything is sent, so a write is never of unknown outcome because of it. A stream that has never connected ends
+with that exception; once it has connected, a reconnect or a renewal asks the provider again after its back-off. A stream calls the provider on
+its event loop, so a provider that blocks for long holds the stream up.
+
+**A private certificate authority.** `new OAuth(caFile: 'ca.pem')` takes the same option as the client.
 
 ## Quick start
 
@@ -90,11 +258,14 @@ $client = new Client(
     userAgentSuffix: 'my-app/1.4',             // appended to the User-Agent
     onResponse: fn ($response, $request) => null,           // sees every answer
     gatewayUrl: null,                          // the streaming gateway, when it is not where the session says
+    tokenProvider: null,                       // in place of token: returns the current access token
+    caFile: null,                              // a PEM bundle, for a private certificate authority
 );
 ```
 
 - `httpClient` is any [PSR-18](https://www.php-fig.org/psr/psr-18/) client: your Guzzle client (with its proxy, TLS or middleware
   settings), Symfony's `Psr18Client`, or a test double. It keeps its own timeouts: `timeout` applies only to the default client.
+  `caFile` is used by the default client and by streams; a client you give keeps its own TLS settings.
   The package still installs Guzzle, because it is the default client and the generated code builds on its interfaces.
 
 The same in every SDK:
@@ -115,7 +286,9 @@ later never fails reading an answer ([Versioning](#versioning)). How a request w
   The getters of a model are nullable, so a strict static analyser asks you to check for `null` first.
 - For an enum value this version of the SDK does not know (see Versioning), `$model->hasUnknownValue('asset_class')` is true and
   `$model->rawValue('asset_class')` is the string the server sent.
-- Parameters that take a comma separated list (`symbols`, `assetClasses`) also take an array: `symbols: ['AAPL', 'MSFT']`. The
+- Parameters that take a comma separated list (`symbols`, `assetClasses`) also take an array: `symbols: ['AAPL', 'MSFT']`. An empty
+  list or string is refused with an `InvalidArgumentException` before anything is sent, so a filter that came out empty never
+  means everything: pass `null` to leave it out. The
   `start` and `end` of a `dateRange: DateRange::CUSTOM` take a `DateTimeInterface` (sent as RFC 3339) or an RFC 3339 string. The
   `id` of an object that another one hangs on is named for it (`orders()->list($connectionAccountId)`). A body you leave out is sent as `{}`.
 - Types named `...Written`, `...Previewed` and `...Outcome` are the wrappers of a dry run: the client returns the result or the preview
@@ -292,9 +465,9 @@ What an error holds (the status, the headers, the body and the problem only when
 
 `$status`, `$problemCode`, `$problem` (a `TradersPost\Model\Problem`), `$requestId`, `$retryAfter`, `$headers` and `$body` are on `ApiErrorException` and its subclasses; `$idempotencyKey` (`null` for a read), `isRetryable()` and `$outcomeUnknown` are on every exception, and `getPrevious()` is the cause of a `ConnectionException` or a `TimeoutException`. `ApiErrorException` also has `isKeyKept()`: true when the API kept the `Idempotency-Key` of the failed call: the same key is then refused with a `409`, so read the state first and only then send the call again, with a new key. `ValidationException::errors()` returns a `FieldError` (`getField()`, `getMessage()`) for each refused field and a `SignalError` for a refused signal; it is empty for a business refusal such as `order_refused`: see `$problemCode`. A `BadRequestException` (400) is, for example, an invalid cursor; `ValidationException` (422) is its sibling, not a subclass, so catch both when you want every refusal of a request.
 
-`ConnectionException`, `TimeoutException`, `ConfigurationException` and `InvalidArgumentException` are not `ApiErrorException`s: they have no status. A `ConfigurationException` is raised by `new Client()` for a missing token or an option out of range, an `InvalidArgumentException` for an argument that is out of range or incomplete.
+`ConnectionException`, `TimeoutException`, `ConfigurationException` and `InvalidArgumentException` are not `ApiErrorException`s: they have no status. A `ConfigurationException` is raised by `new Client()` for a missing token, both a token and a `tokenProvider`, or an option out of range (its subclass `TokenProviderException` by a call, when the provider throws or gives no token), an `InvalidArgumentException` for an argument that is out of range or incomplete.
 
-`retryable` is advice only: the SDK never retries a call, you decide. **`outcome_unknown`** is true only for a write that may have been applied and for which there is no definitive answer; [Retries and idempotency](#retries-and-idempotency) says when, and what to do then.
+`retryable` is advice only: the SDK never retries a call, you decide. **`outcome_unknown`** is true only for a write that may have been applied and for which there is no definitive answer: a problem body that says `outcome_unknown: true` marks a write so on any status, a `4xx` included, as is a write answered `409` `idempotency_in_progress`, and a read and a preview never are; [Retries and idempotency](#retries-and-idempotency) says when, and what to do then.
 
 ## Retries and idempotency
 
@@ -333,13 +506,21 @@ is safe:
 - It is false for a write after a bare `502`, `503` or `504`, a timeout, a lost connection or a body that stalled (it may have been applied: read the
   state, then decide), and for every other `4xx`.
 
-`$outcomeUnknown` is true only for a **write** that may have been applied, with no definitive answer: a timeout, a lost connection or a stalled body
-after the request was sent, a `408`, a bare `502`, `503` or `504` (a `503` without `Retry-After`, or one that says `outcome_unknown` or
-`Idempotency-Key-Kept: true`); a `500` or any other `5xx` never counts on its own for a write that does not reach a broker. For a write that reaches a broker (the list above) any `5xx` (`500`, `502`, `503` with or without `Retry-After`, `504`)
-and a `408` leave the outcome unknown, whatever `Retry-After` or the body say: the API cannot tell whether the order reached the broker. It is never true for
-a read, for a `429`, for a `4xx` other than `408`, or for a failure before the request was sent, and never together with the advice to retry. **When the
+`$outcomeUnknown` is true only for a **write** that may have been applied, with no definitive answer. A problem body that says
+`outcome_unknown: true` marks a write unknown on **any** status, a `422` included. It is also true for a write after a timeout, a lost connection or a
+stalled body once the request was sent, a success answer that cannot be read, a `408`, or a bare `502`, `503` or `504` (a `503` without `Retry-After`,
+or one that says `Idempotency-Key-Kept: true`); a `500` or any other `5xx` never counts on its own for a write that does not reach a broker. For a write
+that reaches a broker (the list above) any `5xx` (`500`, `502`, `503` with or without `Retry-After`, `504`) and a `408` leave the outcome unknown,
+whatever `Retry-After` or the body say: the API cannot tell whether the order reached the broker. It is never true for a read or a preview (a dry run
+changes nothing), whatever the answer says, nor for a failure before the request was sent, nor for a `429` or another `4xx` whose body does not say it
+(one exception, below), and never together with the advice to retry. **When the
 outcome is unknown the call may have been applied: read the state, or repeat it with the same idempotency key; never repeat it with a new key.**
-A `409` `idempotency_in_progress` on that repeat means the first call is not settled yet: read the state, or ask again later with the same key.
+
+The exception is a write answered `409` `idempotency_in_progress`: its outcome is unknown too, because the answer does not say whether the first
+call was applied. It comes when a key is used again while the first call is still running (also when the HTTP library underneath sent the same request
+a second time over a connection that had died), or when the key was kept by a call that may have been applied. With `Retry-After` the first call is
+still running: wait that long and send the same request with the same key. Without `Retry-After` the same key is not run again: read the state, and
+only if the change did not happen send it with a new key.
 
 ## The HTTP answer
 
@@ -536,7 +717,7 @@ positions: replace what you hold with a snapshot, do not merge it (a large state
 snapshots: the next quote replaces the last. Each order and position event carries a `seq` that rises by one for each account and stream,
 so a `seq` that skips means you missed something: ask for new snapshots.
 
-Connection state arrives as messages too, made by the SDK (all extend `StateMessage`): `Connecting(attempt)` before every try, `Connected(connection)` once the server said `hello`, `Closed(code)` when a connected socket ends, and `Reconnecting(attempt, delay, closeCode, reason)` before every wait, **including when the session could not be opened** (a 503, a refused connection), so a stream that cannot connect is never silent. `attempt` counts from 1 and starts again after a connection that stayed up. After a reconnect you get a `Reconnected`, then the new snapshots: replace what you hold. A stream on both endpoints shares the session of its first two connections, so it opens one. A session is renewed at most once a second.
+Connection state arrives as messages too, made by the SDK (all extend `StateMessage`): `Connecting(attempt)` before every try, `Connected(connection)` once the server said `hello`, `Closed(code)` when a connected socket ends, and `Reconnecting(attempt, delay, closeCode, reason)` before every wait (its `error()` is what was thrown when the session or the connection could not be opened, a failing token provider's own exception being its `getPrevious()`), **including when the session could not be opened** (a 503, a refused connection), so a stream that cannot connect is never silent. `attempt` counts from 1 and starts again after a connection that stayed up. After a reconnect you get a `Reconnected`, then the new snapshots: replace what you hold. A stream on both endpoints shares the session of its first two connections, so it opens one. A session is renewed at most once a second.
 
 The session calls (at each connection and renewal) go through amphp/http-client, so they never block the loop: pings, the silence watchdog and the other endpoint keep running while one is pending. They send your `Client`'s token, base URL and User-Agent, and follow the same exceptions. A failed session call is not retried by the call: the stream's own back-off opens the next session, under a new `Idempotency-Key`. A `Client` built with your own PSR-18 `httpClient` is not used for them: for a proxy or a private CA pass an `Amp\Http\Client\HttpClient` as the `httpClient` argument of `Stream::open()` (see below).
 
@@ -547,7 +728,7 @@ The session calls (at each connection and renewal) go through amphp/http-client,
 | `4403` | access removed (a revoked token, a lost scope) | stops with an error, no retry |
 | `4400` | protocol error | stops with an error, no retry |
 | `4410` | idle: nothing subscribed, or no ping answered | ends that endpoint for good |
-| `4409` | a newer connection of yours replaced this one | ends that endpoint, unless you ask to reconnect: two programs that share a token would otherwise replace each other for ever |
+| `4409` | a newer connection of yours replaced this one | stops with an error (both endpoints, when one stream carries both), unless you ask to reconnect: two programs that share a token would otherwise replace each other for ever |
 | any other (`1006`, `4401`, `4408`, `4429`, `4500`, `4503`, `4509`...) | the connection ended | reconnects with the back-off, new session |
 
 A session the API refuses with any 4xx but 408 and 429 (a revoked token, a missing scope, streaming not enabled, no streamable account),
@@ -556,7 +737,11 @@ refused connection and a lost one are waited out and tried again. The one except
 ticket): it gets one more try with a fresh session, a second `401` in a row ends the stream, and a connection that reached `hello` gives the
 retry back.
 
-Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection) throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`.
+A subscription the server refuses (an `error` in answer to a subscribe) ends the stream with that error when it leaves nothing to watch: no
+accepted and no pending subscription. While another subscription is live, the refusal arrives as a message and the stream goes on. Either way the
+error says which subscription was refused.
+
+Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection) throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A subscription the server refuses is an `ErrorMessage` while another one is accepted or waiting for its answer; when none is left, the stream throws a `StreamException` with `StopReason::SubscriptionRefused` and the `requestId` of the refused one (`s1`), after that message. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`.
 
 ### Slow readers
 
@@ -609,6 +794,9 @@ if ($message instanceof OrderEvent) {
 }
 ```
 
+A `Quote` holds what the broker sent in that message: any of `bid()`, `ask()`, `last()` and `mark()` can be `null`, also after an earlier
+quote of the symbol had it. Keep the last value you saw of each if you show all of them.
+
 Every message has `$endpoint` (`Endpoint::Market` or `Endpoint::Trading`), `$raw` (the decoded JSON), `type()` and `ts()`. `pong` and `reauthorized` are the stream's own and are not delivered.
 
 ### Options and other WebSocket libraries
@@ -624,7 +812,9 @@ The WebSocket library has no subprotocol option, so the subprotocol goes in the 
 - **Another gateway host** (a local or staging gateway, a proxy): `new StreamOptions(gatewayUrl: 'https://gateway.internal:8443')` makes
   every socket connect there: the scheme, host and port of the address the session names are replaced by the gateway's, and a path on
   the gateway (a proxy at `/tp`) is kept as a prefix in front of the path the session names. The REST calls still go to the client's `baseUrl`.
-- **A private CA**, in the three places that make a TLS connection:
+- **A private CA**: `new Client(caFile: '/etc/ssl/internal-ca.pem')` covers the REST calls of the default client, the session calls of a
+  `Stream` and its WebSocket sockets, and `new OAuth(caFile: ...)` the sign-in. With a HTTP client of your own, give the CA to the three
+  places that make a TLS connection yourself:
   1. the REST calls: the `httpClient` of the `Client`. Guzzle: `new GuzzleHttp\Client(['verify' => '/etc/ssl/internal-ca.pem'])`.
   2. the session calls of a `Stream` (they do not use the `Client`'s `httpClient`), and 3. its WebSocket sockets: one
      `Amp\Http\Client\HttpClient` given as the `httpClient` of `Stream::open()` serves both:
