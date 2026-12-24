@@ -341,7 +341,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -383,21 +383,96 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         ?bool $patternDayTrader = null,
         ?int $optionsApprovedLevel = null
     ) {
-        $this->container['type'] = $type;
-        $this->container['broker_account_id'] = $brokerAccountId;
-        $this->container['display_account_id'] = $displayAccountId;
-        $this->container['asset_classes'] = $assetClasses;
-        $this->container['has_buying_power'] = $hasBuyingPower;
-        $this->container['stock_buying_power'] = $stockBuyingPower;
-        $this->container['options_buying_power'] = $optionsBuyingPower;
-        $this->container['day_trading_buying_power'] = $dayTradingBuyingPower;
-        $this->container['trading_blocked'] = $tradingBlocked;
-        $this->container['account_blocked'] = $accountBlocked;
-        $this->container['transfers_blocked'] = $transfersBlocked;
-        $this->container['trade_suspended_by_user'] = $tradeSuspendedByUser;
-        $this->container['shorting_enabled'] = $shortingEnabled;
-        $this->container['pattern_day_trader'] = $patternDayTrader;
-        $this->container['options_approved_level'] = $optionsApprovedLevel;
+        $this->container['type'] = null;
+
+        if ($type !== null) {
+            $this->setType($type);
+        }
+
+        $this->container['broker_account_id'] = null;
+
+        if ($brokerAccountId !== null) {
+            $this->setBrokerAccountId($brokerAccountId);
+        }
+
+        $this->container['display_account_id'] = null;
+
+        if ($displayAccountId !== null) {
+            $this->setDisplayAccountId($displayAccountId);
+        }
+
+        $this->container['asset_classes'] = null;
+
+        if ($assetClasses !== null) {
+            $this->setAssetClasses($assetClasses);
+        }
+
+        $this->container['has_buying_power'] = null;
+
+        if ($hasBuyingPower !== null) {
+            $this->setHasBuyingPower($hasBuyingPower);
+        }
+
+        $this->container['stock_buying_power'] = null;
+
+        if ($stockBuyingPower !== null) {
+            $this->setStockBuyingPower($stockBuyingPower);
+        }
+
+        $this->container['options_buying_power'] = null;
+
+        if ($optionsBuyingPower !== null) {
+            $this->setOptionsBuyingPower($optionsBuyingPower);
+        }
+
+        $this->container['day_trading_buying_power'] = null;
+
+        if ($dayTradingBuyingPower !== null) {
+            $this->setDayTradingBuyingPower($dayTradingBuyingPower);
+        }
+
+        $this->container['trading_blocked'] = null;
+
+        if ($tradingBlocked !== null) {
+            $this->setTradingBlocked($tradingBlocked);
+        }
+
+        $this->container['account_blocked'] = null;
+
+        if ($accountBlocked !== null) {
+            $this->setAccountBlocked($accountBlocked);
+        }
+
+        $this->container['transfers_blocked'] = null;
+
+        if ($transfersBlocked !== null) {
+            $this->setTransfersBlocked($transfersBlocked);
+        }
+
+        $this->container['trade_suspended_by_user'] = null;
+
+        if ($tradeSuspendedByUser !== null) {
+            $this->setTradeSuspendedByUser($tradeSuspendedByUser);
+        }
+
+        $this->container['shorting_enabled'] = null;
+
+        if ($shortingEnabled !== null) {
+            $this->setShortingEnabled($shortingEnabled);
+        }
+
+        $this->container['pattern_day_trader'] = null;
+
+        if ($patternDayTrader !== null) {
+            $this->setPatternDayTrader($patternDayTrader);
+        }
+
+        $this->container['options_approved_level'] = null;
+
+        if ($optionsApprovedLevel !== null) {
+            $this->setOptionsApprovedLevel($optionsApprovedLevel);
+        }
+
     }
 
     /**
@@ -471,7 +546,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getType(): ?string
     {
-        return $this->container['type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['type'] ?? null);
     }
 
     /**
@@ -487,7 +562,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
         }
-        $this->container['type'] = $type;
+        $this->container['type'] = $this->held('type', $type);
 
         return $this;
     }
@@ -499,7 +574,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getBrokerAccountId(): ?string
     {
-        return $this->container['broker_account_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker_account_id'] ?? null);
     }
 
     /**
@@ -515,7 +590,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($broker_account_id)) {
             throw new InvalidArgumentException('non-nullable broker_account_id cannot be null');
         }
-        $this->container['broker_account_id'] = $broker_account_id;
+        $this->container['broker_account_id'] = $this->held('broker_account_id', $broker_account_id);
 
         return $this;
     }
@@ -527,7 +602,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getDisplayAccountId(): ?string
     {
-        return $this->container['display_account_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['display_account_id'] ?? null);
     }
 
     /**
@@ -543,7 +618,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($display_account_id)) {
             throw new InvalidArgumentException('non-nullable display_account_id cannot be null');
         }
-        $this->container['display_account_id'] = $display_account_id;
+        $this->container['display_account_id'] = $this->held('display_account_id', $display_account_id);
 
         return $this;
     }
@@ -555,7 +630,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getAssetClasses(): ?array
     {
-        return $this->container['asset_classes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_classes'] ?? null);
     }
 
     /**
@@ -571,7 +646,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($asset_classes)) {
             throw new InvalidArgumentException('non-nullable asset_classes cannot be null');
         }
-        $this->container['asset_classes'] = $asset_classes;
+        $this->container['asset_classes'] = $this->held('asset_classes', $asset_classes);
 
         return $this;
     }
@@ -583,7 +658,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getHasBuyingPower(): ?bool
     {
-        return $this->container['has_buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['has_buying_power'] ?? null);
     }
 
     /**
@@ -599,7 +674,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($has_buying_power)) {
             throw new InvalidArgumentException('non-nullable has_buying_power cannot be null');
         }
-        $this->container['has_buying_power'] = $has_buying_power;
+        $this->container['has_buying_power'] = $this->held('has_buying_power', $has_buying_power);
 
         return $this;
     }
@@ -611,7 +686,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getStockBuyingPower(): ?string
     {
-        return $this->container['stock_buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stock_buying_power'] ?? null);
     }
 
     /**
@@ -627,7 +702,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($stock_buying_power)) {
             throw new InvalidArgumentException('non-nullable stock_buying_power cannot be null');
         }
-        $this->container['stock_buying_power'] = $stock_buying_power;
+        $this->container['stock_buying_power'] = $this->held('stock_buying_power', $stock_buying_power);
 
         return $this;
     }
@@ -639,7 +714,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getOptionsBuyingPower(): ?string
     {
-        return $this->container['options_buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['options_buying_power'] ?? null);
     }
 
     /**
@@ -655,7 +730,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($options_buying_power)) {
             throw new InvalidArgumentException('non-nullable options_buying_power cannot be null');
         }
-        $this->container['options_buying_power'] = $options_buying_power;
+        $this->container['options_buying_power'] = $this->held('options_buying_power', $options_buying_power);
 
         return $this;
     }
@@ -667,7 +742,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getDayTradingBuyingPower(): ?string
     {
-        return $this->container['day_trading_buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['day_trading_buying_power'] ?? null);
     }
 
     /**
@@ -683,7 +758,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
         if (is_null($day_trading_buying_power)) {
             throw new InvalidArgumentException('non-nullable day_trading_buying_power cannot be null');
         }
-        $this->container['day_trading_buying_power'] = $day_trading_buying_power;
+        $this->container['day_trading_buying_power'] = $this->held('day_trading_buying_power', $day_trading_buying_power);
 
         return $this;
     }
@@ -695,7 +770,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getTradingBlocked(): ?bool
     {
-        return $this->container['trading_blocked'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trading_blocked'] ?? null);
     }
 
     /**
@@ -718,7 +793,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trading_blocked'] = $trading_blocked;
+        $this->container['trading_blocked'] = $this->held('trading_blocked', $trading_blocked);
 
         return $this;
     }
@@ -730,7 +805,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getAccountBlocked(): ?bool
     {
-        return $this->container['account_blocked'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['account_blocked'] ?? null);
     }
 
     /**
@@ -753,7 +828,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['account_blocked'] = $account_blocked;
+        $this->container['account_blocked'] = $this->held('account_blocked', $account_blocked);
 
         return $this;
     }
@@ -765,7 +840,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getTransfersBlocked(): ?bool
     {
-        return $this->container['transfers_blocked'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['transfers_blocked'] ?? null);
     }
 
     /**
@@ -788,7 +863,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['transfers_blocked'] = $transfers_blocked;
+        $this->container['transfers_blocked'] = $this->held('transfers_blocked', $transfers_blocked);
 
         return $this;
     }
@@ -800,7 +875,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getTradeSuspendedByUser(): ?bool
     {
-        return $this->container['trade_suspended_by_user'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trade_suspended_by_user'] ?? null);
     }
 
     /**
@@ -823,7 +898,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trade_suspended_by_user'] = $trade_suspended_by_user;
+        $this->container['trade_suspended_by_user'] = $this->held('trade_suspended_by_user', $trade_suspended_by_user);
 
         return $this;
     }
@@ -835,7 +910,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getShortingEnabled(): ?bool
     {
-        return $this->container['shorting_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['shorting_enabled'] ?? null);
     }
 
     /**
@@ -858,7 +933,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['shorting_enabled'] = $shorting_enabled;
+        $this->container['shorting_enabled'] = $this->held('shorting_enabled', $shorting_enabled);
 
         return $this;
     }
@@ -870,7 +945,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getPatternDayTrader(): ?bool
     {
-        return $this->container['pattern_day_trader'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['pattern_day_trader'] ?? null);
     }
 
     /**
@@ -893,7 +968,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['pattern_day_trader'] = $pattern_day_trader;
+        $this->container['pattern_day_trader'] = $this->held('pattern_day_trader', $pattern_day_trader);
 
         return $this;
     }
@@ -905,7 +980,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      */
     public function getOptionsApprovedLevel(): ?int
     {
-        return $this->container['options_approved_level'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['options_approved_level'] ?? null);
     }
 
     /**
@@ -928,7 +1003,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['options_approved_level'] = $options_approved_level;
+        $this->container['options_approved_level'] = $this->held('options_approved_level', $options_approved_level);
 
         return $this;
     }
@@ -954,7 +1029,7 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -965,12 +1040,12 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -999,15 +1074,60 @@ class BrokerAccountPermissions implements ModelInterface, ArrayAccess, JsonSeria
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

@@ -281,7 +281,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -303,11 +303,36 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
         ?array $warnings = null,
         ?array $blockedBy = null
     ) {
-        $this->container['mode'] = $mode;
-        $this->container['order'] = $order;
-        $this->container['estimated'] = $estimated;
-        $this->container['warnings'] = $warnings;
-        $this->container['blocked_by'] = $blockedBy;
+        $this->container['mode'] = null;
+
+        if ($mode !== null) {
+            $this->setMode($mode);
+        }
+
+        $this->container['order'] = null;
+
+        if ($order !== null) {
+            $this->setOrder($order);
+        }
+
+        $this->container['estimated'] = null;
+
+        if ($estimated !== null) {
+            $this->setEstimated($estimated);
+        }
+
+        $this->container['warnings'] = null;
+
+        if ($warnings !== null) {
+            $this->setWarnings($warnings);
+        }
+
+        $this->container['blocked_by'] = null;
+
+        if ($blockedBy !== null) {
+            $this->setBlockedBy($blockedBy);
+        }
+
     }
 
     /**
@@ -351,7 +376,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mode'] ?? null);
     }
 
     /**
@@ -367,7 +392,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');
         }
-        $this->container['mode'] = $mode;
+        $this->container['mode'] = $this->held('mode', $mode);
 
         return $this;
     }
@@ -379,7 +404,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOrder(): ?\TradersPost\Model\Order
     {
-        return $this->container['order'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['order'] ?? null);
     }
 
     /**
@@ -402,7 +427,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['order'] = $order;
+        $this->container['order'] = $this->held('order', $order);
 
         return $this;
     }
@@ -414,7 +439,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getEstimated(): ?\TradersPost\Model\OrderEstimate
     {
-        return $this->container['estimated'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['estimated'] ?? null);
     }
 
     /**
@@ -437,7 +462,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['estimated'] = $estimated;
+        $this->container['estimated'] = $this->held('estimated', $estimated);
 
         return $this;
     }
@@ -449,7 +474,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getWarnings(): ?array
     {
-        return $this->container['warnings'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['warnings'] ?? null);
     }
 
     /**
@@ -465,7 +490,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($warnings)) {
             throw new InvalidArgumentException('non-nullable warnings cannot be null');
         }
-        $this->container['warnings'] = $warnings;
+        $this->container['warnings'] = $this->held('warnings', $warnings);
 
         return $this;
     }
@@ -477,7 +502,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBlockedBy(): ?array
     {
-        return $this->container['blocked_by'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['blocked_by'] ?? null);
     }
 
     /**
@@ -493,7 +518,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($blocked_by)) {
             throw new InvalidArgumentException('non-nullable blocked_by cannot be null');
         }
-        $this->container['blocked_by'] = $blocked_by;
+        $this->container['blocked_by'] = $this->held('blocked_by', $blocked_by);
 
         return $this;
     }
@@ -519,7 +544,7 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -530,12 +555,12 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -564,15 +589,60 @@ class OrderPlan implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

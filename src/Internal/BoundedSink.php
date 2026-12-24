@@ -26,7 +26,7 @@ final class BoundedSink implements StreamInterface
         $this->stream = $stream;
     }
 
-    public function write(string $string): int
+    public function write(#[\SensitiveParameter] string $string): int
     {
         if ($this->written + strlen($string) > $this->limit) {
             $this->overflowed = true;

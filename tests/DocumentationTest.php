@@ -119,6 +119,127 @@ final class DocumentationTest extends TestCase
         }
     }
 
+    /** The first token provider of the README is the plain one: a refresh that succeeds, then one that gets no answer. */
+    public function testTheTokenExampleStoresNoRefreshTokenWhileItIsSentNorAfterARefreshThatFails(): void
+    {
+        preg_match_all('/```php\n(.*?)```/s', (string) file_get_contents(__DIR__ . '/../README.md'), $blocks);
+        $examples = array_values(array_filter($blocks[1], static fn (string $code): bool => str_contains($code, 'new Client(tokenProvider:')));
+        self::assertNotEmpty($examples);
+        $code = str_replace('$client = new Client(tokenProvider: ', '$provider = (', $examples[0]);
+
+        foreach (['answered' => [null, 'rotated'], 'unanswered' => [null]] as $case => $expected) {
+            $stored = [];
+            $sentWhileStored = [];
+            $http = new class ($case === 'answered', $stored, $sentWhileStored) implements \Psr\Http\Client\ClientInterface {
+                /**
+                 * @param list<?string>       $stored
+                 * @param list<list<?string>> $sentWhileStored
+                 */
+                public function __construct(private bool $answers, private array &$stored, private array &$sentWhileStored)
+                {
+                }
+
+                public function sendRequest(\Psr\Http\Message\RequestInterface $request): \Psr\Http\Message\ResponseInterface
+                {
+                    $this->sentWhileStored[] = $this->stored;
+
+                    if (!$this->answers) {
+                        throw new \GuzzleHttp\Exception\ConnectException('no answer', $request);
+                    }
+
+                    return new \GuzzleHttp\Psr7\Response(200, [], '{"access_token":"new","refresh_token":"rotated","expires_in":3600}');
+                }
+            };
+            $oauth = new \TradersPost\OAuth\OAuth('https://api.example', 'app-1', httpClient: $http);
+            $tokens = new \TradersPost\OAuth\TokenSet('old', refreshToken: 'r1', expiresAt: new \DateTimeImmutable('-1 hour'));
+            $save = static function (\TradersPost\OAuth\TokenSet $set) use (&$stored): void {
+                $stored[] = $set->refreshToken;
+            };
+            $provider = (static function () use ($code, $oauth, &$tokens, $save): \Closure {
+                eval($code);
+
+                return $provider;
+            })();
+
+            if ($case === 'answered') {
+                self::assertSame('new', $provider());
+            } else {
+                foreach (['the refresh gets no answer', 'the token is not sent again'] as $call) {
+                    try {
+                        $provider();
+                        self::fail($call);
+                    } catch (\RuntimeException) {
+                    }
+                }
+            }
+
+            self::assertSame([[null]], $sentWhileStored, $case . ': one refresh, with no refresh token in the store');
+            self::assertSame($expected, $stored, $case);
+        }
+    }
+
+    /** The last token provider of the README is the one for fibers: it is run here with callers that overlap and give up. */
+    public function testTheTokenExampleForFibersRefreshesOnceAndSurvivesACallerThatGivesUp(): void
+    {
+        preg_match_all('/```php\n(.*?)```/s', (string) file_get_contents(__DIR__ . '/../README.md'), $blocks);
+        $examples = array_values(array_filter($blocks[1], static fn (string $code): bool => str_contains($code, 'new Client(tokenProvider:')));
+        self::assertNotEmpty($examples);
+
+        $refreshes = 0;
+        $stored    = [];
+        $sentWhileStored = [];
+        $oauth     = new \TradersPost\OAuth\OAuth('https://api.example', 'app-1', httpClient: new class ($refreshes, $stored, $sentWhileStored) implements \Psr\Http\Client\ClientInterface {
+            /**
+             * @param list<?string>       $stored
+             * @param list<list<?string>> $sentWhileStored
+             */
+            public function __construct(private int &$refreshes, private array &$stored, private array &$sentWhileStored)
+            {
+            }
+
+            public function sendRequest(\Psr\Http\Message\RequestInterface $request): \Psr\Http\Message\ResponseInterface
+            {
+                ++$this->refreshes;
+                $this->sentWhileStored[] = $this->stored;
+                \Amp\delay(0.02); // as a client on the event loop, which the other fibers run beside
+
+                return new \GuzzleHttp\Psr7\Response(200, [], '{"access_token":"new","refresh_token":"rotated","expires_in":3600}');
+            }
+        });
+        $tokens = new \TradersPost\OAuth\TokenSet('old', refreshToken: 'r1', expiresAt: new \DateTimeImmutable('-1 hour'));
+        $save   = static function (\TradersPost\OAuth\TokenSet $set) use (&$stored): void {
+            $stored[] = $set->refreshToken;
+        };
+        $shutdown = array_values(array_filter($blocks[1], static fn (string $code): bool => str_contains($code, '$refreshing?->await()')));
+        self::assertCount(1, $shutdown, 'the README says how to wait for the refresh before the program ends');
+        $code = str_replace('$client = new Client(tokenProvider: ', '$provider = (', (string) end($examples));
+        // the two blocks share their variables, as they do in a program
+        [$provider, $end] = (static function () use ($code, $shutdown, $oauth, &$tokens, $save): array {
+            eval($code);
+
+            return [$provider, static function () use (&$refreshing, $shutdown): void {
+                eval($shutdown[0]);
+            }];
+        })();
+
+        $first  = \Amp\async($provider);
+        $second = \Amp\async($provider);
+        $third  = \Amp\async($provider);
+
+        try {
+            $first->await(new \Amp\TimeoutCancellation(0.001)); // the caller that started the refresh gives up
+            self::fail('the caller should have given up');
+        } catch (\Amp\CancelledException) {
+        }
+
+        $end(); // as a program that stops while the refresh runs
+        self::assertSame([null, 'rotated'], $stored, 'the new tokens are stored before the program ends');
+        self::assertSame(['new', 'new', 'new'], [$second->await(), $third->await(), $first->await()]);
+        self::assertSame(1, $refreshes);
+        self::assertSame([null, 'rotated'], $stored);
+        self::assertSame([[null]], $sentWhileStored, 'the store holds no refresh token while it is sent');
+    }
+
     /** An example that names a class or a constructor argument the package no longer has is a build failure, not a surprise for a reader. */
     #[DataProvider('examples')]
     public function testEveryExampleImportsClassesThatExistAndBuildsThemWithTheirOwnArguments(string $file): void

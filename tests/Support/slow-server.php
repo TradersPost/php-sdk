@@ -1,7 +1,7 @@
 <?php
 
 // A blocking HTTP server on 127.0.0.1 for one request: `php slow-server.php drip|big`. Prints its port. `drip` answers the status line and then
-// one header every half second for twenty seconds; `big` answers 3 MiB of body.
+// one header every tenth of a second for twenty seconds; `big` answers 3 MiB of body.
 declare(strict_types=1);
 
 [, $mode] = $argv;
@@ -23,8 +23,8 @@ if ($connection !== false) {
     if ($mode === 'drip') {
         @fwrite($connection, "HTTP/1.1 200 OK\r\n");
 
-        for ($i = 0; $i < 40; ++$i) {
-            usleep(500000);
+        for ($i = 0; $i < 200; ++$i) {
+            usleep(100000);
 
             if (@fwrite($connection, 'X-Drip-' . $i . ": x\r\n") === false) {
                 break;

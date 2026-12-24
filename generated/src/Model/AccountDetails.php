@@ -281,7 +281,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -303,11 +303,36 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $timezone = null,
         ?bool $isActive = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['name'] = $name;
-        $this->container['status'] = $status;
-        $this->container['timezone'] = $timezone;
-        $this->container['is_active'] = $isActive;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['timezone'] = null;
+
+        if ($timezone !== null) {
+            $this->setTimezone($timezone);
+        }
+
+        $this->container['is_active'] = null;
+
+        if ($isActive !== null) {
+            $this->setIsActive($isActive);
+        }
+
     }
 
     /**
@@ -351,7 +376,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -367,7 +392,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -379,7 +404,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -395,7 +420,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -407,7 +432,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?\TradersPost\Model\AccountStatus
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -423,7 +448,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -435,7 +460,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTimezone(): ?string
     {
-        return $this->container['timezone'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['timezone'] ?? null);
     }
 
     /**
@@ -451,7 +476,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($timezone)) {
             throw new InvalidArgumentException('non-nullable timezone cannot be null');
         }
-        $this->container['timezone'] = $timezone;
+        $this->container['timezone'] = $this->held('timezone', $timezone);
 
         return $this;
     }
@@ -463,7 +488,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getIsActive(): ?bool
     {
-        return $this->container['is_active'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['is_active'] ?? null);
     }
 
     /**
@@ -479,7 +504,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($is_active)) {
             throw new InvalidArgumentException('non-nullable is_active cannot be null');
         }
-        $this->container['is_active'] = $is_active;
+        $this->container['is_active'] = $this->held('is_active', $is_active);
 
         return $this;
     }
@@ -505,7 +530,7 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -516,12 +541,12 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -550,15 +575,60 @@ class AccountDetails implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

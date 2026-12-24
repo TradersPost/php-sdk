@@ -317,7 +317,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -351,17 +351,72 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $averageFillPrice = null,
         ?\DateTime $filledAt = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['symbol'] = $symbol;
-        $this->container['side'] = $side;
-        $this->container['type'] = $type;
-        $this->container['status'] = $status;
-        $this->container['quantity'] = $quantity;
-        $this->container['filled_quantity'] = $filledQuantity;
-        $this->container['limit_price'] = $limitPrice;
-        $this->container['stop_price'] = $stopPrice;
-        $this->container['average_fill_price'] = $averageFillPrice;
-        $this->container['filled_at'] = $filledAt;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['symbol'] = null;
+
+        if ($symbol !== null) {
+            $this->setSymbol($symbol);
+        }
+
+        $this->container['side'] = null;
+
+        if ($side !== null) {
+            $this->setSide($side);
+        }
+
+        $this->container['type'] = null;
+
+        if ($type !== null) {
+            $this->setType($type);
+        }
+
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['filled_quantity'] = null;
+
+        if ($filledQuantity !== null) {
+            $this->setFilledQuantity($filledQuantity);
+        }
+
+        $this->container['limit_price'] = null;
+
+        if ($limitPrice !== null) {
+            $this->setLimitPrice($limitPrice);
+        }
+
+        $this->container['stop_price'] = null;
+
+        if ($stopPrice !== null) {
+            $this->setStopPrice($stopPrice);
+        }
+
+        $this->container['average_fill_price'] = null;
+
+        if ($averageFillPrice !== null) {
+            $this->setAverageFillPrice($averageFillPrice);
+        }
+
+        $this->container['filled_at'] = null;
+
+        if ($filledAt !== null) {
+            $this->setFilledAt($filledAt);
+        }
+
     }
 
     /**
@@ -423,7 +478,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -439,7 +494,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -451,7 +506,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSymbol(): ?string
     {
-        return $this->container['symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['symbol'] ?? null);
     }
 
     /**
@@ -467,7 +522,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($symbol)) {
             throw new InvalidArgumentException('non-nullable symbol cannot be null');
         }
-        $this->container['symbol'] = $symbol;
+        $this->container['symbol'] = $this->held('symbol', $symbol);
 
         return $this;
     }
@@ -479,7 +534,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSide(): ?\TradersPost\Model\OrderSide
     {
-        return $this->container['side'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['side'] ?? null);
     }
 
     /**
@@ -495,7 +550,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($side)) {
             throw new InvalidArgumentException('non-nullable side cannot be null');
         }
-        $this->container['side'] = $side;
+        $this->container['side'] = $this->held('side', $side);
 
         return $this;
     }
@@ -507,7 +562,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['type'] ?? null);
     }
 
     /**
@@ -523,7 +578,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
         }
-        $this->container['type'] = $type;
+        $this->container['type'] = $this->held('type', $type);
 
         return $this;
     }
@@ -535,7 +590,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?string
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -551,7 +606,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -563,7 +618,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -579,7 +634,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($quantity)) {
             throw new InvalidArgumentException('non-nullable quantity cannot be null');
         }
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -591,7 +646,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFilledQuantity(): ?string
     {
-        return $this->container['filled_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['filled_quantity'] ?? null);
     }
 
     /**
@@ -607,7 +662,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($filled_quantity)) {
             throw new InvalidArgumentException('non-nullable filled_quantity cannot be null');
         }
-        $this->container['filled_quantity'] = $filled_quantity;
+        $this->container['filled_quantity'] = $this->held('filled_quantity', $filled_quantity);
 
         return $this;
     }
@@ -619,7 +674,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLimitPrice(): ?string
     {
-        return $this->container['limit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_price'] ?? null);
     }
 
     /**
@@ -642,7 +697,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['limit_price'] = $limit_price;
+        $this->container['limit_price'] = $this->held('limit_price', $limit_price);
 
         return $this;
     }
@@ -654,7 +709,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopPrice(): ?string
     {
-        return $this->container['stop_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_price'] ?? null);
     }
 
     /**
@@ -677,7 +732,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_price'] = $stop_price;
+        $this->container['stop_price'] = $this->held('stop_price', $stop_price);
 
         return $this;
     }
@@ -689,7 +744,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAverageFillPrice(): ?string
     {
-        return $this->container['average_fill_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['average_fill_price'] ?? null);
     }
 
     /**
@@ -712,7 +767,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['average_fill_price'] = $average_fill_price;
+        $this->container['average_fill_price'] = $this->held('average_fill_price', $average_fill_price);
 
         return $this;
     }
@@ -724,7 +779,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFilledAt(): ?\DateTime
     {
-        return $this->container['filled_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['filled_at'] ?? null);
     }
 
     /**
@@ -747,7 +802,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['filled_at'] = $filled_at;
+        $this->container['filled_at'] = $this->held('filled_at', $filled_at);
 
         return $this;
     }
@@ -773,7 +828,7 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -784,12 +839,12 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -818,15 +873,60 @@ class TradeOrder implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

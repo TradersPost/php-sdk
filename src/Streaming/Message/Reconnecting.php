@@ -15,7 +15,7 @@ final class Reconnecting extends StateMessage
 {
     private ?Throwable $error = null;
 
-    public static function of(Endpoint $endpoint, int $attempt, float $delay, ?int $closeCode, string $reason, ?Throwable $error = null): self
+    public static function of(Endpoint $endpoint, int $attempt, float $delay, ?int $closeCode, string $reason, #[\SensitiveParameter] ?Throwable $error = null): self
     {
         $message        = new self($endpoint, ['type' => 'client.reconnecting', 'attempt' => $attempt, 'delay' => $delay, 'close_code' => $closeCode, 'reason' => $reason]);
         $message->error = $error;

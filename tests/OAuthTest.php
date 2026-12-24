@@ -12,6 +12,7 @@ use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\FnStream;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use TradersPost\Client;
 use TradersPost\Exception\ConfigurationException;
@@ -875,6 +876,194 @@ final class OAuthTest extends TestCase
         }
     }
 
+    /** @return iterable<string, array{string, \Closure(OAuth): mixed}> what each call that issues a token answers, and the call */
+    public static function callsThatIssueAToken(): iterable
+    {
+        $tokens = '{"access_token":"new","refresh_token":"rotated"}';
+
+        yield 'refresh' => [$tokens, static fn (OAuth $o): ?string => $o->refresh('old')->refreshToken];
+        yield 'exchange' => [$tokens, static fn (OAuth $o): ?string => $o->exchange('code', 'https://app.example/cb', str_repeat('v', 43))->refreshToken];
+        yield 'register' => ['{"client_id":"rotated"}', static fn (OAuth $o): string => $o->register('app', ['https://app.example/cb'])->clientId];
+    }
+
+    /** @param \Closure(OAuth): mixed $call */
+    #[DataProvider('callsThatIssueAToken')]
+    public function testAnAnswerReceivedInFullAfterTheTimeoutIsKept(string $body, \Closure $call): void
+    {
+        // the client overran: by the time it answers the deadline has passed, and the whole answer is in its hands
+        $oauth = new OAuth('https://api.example', 'app-1', httpClient: new StubHttpClient(self::json($body[2] === 'c' ? 201 : 200, $body)), timeout: 0.000001);
+
+        $this->assertSame('rotated', $call($oauth));
+    }
+
+    public function testARefreshTokenIsNeverSentTwiceByAKeptConnectionThatDies(): void
+    {
+        $process = proc_open([PHP_BINARY, __DIR__ . '/Support/reuse-server.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $this->assertIsResource($process);
+
+        try {
+            $oauth = new OAuth('http://127.0.0.1:' . (int) trim((string) fgets($pipes[1])), 'app-1', timeout: 5.0);
+
+            $this->assertSame('seen-1', $oauth->refresh('one')->refreshToken);
+            $this->assertSame('seen-2', $oauth->refresh('two')->refreshToken, 'the server received it once');
+        } finally {
+            proc_terminate($process);
+            proc_close($process);
+        }
+    }
+
+    /** @return iterable<string, array{string, string, bool}> how the answer says where it ends, what follows it, and whether it holds a whole JSON object */
+    public static function connectionsThatBreakAfterTheAnswer(): iterable
+    {
+        $ends = [
+            'no last chunk' => ['chunked', 'close'],
+            'closed before the length' => ['length', 'close'],
+            'reset before the length' => ['length', 'reset'],
+            'stalled before the length' => ['length', 'stall'],
+        ];
+
+        foreach ($ends as $name => [$framing, $end]) {
+            yield "$name, whole" => [$framing, $end, true];
+            yield "$name, cut inside the JSON" => [$framing, $end, false];
+        }
+    }
+
+    #[DataProvider('connectionsThatBreakAfterTheAnswer')]
+    public function testAWholeTokenAnswerIsKeptWhenTheConnectionThenBreaks(string $framing, string $end, bool $whole): void
+    {
+        $calls = [
+            'refresh' => [200, static fn (OAuth $o) => $o->refresh('r1')->refreshToken],
+            'exchange' => [200, static fn (OAuth $o) => $o->exchange('code', 'https://app.example/cb', str_repeat('v', 43))->refreshToken],
+            'register' => [201, static fn (OAuth $o) => $o->register('app', ['https://app.example/cb'])->clientId],
+        ];
+
+        foreach ($calls as $name => [$status, $call]) {
+            $body = '{"access_token":"new","refresh_token":"rotated","client_id":"rotated","redirect_uris":["https://app.example/cb"]}';
+            $body = $whole ? $body : substr($body, 0, -1);
+            $answer = "HTTP/1.1 $status OK\r\nContent-Type: application/json\r\n" . ($framing === 'chunked'
+                ? "Transfer-Encoding: chunked\r\n\r\n" . dechex(strlen($body)) . "\r\n" . $body . "\r\n"
+                : 'Content-Length: ' . (strlen($body) + 50) . "\r\n\r\n" . $body);
+            $process = proc_open([PHP_BINARY, __DIR__ . '/Support/raw-server.php', base64_encode($answer), $end], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+            $this->assertIsResource($process);
+
+            try {
+                $oauth = new OAuth('http://127.0.0.1:' . (int) trim((string) fgets($pipes[1])), 'app-1', timeout: $end === 'stall' ? 0.2 : 5.0);
+
+                if ($whole) {
+                    $this->assertSame('rotated', $call($oauth), $name);
+                    continue;
+                }
+
+                try {
+                    $call($oauth);
+                    $this->fail($name . ': a cut answer is not a whole one');
+                } catch (ConnectionException | TimeoutException) {
+                }
+            } finally {
+                proc_terminate($process);
+                proc_close($process);
+            }
+        }
+    }
+
+    public function testAPlainErrorOfAGivenClientIsWrappedWithItsClassAndWordsAlone(): void
+    {
+        $http = new class () implements \Psr\Http\Client\ClientInterface {
+            public function sendRequest(\Psr\Http\Message\RequestInterface $request): \Psr\Http\Message\ResponseInterface
+            {
+                throw new \RuntimeException('could not send ' . $request->getBody());
+            }
+        };
+        $oauth = new OAuth('https://api.example', 'app-1', 'HIDEME-client', httpClient: $http);
+        $calls = [
+            static fn () => $oauth->refresh('HIDEME-refresh'),
+            static fn () => $oauth->exchange('HIDEME-code', 'https://app.example/cb', str_repeat('HIDEMEverifier', 4)),
+            static fn () => $oauth->register('app', ['https://app.example/cb']),
+        ];
+
+        foreach ($calls as $call) {
+            try {
+                $call();
+                $this->fail('should fail');
+            } catch (ConnectionException $e) {
+                $this->assertSame(\RuntimeException::class, $e->getPrevious()?->class);
+                $this->assertStringContainsString('could not send', $e->getMessage());
+                $this->assertStringNotContainsString('HIDEME', $e->getMessage() . $e->getPrevious()->getMessage());
+            }
+        }
+
+        // a read is left as it was
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('could not send');
+        $oauth->discover();
+    }
+
+    public function testNoErrorOfAGivenClientQuotesASecretOfTheRequestInEitherForm(): void
+    {
+        foreach ([false, true] as $psr) {
+            $http = new class ($psr) implements \Psr\Http\Client\ClientInterface {
+                public function __construct(private readonly bool $psr)
+                {
+                }
+
+                public function sendRequest(\Psr\Http\Message\RequestInterface $request): \Psr\Http\Message\ResponseInterface
+                {
+                    // the whole body, then one value as it is encoded there
+                    preg_match('/refresh_token=([^&]+)/', (string) $request->getBody(), $token);
+                    $words = 'could not send ' . $request->getBody() . ' (at ' . $token[1] . ')';
+
+                    throw $this->psr
+                        ? new \GuzzleHttp\Exception\ConnectException($words, $request)
+                        : new \RuntimeException($words);
+                }
+            };
+
+            try {
+                (new OAuth('https://api.example', 'app-1', 'HIDEME/client+1', httpClient: $http))->refresh('HIDEME/refresh+1');
+                $this->fail('should fail');
+            } catch (ConnectionException $e) {
+                $said = $e->getMessage() . $e->getPrevious()?->getMessage();
+                $this->assertStringContainsString('could not send', $said);
+                $this->assertStringNotContainsString('HIDEME', $said, $psr ? 'a client error' : 'a plain error');
+            }
+        }
+    }
+
+    public function testAnAnswerThatArrivedWholeAsTheDeadlinePassedIsKept(): void
+    {
+        $body   = '{"access_token":"new"}';
+        $sent   = false;
+        $stream = FnStream::decorate(Utils::streamFor(''), [
+            'read' => static function () use (&$sent, $body): string {
+                if ($sent) {
+                    return '';
+                }
+
+                usleep(30_000); // past the deadline below: the whole answer is in this one read
+                $sent = true;
+
+                return $body;
+            },
+            'eof'         => static fn (): bool => false,
+            'getMetadata' => static fn (): mixed => null,
+        ]);
+        $read = new \ReflectionMethod(OAuth::class, 'read');
+
+        $this->assertSame($body, $read->invoke(null, $stream, hrtime(true) + 20_000_000, strlen($body)));
+    }
+
+    public function testAnAnswerWithItsWholeLengthIsKeptThoughTheServerKeepsTheConnectionOpen(): void
+    {
+        $body = '{"access_token":"new","refresh_token":"rotated"}';
+        [$server, $client] = stream_socket_pair(STREAM_PF_UNIX, STREAM_SOCK_STREAM, STREAM_IPPROTO_IP);
+        fwrite($server, $body); // and the other end stays open
+        $response = new Response(200, ['Content-Length' => (string) strlen($body)], Utils::streamFor($client));
+        $oauth    = new OAuth('https://api.example', 'app-1', httpClient: new StubHttpClient($response), timeout: 0.1);
+
+        $this->assertSame('rotated', $oauth->refresh('old')->refreshToken);
+        fclose($server);
+    }
+
     public function testAnAnswerThatDripsPastTheTimeoutIsATimeoutNotAnOAuthError(): void
     {
         $drip = FnStream::decorate(Utils::streamFor(''), [
@@ -1253,7 +1442,7 @@ final class OAuthTest extends TestCase
         }
 
         $server = $this->server('drip');
-        $oauth  = new OAuth('http://127.0.0.1:' . $server['port'], 'a', timeout: 1.5);
+        $oauth  = new OAuth('http://127.0.0.1:' . $server['port'], 'a', timeout: 0.3);
         $start  = hrtime(true);
 
         try {
@@ -1261,7 +1450,7 @@ final class OAuthTest extends TestCase
             $this->fail('the headers never end');
         } catch (TimeoutException $e) {
             $this->assertNotInstanceOf(OAuthException::class, $e);
-            $this->assertLessThan(4.0, (hrtime(true) - $start) / 1e9, 'a header every half second kept the worker for the whole drip');
+            $this->assertLessThan(4.0, (hrtime(true) - $start) / 1e9, 'a header every tenth of a second kept the worker for the whole drip');
         } finally {
             proc_terminate($server['process']);
             proc_close($server['process']);

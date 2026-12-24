@@ -4,14 +4,27 @@ declare(strict_types=1);
 
 namespace TradersPost\Tests;
 
+use GuzzleHttp\Exception\ConnectException;
+use GuzzleHttp\Exception\RequestException;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Psr7\FnStream;
+use GuzzleHttp\Psr7\Request;
 use GuzzleHttp\Psr7\Response;
+use GuzzleHttp\Psr7\Utils;
+use TradersPost\Exception\TransportError;
+use Amp\CancelledException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Client\ClientInterface as PsrClient;
 use Psr\Http\Client\NetworkExceptionInterface;
 use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use TradersPost\Client;
+use TradersPost\OAuth\OAuth;
 use TradersPost\RequestOptions;
+use TradersPost\Streaming\Backoff;
+use TradersPost\Streaming\StreamOptions;
 use TradersPost\ClientInterface;
 use TradersPost\Exception\ApiErrorException;
 use TradersPost\Exception\AuthenticationException;
@@ -31,6 +44,12 @@ use TradersPost\Exception\ValidationException;
 use TradersPost\Model\AccountDetails;
 use TradersPost\Model\CreateOrderInput;
 use TradersPost\Model\DateRange;
+use TradersPost\Model\ModifyOrderInput;
+use TradersPost\Model\StrategiesWebhookRotateWritten;
+use TradersPost\Model\StreamingEndpoint;
+use TradersPost\Model\StreamingEndpoints;
+use TradersPost\Model\StreamingSession;
+use TradersPost\Model\WebhookUrl;
 use TradersPost\Model\OrderSide;
 use TradersPost\Model\SignalStatusFilter;
 use TradersPost\Model\OrderType;
@@ -351,6 +370,157 @@ final class ClientTest extends TestCase
         new RequestOptions(timeout: 0.0);
     }
 
+    /** @return iterable<string, array{int}> */
+    public static function keptStatuses(): iterable
+    {
+        yield 'a 400' => [400];
+        yield 'a 429' => [429];
+        yield 'a 503 with Retry-After' => [503];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('keptStatuses')]
+    public function testAKeptIdempotencyKeyLeavesAWriteUnknownAndNotRetryableOnAnyStatus(int $status): void
+    {
+        $http = new StubHttpClient(new Response($status, ['Idempotency-Key-Kept' => 'true', 'Retry-After' => '1'], '{}'));
+
+        try {
+            (new Client('token', httpClient: $http))->orders()->cancelAll('account');
+            $this->fail('the call was refused');
+        } catch (ApiErrorException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+        }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function ids(): iterable
+    {
+        yield 'empty' => [''];
+        yield 'a dot' => ['.'];
+        yield 'two dots' => ['..'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('ids')]
+    public function testAnIdThatWouldCallAnotherRouteIsRefusedAndNothingIsSent(string $id): void
+    {
+        $http = new StubHttpClient();
+
+        try {
+            (new Client('token', httpClient: $http))->orders()->cancel('account', $id);
+            $this->fail('the id was accepted');
+        } catch (InvalidArgumentException) {
+            $this->assertSame([], $http->requests);
+        }
+    }
+
+    public function testAnEmptyIdempotencyKeyIsReplacedByARandomOne(): void
+    {
+        $answer = '{"dry_run":false,"result":{},"preview":null}';
+        $http   = new StubHttpClient(new Response(200, [], $answer), new Response(200, [], $answer));
+        $client = new Client('token', httpClient: $http);
+
+        foreach ([['idempotencyKey' => ''], ['options' => new RequestOptions(idempotencyKey: '')]] as $arguments) {
+            try {
+                $client->orders()->cancelAll('account', ...$arguments);
+            } catch (TradersPostException) {
+                // the stub's answer is not a whole result; the request is what counts
+            }
+        }
+
+        foreach ($http->requests as $request) {
+            $this->assertMatchesRegularExpression('/^[0-9a-f-]{36}$/', $request->getHeaderLine('Idempotency-Key'));
+        }
+
+        $this->assertCount(2, $http->requests);
+    }
+
+    public function testAHugeTimeoutIsCutToADay(): void
+    {
+        $this->assertSame(86400.0, (new RequestOptions(timeout: INF))->timeout);
+        $this->assertSame(86400.0, (new RequestOptions(timeout: 1.0e30))->timeout);
+
+        $seen    = [];
+        $handler = static function ($request, array $options) use (&$seen) {
+            $seen[] = $options['timeout'];
+
+            return new \GuzzleHttp\Promise\FulfilledPromise(new Response(200, [], '{}'));
+        };
+
+        try {
+            (new Client('token', httpClient: new \GuzzleHttp\Client(['handler' => $handler])))->account()->get(options: new RequestOptions(timeout: INF));
+        } catch (TradersPostException) {
+            // the answer is not an account
+        }
+
+        $this->assertSame([86400.0], $seen);
+    }
+
+    public function testAReadAnsweredWithSomethingOtherThanJsonRaisesAnSdkException(): void
+    {
+        $http = new StubHttpClient(new Response(200, ['Content-Type' => 'text/html'], '<html>captive portal</html>'));
+
+        $this->expectException(ApiErrorException::class);
+
+        (new Client('token', httpClient: $http))->account()->get();
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function unreadableReads(): iterable
+    {
+        yield 'null' => ['null'];
+        yield 'a string' => ['""'];
+        yield 'a number' => ['1'];
+        yield 'a list' => ['[]'];
+        yield 'an empty body' => [''];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('unreadableReads')]
+    public function testAReadAnsweredWithA2xxThatIsNotAnObjectRaisesAnSdkException(string $body): void
+    {
+        $http = new StubHttpClient(new Response(200, ['Content-Type' => 'application/json', 'X-Request-Id' => 'req-1'], $body));
+
+        try {
+            (new Client('token', httpClient: $http))->account()->get();
+            $this->fail('the call should have failed');
+        } catch (ApiErrorException $e) {
+            $this->assertSame(200, $e->status);
+            $this->assertSame('req-1', $e->requestId);
+            $this->assertSame($body, $e->body);
+            $this->assertFalse($e->outcomeUnknown);
+        }
+    }
+
+    public function testAStreamingSessionAnswerOverAMebibyteIsNotReadWhole(): void
+    {
+        $body = '{"subprotocol":"' . str_repeat('a', 1_048_576) . '"}';
+        $http = new StubHttpClient(new Response(201, ['Content-Type' => 'application/json'], $body));
+
+        try {
+            (new Client('token', httpClient: $http))->streaming()->open();
+            $this->fail('the call should have failed');
+        } catch (ApiErrorException $e) {
+            $this->assertStringContainsString('larger than 1048576 bytes', $e->getMessage());
+            $this->assertSame(201, $e->status);
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertSame('', $e->body);
+        }
+    }
+
+    public function testTheScopesACallNeedsAreReadAsStringsWithOnesTheSdkDoesNotKnow(): void
+    {
+        foreach ([['write:config', 'read:account'], ['write:config', 'write:future']] as $scopes) {
+            $body = json_encode(['status' => 403, 'code' => 'insufficient_scope', 'required_scopes' => $scopes], JSON_THROW_ON_ERROR);
+            $http = new StubHttpClient(new Response(403, ['Content-Type' => 'application/problem+json'], $body));
+
+            try {
+                (new Client('token', httpClient: $http))->account()->get();
+                $this->fail('the call should have failed');
+            } catch (PermissionException $e) {
+                $this->assertSame($scopes, $e->requiredScopes());
+            }
+        }
+    }
+
     public function testAnEnumValueTheSdkDoesNotKnowKeepsItsRawValueAndGoesBackUnchanged(): void
     {
         $http  = new StubHttpClient(
@@ -468,7 +638,9 @@ final class ClientTest extends TestCase
         yield 'write 500 saying outcome_unknown' => ['POST', 500, [], $unknown, false, true];
         yield 'read 503 saying outcome_unknown' => ['GET', 503, [], $unknown, true, false];
         yield 'write 400' => ['POST', 400, [], '{}', false, false];
-        yield 'write 409' => ['POST', 409, ['Idempotency-Key-Kept' => 'true'], '{}', false, false];
+        yield 'write 409' => ['POST', 409, [], '{"code":"position_locked"}', false, false];
+        yield 'write 409 with no readable code' => ['POST', 409, [], '{}', false, true];
+        yield 'write 409 with the key kept' => ['POST', 409, ['Idempotency-Key-Kept' => 'true'], '{}', false, true];
         yield 'write 422' => ['PATCH', 422, [], '{}', false, false];
     }
 
@@ -559,20 +731,33 @@ final class ClientTest extends TestCase
         $this->assertFalse(ApiErrorException::fromResponse(new Response(400, [], '{}'), 'POST', brokerWrite: true)->outcomeUnknown);
     }
 
+    public function testAConflictWithNoReadableCodeLeavesAWriteUnknown(): void
+    {
+        foreach (['', '{"code":', '<html>Conflict</html>', '{}', '{"code":""}', '{"code":7}'] as $body) {
+            $error = ApiErrorException::fromResponse(new Response(409, [], $body), 'POST', idempotencyKey: 'k');
+            $this->assertTrue($error->outcomeUnknown, $body);
+            $this->assertFalse($error->isRetryable(), $body);
+            $this->assertSame('k', $error->idempotencyKey);
+            $this->assertFalse(ApiErrorException::fromResponse(new Response(409, [], $body), 'GET')->outcomeUnknown, $body);
+        }
+
+        $this->assertFalse(ApiErrorException::fromResponse(new Response(409, [], '{"code":"position_locked"}'), 'POST')->outcomeUnknown);
+    }
+
     public function testNoAnswerAndATimeoutAreKnownOnlyBeforeTheRequestWasSent(): void
     {
         $request = new \GuzzleHttp\Psr7\Request('POST', '/');
         $cases   = [
             ['POST', new \GuzzleHttp\Exception\ConnectException('cURL error 28: Operation timed out after 30000 ms', $request, null, ['errno' => 28]), TimeoutException::class, false, true],
-            ['POST', new \GuzzleHttp\Exception\ConnectException('cURL error 28: Connection timed out after 10000 ms', $request, null, ['errno' => 28]), TimeoutException::class, true, false],
-            ['POST', new \GuzzleHttp\Exception\ConnectException('cURL error 7: Failed to connect', $request, null, ['errno' => 7]), ConnectionException::class, true, false],
+            ['POST', new \GuzzleHttp\Exception\ConnectException('cURL error 28: Connection timed out after 10000 ms', $request, null, ['errno' => 28, 'local_port' => -1]), TimeoutException::class, true, false],
+            ['POST', new \GuzzleHttp\Exception\ConnectException('cURL error 7: Failed to connect', $request, null, ['errno' => 7, 'local_port' => -1]), ConnectionException::class, true, false],
             ['POST', new \GuzzleHttp\Exception\ConnectException('cURL error 56: Recv failure: Connection reset', $request, null, ['errno' => 56]), ConnectionException::class, false, true],
             ['GET', new \GuzzleHttp\Exception\ConnectException('cURL error 28: Operation timed out after 30000 ms', $request, null, ['errno' => 28]), TimeoutException::class, true, false],
             ['GET', new \GuzzleHttp\Exception\ConnectException('cURL error 56: Recv failure', $request, null, ['errno' => 56]), ConnectionException::class, true, false],
         ];
 
         foreach ($cases as [$method, $failure, $class, $retryable, $unknown]) {
-            $client = new Client('token', httpClient: new StubHttpClient($failure));
+            $client = StubHttpClient::asTheDefaultClient(new Client('token', httpClient: new StubHttpClient($failure)));
 
             try {
                 $method === 'GET' ? $client->account()->get() : $client->strategies()->enable('s');
@@ -581,7 +766,7 @@ final class ClientTest extends TestCase
                 $this->assertSame($class, $e::class, $failure->getMessage());
                 $this->assertSame($retryable, $e->isRetryable(), $failure->getMessage() . ' retryable');
                 $this->assertSame($unknown, $e->outcomeUnknown, $failure->getMessage() . ' unknown');
-                $this->assertSame($failure, $e->getPrevious());
+                $this->assertSame($failure::class, $e->getPrevious()?->class);
                 $this->assertNotInstanceOf(ApiErrorException::class, $e);
             }
         }
@@ -900,7 +1085,7 @@ final class ClientTest extends TestCase
     {
         $request = new \GuzzleHttp\Psr7\Request('POST', '/');
         $timeout = new \GuzzleHttp\Exception\ConnectException('cURL error 28: Operation timed out after 30000 ms', $request, null, ['errno' => 28]);
-        $refused = new \GuzzleHttp\Exception\ConnectException('cURL error 7: Failed to connect', $request, null, ['errno' => 7]);
+        $refused = new \GuzzleHttp\Exception\ConnectException('cURL error 7: Failed to connect', $request, null, ['errno' => 7, 'local_port' => -1]);
 
         $http = new StubHttpClient($timeout);
 
@@ -911,19 +1096,19 @@ final class ClientTest extends TestCase
             $this->assertCount(1, $http->requests);
             $this->assertFalse($e->isRetryable(), 'a timeout may have applied the write');
             $this->assertTrue($e->outcomeUnknown);
-            $this->assertSame($timeout, $e->getPrevious());
+            $this->assertSame($timeout::class, $e->getPrevious()?->class);
             $this->assertSame($http->requests[0]->getHeaderLine('Idempotency-Key'), $e->idempotencyKey);
         }
 
         $http = new StubHttpClient($refused);
 
         try {
-            (new Client('token', httpClient: $http))->strategies()->enable('strat-1');
+            StubHttpClient::asTheDefaultClient(new Client('token', httpClient: $http))->strategies()->enable('strat-1');
             $this->fail('the call should have failed');
         } catch (ConnectionException $e) {
             $this->assertCount(1, $http->requests);
             $this->assertTrue($e->isRetryable(), 'nothing was sent');
-            $this->assertSame($refused, $e->getPrevious());
+            $this->assertSame($refused::class, $e->getPrevious()?->class);
         }
     }
 
@@ -973,7 +1158,7 @@ final class ClientTest extends TestCase
             $this->assertCount(1, $http->requests, 'the SDK never retries');
             $this->assertTrue($e->isRetryable());
             $this->assertFalse($e->outcomeUnknown);
-            $this->assertSame($down, $e->getPrevious());
+            $this->assertSame($down::class, $e->getPrevious()?->class);
             $this->assertNull($e->idempotencyKey);
         }
     }
@@ -1051,6 +1236,18 @@ final class ClientTest extends TestCase
         }
     }
 
+    public function testAPlusInAQueryValueIsSentEncoded(): void
+    {
+        $http = new StubHttpClient(new Response(400, [], '{}'));
+
+        try {
+            (new Client('t', httpClient: $http))->orders()->previewCancelAll('account', symbols: 'A+B');
+        } catch (\TradersPost\Exception\ApiErrorException) {
+        }
+
+        $this->assertStringContainsString('symbols=A%2BB', $http->requests[0]->getUri()->getQuery());
+    }
+
     public function testAnEmptyListFilterIsRefusedSoItNeverMeansEverything(): void
     {
         $http   = new StubHttpClient();
@@ -1072,6 +1269,13 @@ final class ClientTest extends TestCase
             }
         }
 
+        try {
+            $client->quotes()->list('account', symbols: []);
+            $this->fail('an empty list of symbols was accepted');
+        } catch (InvalidArgumentException $e) {
+            $this->assertSame('symbols is empty: name at least one.', $e->getMessage(), 'quotes must name symbols, so null is no way out');
+        }
+
         $this->assertSame([], $http->requests, 'nothing was sent');
     }
 
@@ -1088,6 +1292,783 @@ final class ClientTest extends TestCase
             $this->assertSame('HTTP 404', $e->getMessage());
             $this->assertNull($e->problem);
             $this->assertNull($e->problemCode);
+        }
+    }
+
+    public function testAnErrorAnswerCutInItsBodyIsAConnectionException(): void
+    {
+        $http = new StubHttpClient(new Response(500, [], self::cutBody()));
+
+        try {
+            (new Client('t', httpClient: $http))->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertNotNull($e->idempotencyKey);
+            // an answer had begun: the message must not say there was none
+            $this->assertStringStartsWith('Could not get a whole answer from the TradersPost API: ', $e->getMessage());
+        }
+    }
+
+    /**
+     * The answers that arrived and cannot be unpacked: each is marked with an encoding its body does not have.
+     *
+     * @return iterable<string, array{int, string}> the status and the whole answer
+     */
+    public static function unreadableErrorAnswers(): iterable
+    {
+        $answer = static fn (int $status, string $encoding, string $body): string => "HTTP/1.1 $status X\r\nContent-Type: application/problem+json\r\nRetry-After: 30\r\n"
+            . "Content-Encoding: $encoding\r\nContent-Length: " . strlen($body) . "\r\nConnection: close\r\n\r\n" . $body;
+        $cut = substr((string) gzencode('{"code":"not_found","detail":"no such thing, said at some length"}'), 0, -12);
+
+        foreach ([400, 401, 404, 408, 409, 422, 429, 500, 502, 503, 504] as $status) {
+            yield "$status, gzip, empty" => [$status, $answer($status, 'gzip', '')];
+            yield "$status, gzip, plain text" => [$status, $answer($status, 'gzip', 'plain text')];
+            yield "$status, gzip, cut" => [$status, $answer($status, 'gzip', $cut)];
+        }
+
+        foreach ([422, 503] as $status) {
+            foreach (['deflate', 'br', 'x-unknown'] as $encoding) {
+                yield "$status, $encoding" => [$status, $answer($status, $encoding, 'plain text')];
+            }
+        }
+    }
+
+    /** An answer the connection cut off did not arrive: it is no answer, whatever its status line and its encoding said. */
+    public function testAnEncodedErrorAnswerCutOffByTheConnectionIsAConnectionException(): void
+    {
+        $answer = "HTTP/1.1 422 X\r\nContent-Encoding: gzip\r\nContent-Length: 500\r\nConnection: close\r\n\r\n" . substr((string) gzencode('{"code":"refused"}'), 0, 10);
+        $process = proc_open([PHP_BINARY, __DIR__ . '/Support/raw-server.php', base64_encode($answer)], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $this->assertIsResource($process);
+
+        try {
+            (new Client('t', baseUrl: 'http://127.0.0.1:' . (int) trim((string) fgets($pipes[1]))))->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+        } finally {
+            proc_terminate($process);
+            proc_close($process);
+        }
+    }
+
+    #[DataProvider('unreadableErrorAnswers')]
+    public function testAnErrorAnswerThatCannotBeReadKeepsItsStatusAndMarks(int $status, string $answer): void
+    {
+        $process = proc_open([PHP_BINARY, __DIR__ . '/Support/raw-server.php'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $this->assertIsResource($process);
+
+        try {
+            $client  = new Client('HIDEME-token', baseUrl: 'http://127.0.0.1:' . (int) trim((string) fgets($pipes[1])));
+            $options = new RequestOptions(headers: ['X-Raw' => base64_encode($answer)]);
+            // the call, and whether it is a write and one at a broker
+            $calls = [
+                'a read' => [static fn () => $client->account()->get(options: $options), false, false],
+                'a write' => [static fn () => $client->strategies()->enable('strategy', options: $options), true, false],
+                'a broker write' => [static fn () => $client->orders()->cancel('account', 'order', options: $options), true, true],
+            ];
+
+            foreach ($calls as $name => [$call, $write, $broker]) {
+                try {
+                    $call();
+                    $this->fail($name . ' should fail');
+                } catch (ApiErrorException $e) {
+                    $unknown = $write && ($status === 408 || $status === 409 || $status >= 500);
+                    $retryable = $status === 429 || (!$write && in_array($status, [502, 503, 504], true));
+                    // the body is empty, or what curl had unpacked of a gzip body before it stopped: never a problem that was read
+                    $this->assertSame([$status, null], [$e->status, $e->problem], $name);
+                    $this->assertSame([$retryable, $unknown], [$e->isRetryable(), $e->outcomeUnknown], $name);
+                    $this->assertSame($write, $e->idempotencyKey !== null, $name);
+                    $this->assertSame(30.0, $e->retryAfter, $name);
+                    $this->assertStringNotContainsString('HIDEME', $e . print_r($e->getTrace(), true) . $e->getPrevious(), $name);
+                }
+            }
+        } finally {
+            proc_terminate($process);
+            proc_close($process);
+        }
+    }
+
+    public function testAReadCutInItsBodyIsRetryable(): void
+    {
+        $http = new StubHttpClient(new Response(200, [], self::cutBody()));
+
+        try {
+            (new Client('t', httpClient: $http))->account()->get();
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertTrue($e->isRetryable());
+            $this->assertFalse($e->outcomeUnknown);
+        }
+    }
+
+    public function testAWriteRefusedAtTheCertificateWasNotSent(): void
+    {
+        $request = new Request('DELETE', 'https://api.test');
+        $http    = new StubHttpClient(new RequestException('cURL error 60: SSL certificate problem', $request, null, null, ['errno' => 60, 'local_port' => -1]));
+
+        try {
+            StubHttpClient::asTheDefaultClient(new Client('t', httpClient: $http))->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertFalse($e->outcomeUnknown);
+            $this->assertTrue($e->isRetryable());
+        }
+    }
+
+    public function testAFailedTlsShutdownMayComeAfterTheWriteWasSent(): void
+    {
+        $request = new Request('DELETE', 'https://api.test');
+        $http    = new StubHttpClient(new ConnectException('cURL error 80: SSL shutdown failed', $request, null, ['errno' => 80]));
+
+        try {
+            (new Client('t', httpClient: $http))->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+        }
+    }
+
+    public function testAnotherCallKeepsTheOutcomeOfAnUnreadableWrite(): void
+    {
+        $body = FnStream::decorate(Utils::streamFor('{"status":"ok"}'), ['__toString' => static function (): string {
+            \Fiber::suspend(); // the body is still on its way: another call runs
+
+            return '{"status":"ok"}';
+        }]);
+
+        $this->assertWriteKeepsItsOutcome(new Client('t', httpClient: new StubHttpClient(new Response(200, [], $body))));
+    }
+
+    public function testACallbackThatSuspendsDoesNotLoseTheOutcomeOfAWrite(): void
+    {
+        $http = new StubHttpClient(new Response(200, [], '{"status":"ok"}'));
+
+        $this->assertWriteKeepsItsOutcome(new Client('t', httpClient: $http, onResponse: static function (): void {
+            \Fiber::suspend();
+        }));
+    }
+
+    public function testAReadDoesNotTakeTheOutcomeOfAnotherWrite(): void
+    {
+        $http = new class implements \Psr\Http\Client\ClientInterface {
+            public function sendRequest(RequestInterface $request): ResponseInterface
+            {
+                if ($request->getMethod() === 'GET') {
+                    \Fiber::suspend(); // the read waits for its answer: a cancel runs
+
+                    return new Response(200, [], '{"data":"x"}');
+                }
+
+                return new Response(200, [], '{"status":"ok"}');
+            }
+        };
+        $client = new Client('t', httpClient: $http);
+        $caught = null;
+        $fiber  = new \Fiber(static function () use ($client, &$caught): void {
+            try {
+                $client->strategies()->list();
+            } catch (TradersPostException $e) {
+                $caught = $e;
+            }
+        });
+        $fiber->start();
+
+        try {
+            $client->orders()->cancel('account', 'order', idempotencyKey: 'key-of-the-cancel');
+        } catch (TradersPostException) {
+        }
+
+        $fiber->resume();
+
+        $this->assertFalse($caught?->outcomeUnknown);
+        $this->assertNull($caught->idempotencyKey);
+    }
+
+    public function testASessionOpensWhenTheCallbackReadTheBody(): void
+    {
+        $http   = new StubHttpClient(new Response(201, ['Content-Type' => 'application/json'], '{"subprotocol":"traderspost.v1"}'));
+        $client = new Client('token', httpClient: $http, onResponse: static function (ResponseInterface $response): void {
+            (string) $response->getBody();
+        });
+
+        $this->assertSame('traderspost.v1', $client->streaming()->open()->getSubprotocol());
+    }
+
+    public function testAConstructorRefusesWhatTheSetterRefuses(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+
+        new ModifyOrderInput(quantity: '1,5');
+    }
+
+    private static function cutBody(): \Psr\Http\Message\StreamInterface
+    {
+        $cut = static fn () => throw new \RuntimeException('Socket disconnected prior to response completion');
+
+        return FnStream::decorate(Utils::streamFor(''), ['__toString' => $cut, 'getContents' => $cut, 'read' => $cut, 'eof' => static fn (): bool => false]);
+    }
+
+    /** A cancel that waits (in a fiber) while another call runs still says its outcome is unknown when its answer cannot be read. */
+    private function assertWriteKeepsItsOutcome(Client $write): void
+    {
+        $read   = new Client('t', httpClient: new StubHttpClient(new Response(404)));
+        $caught = null;
+        $fiber  = new \Fiber(static function () use ($write, &$caught): void {
+            try {
+                $write->orders()->cancel('account', 'order');
+            } catch (TradersPostException $e) {
+                $caught = $e;
+            }
+        });
+        $fiber->start();
+
+        try {
+            $read->strategies()->list();
+        } catch (TradersPostException) {
+        }
+
+        $fiber->resume();
+
+        $this->assertTrue($caught?->outcomeUnknown);
+        $this->assertNotNull($caught->idempotencyKey);
+    }
+
+    public function testABaseUrlWithoutAnHttpSchemeAndAHostIsAConfigurationError(): void
+    {
+        foreach (['', 'api.traderspost.io', '//api.traderspost.io', 'https://', 'https:///v1', 'ftp://api.traderspost.io', 'localhost:8080'] as $baseUrl) {
+            try {
+                new Client('token', $baseUrl);
+                $this->fail('the base URL "' . $baseUrl . '" was accepted');
+            } catch (ConfigurationException $e) {
+                $this->assertStringContainsString('baseUrl', $e->getMessage());
+            }
+        }
+
+        $this->assertInstanceOf(Client::class, new Client('token', 'HTTP://localhost:8080/api/'));
+    }
+
+    public function testAHeaderValueThatCannotBeSentIsRefusedBeforeTheCall(): void
+    {
+        $http   = new StubHttpClient();
+        $client = new Client('token', httpClient: $http);
+        $calls  = [
+            static fn () => $client->orders()->cancel('account', 'order', idempotencyKey: 'clé'),
+            static fn () => $client->orders()->cancel('account', 'order', idempotencyKey: "a\r\nX-Injected: secret"),
+            static fn () => $client->orders()->cancel('account', 'order', options: new RequestOptions(idempotencyKey: 'clé')),
+            static fn () => $client->orders()->cancel('account', 'order', options: new RequestOptions(headers: ['X-Trace-Id' => 'café'])),
+            static fn () => $client->account()->get(new RequestOptions(headers: ['X-Trace-Id' => "a\nsecret"])),
+        ];
+
+        foreach ($calls as $call) {
+            try {
+                $call();
+                $this->fail('a value that cannot be sent was accepted');
+            } catch (InvalidArgumentException $e) {
+                $this->assertStringNotContainsString('secret', $e->getMessage(), 'the value is not repeated');
+            }
+        }
+
+        $this->assertSame([], $http->requests, 'nothing was sent');
+    }
+
+    public function testALineBreakAtTheEndOfATokenReadFromAFileIsDropped(): void
+    {
+        $http = new StubHttpClient(new Response(200, [], '{}'));
+
+        try {
+            (new Client("token\r\n", httpClient: $http))->account()->get();
+        } catch (ApiErrorException) {
+        }
+
+        $this->assertSame('Bearer token', $http->requests[0]->getHeaderLine('Authorization'));
+    }
+
+    public function testATokenOrUserAgentSuffixThatCannotBeSentIsAConfigurationError(): void
+    {
+        foreach ([static fn () => new Client('tök'), static fn () => new Client('token', userAgentSuffix: 'my-app/1.0 é'), static fn () => new Client('token', userAgentSuffix: "a\nb")] as $build) {
+            try {
+                $build();
+                $this->fail('a value that cannot be sent was accepted');
+            } catch (ConfigurationException $e) {
+                $this->assertStringContainsString('cannot be sent', $e->getMessage());
+            }
+        }
+    }
+
+    public function testAStringOrADumpOfAModelMasksTheWebhookUrlAndTheStreamTicket(): void
+    {
+        $webhook  = new WebhookUrl(url: 'https://hooks.test/secret-webhook');
+        $endpoint = new StreamingEndpoint(url: 'wss://stream.test/market', ticket: 'secret-ticket');
+        $session  = new StreamingSession(subprotocol: 'traderspost.v1', endpoints: new StreamingEndpoints(market: $endpoint, trading: $endpoint));
+
+        foreach ([$webhook, $endpoint, $session, new StrategiesWebhookRotateWritten(result: $webhook)] as $model) {
+            ob_start();
+            var_dump($model);
+            $printed = (string) $model . print_r($model, true) . ob_get_clean();
+
+            $this->assertStringNotContainsString('secret-', $printed);
+            $this->assertStringContainsString('***', $printed);
+        }
+
+        $this->assertStringContainsString('stream.test', (string) $session, 'only the secrets are masked');
+        $this->assertSame('https://hooks.test/secret-webhook', $webhook->getUrl());
+        $this->assertSame('secret-ticket', $session->getEndpoints()?->getMarket()?->getTicket());
+        $this->assertStringContainsString('secret-ticket', (string) json_encode($session), 'what is sent or stored keeps the real value');
+    }
+
+    public function testAWriteCurlSentAgainAndWasThenRefusedMayHaveBeenSent(): void
+    {
+        $process = proc_open([PHP_BINARY, __DIR__ . '/Support/hangup-server.php', self::ACCOUNT], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $this->assertIsResource($process);
+
+        try {
+            $client = new Client('token', 'http://127.0.0.1:' . (int) trim((string) fgets($pipes[1])));
+            $client->account()->get(); // the connection the write reuses
+
+            $client->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertStringContainsString('cURL error 7', $e->getMessage(), 'the second send was refused');
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+        } finally {
+            proc_terminate($process);
+            proc_close($process);
+        }
+    }
+
+    /** @return iterable<string, array{array<string, mixed>}> */
+    public static function contextsThatDoNotProveNothingWasSent(): iterable
+    {
+        // what curl 8.7.1, the system library of macOS, answers for the second send of a reused connection: no request size at all
+        yield 'refused after a reused connection' => [['errno' => 7, 'request_size' => 0, 'pretransfer_time' => 0.000016, 'local_port' => 58282]];
+        yield 'a failed handshake after a reused connection' => [['errno' => 35, 'request_size' => 0, 'pretransfer_time' => 0.000017]];
+        yield 'no sizes and no times' => [['errno' => 7]];
+        yield 'no request size' => [['errno' => 35, 'pretransfer_time' => 0.2]];
+    }
+
+    /** @param array<string, mixed> $context */
+    #[DataProvider('contextsThatDoNotProveNothingWasSent')]
+    public function testARefusalThatDoesNotProveNothingWasSentLeavesAWriteUnknown(array $context): void
+    {
+        $failure = new \GuzzleHttp\Exception\ConnectException('cURL error ' . $context['errno'], new Request('DELETE', 'http://example.test'), null, $context);
+
+        try {
+            StubHttpClient::asTheDefaultClient(new Client('t', httpClient: new StubHttpClient($failure)))->orders()->cancel('account', 'order');
+            $this->fail('should fail');
+        } catch (ConnectionException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+        }
+    }
+
+    public function testADumpOfAResourceShowsNoProxyPassword(): void
+    {
+        $client = new Client('token', httpClient: new \GuzzleHttp\Client(['proxy' => 'http://user:PROXYPASS@proxy.test:3128']));
+
+        foreach ([$client, $client->orders(), $client->streaming()] as $object) {
+            $this->assertStringNotContainsString('PROXYPASS', print_r($object, true));
+        }
+    }
+
+    public function testAClientYouGiveCannotSayAWriteWasNotSent(): void
+    {
+        // as Guzzle's retry middleware: the first attempt reached the API, and the error is the refusal of the second
+        $attempts = 0;
+        $stack    = \GuzzleHttp\HandlerStack::create(function ($request) use (&$attempts) {
+            ++$attempts;
+
+            return \GuzzleHttp\Promise\Create::rejectionFor($attempts === 1
+                ? new \GuzzleHttp\Exception\ConnectException('cURL error 56: Recv failure', $request, null, ['errno' => 56])
+                : new \GuzzleHttp\Exception\ConnectException('cURL error 7: Failed to connect', $request, null, ['errno' => 7, 'request_size' => 0, 'local_port' => -1, 'pretransfer_time' => 0.0]));
+        });
+        $stack->push(\GuzzleHttp\Middleware::retry(static fn (int $retries): bool => $retries < 1));
+
+        try {
+            (new Client('t', httpClient: new \GuzzleHttp\Client(['handler' => $stack])))->orders()->cancel('account', 'order');
+            $this->fail('should fail');
+        } catch (ConnectionException $e) {
+            $this->assertSame(2, $attempts);
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+        }
+    }
+
+    public function testAWriteRefusedAtTheFirstConnectionWasNotSent(): void
+    {
+        $server = stream_socket_server('tcp://127.0.0.1:0');
+        $this->assertIsResource($server);
+        $address = (string) stream_socket_get_name($server, false);
+        fclose($server);
+
+        try {
+            (new Client('token', 'http://' . $address))->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ConnectionException $e) {
+            $this->assertFalse($e->outcomeUnknown);
+            $this->assertTrue($e->isRetryable());
+        }
+    }
+
+    public function testACallbackThatThrowsAfterAWriteKeepsTheKeyAndTheOutcome(): void
+    {
+        $throws = static function (): never {
+            throw new \RuntimeException('the logger is down');
+        };
+        $calls = [
+            static fn (Client $client) => $client->orders()->cancel('account', 'order', idempotencyKey: 'key-1'),
+            static fn (Client $client) => $client->orders()->cancel('account', 'order', idempotencyKey: 'key-1', options: new RequestOptions(onResponse: $throws)),
+        ];
+
+        foreach ($calls as $at => $call) {
+            $http = new StubHttpClient(new Response(200, [], '{"status":"ok"}'));
+
+            try {
+                $call(new Client('t', httpClient: $http, onResponse: $at === 0 ? $throws : null));
+                $this->fail('the call should fail');
+            } catch (ApiErrorException $e) {
+                $this->assertTrue($e->outcomeUnknown);
+                $this->assertFalse($e->isRetryable());
+                $this->assertSame('key-1', $e->idempotencyKey);
+                $this->assertSame(200, $e->status);
+                $this->assertSame('the logger is down', $e->getPrevious()?->getMessage());
+            }
+        }
+    }
+
+    public function testACallbackThatThrowsAfterARefusedWriteKeepsWhatTheAnswerSays(): void
+    {
+        $client = new Client('t', httpClient: new StubHttpClient(new Response(429, ['Retry-After' => '3'])), onResponse: static function (): never {
+            throw new \RuntimeException('the logger is down');
+        });
+
+        try {
+            $client->orders()->cancel('account', 'order');
+            $this->fail('the call should fail');
+        } catch (ApiErrorException $e) {
+            $this->assertFalse($e->outcomeUnknown);
+            $this->assertTrue($e->isRetryable());
+            $this->assertSame(3.0, $e->retryAfter);
+            $this->assertNotNull($e->idempotencyKey);
+        }
+    }
+
+    public function testACallbackThatThrowsAfterAReadThrowsItsOwnException(): void
+    {
+        $client = new Client('t', httpClient: new StubHttpClient(new Response(200, [], self::ACCOUNT)), onResponse: static function (): never {
+            throw new \DomainException('mine');
+        });
+
+        $this->expectException(\DomainException::class);
+
+        $client->account()->get();
+    }
+
+    public function testAnAddressWithAUserNameOrPasswordIsRefusedAndNeverRepeated(): void
+    {
+        $builds = [
+            static fn () => new Client('t', 'https://user:hunter2@api.test'),
+            static fn () => new Client('t', 'ftp://user:hunter2@api.test'),
+            static fn () => new Client('t', 'https://hunter2@api.test'),
+            static fn () => new Client('t', gatewayUrl: 'wss://user:hunter2@stream.test'),
+        ];
+
+        foreach ($builds as $build) {
+            try {
+                $build();
+                $this->fail('an address with a password was accepted');
+            } catch (ConfigurationException $e) {
+                $this->assertStringNotContainsString('hunter2', $e->getMessage());
+            }
+        }
+
+        $this->expectException(\TradersPost\Exception\InvalidArgumentException::class);
+
+        new StreamOptions(gatewayUrl: 'wss://user:hunter2@stream.test');
+    }
+
+    public function testAGatewayUrlThatIsNotAnAddressAndABaseUrlWithAQueryAreRefusedByTheConstructor(): void
+    {
+        $builds = [
+            static fn () => new Client('t', gatewayUrl: 'ftp://stream.test'),
+            static fn () => new Client('t', gatewayUrl: 'not a url'),
+            static fn () => new Client('t', 'https://api.test?tenant=1'),
+            static fn () => new Client('t', 'https://api.test#part'),
+            static fn () => new OAuth('https://api.test?tenant=1', clientId: 'app'),
+            static fn () => new OAuth('https://api.test#part', clientId: 'app'),
+        ];
+
+        foreach ($builds as $at => $build) {
+            try {
+                $build();
+                $this->fail('address ' . $at . ' was accepted');
+            } catch (ConfigurationException) {
+                $this->addToAssertionCount(1);
+            }
+        }
+
+        foreach (['wss://stream.test:8443/tp', 'HTTPS://stream.test', 'ws://localhost:8080', ''] as $gateway) {
+            $this->assertInstanceOf(Client::class, new Client('t', gatewayUrl: $gateway));
+        }
+    }
+
+    public function testTheWaitAGoodbyeAsksForIsAnHourAtMost(): void
+    {
+        $this->assertSame(3600.0, Backoff::afterGoodbye(PHP_INT_MAX, static fn (): float => 0.9));
+        $this->assertSame(1.5, Backoff::afterGoodbye(1000, static fn (): float => 1.0));
+    }
+
+    public function testACallbackThatThrowsAfterAWriteKeepsTheRequestIdAndTheProblem(): void
+    {
+        $throws = static function (): never {
+            throw new \RuntimeException('the logger is down');
+        };
+        $answers = [
+            [new Response(200, ['X-Request-Id' => 'req-1'], '{"status":"ok"}'), null],
+            [new Response(500, ['X-Request-Id' => 'req-1'], '{"code":"internal_error","title":"Broken","status":500}'), 'internal_error'],
+        ];
+
+        foreach ($answers as [$answer, $code]) {
+            try {
+                (new Client('t', httpClient: new StubHttpClient($answer), onResponse: $throws))->orders()->cancel('account', 'order');
+                $this->fail('the call should fail');
+            } catch (ApiErrorException $e) {
+                $this->assertSame('req-1', $e->requestId);
+                $this->assertSame($code, $e->problemCode);
+                $this->assertSame($code, $e->problem?->getCode());
+            }
+        }
+    }
+
+    public function testWhatACallbackThrowsAfterAReadOrAPreviewIsRaisedAsItIs(): void
+    {
+        $request = new Request('POST', 'https://logs.test');
+        $thrown  = [
+            new \TypeError('mine'),
+            new \InvalidArgumentException('mine'),
+            new ConnectException('the log server is down', $request),
+            new RequestException('the log server refused', $request),
+            new \TradersPost\ApiException('mine'),
+        ];
+        $calls = [
+            static fn (Client $client) => $client->account()->get(),
+            static fn (Client $client) => $client->orders()->previewCancel('account', 'order'),
+        ];
+
+        foreach ($thrown as $mine) {
+            foreach ($calls as $call) {
+                $client = new Client('t', httpClient: new StubHttpClient(new Response(200, [], self::ACCOUNT)), onResponse: static function () use ($mine): never {
+                    throw $mine;
+                });
+
+                try {
+                    $call($client);
+                    $this->fail('the callback threw');
+                } catch (\Throwable $e) {
+                    $this->assertSame($mine, $e);
+                }
+            }
+        }
+    }
+
+    public function testAnAnswerOfTheWrongShapeKeepsTheRequestIdAndTheHeaders(): void
+    {
+        $calls = [
+            'a read the models refuse' => [static fn (Client $client) => $client->account()->get(), '{"id":{"not":"a string"}}', false],
+            'a list that is not one' => [static fn (Client $client) => $client->strategies()->list(), '{"data":"none","has_more":false}', false],
+            'a write' => [static fn (Client $client) => $client->orders()->cancel('account', 'order'), '{"result":5}', true],
+            'a preview where a write was asked' => [static fn (Client $client) => $client->orders()->cancel('account', 'order'), '{"dry_run":true}', true],
+            'a preview' => [static fn (Client $client) => $client->orders()->previewCancel('account', 'order'), '{"dry_run":false}', false],
+        ];
+
+        foreach ($calls as $case => [$call, $body, $unknown]) {
+            try {
+                $call(new Client('t', httpClient: new StubHttpClient(new Response(200, ['X-Request-Id' => 'req-1'], $body))));
+                $this->fail($case . ': the answer should be refused');
+            } catch (ApiErrorException $e) {
+                $this->assertSame(200, $e->status, $case);
+                $this->assertSame('req-1', $e->requestId, $case);
+                $this->assertSame(['req-1'], $e->headers['X-Request-Id'] ?? null, $case);
+                $this->assertSame($body, $e->body, $case);
+                $this->assertSame($unknown, $e->outcomeUnknown, $case);
+            } catch (\Throwable $e) {
+                $this->fail($case . ': ' . $e::class . ' ' . $e->getMessage());
+            }
+        }
+    }
+
+    public function testAReadThatFailsBeforeItsAnswerIsNotReadAsTheAnswerOfACallMadeMeanwhile(): void
+    {
+        foreach ([new \Amp\CancelledException(), new \RuntimeException('the client gave up')] as $mine) {
+            $waiting = new class ($mine) implements PsrClient {
+                public function __construct(private readonly \Throwable $mine)
+                {
+                }
+
+                public function sendRequest(RequestInterface $request): ResponseInterface
+                {
+                    \Fiber::suspend(); // the read waits for its answer: another call runs
+
+                    throw $this->mine;
+                }
+            };
+            $caught = null;
+            $fiber  = new \Fiber(static function () use ($waiting, &$caught): void {
+                try {
+                    (new Client('t', httpClient: $waiting))->strategies()->list();
+                } catch (\Throwable $e) {
+                    $caught = $e;
+                }
+            });
+            $fiber->start();
+
+            $answer = '{"dry_run":false,"result":{"status":"submitted","canceled_order_id":"ord_1"},"preview":null}';
+            (new Client('t', httpClient: new StubHttpClient(new Response(200, [], $answer))))->orders()->cancel('account', 'order');
+
+            $fiber->resume();
+
+            $this->assertSame($mine, $caught);
+        }
+    }
+
+    public function testAReplayedWebhookRotationWithoutTheAddressIsAnErrorThatSaysToReadIt(): void
+    {
+        $body    = '{"dry_run":false,"result":{"applied":true,"replayed":true,"message":"This change was already applied."}}';
+        $headers = ['X-Request-Id' => 'req-1', 'Idempotent-Replayed' => 'true'];
+
+        try {
+            (new Client('t', httpClient: new StubHttpClient(new Response(200, $headers, $body))))->strategies()->rotateWebhook('strategy', idempotencyKey: 'key-1');
+            $this->fail('a rotation without the new address should not look like one with it');
+        } catch (ApiErrorException $e) {
+            $this->assertSame('secret_not_replayed', $e->problemCode);
+            $this->assertSame(200, $e->status);
+            $this->assertSame('key-1', $e->idempotencyKey);
+            $this->assertSame('req-1', $e->requestId);
+            $this->assertSame(['true'], $e->headers['Idempotent-Replayed']);
+            $this->assertFalse($e->isRetryable());
+            $this->assertFalse($e->outcomeUnknown);
+            $this->assertStringContainsString('getWebhook()', $e->getMessage());
+            $this->assertStringContainsString('do not rotate again with a new key', $e->getMessage());
+        }
+    }
+
+    public function testAFirstOrACompleteReplayedWebhookRotationReturnsTheAddress(): void
+    {
+        $body = '{"dry_run":false,"result":{"webhook_id":"0199c7a4-9a3e-7c4a-9d0f-000000000001","url":"https://webhooks.traderspost.io/trading/webhook/a/b"}}';
+
+        foreach ([[], ['Idempotent-Replayed' => 'true']] as $headers) {
+            $rotated = (new Client('t', httpClient: new StubHttpClient(new Response(200, $headers, $body))))->strategies()->rotateWebhook('strategy');
+
+            $this->assertSame('https://webhooks.traderspost.io/trading/webhook/a/b', $rotated->getUrl());
+        }
+    }
+
+    /** @return iterable<string, array{\Throwable}> */
+    public static function failuresOfAClient(): iterable
+    {
+        yield 'a plain runtime error' => [new \RuntimeException('the proxy died')];
+        yield 'a plain exception' => [new \Exception('the proxy died')];
+        yield 'an error' => [new \TypeError('the wrapper is broken')];
+        yield 'an error of this SDK' => [new ConnectionException('the wrapper gave up')];
+        yield 'an argument error' => [new \InvalidArgumentException('the wrapper refused an answer')];
+    }
+
+    #[DataProvider('failuresOfAClient')]
+    public function testAWriteWhoseClientFailsBeforeAnAnswerHasAnUnknownOutcome(\Throwable $failure): void
+    {
+        try {
+            (new Client('t', httpClient: new StubHttpClient($failure)))->orders()->cancel('account', 'order', idempotencyKey: 'key-1');
+            $this->fail('should fail');
+        } catch (ConnectionException $e) {
+            $this->assertTrue($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+            $this->assertSame('key-1', $e->idempotencyKey);
+            $this->assertInstanceOf(TransportError::class, $e->getPrevious());
+            $this->assertSame($failure::class, $e->getPrevious()->class);
+        }
+    }
+
+    #[DataProvider('failuresOfAClient')]
+    public function testAReadOrAPreviewWhoseClientFailsIsAsBefore(\Throwable $failure): void
+    {
+        foreach ([static fn (Client $c) => $c->account()->get(), static fn (Client $c) => $c->orders()->previewCancel('account', 'order')] as $call) {
+            try {
+                $call(new Client('t', httpClient: new StubHttpClient($failure)));
+                $this->fail('should fail');
+            } catch (\Throwable $e) {
+                $this->assertNotInstanceOf(TransportError::class, $e->getPrevious());
+
+                if ($e instanceof TradersPostException) {
+                    $this->assertFalse($e->outcomeUnknown);
+                }
+            }
+        }
+    }
+
+    public function testACancelledWriteKeepsItsForm(): void
+    {
+        try {
+            (new Client('t', httpClient: new StubHttpClient($cancelled = new CancelledException())))->orders()->cancel('account', 'order');
+            $this->fail('should fail');
+        } catch (ConnectionException $e) {
+            $this->assertSame($cancelled, $e->getPrevious());
+        }
+    }
+
+    /** @return iterable<string, array{string, array<string, string>, bool}> */
+    public static function rotationsWithoutAUsableUrl(): iterable
+    {
+        $results = [
+            'no url' => '{"webhook_id":"w"}',
+            'a null url' => '{"webhook_id":"w","url":null}',
+            'an empty url' => '{"webhook_id":"w","url":""}',
+            'no result' => null,
+            'a null result' => 'null',
+            'a result that says it was applied' => '{"applied":true,"replayed":true,"message":"This change was already applied."}',
+        ];
+
+        foreach ($results as $name => $result) {
+            $body = '{"dry_run":false,"preview":null' . ($result === null ? '' : ',"result":' . $result) . '}';
+            $said = str_contains((string) $result, 'replayed');
+
+            yield $name => [$body, [], $said];
+            yield $name . ', replayed' => [$body, ['Idempotent-Replayed' => 'true'], true];
+        }
+    }
+
+    /** @param array<string, string> $headers */
+    #[DataProvider('rotationsWithoutAUsableUrl')]
+    public function testARotationWithoutAUsableUrlIsNeverASuccessOrADecodeError(string $body, array $headers, bool $alreadyApplied): void
+    {
+        try {
+            (new Client('t', httpClient: new StubHttpClient(new Response(200, $headers, $body))))->strategies()->rotateWebhook('strategy', idempotencyKey: 'key-1');
+            $this->fail('should fail');
+        } catch (ApiErrorException $e) {
+            $this->assertSame('secret_not_replayed', $e->problemCode);
+            $this->assertFalse($e->outcomeUnknown);
+            $this->assertFalse($e->isRetryable());
+            $this->assertSame('key-1', $e->idempotencyKey);
+            $this->assertStringContainsString('getWebhook()', $e->getMessage());
+            $this->assertStringContainsString($alreadyApplied ? 'already rotated' : 'had no URL', $e->getMessage());
+            $this->assertStringNotContainsString($alreadyApplied ? 'had no URL' : 'already rotated', $e->getMessage());
+        }
+    }
+
+    public function testWhatACallbackThrowsAfterAWriteThatAnswersASecretIsNamedAndNotKept(): void
+    {
+        $body   = '{"dry_run":false,"preview":null,"result":{"webhook_id":"w","url":"https://example.test/a"}}';
+        $client = new Client('t', httpClient: new StubHttpClient(new Response(200, [], $body)), onResponse: static fn () => throw new \RuntimeException('saw https://example.test/HIDEME'));
+
+        try {
+            $client->strategies()->rotateWebhook('strategy');
+            $this->fail('should fail');
+        } catch (ApiErrorException $e) {
+            $this->assertNull($e->getPrevious());
+            $this->assertStringContainsString('RuntimeException', $e->getMessage());
+            $this->assertStringNotContainsString('HIDEME', (string) $e);
+            $this->assertTrue($e->outcomeUnknown);
         }
     }
 

@@ -293,7 +293,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -319,13 +319,48 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         ?array $unknownOrderIds = null,
         ?array $notAttemptedOrderIds = null
     ) {
-        $this->container['status'] = $status;
-        $this->container['complete'] = $complete;
-        $this->container['stopped'] = $stopped;
-        $this->container['canceled_order_ids'] = $canceledOrderIds;
-        $this->container['failed'] = $failed;
-        $this->container['unknown_order_ids'] = $unknownOrderIds;
-        $this->container['not_attempted_order_ids'] = $notAttemptedOrderIds;
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['complete'] = null;
+
+        if ($complete !== null) {
+            $this->setComplete($complete);
+        }
+
+        $this->container['stopped'] = null;
+
+        if ($stopped !== null) {
+            $this->setStopped($stopped);
+        }
+
+        $this->container['canceled_order_ids'] = null;
+
+        if ($canceledOrderIds !== null) {
+            $this->setCanceledOrderIds($canceledOrderIds);
+        }
+
+        $this->container['failed'] = null;
+
+        if ($failed !== null) {
+            $this->setFailed($failed);
+        }
+
+        $this->container['unknown_order_ids'] = null;
+
+        if ($unknownOrderIds !== null) {
+            $this->setUnknownOrderIds($unknownOrderIds);
+        }
+
+        $this->container['not_attempted_order_ids'] = null;
+
+        if ($notAttemptedOrderIds !== null) {
+            $this->setNotAttemptedOrderIds($notAttemptedOrderIds);
+        }
+
     }
 
     /**
@@ -375,7 +410,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?\TradersPost\Model\WriteStatus
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -391,7 +426,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -403,7 +438,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getComplete(): ?bool
     {
-        return $this->container['complete'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['complete'] ?? null);
     }
 
     /**
@@ -419,7 +454,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($complete)) {
             throw new InvalidArgumentException('non-nullable complete cannot be null');
         }
-        $this->container['complete'] = $complete;
+        $this->container['complete'] = $this->held('complete', $complete);
 
         return $this;
     }
@@ -431,7 +466,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopped(): ?bool
     {
-        return $this->container['stopped'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stopped'] ?? null);
     }
 
     /**
@@ -447,7 +482,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($stopped)) {
             throw new InvalidArgumentException('non-nullable stopped cannot be null');
         }
-        $this->container['stopped'] = $stopped;
+        $this->container['stopped'] = $this->held('stopped', $stopped);
 
         return $this;
     }
@@ -459,7 +494,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCanceledOrderIds(): ?array
     {
-        return $this->container['canceled_order_ids'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['canceled_order_ids'] ?? null);
     }
 
     /**
@@ -475,7 +510,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($canceled_order_ids)) {
             throw new InvalidArgumentException('non-nullable canceled_order_ids cannot be null');
         }
-        $this->container['canceled_order_ids'] = $canceled_order_ids;
+        $this->container['canceled_order_ids'] = $this->held('canceled_order_ids', $canceled_order_ids);
 
         return $this;
     }
@@ -487,7 +522,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFailed(): ?array
     {
-        return $this->container['failed'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['failed'] ?? null);
     }
 
     /**
@@ -503,7 +538,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($failed)) {
             throw new InvalidArgumentException('non-nullable failed cannot be null');
         }
-        $this->container['failed'] = $failed;
+        $this->container['failed'] = $this->held('failed', $failed);
 
         return $this;
     }
@@ -515,7 +550,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUnknownOrderIds(): ?array
     {
-        return $this->container['unknown_order_ids'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['unknown_order_ids'] ?? null);
     }
 
     /**
@@ -531,7 +566,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($unknown_order_ids)) {
             throw new InvalidArgumentException('non-nullable unknown_order_ids cannot be null');
         }
-        $this->container['unknown_order_ids'] = $unknown_order_ids;
+        $this->container['unknown_order_ids'] = $this->held('unknown_order_ids', $unknown_order_ids);
 
         return $this;
     }
@@ -543,7 +578,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNotAttemptedOrderIds(): ?array
     {
-        return $this->container['not_attempted_order_ids'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['not_attempted_order_ids'] ?? null);
     }
 
     /**
@@ -559,7 +594,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($not_attempted_order_ids)) {
             throw new InvalidArgumentException('non-nullable not_attempted_order_ids cannot be null');
         }
-        $this->container['not_attempted_order_ids'] = $not_attempted_order_ids;
+        $this->container['not_attempted_order_ids'] = $this->held('not_attempted_order_ids', $not_attempted_order_ids);
 
         return $this;
     }
@@ -585,7 +620,7 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -596,12 +631,12 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -630,15 +665,60 @@ class OrdersCancel implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

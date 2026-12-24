@@ -344,7 +344,9 @@ final class OAuthTablesTest extends TestCase
                 continue;
             }
 
-            $this->assertTrue(property_exists($class, $names['php']), $class . '::$' . $names['php'] . ' (' . $field . ')');
+            // a secret is a property of the docblock, read through `__get`, so that no dumper finds it
+            $documented = preg_match('/@property-read [^\n]*\$' . $names['php'] . '\b/', (string) (new \ReflectionClass($class))->getDocComment()) === 1;
+            $this->assertTrue(property_exists($class, $names['php']) || $documented, $class . '::$' . $names['php'] . ' (' . $field . ')');
         }
     }
 }

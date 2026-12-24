@@ -293,7 +293,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -319,13 +319,48 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $noTradeReason = null,
         ?array $messages = null
     ) {
-        $this->container['subscription_id'] = $subscriptionId;
-        $this->container['subscription_mode'] = $subscriptionMode;
-        $this->container['auto_submit'] = $autoSubmit;
-        $this->container['signal'] = $signal;
-        $this->container['errors'] = $errors;
-        $this->container['no_trade_reason'] = $noTradeReason;
-        $this->container['messages'] = $messages;
+        $this->container['subscription_id'] = null;
+
+        if ($subscriptionId !== null) {
+            $this->setSubscriptionId($subscriptionId);
+        }
+
+        $this->container['subscription_mode'] = null;
+
+        if ($subscriptionMode !== null) {
+            $this->setSubscriptionMode($subscriptionMode);
+        }
+
+        $this->container['auto_submit'] = null;
+
+        if ($autoSubmit !== null) {
+            $this->setAutoSubmit($autoSubmit);
+        }
+
+        $this->container['signal'] = null;
+
+        if ($signal !== null) {
+            $this->setSignal($signal);
+        }
+
+        $this->container['errors'] = null;
+
+        if ($errors !== null) {
+            $this->setErrors($errors);
+        }
+
+        $this->container['no_trade_reason'] = null;
+
+        if ($noTradeReason !== null) {
+            $this->setNoTradeReason($noTradeReason);
+        }
+
+        $this->container['messages'] = null;
+
+        if ($messages !== null) {
+            $this->setMessages($messages);
+        }
+
     }
 
     /**
@@ -375,7 +410,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSubscriptionId(): ?string
     {
-        return $this->container['subscription_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['subscription_id'] ?? null);
     }
 
     /**
@@ -391,7 +426,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($subscription_id)) {
             throw new InvalidArgumentException('non-nullable subscription_id cannot be null');
         }
-        $this->container['subscription_id'] = $subscription_id;
+        $this->container['subscription_id'] = $this->held('subscription_id', $subscription_id);
 
         return $this;
     }
@@ -403,7 +438,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSubscriptionMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['subscription_mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['subscription_mode'] ?? null);
     }
 
     /**
@@ -419,7 +454,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($subscription_mode)) {
             throw new InvalidArgumentException('non-nullable subscription_mode cannot be null');
         }
-        $this->container['subscription_mode'] = $subscription_mode;
+        $this->container['subscription_mode'] = $this->held('subscription_mode', $subscription_mode);
 
         return $this;
     }
@@ -431,7 +466,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAutoSubmit(): ?bool
     {
-        return $this->container['auto_submit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['auto_submit'] ?? null);
     }
 
     /**
@@ -454,7 +489,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['auto_submit'] = $auto_submit;
+        $this->container['auto_submit'] = $this->held('auto_submit', $auto_submit);
 
         return $this;
     }
@@ -466,7 +501,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSignal(): ?array
     {
-        return $this->container['signal'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['signal'] ?? null);
     }
 
     /**
@@ -482,7 +517,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($signal)) {
             throw new InvalidArgumentException('non-nullable signal cannot be null');
         }
-        $this->container['signal'] = $signal;
+        $this->container['signal'] = $this->held('signal', $signal);
 
         return $this;
     }
@@ -494,7 +529,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getErrors(): ?array
     {
-        return $this->container['errors'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['errors'] ?? null);
     }
 
     /**
@@ -510,7 +545,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($errors)) {
             throw new InvalidArgumentException('non-nullable errors cannot be null');
         }
-        $this->container['errors'] = $errors;
+        $this->container['errors'] = $this->held('errors', $errors);
 
         return $this;
     }
@@ -522,7 +557,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNoTradeReason(): ?string
     {
-        return $this->container['no_trade_reason'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['no_trade_reason'] ?? null);
     }
 
     /**
@@ -545,7 +580,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['no_trade_reason'] = $no_trade_reason;
+        $this->container['no_trade_reason'] = $this->held('no_trade_reason', $no_trade_reason);
 
         return $this;
     }
@@ -557,7 +592,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMessages(): ?array
     {
-        return $this->container['messages'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['messages'] ?? null);
     }
 
     /**
@@ -573,7 +608,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($messages)) {
             throw new InvalidArgumentException('non-nullable messages cannot be null');
         }
-        $this->container['messages'] = $messages;
+        $this->container['messages'] = $this->held('messages', $messages);
 
         return $this;
     }
@@ -599,7 +634,7 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -610,12 +645,12 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -644,15 +679,60 @@ class SignalPlan implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

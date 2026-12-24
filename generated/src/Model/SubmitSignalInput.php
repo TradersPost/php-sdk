@@ -263,7 +263,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -279,8 +279,18 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $strategyId = null,
         ?\TradersPost\Model\SignalPayload $payload = null
     ) {
-        $this->container['strategy_id'] = $strategyId;
-        $this->container['payload'] = $payload;
+        $this->container['strategy_id'] = null;
+
+        if ($strategyId !== null) {
+            $this->setStrategyId($strategyId);
+        }
+
+        $this->container['payload'] = null;
+
+        if ($payload !== null) {
+            $this->setPayload($payload);
+        }
+
     }
 
     /**
@@ -316,7 +326,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStrategyId(): ?string
     {
-        return $this->container['strategy_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strategy_id'] ?? null);
     }
 
     /**
@@ -337,7 +347,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$strategy_id when calling SubmitSignalInput., must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
 
-        $this->container['strategy_id'] = $strategy_id;
+        $this->container['strategy_id'] = $this->held('strategy_id', $strategy_id);
 
         return $this;
     }
@@ -349,7 +359,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPayload(): ?\TradersPost\Model\SignalPayload
     {
-        return $this->container['payload'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['payload'] ?? null);
     }
 
     /**
@@ -365,7 +375,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($payload)) {
             throw new InvalidArgumentException('non-nullable payload cannot be null');
         }
-        $this->container['payload'] = $payload;
+        $this->container['payload'] = $this->held('payload', $payload);
 
         return $this;
     }
@@ -391,7 +401,7 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -402,12 +412,12 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -436,15 +446,60 @@ class SubmitSignalInput implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

@@ -275,7 +275,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $limitPrice = null,
         ?string $pnlAmount = null
     ) {
-        $this->container['percent'] = $percent;
-        $this->container['amount'] = $amount;
-        $this->container['limit_price'] = $limitPrice;
-        $this->container['pnl_amount'] = $pnlAmount;
+        $this->container['percent'] = null;
+
+        if ($percent !== null) {
+            $this->setPercent($percent);
+        }
+
+        $this->container['amount'] = null;
+
+        if ($amount !== null) {
+            $this->setAmount($amount);
+        }
+
+        $this->container['limit_price'] = null;
+
+        if ($limitPrice !== null) {
+            $this->setLimitPrice($limitPrice);
+        }
+
+        $this->container['pnl_amount'] = null;
+
+        if ($pnlAmount !== null) {
+            $this->setPnlAmount($pnlAmount);
+        }
+
     }
 
     /**
@@ -327,7 +347,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPercent(): ?string
     {
-        return $this->container['percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['percent'] ?? null);
     }
 
     /**
@@ -345,7 +365,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['percent'] = $percent;
+        $this->container['percent'] = $this->held('percent', $percent);
 
         return $this;
     }
@@ -357,7 +377,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAmount(): ?string
     {
-        return $this->container['amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['amount'] ?? null);
     }
 
     /**
@@ -375,7 +395,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['amount'] = $amount;
+        $this->container['amount'] = $this->held('amount', $amount);
 
         return $this;
     }
@@ -387,7 +407,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLimitPrice(): ?string
     {
-        return $this->container['limit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_price'] ?? null);
     }
 
     /**
@@ -405,7 +425,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['limit_price'] = $limit_price;
+        $this->container['limit_price'] = $this->held('limit_price', $limit_price);
 
         return $this;
     }
@@ -417,7 +437,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPnlAmount(): ?string
     {
-        return $this->container['pnl_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['pnl_amount'] ?? null);
     }
 
     /**
@@ -435,7 +455,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['pnl_amount'] = $pnl_amount;
+        $this->container['pnl_amount'] = $this->held('pnl_amount', $pnl_amount);
 
         return $this;
     }
@@ -461,7 +481,7 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -472,12 +492,12 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -506,15 +526,60 @@ class SignalTakeProfit implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

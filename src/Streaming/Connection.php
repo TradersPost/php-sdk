@@ -18,7 +18,7 @@ interface Connection
 
     public function send(string $text): void;
 
-    /** Close and wait for the closing handshake; closing twice is harmless. */
+    /** Close and wait for the closing handshake; closing twice is harmless. It must return promptly, since `stop()` waits for it. */
     public function close(int $code = 1000): void;
 
     public function isClosed(): bool;

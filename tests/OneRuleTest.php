@@ -237,7 +237,7 @@ final class OneRuleTest extends TestCase
     /** @return iterable<string, array{string}> */
     public static function protectedHeaders(): iterable
     {
-        foreach (['Authorization', 'authorization', 'AUTHORIZATION', 'Content-Type', 'content-type', 'Accept', 'ACCEPT', 'User-Agent', 'user-agent', 'Idempotency-Key', 'idempotency-key'] as $name) {
+        foreach (['Authorization', 'authorization', 'AUTHORIZATION', 'Content-Type', 'content-type', 'Accept', 'ACCEPT', 'User-Agent', 'user-agent', 'Idempotency-Key', 'idempotency-key', 'Host', 'host'] as $name) {
             yield $name => [$name];
         }
     }

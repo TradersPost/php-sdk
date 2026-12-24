@@ -479,7 +479,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -567,44 +567,234 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $strikePrice = null,
         ?array $extras = null
     ) {
-        $this->container['ticker'] = $ticker;
-        $this->container['action'] = $action;
-        $this->container['sentiment'] = $sentiment;
-        $this->container['quantity'] = $quantity;
-        $this->container['quantity_type'] = $quantityType;
-        $this->container['order_type'] = $orderType;
-        $this->container['limit_price'] = $limitPrice;
-        $this->container['stop_price'] = $stopPrice;
-        $this->container['trail_amount'] = $trailAmount;
-        $this->container['trail_percent'] = $trailPercent;
-        $this->container['price'] = $price;
-        $this->container['signal_price'] = $signalPrice;
-        $this->container['breakeven_offset'] = $breakevenOffset;
-        $this->container['time_in_force'] = $timeInForce;
-        $this->container['extended_hours'] = $extendedHours;
-        $this->container['market_price_type'] = $marketPriceType;
-        $this->container['take_profit'] = $takeProfit;
-        $this->container['stop_loss'] = $stopLoss;
-        $this->container['cancel'] = $cancel;
-        $this->container['cancel_order_type'] = $cancelOrderType;
-        $this->container['cancel_after'] = $cancelAfter;
-        $this->container['reject_after'] = $rejectAfter;
-        $this->container['delay'] = $delay;
-        $this->container['expires_at'] = $expiresAt;
-        $this->container['time'] = $time;
-        $this->container['ignore_trading_windows'] = $ignoreTradingWindows;
-        $this->container['bid_ask_spread_filter'] = $bidAskSpreadFilter;
-        $this->container['bid_ask_spread_filter_percent'] = $bidAskSpreadFilterPercent;
-        $this->container['message'] = $message;
-        $this->container['test'] = $test;
-        $this->container['option_type'] = $optionType;
-        $this->container['intrinsic_value'] = $intrinsicValue;
-        $this->container['expiration_type'] = $expirationType;
-        $this->container['expiration'] = $expiration;
-        $this->container['strike_count'] = $strikeCount;
-        $this->container['strikes_away'] = $strikesAway;
-        $this->container['strike_price'] = $strikePrice;
-        $this->container['extras'] = $extras;
+        $this->container['ticker'] = null;
+
+        if ($ticker !== null) {
+            $this->setTicker($ticker);
+        }
+
+        $this->container['action'] = null;
+
+        if ($action !== null) {
+            $this->setAction($action);
+        }
+
+        $this->container['sentiment'] = null;
+
+        if ($sentiment !== null) {
+            $this->setSentiment($sentiment);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['quantity_type'] = null;
+
+        if ($quantityType !== null) {
+            $this->setQuantityType($quantityType);
+        }
+
+        $this->container['order_type'] = null;
+
+        if ($orderType !== null) {
+            $this->setOrderType($orderType);
+        }
+
+        $this->container['limit_price'] = null;
+
+        if ($limitPrice !== null) {
+            $this->setLimitPrice($limitPrice);
+        }
+
+        $this->container['stop_price'] = null;
+
+        if ($stopPrice !== null) {
+            $this->setStopPrice($stopPrice);
+        }
+
+        $this->container['trail_amount'] = null;
+
+        if ($trailAmount !== null) {
+            $this->setTrailAmount($trailAmount);
+        }
+
+        $this->container['trail_percent'] = null;
+
+        if ($trailPercent !== null) {
+            $this->setTrailPercent($trailPercent);
+        }
+
+        $this->container['price'] = null;
+
+        if ($price !== null) {
+            $this->setPrice($price);
+        }
+
+        $this->container['signal_price'] = null;
+
+        if ($signalPrice !== null) {
+            $this->setSignalPrice($signalPrice);
+        }
+
+        $this->container['breakeven_offset'] = null;
+
+        if ($breakevenOffset !== null) {
+            $this->setBreakevenOffset($breakevenOffset);
+        }
+
+        $this->container['time_in_force'] = null;
+
+        if ($timeInForce !== null) {
+            $this->setTimeInForce($timeInForce);
+        }
+
+        $this->container['extended_hours'] = null;
+
+        if ($extendedHours !== null) {
+            $this->setExtendedHours($extendedHours);
+        }
+
+        $this->container['market_price_type'] = null;
+
+        if ($marketPriceType !== null) {
+            $this->setMarketPriceType($marketPriceType);
+        }
+
+        $this->container['take_profit'] = null;
+
+        if ($takeProfit !== null) {
+            $this->setTakeProfit($takeProfit);
+        }
+
+        $this->container['stop_loss'] = null;
+
+        if ($stopLoss !== null) {
+            $this->setStopLoss($stopLoss);
+        }
+
+        $this->container['cancel'] = null;
+
+        if ($cancel !== null) {
+            $this->setCancel($cancel);
+        }
+
+        $this->container['cancel_order_type'] = null;
+
+        if ($cancelOrderType !== null) {
+            $this->setCancelOrderType($cancelOrderType);
+        }
+
+        $this->container['cancel_after'] = null;
+
+        if ($cancelAfter !== null) {
+            $this->setCancelAfter($cancelAfter);
+        }
+
+        $this->container['reject_after'] = null;
+
+        if ($rejectAfter !== null) {
+            $this->setRejectAfter($rejectAfter);
+        }
+
+        $this->container['delay'] = null;
+
+        if ($delay !== null) {
+            $this->setDelay($delay);
+        }
+
+        $this->container['expires_at'] = null;
+
+        if ($expiresAt !== null) {
+            $this->setExpiresAt($expiresAt);
+        }
+
+        $this->container['time'] = null;
+
+        if ($time !== null) {
+            $this->setTime($time);
+        }
+
+        $this->container['ignore_trading_windows'] = null;
+
+        if ($ignoreTradingWindows !== null) {
+            $this->setIgnoreTradingWindows($ignoreTradingWindows);
+        }
+
+        $this->container['bid_ask_spread_filter'] = null;
+
+        if ($bidAskSpreadFilter !== null) {
+            $this->setBidAskSpreadFilter($bidAskSpreadFilter);
+        }
+
+        $this->container['bid_ask_spread_filter_percent'] = null;
+
+        if ($bidAskSpreadFilterPercent !== null) {
+            $this->setBidAskSpreadFilterPercent($bidAskSpreadFilterPercent);
+        }
+
+        $this->container['message'] = null;
+
+        if ($message !== null) {
+            $this->setMessage($message);
+        }
+
+        $this->container['test'] = null;
+
+        if ($test !== null) {
+            $this->setTest($test);
+        }
+
+        $this->container['option_type'] = null;
+
+        if ($optionType !== null) {
+            $this->setOptionType($optionType);
+        }
+
+        $this->container['intrinsic_value'] = null;
+
+        if ($intrinsicValue !== null) {
+            $this->setIntrinsicValue($intrinsicValue);
+        }
+
+        $this->container['expiration_type'] = null;
+
+        if ($expirationType !== null) {
+            $this->setExpirationType($expirationType);
+        }
+
+        $this->container['expiration'] = null;
+
+        if ($expiration !== null) {
+            $this->setExpiration($expiration);
+        }
+
+        $this->container['strike_count'] = null;
+
+        if ($strikeCount !== null) {
+            $this->setStrikeCount($strikeCount);
+        }
+
+        $this->container['strikes_away'] = null;
+
+        if ($strikesAway !== null) {
+            $this->setStrikesAway($strikesAway);
+        }
+
+        $this->container['strike_price'] = null;
+
+        if ($strikePrice !== null) {
+            $this->setStrikePrice($strikePrice);
+        }
+
+        $this->container['extras'] = null;
+
+        if ($extras !== null) {
+            $this->setExtras($extras);
+        }
+
     }
 
     /**
@@ -647,7 +837,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTicker(): ?string
     {
-        return $this->container['ticker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ticker'] ?? null);
     }
 
     /**
@@ -668,7 +858,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$ticker when calling SignalPayload., must conform to the pattern /^[^=]/.");
         }
 
-        $this->container['ticker'] = $ticker;
+        $this->container['ticker'] = $this->held('ticker', $ticker);
 
         return $this;
     }
@@ -680,7 +870,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAction(): ?\TradersPost\Model\SignalAction
     {
-        return $this->container['action'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['action'] ?? null);
     }
 
     /**
@@ -696,7 +886,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($action)) {
             throw new InvalidArgumentException('non-nullable action cannot be null');
         }
-        $this->container['action'] = $action;
+        $this->container['action'] = $this->held('action', $action);
 
         return $this;
     }
@@ -708,7 +898,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSentiment(): ?string
     {
-        return $this->container['sentiment'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sentiment'] ?? null);
     }
 
     /**
@@ -724,7 +914,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($sentiment)) {
             throw new InvalidArgumentException('non-nullable sentiment cannot be null');
         }
-        $this->container['sentiment'] = $sentiment;
+        $this->container['sentiment'] = $this->held('sentiment', $sentiment);
 
         return $this;
     }
@@ -736,7 +926,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -754,7 +944,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -766,7 +956,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantityType(): ?string
     {
-        return $this->container['quantity_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity_type'] ?? null);
     }
 
     /**
@@ -782,7 +972,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($quantity_type)) {
             throw new InvalidArgumentException('non-nullable quantity_type cannot be null');
         }
-        $this->container['quantity_type'] = $quantity_type;
+        $this->container['quantity_type'] = $this->held('quantity_type', $quantity_type);
 
         return $this;
     }
@@ -794,7 +984,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOrderType(): ?string
     {
-        return $this->container['order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['order_type'] ?? null);
     }
 
     /**
@@ -810,7 +1000,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($order_type)) {
             throw new InvalidArgumentException('non-nullable order_type cannot be null');
         }
-        $this->container['order_type'] = $order_type;
+        $this->container['order_type'] = $this->held('order_type', $order_type);
 
         return $this;
     }
@@ -822,7 +1012,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLimitPrice(): ?string
     {
-        return $this->container['limit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_price'] ?? null);
     }
 
     /**
@@ -840,7 +1030,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['limit_price'] = $limit_price;
+        $this->container['limit_price'] = $this->held('limit_price', $limit_price);
 
         return $this;
     }
@@ -852,7 +1042,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopPrice(): ?string
     {
-        return $this->container['stop_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_price'] ?? null);
     }
 
     /**
@@ -870,7 +1060,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['stop_price'] = $stop_price;
+        $this->container['stop_price'] = $this->held('stop_price', $stop_price);
 
         return $this;
     }
@@ -882,7 +1072,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailAmount(): ?string
     {
-        return $this->container['trail_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_amount'] ?? null);
     }
 
     /**
@@ -900,7 +1090,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['trail_amount'] = $trail_amount;
+        $this->container['trail_amount'] = $this->held('trail_amount', $trail_amount);
 
         return $this;
     }
@@ -912,7 +1102,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailPercent(): ?string
     {
-        return $this->container['trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_percent'] ?? null);
     }
 
     /**
@@ -930,7 +1120,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['trail_percent'] = $trail_percent;
+        $this->container['trail_percent'] = $this->held('trail_percent', $trail_percent);
 
         return $this;
     }
@@ -942,7 +1132,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPrice(): ?string
     {
-        return $this->container['price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['price'] ?? null);
     }
 
     /**
@@ -960,7 +1150,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['price'] = $price;
+        $this->container['price'] = $this->held('price', $price);
 
         return $this;
     }
@@ -972,7 +1162,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSignalPrice(): ?string
     {
-        return $this->container['signal_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['signal_price'] ?? null);
     }
 
     /**
@@ -990,7 +1180,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['signal_price'] = $signal_price;
+        $this->container['signal_price'] = $this->held('signal_price', $signal_price);
 
         return $this;
     }
@@ -1002,7 +1192,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBreakevenOffset(): ?string
     {
-        return $this->container['breakeven_offset'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['breakeven_offset'] ?? null);
     }
 
     /**
@@ -1020,7 +1210,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['breakeven_offset'] = $breakeven_offset;
+        $this->container['breakeven_offset'] = $this->held('breakeven_offset', $breakeven_offset);
 
         return $this;
     }
@@ -1032,7 +1222,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTimeInForce(): ?string
     {
-        return $this->container['time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['time_in_force'] ?? null);
     }
 
     /**
@@ -1048,7 +1238,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($time_in_force)) {
             throw new InvalidArgumentException('non-nullable time_in_force cannot be null');
         }
-        $this->container['time_in_force'] = $time_in_force;
+        $this->container['time_in_force'] = $this->held('time_in_force', $time_in_force);
 
         return $this;
     }
@@ -1060,7 +1250,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExtendedHours(): ?bool
     {
-        return $this->container['extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['extended_hours'] ?? null);
     }
 
     /**
@@ -1076,7 +1266,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($extended_hours)) {
             throw new InvalidArgumentException('non-nullable extended_hours cannot be null');
         }
-        $this->container['extended_hours'] = $extended_hours;
+        $this->container['extended_hours'] = $this->held('extended_hours', $extended_hours);
 
         return $this;
     }
@@ -1088,7 +1278,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMarketPriceType(): ?string
     {
-        return $this->container['market_price_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['market_price_type'] ?? null);
     }
 
     /**
@@ -1104,7 +1294,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($market_price_type)) {
             throw new InvalidArgumentException('non-nullable market_price_type cannot be null');
         }
-        $this->container['market_price_type'] = $market_price_type;
+        $this->container['market_price_type'] = $this->held('market_price_type', $market_price_type);
 
         return $this;
     }
@@ -1116,7 +1306,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTakeProfit(): ?\TradersPost\Model\SignalTakeProfit
     {
-        return $this->container['take_profit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit'] ?? null);
     }
 
     /**
@@ -1132,7 +1322,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($take_profit)) {
             throw new InvalidArgumentException('non-nullable take_profit cannot be null');
         }
-        $this->container['take_profit'] = $take_profit;
+        $this->container['take_profit'] = $this->held('take_profit', $take_profit);
 
         return $this;
     }
@@ -1144,7 +1334,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopLoss(): ?\TradersPost\Model\SignalStopLoss
     {
-        return $this->container['stop_loss'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss'] ?? null);
     }
 
     /**
@@ -1160,7 +1350,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($stop_loss)) {
             throw new InvalidArgumentException('non-nullable stop_loss cannot be null');
         }
-        $this->container['stop_loss'] = $stop_loss;
+        $this->container['stop_loss'] = $this->held('stop_loss', $stop_loss);
 
         return $this;
     }
@@ -1172,7 +1362,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCancel(): ?bool
     {
-        return $this->container['cancel'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel'] ?? null);
     }
 
     /**
@@ -1188,7 +1378,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($cancel)) {
             throw new InvalidArgumentException('non-nullable cancel cannot be null');
         }
-        $this->container['cancel'] = $cancel;
+        $this->container['cancel'] = $this->held('cancel', $cancel);
 
         return $this;
     }
@@ -1200,7 +1390,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCancelOrderType(): ?string
     {
-        return $this->container['cancel_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel_order_type'] ?? null);
     }
 
     /**
@@ -1216,7 +1406,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($cancel_order_type)) {
             throw new InvalidArgumentException('non-nullable cancel_order_type cannot be null');
         }
-        $this->container['cancel_order_type'] = $cancel_order_type;
+        $this->container['cancel_order_type'] = $this->held('cancel_order_type', $cancel_order_type);
 
         return $this;
     }
@@ -1228,7 +1418,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCancelAfter(): ?string
     {
-        return $this->container['cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel_after'] ?? null);
     }
 
     /**
@@ -1246,7 +1436,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['cancel_after'] = $cancel_after;
+        $this->container['cancel_after'] = $this->held('cancel_after', $cancel_after);
 
         return $this;
     }
@@ -1258,7 +1448,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRejectAfter(): ?string
     {
-        return $this->container['reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reject_after'] ?? null);
     }
 
     /**
@@ -1276,7 +1466,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['reject_after'] = $reject_after;
+        $this->container['reject_after'] = $this->held('reject_after', $reject_after);
 
         return $this;
     }
@@ -1288,7 +1478,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDelay(): ?string
     {
-        return $this->container['delay'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['delay'] ?? null);
     }
 
     /**
@@ -1304,7 +1494,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($delay)) {
             throw new InvalidArgumentException('non-nullable delay cannot be null');
         }
-        $this->container['delay'] = $delay;
+        $this->container['delay'] = $this->held('delay', $delay);
 
         return $this;
     }
@@ -1316,7 +1506,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpiresAt(): ?string
     {
-        return $this->container['expires_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expires_at'] ?? null);
     }
 
     /**
@@ -1332,7 +1522,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expires_at)) {
             throw new InvalidArgumentException('non-nullable expires_at cannot be null');
         }
-        $this->container['expires_at'] = $expires_at;
+        $this->container['expires_at'] = $this->held('expires_at', $expires_at);
 
         return $this;
     }
@@ -1344,7 +1534,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTime(): ?string
     {
-        return $this->container['time'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['time'] ?? null);
     }
 
     /**
@@ -1360,7 +1550,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($time)) {
             throw new InvalidArgumentException('non-nullable time cannot be null');
         }
-        $this->container['time'] = $time;
+        $this->container['time'] = $this->held('time', $time);
 
         return $this;
     }
@@ -1372,7 +1562,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getIgnoreTradingWindows(): ?bool
     {
-        return $this->container['ignore_trading_windows'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ignore_trading_windows'] ?? null);
     }
 
     /**
@@ -1388,7 +1578,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($ignore_trading_windows)) {
             throw new InvalidArgumentException('non-nullable ignore_trading_windows cannot be null');
         }
-        $this->container['ignore_trading_windows'] = $ignore_trading_windows;
+        $this->container['ignore_trading_windows'] = $this->held('ignore_trading_windows', $ignore_trading_windows);
 
         return $this;
     }
@@ -1400,7 +1590,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBidAskSpreadFilter(): ?string
     {
-        return $this->container['bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -1418,7 +1608,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['bid_ask_spread_filter'] = $bid_ask_spread_filter;
+        $this->container['bid_ask_spread_filter'] = $this->held('bid_ask_spread_filter', $bid_ask_spread_filter);
 
         return $this;
     }
@@ -1430,7 +1620,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBidAskSpreadFilterPercent(): ?string
     {
-        return $this->container['bid_ask_spread_filter_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['bid_ask_spread_filter_percent'] ?? null);
     }
 
     /**
@@ -1448,7 +1638,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['bid_ask_spread_filter_percent'] = $bid_ask_spread_filter_percent;
+        $this->container['bid_ask_spread_filter_percent'] = $this->held('bid_ask_spread_filter_percent', $bid_ask_spread_filter_percent);
 
         return $this;
     }
@@ -1460,7 +1650,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMessage(): ?string
     {
-        return $this->container['message'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['message'] ?? null);
     }
 
     /**
@@ -1480,7 +1670,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('invalid length for $message when calling SignalPayload., must be smaller than or equal to 255.');
         }
 
-        $this->container['message'] = $message;
+        $this->container['message'] = $this->held('message', $message);
 
         return $this;
     }
@@ -1492,7 +1682,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTest(): ?bool
     {
-        return $this->container['test'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['test'] ?? null);
     }
 
     /**
@@ -1508,7 +1698,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($test)) {
             throw new InvalidArgumentException('non-nullable test cannot be null');
         }
-        $this->container['test'] = $test;
+        $this->container['test'] = $this->held('test', $test);
 
         return $this;
     }
@@ -1520,7 +1710,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOptionType(): ?string
     {
-        return $this->container['option_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['option_type'] ?? null);
     }
 
     /**
@@ -1536,7 +1726,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($option_type)) {
             throw new InvalidArgumentException('non-nullable option_type cannot be null');
         }
-        $this->container['option_type'] = $option_type;
+        $this->container['option_type'] = $this->held('option_type', $option_type);
 
         return $this;
     }
@@ -1548,7 +1738,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getIntrinsicValue(): ?string
     {
-        return $this->container['intrinsic_value'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['intrinsic_value'] ?? null);
     }
 
     /**
@@ -1564,7 +1754,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($intrinsic_value)) {
             throw new InvalidArgumentException('non-nullable intrinsic_value cannot be null');
         }
-        $this->container['intrinsic_value'] = $intrinsic_value;
+        $this->container['intrinsic_value'] = $this->held('intrinsic_value', $intrinsic_value);
 
         return $this;
     }
@@ -1576,7 +1766,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpirationType(): ?string
     {
-        return $this->container['expiration_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_type'] ?? null);
     }
 
     /**
@@ -1592,7 +1782,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expiration_type)) {
             throw new InvalidArgumentException('non-nullable expiration_type cannot be null');
         }
-        $this->container['expiration_type'] = $expiration_type;
+        $this->container['expiration_type'] = $this->held('expiration_type', $expiration_type);
 
         return $this;
     }
@@ -1604,7 +1794,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpiration(): ?string
     {
-        return $this->container['expiration'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration'] ?? null);
     }
 
     /**
@@ -1620,7 +1810,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expiration)) {
             throw new InvalidArgumentException('non-nullable expiration cannot be null');
         }
-        $this->container['expiration'] = $expiration;
+        $this->container['expiration'] = $this->held('expiration', $expiration);
 
         return $this;
     }
@@ -1632,7 +1822,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStrikeCount(): ?string
     {
-        return $this->container['strike_count'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strike_count'] ?? null);
     }
 
     /**
@@ -1650,7 +1840,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['strike_count'] = $strike_count;
+        $this->container['strike_count'] = $this->held('strike_count', $strike_count);
 
         return $this;
     }
@@ -1662,7 +1852,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStrikesAway(): ?string
     {
-        return $this->container['strikes_away'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strikes_away'] ?? null);
     }
 
     /**
@@ -1680,7 +1870,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['strikes_away'] = $strikes_away;
+        $this->container['strikes_away'] = $this->held('strikes_away', $strikes_away);
 
         return $this;
     }
@@ -1692,7 +1882,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStrikePrice(): ?string
     {
-        return $this->container['strike_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strike_price'] ?? null);
     }
 
     /**
@@ -1710,7 +1900,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         }
 
 
-        $this->container['strike_price'] = $strike_price;
+        $this->container['strike_price'] = $this->held('strike_price', $strike_price);
 
         return $this;
     }
@@ -1722,7 +1912,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExtras(): ?array
     {
-        return $this->container['extras'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['extras'] ?? null);
     }
 
     /**
@@ -1738,7 +1928,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($extras)) {
             throw new InvalidArgumentException('non-nullable extras cannot be null');
         }
-        $this->container['extras'] = $extras;
+        $this->container['extras'] = $this->held('extras', $extras);
 
         return $this;
     }
@@ -1764,7 +1954,7 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -1775,12 +1965,12 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -1809,15 +1999,60 @@ class SignalPayload implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

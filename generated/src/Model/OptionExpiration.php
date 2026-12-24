@@ -275,7 +275,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
         ?int $daysToExpiration = null,
         ?array $roots = null
     ) {
-        $this->container['expiration_date'] = $expirationDate;
-        $this->container['type'] = $type;
-        $this->container['days_to_expiration'] = $daysToExpiration;
-        $this->container['roots'] = $roots;
+        $this->container['expiration_date'] = null;
+
+        if ($expirationDate !== null) {
+            $this->setExpirationDate($expirationDate);
+        }
+
+        $this->container['type'] = null;
+
+        if ($type !== null) {
+            $this->setType($type);
+        }
+
+        $this->container['days_to_expiration'] = null;
+
+        if ($daysToExpiration !== null) {
+            $this->setDaysToExpiration($daysToExpiration);
+        }
+
+        $this->container['roots'] = null;
+
+        if ($roots !== null) {
+            $this->setRoots($roots);
+        }
+
     }
 
     /**
@@ -339,7 +359,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpirationDate(): ?string
     {
-        return $this->container['expiration_date'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_date'] ?? null);
     }
 
     /**
@@ -355,7 +375,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expiration_date)) {
             throw new InvalidArgumentException('non-nullable expiration_date cannot be null');
         }
-        $this->container['expiration_date'] = $expiration_date;
+        $this->container['expiration_date'] = $this->held('expiration_date', $expiration_date);
 
         return $this;
     }
@@ -367,7 +387,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getType(): ?\TradersPost\Model\ExpirationType
     {
-        return $this->container['type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['type'] ?? null);
     }
 
     /**
@@ -383,7 +403,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
         }
-        $this->container['type'] = $type;
+        $this->container['type'] = $this->held('type', $type);
 
         return $this;
     }
@@ -395,7 +415,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDaysToExpiration(): ?int
     {
-        return $this->container['days_to_expiration'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['days_to_expiration'] ?? null);
     }
 
     /**
@@ -411,7 +431,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($days_to_expiration)) {
             throw new InvalidArgumentException('non-nullable days_to_expiration cannot be null');
         }
-        $this->container['days_to_expiration'] = $days_to_expiration;
+        $this->container['days_to_expiration'] = $this->held('days_to_expiration', $days_to_expiration);
 
         return $this;
     }
@@ -423,7 +443,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRoots(): ?array
     {
-        return $this->container['roots'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['roots'] ?? null);
     }
 
     /**
@@ -439,7 +459,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($roots)) {
             throw new InvalidArgumentException('non-nullable roots cannot be null');
         }
-        $this->container['roots'] = $roots;
+        $this->container['roots'] = $this->held('roots', $roots);
 
         return $this;
     }
@@ -465,7 +485,7 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -476,12 +496,12 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -510,15 +530,60 @@ class OptionExpiration implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

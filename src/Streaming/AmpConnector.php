@@ -7,12 +7,17 @@ namespace TradersPost\Streaming;
 use Amp\Cancellation;
 use Amp\Http\Client\HttpClient;
 use Amp\Http\Client\HttpException;
+use Amp\Socket\ConnectContext;
 use Amp\Websocket\Client\Rfc6455ConnectionFactory;
 use Amp\Websocket\Client\Rfc6455Connector;
 use Amp\Websocket\Client\WebsocketConnectException;
 use Amp\Websocket\Client\WebsocketConnector;
 use Amp\Websocket\Client\WebsocketHandshake;
 use Amp\Websocket\Parser\Rfc6455ParserFactory;
+use TradersPost\Exception\ApiErrorException;
+use TradersPost\Exception\TransportError;
+
+use function Amp\async;
 
 /**
  * The default connector, on amphp/websocket-client (a Composer `suggest`: `composer require amphp/websocket-client`).
@@ -23,6 +28,9 @@ use Amp\Websocket\Parser\Rfc6455ParserFactory;
  */
 final class AmpConnector implements Connector
 {
+    /** How long a close waits for the gateway's answer before the socket is dropped, in seconds. */
+    private const CLOSE_WAIT = 1;
+
     private readonly WebsocketConnector $inner;
 
     /**
@@ -33,23 +41,44 @@ final class AmpConnector implements Connector
     {
         Dependencies::require();
 
-        $this->inner = $inner ?? new Rfc6455Connector(new Rfc6455ConnectionFactory(parserFactory: new Rfc6455ParserFactory(messageSizeLimit: $messageSizeLimit)), $httpClient);
+        $this->inner = $inner ?? new Rfc6455Connector(new Rfc6455ConnectionFactory(parserFactory: new Rfc6455ParserFactory(messageSizeLimit: $messageSizeLimit), closePeriod: self::CLOSE_WAIT), $httpClient ?? OneAttemptConnector::client((new ConnectContext())->withTcpNoDelay()));
     }
 
-    public function connect(string $url, string $ticket, string $subprotocol, ?Cancellation $cancellation = null): Connection
+    public function connect(#[\SensitiveParameter] string $url, #[\SensitiveParameter] string $ticket, string $subprotocol, ?Cancellation $cancellation = null): Connection
     {
         $handshake = (new WebsocketHandshake($url))
             ->withHeader('Authorization', 'Bearer ' . $ticket)
             ->withHeader('Sec-WebSocket-Protocol', $subprotocol);
 
-        try {
-            return new AmpConnection($this->inner->connect($handshake, $cancellation));
-        } catch (WebsocketConnectException $e) {
-            $retry = $e->getResponse()->getHeader('retry-after');
+        // In a fiber of its own, which answers only what the errors below need: PHP records in every trace what a fiber was resumed with,
+        // and the library's response and exceptions hold the request, whose header holds the ticket.
+        $inner = $this->inner;
+        $answer = async(static function () use ($inner, $handshake, $cancellation, $ticket): AmpConnection|array {
+            try {
+                return new AmpConnection($inner->connect($handshake, $cancellation));
+            } catch (\Amp\CancelledException $e) {
+                \TradersPost\Internal\Traces::withoutArguments($e);
 
-            throw new HandshakeFailed($e->getResponse()->getStatus(), $retry !== null && ctype_digit($retry) ? (int) $retry : null, $e);
-        } catch (HttpException $e) {
-            throw new ConnectFailed('The stream could not connect: ' . $e::class, $e);
+                throw $e;
+            } catch (WebsocketConnectException $e) {
+                $retry = ApiErrorException::retryAfterOf($e->getResponse()->getHeader('retry-after') ?? '');
+
+                return ['status' => $e->getResponse()->getStatus(), 'retryAfter' => $retry === null ? null : (int) ceil($retry)];
+            } catch (HttpException $e) {
+                return ['class' => $e::class, 'message' => str_replace($ticket, '***', $e->getMessage())];
+            }
+        })->await();
+
+        if ($answer instanceof AmpConnection) {
+            return $answer;
         }
+
+        // nothing of the library's exception is chained: its response holds the request
+        if (isset($answer['status'])) {
+            throw new HandshakeFailed($answer['status'], $answer['retryAfter']);
+        }
+
+        // its words are kept for diagnosis, in an exception of our own
+        throw new ConnectFailed('The stream could not connect: ' . $answer['class'], new TransportError($answer['class'], $answer['message']));
     }
 }

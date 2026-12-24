@@ -839,89 +839,90 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
 
     /**
      * Constructor: every property is a named argument, so a typo is an error and an editor completes the names. A property left out
-     * (or null) is unset: it is not sent. To send an explicit null for a nullable property, call its setter with null.
+     * is unset: it is not sent. A null argument is the same, unless the property's default is `Omitted::Value`: then null is sent, which
+     * clears the setting. Calling the setter of a nullable property with null sends null too.
      *
-     * @param \TradersPost\Model\AllowedSides|null|null $sides Which direction buy, sell, add and resize signals may trade: `both` long and short, `long` only long (a sell with no long position to exit is rejected), `short` only short. `reverse` signals ignore it, and `short` needs a broker that can short the asset class. Default: `long`.
+     * @param \TradersPost\Model\AllowedSides|null|null|\TradersPost\Omitted $sides Which direction buy, sell, add and resize signals may trade: `both` long and short, `long` only long (a sell with no long position to exit is rejected), `short` only short. `reverse` signals ignore it, and `short` needs a broker that can short the asset class. Default: `long`.
      * @param bool|null|null $sidesSwappingEnabled When true, a buy or sell for the opposite side exits the open position and opens one on the other side in one signal (long 5, then sell 10: exit 5 and go short 10). When false the opposite signal only exits. `reverse` signals always swap. Default: false.
      * @param bool|null|null $sidesIsolated When true, no signal may exit an open position on the side that is not traded (a `long` setup never exits a short opened elsewhere). Only valid when `sides` is `long` or `short`. Default: false.
      * @param bool|null|null $ignoreExits When true, exit signals are received and logged but never place an order; entries and same-side adds still run. A resize to a smaller position counts as an exit and is ignored too. Default: false.
-     * @param \TradersPost\Model\AssetClass|null|null $assetClass What is traded: us_equity (US stocks and ETFs), option (equity and ETF options), index_options (options on an index), futures, crypto (crypto pairs) or forex (currency pairs written BASE/QUOTE, such as EUR/USD). `crypto_futures` is an asset class of orders and positions that a strategy does not trade: it is a 422. It decides which tickers are valid and which settings apply: option contract scanning only applies to option and index_options, extended hours only to us_equity, futures cannot use the dynamic quantity methods, and fractional quantity cannot be used with options, futures or forex. Default: us_equity.
-     * @param \TradersPost\Model\OptionTypeFilter|null|null $optionType Which option contracts signals trade: `both` buys calls on buy and puts on sell, `call` buys calls on buy and sells calls short on sell, `put` buys puts on buy and sells puts short on sell (see `invert_puts`). Only for `option` and `index_options`.
+     * @param \TradersPost\Model\AssetClass|null|null|\TradersPost\Omitted $assetClass What is traded: us_equity (US stocks and ETFs), option (equity and ETF options), index_options (options on an index), futures, crypto (crypto pairs) or forex (currency pairs written BASE/QUOTE, such as EUR/USD). `crypto_futures` is an asset class of orders and positions that a strategy does not trade: it is a 422. It decides which tickers are valid and which settings apply: option contract scanning only applies to option and index_options, extended hours only to us_equity, futures cannot use the dynamic quantity methods, and fractional quantity cannot be used with options, futures or forex. Default: us_equity.
+     * @param \TradersPost\Model\OptionTypeFilter|null|null|\TradersPost\Omitted $optionType Which option contracts signals trade: `both` buys calls on buy and puts on sell, `call` buys calls on buy and sells calls short on sell, `put` buys puts on buy and sells puts short on sell (see `invert_puts`). Only for `option` and `index_options`.
      * @param bool|null|null $invertPuts When true, buy and sell are swapped for puts, so they follow the direction of the underlying: buy sells puts short and sell buys puts. Used when `option_type` is `put` or the signal names a put; with `option_type` `both` puts are always inverted. Default: false.
-     * @param \TradersPost\Model\IntrinsicValue|null|null $intrinsicValue Which contract the option scan picks: `itm` in the money (a call with a strike below the underlying price, a put above it) or `otm` out of the money. Only for `option` and `index_options`.
-     * @param \TradersPost\Model\ExpirationType|null|null $expirationType Limits the option scan to one expiration series: `zero_dte` expires today, `end_of_month` and `quarterly` at the end of a month or quarter, `leaps` are long dated, the others are the series of their name. Empty scans every series. Only for `option` and `index_options`.
-     * @param string|null|null $expiration Earliest option expiration to pick: a date (`2026-03-20`) or a relative date such as `+1 month`. Earlier expirations are skipped and the next listed one, within `expiration_type`, is used. Only for `option` and `index_options`.
-     * @param int|null|null $strikeCount How many strikes around the money to request from the broker when picking a contract, an even number (`12` gives 6 in the money and 6 out of the money). Too few can leave no contract to pick. Only for `option` and `index_options`. Default: 12.
-     * @param int|null|null $strikesAway Which strike to pick, counted from at the money: `1` is the first strike away, `2` the second. At most half of `strike_count`. Only for `option` and `index_options`.
-     * @param \TradersPost\Model\QuantityCalculationMethod|null|null $quantityCalculationMethod How the size of each entry is worked out, each method with its own member: `fixed_quantity` takes `quantity`, `amount_per_position` spends `amount_per_position` dollars, `risk_per_position` risks `risk_per_position` dollars at the stop, `risk_percent_per_position` risks that percent of equity at the stop, `percent_of_equity` spends `percent_of_buying_power` percent of equity. Send only the member of the chosen method: values for two methods, or a method without its value, are rejected. On a PATCH that switches the method, send the previous method's member as `null` in the same call (`{\"quantity_calculation_method\": \"amount_per_position\", \"amount_per_position\": \"1000\", \"quantity\": null}`), or it is a `422` that names it. Futures only take `fixed_quantity`.
-     * @param string|null|null $amountPerPosition Dollar value of every entry, with `quantity_calculation_method` `amount_per_position`: the quantity is this amount divided by the entry price (`1000` at a price of 100 buys 10).
-     * @param string|null|null $riskPerPosition Most dollars to lose if the stop loss is hit, with `quantity_calculation_method` `risk_per_position`: the quantity is this amount divided by the distance between entry and stop. Needs a stop loss, from the setup or the signal, that is not a `pnl` stop loss.
-     * @param string|null|null $riskPercentPerPosition Most to lose if the stop loss is hit, as a percent of account equity (`0.25` is 0.25%), with `quantity_calculation_method` `risk_percent_per_position`. Needs a stop loss that is not a `pnl` stop loss, and a broker account to read equity from.
-     * @param string|null|null $percentOfBuyingPower Value of every entry as a percent of account equity (`10` is 10%), with `quantity_calculation_method` `percent_of_equity`: the quantity is that value divided by the entry price. Needs a broker account to read equity from.
-     * @param string|null|null $quantity Number of shares, contracts or coins in every entry, with `quantity_calculation_method` `fixed_quantity`. A fraction needs `use_fractional_quantity` and a broker that supports it.
-     * @param string|null|null $signalQuantityMultiplier Multiplies the quantity a signal carries (`2.5` turns 2 into 5). Applies when `use_signal_quantity` is true, and always to resize signals. A result below 1 is raised to 1 unless `use_fractional_quantity` is on. Empty: no scaling.
-     * @param \TradersPost\Model\ProfitLossValueType|null|null $takeProfitValueType How the take profit leg sent with the entry is set: `percent` of the entry price (`take_profit_percent`), a dollar `amount` from the entry price (`take_profit_amount`) or a `pnl` profit target in dollars (`take_profit_pnl_amount`). Sending only one of those members picks its type, and switching type clears the others. Needs a broker that attaches exit legs to entries. Empty: no take profit.
-     * @param string|null|null $takeProfitPercent Take profit as a percent of the entry price (`10` puts the limit at 110 for a long entry at 100), with `take_profit_value_type` `percent`. Not with `use_fractional_quantity`.
-     * @param string|null|null $takeProfitAmount Take profit as a dollar distance from the entry price (`10` puts the limit at 110 for a long entry at 100), with `take_profit_value_type` `amount`.
-     * @param string|null|null $takeProfitPnlAmount Take profit as a profit target in dollars for the whole position, turned into a price with the planned quantity and the point value of the symbol (the contract multiplier for options), with `take_profit_value_type` `pnl`.
-     * @param \TradersPost\Model\ProfitLossValueType|null|null $stopLossValueType How the stop loss leg sent with the entry is set: `percent` of the entry price (`stop_loss_percent`), a dollar `amount` from the entry price (`stop_loss_amount`) or a `pnl` loss cap in dollars (`stop_loss_pnl_amount`, only with `stop_loss_type` `stop` or `stop_limit`). Sending only one of those members picks its type, and switching type clears the others. Default: `percent`.
-     * @param string|null|null $stopLossPercent Stop loss as a percent of the entry price (`10` puts the stop at 90 for a long entry at 100), with `stop_loss_value_type` `percent`. Not with `use_fractional_quantity`. For a `trailing_stop` it is the trail, and the broker may limit it further.
-     * @param string|null|null $stopLossAmount Stop loss as a dollar distance from the entry price (`10` puts the stop at 90 for a long entry at 100), with `stop_loss_value_type` `amount`. For a `trailing_stop` it is the trail.
-     * @param string|null|null $stopLossPnlAmount Stop loss as a loss cap in dollars for the whole position, turned into a price with the planned quantity and the point value of the symbol, with `stop_loss_value_type` `pnl`. Not with a `trailing_stop` or with the `risk_per_position` and `risk_percent_per_position` quantity methods.
+     * @param \TradersPost\Model\IntrinsicValue|null|null|\TradersPost\Omitted $intrinsicValue Which contract the option scan picks: `itm` in the money (a call with a strike below the underlying price, a put above it) or `otm` out of the money. Only for `option` and `index_options`.
+     * @param \TradersPost\Model\ExpirationType|null|null|\TradersPost\Omitted $expirationType Limits the option scan to one expiration series: `zero_dte` expires today, `end_of_month` and `quarterly` at the end of a month or quarter, `leaps` are long dated, the others are the series of their name. Empty scans every series. Only for `option` and `index_options`.
+     * @param string|null|null|\TradersPost\Omitted $expiration Earliest option expiration to pick: a date (`2026-03-20`) or a relative date such as `+1 month`. Earlier expirations are skipped and the next listed one, within `expiration_type`, is used. Only for `option` and `index_options`.
+     * @param int|null|null|\TradersPost\Omitted $strikeCount How many strikes around the money to request from the broker when picking a contract, an even number (`12` gives 6 in the money and 6 out of the money). Too few can leave no contract to pick. Only for `option` and `index_options`. Default: 12.
+     * @param int|null|null|\TradersPost\Omitted $strikesAway Which strike to pick, counted from at the money: `1` is the first strike away, `2` the second. At most half of `strike_count`. Only for `option` and `index_options`.
+     * @param \TradersPost\Model\QuantityCalculationMethod|null|null|\TradersPost\Omitted $quantityCalculationMethod How the size of each entry is worked out, each method with its own member: `fixed_quantity` takes `quantity`, `amount_per_position` spends `amount_per_position` dollars, `risk_per_position` risks `risk_per_position` dollars at the stop, `risk_percent_per_position` risks that percent of equity at the stop, `percent_of_equity` spends `percent_of_buying_power` percent of equity. Send only the member of the chosen method: values for two methods, or a method without its value, are rejected. On a PATCH that switches the method, send the previous method's member as `null` in the same call (`{\"quantity_calculation_method\": \"amount_per_position\", \"amount_per_position\": \"1000\", \"quantity\": null}`), or it is a `422` that names it. Futures only take `fixed_quantity`.
+     * @param string|null|null|\TradersPost\Omitted $amountPerPosition Dollar value of every entry, with `quantity_calculation_method` `amount_per_position`: the quantity is this amount divided by the entry price (`1000` at a price of 100 buys 10).
+     * @param string|null|null|\TradersPost\Omitted $riskPerPosition Most dollars to lose if the stop loss is hit, with `quantity_calculation_method` `risk_per_position`: the quantity is this amount divided by the distance between entry and stop. Needs a stop loss, from the setup or the signal, that is not a `pnl` stop loss.
+     * @param string|null|null|\TradersPost\Omitted $riskPercentPerPosition Most to lose if the stop loss is hit, as a percent of account equity (`0.25` is 0.25%), with `quantity_calculation_method` `risk_percent_per_position`. Needs a stop loss that is not a `pnl` stop loss, and a broker account to read equity from.
+     * @param string|null|null|\TradersPost\Omitted $percentOfBuyingPower Value of every entry as a percent of account equity (`10` is 10%), with `quantity_calculation_method` `percent_of_equity`: the quantity is that value divided by the entry price. Needs a broker account to read equity from.
+     * @param string|null|null|\TradersPost\Omitted $quantity Number of shares, contracts or coins in every entry, with `quantity_calculation_method` `fixed_quantity`. A fraction needs `use_fractional_quantity` and a broker that supports it.
+     * @param string|null|null|\TradersPost\Omitted $signalQuantityMultiplier Multiplies the quantity a signal carries (`2.5` turns 2 into 5). Applies when `use_signal_quantity` is true, and always to resize signals. A result below 1 is raised to 1 unless `use_fractional_quantity` is on. Empty: no scaling.
+     * @param \TradersPost\Model\ProfitLossValueType|null|null|\TradersPost\Omitted $takeProfitValueType How the take profit leg sent with the entry is set: `percent` of the entry price (`take_profit_percent`), a dollar `amount` from the entry price (`take_profit_amount`) or a `pnl` profit target in dollars (`take_profit_pnl_amount`). Sending only one of those members picks its type, and switching type clears the others. Needs a broker that attaches exit legs to entries. Empty: no take profit.
+     * @param string|null|null|\TradersPost\Omitted $takeProfitPercent Take profit as a percent of the entry price (`10` puts the limit at 110 for a long entry at 100), with `take_profit_value_type` `percent`. Not with `use_fractional_quantity`.
+     * @param string|null|null|\TradersPost\Omitted $takeProfitAmount Take profit as a dollar distance from the entry price (`10` puts the limit at 110 for a long entry at 100), with `take_profit_value_type` `amount`.
+     * @param string|null|null|\TradersPost\Omitted $takeProfitPnlAmount Take profit as a profit target in dollars for the whole position, turned into a price with the planned quantity and the point value of the symbol (the contract multiplier for options), with `take_profit_value_type` `pnl`.
+     * @param \TradersPost\Model\ProfitLossValueType|null|null|\TradersPost\Omitted $stopLossValueType How the stop loss leg sent with the entry is set: `percent` of the entry price (`stop_loss_percent`), a dollar `amount` from the entry price (`stop_loss_amount`) or a `pnl` loss cap in dollars (`stop_loss_pnl_amount`, only with `stop_loss_type` `stop` or `stop_limit`). Sending only one of those members picks its type, and switching type clears the others. Default: `percent`.
+     * @param string|null|null|\TradersPost\Omitted $stopLossPercent Stop loss as a percent of the entry price (`10` puts the stop at 90 for a long entry at 100), with `stop_loss_value_type` `percent`. Not with `use_fractional_quantity`. For a `trailing_stop` it is the trail, and the broker may limit it further.
+     * @param string|null|null|\TradersPost\Omitted $stopLossAmount Stop loss as a dollar distance from the entry price (`10` puts the stop at 90 for a long entry at 100), with `stop_loss_value_type` `amount`. For a `trailing_stop` it is the trail.
+     * @param string|null|null|\TradersPost\Omitted $stopLossPnlAmount Stop loss as a loss cap in dollars for the whole position, turned into a price with the planned quantity and the point value of the symbol, with `stop_loss_value_type` `pnl`. Not with a `trailing_stop` or with the `risk_per_position` and `risk_percent_per_position` quantity methods.
      * @param bool|null|null $allowAddToPosition When true, a buy or sell for a ticker that already has an open position on the same side adds to it; when false that signal is rejected. `add` signals always add and `resize` signals ignore it. Default: false.
      * @param bool|null|null $allowEntryExtendedHours Send entry orders as extended hours orders, for `us_equity` only. A `market` entry is a market order while the market is open and an extended hours limit order while it is closed. Default: false.
      * @param bool|null|null $allowExitExtendedHours Send exit orders as extended hours orders, for `us_equity` only. A `market` exit is a market order while the market is open and an extended hours limit order while it is closed. Default: false.
-     * @param \TradersPost\Model\AmountOrPercent|null|null $entryTrailType Unit of an entry trailing stop: `percent` uses `entry_trail_percent`, `amount` uses `entry_trail_amount`. Only kept with `entry_order_type` `trailing_stop`; another entry order type clears both trail values. Default: `percent`.
-     * @param string|null|null $entryTrailAmount How far an entry trailing stop follows the price, in dollars, with `entry_order_type` `trailing_stop` and `entry_trail_type` `amount`.
-     * @param string|null|null $entryTrailPercent How far an entry trailing stop follows the price, as a percent (`0.5` is 0.5%), with `entry_order_type` `trailing_stop` and `entry_trail_type` `percent`.
-     * @param \TradersPost\Model\AmountOrPercent|null|null $entryBidAskSpreadValueType Unit of the entry spread cap: `amount` uses `entry_bid_ask_spread_filter`, `percent` uses `entry_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
-     * @param string|null|null $entryBidAskSpreadFilter Entry spread cap in the quote currency (`0.02` is 2 cents): an entry is rejected when the live ask minus bid is wider. With `entry_bid_ask_spread_value_type` `amount`. Null turns the cap off.
-     * @param string|null|null $entryBidAskSpreadFilterPercent Entry spread cap as a percent of the midpoint of bid and ask (`0.5` is 0.5%): an entry is rejected when the live spread is wider. With `entry_bid_ask_spread_value_type` `percent`. Null turns the cap off.
+     * @param \TradersPost\Model\AmountOrPercent|null|null|\TradersPost\Omitted $entryTrailType Unit of an entry trailing stop: `percent` uses `entry_trail_percent`, `amount` uses `entry_trail_amount`. Only kept with `entry_order_type` `trailing_stop`; another entry order type clears both trail values. Default: `percent`.
+     * @param string|null|null|\TradersPost\Omitted $entryTrailAmount How far an entry trailing stop follows the price, in dollars, with `entry_order_type` `trailing_stop` and `entry_trail_type` `amount`.
+     * @param string|null|null|\TradersPost\Omitted $entryTrailPercent How far an entry trailing stop follows the price, as a percent (`0.5` is 0.5%), with `entry_order_type` `trailing_stop` and `entry_trail_type` `percent`.
+     * @param \TradersPost\Model\AmountOrPercent|null|null|\TradersPost\Omitted $entryBidAskSpreadValueType Unit of the entry spread cap: `amount` uses `entry_bid_ask_spread_filter`, `percent` uses `entry_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
+     * @param string|null|null|\TradersPost\Omitted $entryBidAskSpreadFilter Entry spread cap in the quote currency (`0.02` is 2 cents): an entry is rejected when the live ask minus bid is wider. With `entry_bid_ask_spread_value_type` `amount`. Null turns the cap off.
+     * @param string|null|null|\TradersPost\Omitted $entryBidAskSpreadFilterPercent Entry spread cap as a percent of the midpoint of bid and ask (`0.5` is 0.5%): an entry is rejected when the live spread is wider. With `entry_bid_ask_spread_value_type` `percent`. Null turns the cap off.
      * @param bool|null|null $useSignalEntryBidAskSpreadFilter When true, a signal's `bidAskSpreadFilter` or `bidAskSpreadFilterPercent` (not both) replaces the entry spread cap for that signal; when false it is ignored. Default: true.
-     * @param int|null|null $entryCancelAfter Seconds after which an entry order that is still open is canceled (a partly filled one has its open rest canceled). Null never cancels entries automatically.
+     * @param int|null|null|\TradersPost\Omitted $entryCancelAfter Seconds after which an entry order that is still open is canceled (a partly filled one has its open rest canceled). Null never cancels entries automatically.
      * @param bool|null|null $useSignalEntryCancelAfter When true, a signal's `cancelAfter` (seconds) replaces `entry_cancel_after` for its entry order; when false it is ignored. Default: true.
-     * @param int|null|null $entryRejectAfter Rejects an entry whose signal is older than this many seconds, counted from the signal's `time` or, without it, from when the webhook received it, plus the signal's `delay`. Null turns the check off.
+     * @param int|null|null|\TradersPost\Omitted $entryRejectAfter Rejects an entry whose signal is older than this many seconds, counted from the signal's `time` or, without it, from when the webhook received it, plus the signal's `delay`. Null turns the check off.
      * @param bool|null|null $useSignalEntryRejectAfter When true, a signal's `rejectAfter` (seconds) replaces `entry_reject_after` for entries; when false it is ignored. Default: true.
-     * @param \TradersPost\Model\AmountOrPercent|null|null $exitTrailType Unit of an exit trailing stop: `percent` uses `exit_trail_percent`, `amount` uses `exit_trail_amount`. Only kept with `exit_order_type` `trailing_stop`; another exit order type clears both trail values. Default: `percent`.
-     * @param string|null|null $exitTrailAmount How far an exit trailing stop follows the price, in dollars, with `exit_order_type` `trailing_stop` and `exit_trail_type` `amount`.
-     * @param string|null|null $exitTrailPercent How far an exit trailing stop follows the price, as a percent (`0.5` is 0.5%), with `exit_order_type` `trailing_stop` and `exit_trail_type` `percent`.
-     * @param int|null|null $exitCancelAfter Seconds after which an exit order that is still open is canceled (a partly filled one has its open rest canceled). Null never cancels exits automatically.
+     * @param \TradersPost\Model\AmountOrPercent|null|null|\TradersPost\Omitted $exitTrailType Unit of an exit trailing stop: `percent` uses `exit_trail_percent`, `amount` uses `exit_trail_amount`. Only kept with `exit_order_type` `trailing_stop`; another exit order type clears both trail values. Default: `percent`.
+     * @param string|null|null|\TradersPost\Omitted $exitTrailAmount How far an exit trailing stop follows the price, in dollars, with `exit_order_type` `trailing_stop` and `exit_trail_type` `amount`.
+     * @param string|null|null|\TradersPost\Omitted $exitTrailPercent How far an exit trailing stop follows the price, as a percent (`0.5` is 0.5%), with `exit_order_type` `trailing_stop` and `exit_trail_type` `percent`.
+     * @param int|null|null|\TradersPost\Omitted $exitCancelAfter Seconds after which an exit order that is still open is canceled (a partly filled one has its open rest canceled). Null never cancels exits automatically.
      * @param bool|null|null $useSignalExitCancelAfter When true, a signal's `cancelAfter` (seconds) replaces `exit_cancel_after` for its exit order; when false it is ignored. Default: true.
-     * @param \TradersPost\Model\AmountOrPercent|null|null $exitBidAskSpreadValueType Unit of the exit spread cap: `amount` uses `exit_bid_ask_spread_filter`, `percent` uses `exit_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
-     * @param string|null|null $exitBidAskSpreadFilter Exit spread cap in the quote currency (`0.02` is 2 cents): an exit is rejected when the live ask minus bid is wider. With `exit_bid_ask_spread_value_type` `amount`. Null turns the cap off.
-     * @param string|null|null $exitBidAskSpreadFilterPercent Exit spread cap as a percent of the midpoint of bid and ask (`0.5` is 0.5%): an exit is rejected when the live spread is wider. With `exit_bid_ask_spread_value_type` `percent`. Null turns the cap off.
+     * @param \TradersPost\Model\AmountOrPercent|null|null|\TradersPost\Omitted $exitBidAskSpreadValueType Unit of the exit spread cap: `amount` uses `exit_bid_ask_spread_filter`, `percent` uses `exit_bid_ask_spread_filter_percent`. Only one of the two may be set; sending one clears the other. The cap is off when neither is set, and is not applied for a broker without quotes.
+     * @param string|null|null|\TradersPost\Omitted $exitBidAskSpreadFilter Exit spread cap in the quote currency (`0.02` is 2 cents): an exit is rejected when the live ask minus bid is wider. With `exit_bid_ask_spread_value_type` `amount`. Null turns the cap off.
+     * @param string|null|null|\TradersPost\Omitted $exitBidAskSpreadFilterPercent Exit spread cap as a percent of the midpoint of bid and ask (`0.5` is 0.5%): an exit is rejected when the live spread is wider. With `exit_bid_ask_spread_value_type` `percent`. Null turns the cap off.
      * @param bool|null|null $useSignalExitBidAskSpreadFilter When true, a signal's `bidAskSpreadFilter` or `bidAskSpreadFilterPercent` (not both) replaces the exit spread cap for that signal; when false it is ignored. Default: true.
-     * @param int|null|null $exitRejectAfter Rejects an exit whose signal is older than this many seconds, counted from the signal's `time` or, without it, from when the webhook received it, plus the signal's `delay`. Null turns the check off.
+     * @param int|null|null|\TradersPost\Omitted $exitRejectAfter Rejects an exit whose signal is older than this many seconds, counted from the signal's `time` or, without it, from when the webhook received it, plus the signal's `delay`. Null turns the check off.
      * @param bool|null|null $useSignalExitRejectAfter When true, a signal's `rejectAfter` (seconds) replaces `exit_reject_after` for exits; when false it is ignored. Default: true.
      * @param bool|null|null $cancelEnabled When true, the open orders of the ticker are canceled before every new entry or exit, and the trade waits for them to close (see `cancel_wait_timeout`). Needed when broker-held take profit or stop loss orders would block an exit; slower, as it reads the open orders from the broker. Default: false.
-     * @param int|null|null $cancelWaitTimeout With `cancel_enabled`: the most seconds to wait for the canceled orders to close. If they are still open the trade fails and the new order is not sent. Null: 120.
-     * @param int|null|null $exitWaitTimeout When one signal exits a position and enters the other side: the most seconds to wait for the exit to fill before sending the entry. If it does not fill, the trade fails and no entry is sent. Null: 120.
+     * @param int|null|null|\TradersPost\Omitted $cancelWaitTimeout With `cancel_enabled`: the most seconds to wait for the canceled orders to close. If they are still open the trade fails and the new order is not sent. Null: 120.
+     * @param int|null|null|\TradersPost\Omitted $exitWaitTimeout When one signal exits a position and enters the other side: the most seconds to wait for the exit to fill before sending the entry. If it does not fill, the trade fails and no entry is sent. Null: 120.
      * @param bool|null|null $retryFailedToPlan When true, a trade that fails before any order is sent is retried, as set by `retry_max_retries`, `retry_delay_milliseconds`, `retry_multiplier` and `retry_max_delay_milliseconds`. A trade is never retried after an order was sent. Default: false.
-     * @param int|null|null $retryMaxRetries With `retry_failed_to_plan`: how many times to retry before giving up.
-     * @param int|null|null $retryDelayMilliseconds With `retry_failed_to_plan`: milliseconds to wait before the first retry (`1000` is one second).
-     * @param string|null|null $retryMultiplier With `retry_failed_to_plan`: each retry waits this many times longer than the one before (a delay of 1000 and a multiplier of 2 retry after 1, 2 and 4 seconds).
-     * @param int|null|null $retryMaxDelayMilliseconds With `retry_failed_to_plan`: the longest wait between retries in milliseconds, however far `retry_multiplier` grows the delay.
+     * @param int|null|null|\TradersPost\Omitted $retryMaxRetries With `retry_failed_to_plan`: how many times to retry before giving up.
+     * @param int|null|null|\TradersPost\Omitted $retryDelayMilliseconds With `retry_failed_to_plan`: milliseconds to wait before the first retry (`1000` is one second).
+     * @param string|null|null|\TradersPost\Omitted $retryMultiplier With `retry_failed_to_plan`: each retry waits this many times longer than the one before (a delay of 1000 and a multiplier of 2 retry after 1, 2 and 4 seconds).
+     * @param int|null|null|\TradersPost\Omitted $retryMaxDelayMilliseconds With `retry_failed_to_plan`: the longest wait between retries in milliseconds, however far `retry_multiplier` grows the delay.
      * @param bool|null|null $tradeLockingEnabled When true, only one trade at a time runs for the same broker account and symbol: a second one waits until the first has sent its orders (it does not wait for fills). Cannot be turned off for brokers that take one order at a time, such as Interactive Brokers. Default: false for a strategy; a new subscription takes its strategy's value when the strategy applies `defaults`, else true.
      * @param bool|null|null $subtractExitQuantity For a signal that exits a position and enters the other side: the exit quantity is taken off the signal quantity (long 5, sell 10: exit 5 and short the other 5). Only valid with `sides` `both`, `sides_swapping_enabled` and `use_signal_quantity`. Default: false.
      * @param bool|null|null $useFractionalQuantity When true, quantities may be fractional, to the decimals the broker supports; when false they are rounded down to whole units. Not valid with options, futures, short selling, a take profit or a stop loss, and the broker must support it. Default: false, except for crypto.
-     * @param string|null|null $timezone IANA timezone (`America/New_York`, `UTC`) in which the `from` and `to` times of `trading_windows` are read. Empty: UTC.
+     * @param string|null|null|\TradersPost\Omitted $timezone IANA timezone (`America/New_York`, `UTC`) in which the `from` and `to` times of `trading_windows` are read. Empty: UTC.
      * @param bool|null|null $allowExitOutsideTradingWindows When true, exit and cancel signals run outside `trading_windows` too; entries still need an open window. When false every signal outside the windows is ignored. Default: false.
-     * @param \TradersPost\Model\MarketPriceType|null|null $entryMarketPriceType Which quote price prices an entry order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
-     * @param \TradersPost\Model\MarketPriceType|null|null $exitMarketPriceType Which quote price prices an exit order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
-     * @param string|null|null $exitBreakevenOffset Offset in the quote currency for `breakeven` exit signals: the exit price is the average entry price plus this for a long position and minus it for a short. Only used with a `stop` or `stop_limit` exit order type and a broker that reports the average entry price. Empty: exactly the average entry.
-     * @param \TradersPost\Model\TradingWindowInput[]|null|null $tradingWindows The hours in which signals are accepted, read in `timezone`. Each window is an object with `days` (1 Monday to 7 Sunday), `from` and `to` (`HH:MM:SS`, `to` after `from`; use two windows to span midnight). Signals outside every window are ignored, except as `allow_exit_outside_trading_windows` allows. Sending the list replaces every window; an empty list accepts signals at any time.
-     * @param \TradersPost\Model\OrderType|null|null $entryOrderType Order type of entries: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `entry_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`); a signal order type the broker cannot take falls back to this one. Default: `limit`.
-     * @param \TradersPost\Model\OrderType|null|null $exitOrderType Order type of exits: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `exit_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`). Default: `limit`.
-     * @param \TradersPost\Model\TimeInForce|null|null $entryTimeInForce How long an entry order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
-     * @param \TradersPost\Model\TimeInForce|null|null $exitTimeInForce How long an exit order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
-     * @param \TradersPost\Model\StopLossOrderType|null|null $stopLossType Order type of the stop loss leg sent with the entry: a `stop` market order, a `stop_limit` order, or a `trailing_stop` that trails by `stop_loss_percent` or `stop_loss_amount` (needs a broker that supports trailing stop legs). Sending a stop loss value without a type picks `stop`; clearing the last value clears the type. Empty: no stop loss.
+     * @param \TradersPost\Model\MarketPriceType|null|null|\TradersPost\Omitted $entryMarketPriceType Which quote price prices an entry order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
+     * @param \TradersPost\Model\MarketPriceType|null|null|\TradersPost\Omitted $exitMarketPriceType Which quote price prices an exit order when the signal carries none: `ask_bid` the ask for buys and the bid for sells, `mark` the midpoint of bid and ask, `last` the last trade, or the `ask` or `bid`. A broker without quotes needs a price in every signal. Default: `mark`.
+     * @param string|null|null|\TradersPost\Omitted $exitBreakevenOffset Offset in the quote currency for `breakeven` exit signals: the exit price is the average entry price plus this for a long position and minus it for a short. Only used with a `stop` or `stop_limit` exit order type and a broker that reports the average entry price. Empty: exactly the average entry.
+     * @param \TradersPost\Model\TradingWindowInput[]|null|null|\TradersPost\Omitted $tradingWindows The hours in which signals are accepted, read in `timezone`. Each window is an object with `days` (1 Monday to 7 Sunday), `from` and `to` (`HH:MM:SS`, `to` after `from`; use two windows to span midnight). Signals outside every window are ignored, except as `allow_exit_outside_trading_windows` allows. Sending the list replaces every window; an empty list accepts signals at any time.
+     * @param \TradersPost\Model\OrderType|null|null|\TradersPost\Omitted $entryOrderType Order type of entries: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `entry_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`); a signal order type the broker cannot take falls back to this one. Default: `limit`.
+     * @param \TradersPost\Model\OrderType|null|null|\TradersPost\Omitted $exitOrderType Order type of exits: `market` fills at the current price, `limit` at the price or better, `stop` turns into a market order at the stop price, `stop_limit` into a limit order, `trailing_stop` follows the price (set `exit_trail_type` and its trail value). Must be one the broker supports (`GET /v1/brokers/{id}/capabilities`). Default: `limit`.
+     * @param \TradersPost\Model\TimeInForce|null|null|\TradersPost\Omitted $entryTimeInForce How long an entry order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
+     * @param \TradersPost\Model\TimeInForce|null|null|\TradersPost\Omitted $exitTimeInForce How long an exit order stays working: `day` until the close, `gtc` until canceled, `gtd` until a date, `opg` only at the open, `cls` only at the close, `ioc` fill at once or cancel, `fok` fill all at once or cancel. A value the broker does not support is rejected. Empty: `gtc` or `day`, as fits the broker and order.
+     * @param \TradersPost\Model\StopLossOrderType|null|null|\TradersPost\Omitted $stopLossType Order type of the stop loss leg sent with the entry: a `stop` market order, a `stop_limit` order, or a `trailing_stop` that trails by `stop_loss_percent` or `stop_loss_amount` (needs a broker that supports trailing stop legs). Sending a stop loss value without a type picks `stop`; clearing the last value clears the type. Empty: no stop loss.
      * @param bool|null|null $useSignalSettings Switches every `use_signal_*` member at once: true turns them all on, false all off. Turning one of them off also turns this off. Default: true.
      * @param bool|null|null $useSignalContract When true, a signal may choose the option contract (its option type, intrinsic value, expiration, strike count, strikes away, or an exact contract) instead of the saved contract settings; when false those signal fields are ignored. Default: true.
      * @param bool|null|null $useSignalQuantity When true, a signal's `quantity` and `quantityType`, scaled by `signal_quantity_multiplier`, replace the saved quantity method for that signal; when false they are ignored, except by resize signals, which always read their target. Default: true.
@@ -933,95 +934,95 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      * @param bool|null|null $useSignalExitTimeInForce When true, a signal's `timeInForce` and `extendedHours` replace `exit_time_in_force` and `allow_exit_extended_hours` for exits; when false they are ignored. Default: true.
      * @param bool|null|null $useSignalEntryPrice When true, an entry signal's `limitPrice`, `stopPrice` and `marketPriceType` set the order prices instead of the quote read with `entry_market_price_type`; when false they are ignored. Default: true.
      * @param bool|null|null $useSignalExitPrice When true, an exit signal's `limitPrice`, `stopPrice`, `marketPriceType` and `breakevenOffset` set the order prices instead of the quote read with `exit_market_price_type`; when false they are ignored. Default: true.
-     * @param string|null|null $description Free text about the strategy.
-     * @param \TradersPost\Model\StrategyStyle|null|null $style How the strategy is traded: `systematic` when rules generate and place the trades without a person, `discretionary` when a person decides each trade. Informational only. Default: `systematic`.
+     * @param string|null|null|\TradersPost\Omitted $description Free text about the strategy.
+     * @param \TradersPost\Model\StrategyStyle|null|null|\TradersPost\Omitted $style How the strategy is traded: `systematic` when rules generate and place the trades without a person, `discretionary` when a person decides each trade. Informational only. Default: `systematic`.
      * @param bool|null|null $allowAutoSubmit Whether subscribers may turn on `auto_submit`, so orders go to their broker without approval. When false, every trade of every subscription waits for `POST /v1/trades/{id}/approve`. Default: true.
      * @param bool|null|null $allowLiveTrading Whether subscriptions may trade live broker accounts. When false only paper accounts can subscribe, and connecting a live account is rejected. It is only a setting and needs no live scope; connecting a live account to a subscription needs write:trading:live. Default: false on create (live is never implied).
      * @param bool|null|null $allowBatchSignals Whether the strategy webhook accepts a JSON list of up to 5 signals in one request: all or nothing, one invalid item rejects the whole request. Default: true.
      * @param bool|null|null $allowAnyTicker True to accept signals for any ticker of the asset class, false to accept only `tickers`. Default: true.
-     * @param string[]|null|null $tickers Symbols the webhook accepts when `allow_any_ticker` is false, at most 100, in the format of the asset class.
-     * @param \TradersPost\Model\AllowedSender|null|null $allowedSender Who may post signals to the webhook: `any` address, only TradingView servers, only TrendSpider servers, or only the `selected` addresses of `limit_to_ip_addresses`. A restricted webhook cannot take signals sent from the app. Default: `any`.
-     * @param string[]|null|null $limitToIpAddresses IP addresses signals may come from (`203.0.113.5`), used when `allowed_sender` is `selected`.
-     * @param \TradersPost\Model\NotificationChoice|null|null $notificationsChoice When `emails_to_notify` receive email about this strategy: never, for every signal, entry, exit and failure, or only for failed signals and trades. `everything` and `failures_only` need `emails_to_notify`; `none` clears them. Default: none.
-     * @param string[]|null|null $emailsToNotify Email addresses that receive the notifications. The recipients set on the account are added to these. Required when `notifications_choice` is `everything` or `failures_only`.
+     * @param string[]|null|null|\TradersPost\Omitted $tickers Symbols the webhook accepts when `allow_any_ticker` is false, at most 100, in the format of the asset class.
+     * @param \TradersPost\Model\AllowedSender|null|null|\TradersPost\Omitted $allowedSender Who may post signals to the webhook: `any` address, only TradingView servers, only TrendSpider servers, or only the `selected` addresses of `limit_to_ip_addresses`. A restricted webhook cannot take signals sent from the app. Default: `any`.
+     * @param string[]|null|null|\TradersPost\Omitted $limitToIpAddresses IP addresses signals may come from (`203.0.113.5`), used when `allowed_sender` is `selected`.
+     * @param \TradersPost\Model\NotificationChoice|null|null|\TradersPost\Omitted $notificationsChoice When `emails_to_notify` receive email about this strategy: never, for every signal, entry, exit and failure, or only for failed signals and trades. `everything` and `failures_only` need `emails_to_notify`; `none` clears them. Default: none.
+     * @param string[]|null|null|\TradersPost\Omitted $emailsToNotify Email addresses that receive the notifications. The recipients set on the account are added to these. Required when `notifications_choice` is `everything` or `failures_only`.
      * @param bool|null|null $defaults When true, the trade settings of the strategy (quantity, take profit, stop loss, order types, trading windows and the rest) are copied into every new subscription of it. When false a new subscription starts from the built-in defaults. Default: true.
      * @param string|null|null $name Name of the strategy, 1 to 255 characters.
      */
     public function __construct(
-        ?\TradersPost\Model\AllowedSides $sides = null,
+        \TradersPost\Omitted|\TradersPost\Model\AllowedSides|null $sides = \TradersPost\Omitted::Value,
         ?bool $sidesSwappingEnabled = null,
         ?bool $sidesIsolated = null,
         ?bool $ignoreExits = null,
-        ?\TradersPost\Model\AssetClass $assetClass = null,
-        ?\TradersPost\Model\OptionTypeFilter $optionType = null,
+        \TradersPost\Omitted|\TradersPost\Model\AssetClass|null $assetClass = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\OptionTypeFilter|null $optionType = \TradersPost\Omitted::Value,
         ?bool $invertPuts = null,
-        ?\TradersPost\Model\IntrinsicValue $intrinsicValue = null,
-        ?\TradersPost\Model\ExpirationType $expirationType = null,
-        ?string $expiration = null,
-        ?int $strikeCount = null,
-        ?int $strikesAway = null,
-        ?\TradersPost\Model\QuantityCalculationMethod $quantityCalculationMethod = null,
-        ?string $amountPerPosition = null,
-        ?string $riskPerPosition = null,
-        ?string $riskPercentPerPosition = null,
-        ?string $percentOfBuyingPower = null,
-        ?string $quantity = null,
-        ?string $signalQuantityMultiplier = null,
-        ?\TradersPost\Model\ProfitLossValueType $takeProfitValueType = null,
-        ?string $takeProfitPercent = null,
-        ?string $takeProfitAmount = null,
-        ?string $takeProfitPnlAmount = null,
-        ?\TradersPost\Model\ProfitLossValueType $stopLossValueType = null,
-        ?string $stopLossPercent = null,
-        ?string $stopLossAmount = null,
-        ?string $stopLossPnlAmount = null,
+        \TradersPost\Omitted|\TradersPost\Model\IntrinsicValue|null $intrinsicValue = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\ExpirationType|null $expirationType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $expiration = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|int|null $strikeCount = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|int|null $strikesAway = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\QuantityCalculationMethod|null $quantityCalculationMethod = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $amountPerPosition = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $riskPerPosition = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $riskPercentPerPosition = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $percentOfBuyingPower = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $quantity = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $signalQuantityMultiplier = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\ProfitLossValueType|null $takeProfitValueType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $takeProfitPercent = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $takeProfitAmount = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $takeProfitPnlAmount = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\ProfitLossValueType|null $stopLossValueType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $stopLossPercent = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $stopLossAmount = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $stopLossPnlAmount = \TradersPost\Omitted::Value,
         ?bool $allowAddToPosition = null,
         ?bool $allowEntryExtendedHours = null,
         ?bool $allowExitExtendedHours = null,
-        ?\TradersPost\Model\AmountOrPercent $entryTrailType = null,
-        ?string $entryTrailAmount = null,
-        ?string $entryTrailPercent = null,
-        ?\TradersPost\Model\AmountOrPercent $entryBidAskSpreadValueType = null,
-        ?string $entryBidAskSpreadFilter = null,
-        ?string $entryBidAskSpreadFilterPercent = null,
+        \TradersPost\Omitted|\TradersPost\Model\AmountOrPercent|null $entryTrailType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $entryTrailAmount = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $entryTrailPercent = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\AmountOrPercent|null $entryBidAskSpreadValueType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $entryBidAskSpreadFilter = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $entryBidAskSpreadFilterPercent = \TradersPost\Omitted::Value,
         ?bool $useSignalEntryBidAskSpreadFilter = null,
-        ?int $entryCancelAfter = null,
+        \TradersPost\Omitted|int|null $entryCancelAfter = \TradersPost\Omitted::Value,
         ?bool $useSignalEntryCancelAfter = null,
-        ?int $entryRejectAfter = null,
+        \TradersPost\Omitted|int|null $entryRejectAfter = \TradersPost\Omitted::Value,
         ?bool $useSignalEntryRejectAfter = null,
-        ?\TradersPost\Model\AmountOrPercent $exitTrailType = null,
-        ?string $exitTrailAmount = null,
-        ?string $exitTrailPercent = null,
-        ?int $exitCancelAfter = null,
+        \TradersPost\Omitted|\TradersPost\Model\AmountOrPercent|null $exitTrailType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $exitTrailAmount = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $exitTrailPercent = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|int|null $exitCancelAfter = \TradersPost\Omitted::Value,
         ?bool $useSignalExitCancelAfter = null,
-        ?\TradersPost\Model\AmountOrPercent $exitBidAskSpreadValueType = null,
-        ?string $exitBidAskSpreadFilter = null,
-        ?string $exitBidAskSpreadFilterPercent = null,
+        \TradersPost\Omitted|\TradersPost\Model\AmountOrPercent|null $exitBidAskSpreadValueType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $exitBidAskSpreadFilter = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $exitBidAskSpreadFilterPercent = \TradersPost\Omitted::Value,
         ?bool $useSignalExitBidAskSpreadFilter = null,
-        ?int $exitRejectAfter = null,
+        \TradersPost\Omitted|int|null $exitRejectAfter = \TradersPost\Omitted::Value,
         ?bool $useSignalExitRejectAfter = null,
         ?bool $cancelEnabled = null,
-        ?int $cancelWaitTimeout = null,
-        ?int $exitWaitTimeout = null,
+        \TradersPost\Omitted|int|null $cancelWaitTimeout = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|int|null $exitWaitTimeout = \TradersPost\Omitted::Value,
         ?bool $retryFailedToPlan = null,
-        ?int $retryMaxRetries = null,
-        ?int $retryDelayMilliseconds = null,
-        ?string $retryMultiplier = null,
-        ?int $retryMaxDelayMilliseconds = null,
+        \TradersPost\Omitted|int|null $retryMaxRetries = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|int|null $retryDelayMilliseconds = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $retryMultiplier = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|int|null $retryMaxDelayMilliseconds = \TradersPost\Omitted::Value,
         ?bool $tradeLockingEnabled = null,
         ?bool $subtractExitQuantity = null,
         ?bool $useFractionalQuantity = null,
-        ?string $timezone = null,
+        \TradersPost\Omitted|string|null $timezone = \TradersPost\Omitted::Value,
         ?bool $allowExitOutsideTradingWindows = null,
-        ?\TradersPost\Model\MarketPriceType $entryMarketPriceType = null,
-        ?\TradersPost\Model\MarketPriceType $exitMarketPriceType = null,
-        ?string $exitBreakevenOffset = null,
-        ?array $tradingWindows = null,
-        ?\TradersPost\Model\OrderType $entryOrderType = null,
-        ?\TradersPost\Model\OrderType $exitOrderType = null,
-        ?\TradersPost\Model\TimeInForce $entryTimeInForce = null,
-        ?\TradersPost\Model\TimeInForce $exitTimeInForce = null,
-        ?\TradersPost\Model\StopLossOrderType $stopLossType = null,
+        \TradersPost\Omitted|\TradersPost\Model\MarketPriceType|null $entryMarketPriceType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\MarketPriceType|null $exitMarketPriceType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|string|null $exitBreakevenOffset = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|array|null $tradingWindows = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\OrderType|null $entryOrderType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\OrderType|null $exitOrderType = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\TimeInForce|null $entryTimeInForce = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\TimeInForce|null $exitTimeInForce = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\StopLossOrderType|null $stopLossType = \TradersPost\Omitted::Value,
         ?bool $useSignalSettings = null,
         ?bool $useSignalContract = null,
         ?bool $useSignalQuantity = null,
@@ -1033,118 +1034,608 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         ?bool $useSignalExitTimeInForce = null,
         ?bool $useSignalEntryPrice = null,
         ?bool $useSignalExitPrice = null,
-        ?string $description = null,
-        ?\TradersPost\Model\StrategyStyle $style = null,
+        \TradersPost\Omitted|string|null $description = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\StrategyStyle|null $style = \TradersPost\Omitted::Value,
         ?bool $allowAutoSubmit = null,
         ?bool $allowLiveTrading = null,
         ?bool $allowBatchSignals = null,
         ?bool $allowAnyTicker = null,
-        ?array $tickers = null,
-        ?\TradersPost\Model\AllowedSender $allowedSender = null,
-        ?array $limitToIpAddresses = null,
-        ?\TradersPost\Model\NotificationChoice $notificationsChoice = null,
-        ?array $emailsToNotify = null,
+        \TradersPost\Omitted|array|null $tickers = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\AllowedSender|null $allowedSender = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|array|null $limitToIpAddresses = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|\TradersPost\Model\NotificationChoice|null $notificationsChoice = \TradersPost\Omitted::Value,
+        \TradersPost\Omitted|array|null $emailsToNotify = \TradersPost\Omitted::Value,
         ?bool $defaults = null,
         ?string $name = null
     ) {
-        $this->container['sides'] = $sides;
-        $this->container['sides_swapping_enabled'] = $sidesSwappingEnabled;
-        $this->container['sides_isolated'] = $sidesIsolated;
-        $this->container['ignore_exits'] = $ignoreExits;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['option_type'] = $optionType;
-        $this->container['invert_puts'] = $invertPuts;
-        $this->container['intrinsic_value'] = $intrinsicValue;
-        $this->container['expiration_type'] = $expirationType;
-        $this->container['expiration'] = $expiration;
-        $this->container['strike_count'] = $strikeCount;
-        $this->container['strikes_away'] = $strikesAway;
-        $this->container['quantity_calculation_method'] = $quantityCalculationMethod;
-        $this->container['amount_per_position'] = $amountPerPosition;
-        $this->container['risk_per_position'] = $riskPerPosition;
-        $this->container['risk_percent_per_position'] = $riskPercentPerPosition;
-        $this->container['percent_of_buying_power'] = $percentOfBuyingPower;
-        $this->container['quantity'] = $quantity;
-        $this->container['signal_quantity_multiplier'] = $signalQuantityMultiplier;
-        $this->container['take_profit_value_type'] = $takeProfitValueType;
-        $this->container['take_profit_percent'] = $takeProfitPercent;
-        $this->container['take_profit_amount'] = $takeProfitAmount;
-        $this->container['take_profit_pnl_amount'] = $takeProfitPnlAmount;
-        $this->container['stop_loss_value_type'] = $stopLossValueType;
-        $this->container['stop_loss_percent'] = $stopLossPercent;
-        $this->container['stop_loss_amount'] = $stopLossAmount;
-        $this->container['stop_loss_pnl_amount'] = $stopLossPnlAmount;
-        $this->container['allow_add_to_position'] = $allowAddToPosition;
-        $this->container['allow_entry_extended_hours'] = $allowEntryExtendedHours;
-        $this->container['allow_exit_extended_hours'] = $allowExitExtendedHours;
-        $this->container['entry_trail_type'] = $entryTrailType;
-        $this->container['entry_trail_amount'] = $entryTrailAmount;
-        $this->container['entry_trail_percent'] = $entryTrailPercent;
-        $this->container['entry_bid_ask_spread_value_type'] = $entryBidAskSpreadValueType;
-        $this->container['entry_bid_ask_spread_filter'] = $entryBidAskSpreadFilter;
-        $this->container['entry_bid_ask_spread_filter_percent'] = $entryBidAskSpreadFilterPercent;
-        $this->container['use_signal_entry_bid_ask_spread_filter'] = $useSignalEntryBidAskSpreadFilter;
-        $this->container['entry_cancel_after'] = $entryCancelAfter;
-        $this->container['use_signal_entry_cancel_after'] = $useSignalEntryCancelAfter;
-        $this->container['entry_reject_after'] = $entryRejectAfter;
-        $this->container['use_signal_entry_reject_after'] = $useSignalEntryRejectAfter;
-        $this->container['exit_trail_type'] = $exitTrailType;
-        $this->container['exit_trail_amount'] = $exitTrailAmount;
-        $this->container['exit_trail_percent'] = $exitTrailPercent;
-        $this->container['exit_cancel_after'] = $exitCancelAfter;
-        $this->container['use_signal_exit_cancel_after'] = $useSignalExitCancelAfter;
-        $this->container['exit_bid_ask_spread_value_type'] = $exitBidAskSpreadValueType;
-        $this->container['exit_bid_ask_spread_filter'] = $exitBidAskSpreadFilter;
-        $this->container['exit_bid_ask_spread_filter_percent'] = $exitBidAskSpreadFilterPercent;
-        $this->container['use_signal_exit_bid_ask_spread_filter'] = $useSignalExitBidAskSpreadFilter;
-        $this->container['exit_reject_after'] = $exitRejectAfter;
-        $this->container['use_signal_exit_reject_after'] = $useSignalExitRejectAfter;
-        $this->container['cancel_enabled'] = $cancelEnabled;
-        $this->container['cancel_wait_timeout'] = $cancelWaitTimeout;
-        $this->container['exit_wait_timeout'] = $exitWaitTimeout;
-        $this->container['retry_failed_to_plan'] = $retryFailedToPlan;
-        $this->container['retry_max_retries'] = $retryMaxRetries;
-        $this->container['retry_delay_milliseconds'] = $retryDelayMilliseconds;
-        $this->container['retry_multiplier'] = $retryMultiplier;
-        $this->container['retry_max_delay_milliseconds'] = $retryMaxDelayMilliseconds;
-        $this->container['trade_locking_enabled'] = $tradeLockingEnabled;
-        $this->container['subtract_exit_quantity'] = $subtractExitQuantity;
-        $this->container['use_fractional_quantity'] = $useFractionalQuantity;
-        $this->container['timezone'] = $timezone;
-        $this->container['allow_exit_outside_trading_windows'] = $allowExitOutsideTradingWindows;
-        $this->container['entry_market_price_type'] = $entryMarketPriceType;
-        $this->container['exit_market_price_type'] = $exitMarketPriceType;
-        $this->container['exit_breakeven_offset'] = $exitBreakevenOffset;
-        $this->container['trading_windows'] = $tradingWindows;
-        $this->container['entry_order_type'] = $entryOrderType;
-        $this->container['exit_order_type'] = $exitOrderType;
-        $this->container['entry_time_in_force'] = $entryTimeInForce;
-        $this->container['exit_time_in_force'] = $exitTimeInForce;
-        $this->container['stop_loss_type'] = $stopLossType;
-        $this->container['use_signal_settings'] = $useSignalSettings;
-        $this->container['use_signal_contract'] = $useSignalContract;
-        $this->container['use_signal_quantity'] = $useSignalQuantity;
-        $this->container['use_signal_take_profit'] = $useSignalTakeProfit;
-        $this->container['use_signal_stop_loss'] = $useSignalStopLoss;
-        $this->container['use_signal_entry_order_type'] = $useSignalEntryOrderType;
-        $this->container['use_signal_exit_order_type'] = $useSignalExitOrderType;
-        $this->container['use_signal_entry_time_in_force'] = $useSignalEntryTimeInForce;
-        $this->container['use_signal_exit_time_in_force'] = $useSignalExitTimeInForce;
-        $this->container['use_signal_entry_price'] = $useSignalEntryPrice;
-        $this->container['use_signal_exit_price'] = $useSignalExitPrice;
-        $this->container['description'] = $description;
-        $this->container['style'] = $style;
-        $this->container['allow_auto_submit'] = $allowAutoSubmit;
-        $this->container['allow_live_trading'] = $allowLiveTrading;
-        $this->container['allow_batch_signals'] = $allowBatchSignals;
-        $this->container['allow_any_ticker'] = $allowAnyTicker;
-        $this->container['tickers'] = $tickers;
-        $this->container['allowed_sender'] = $allowedSender;
-        $this->container['limit_to_ip_addresses'] = $limitToIpAddresses;
-        $this->container['notifications_choice'] = $notificationsChoice;
-        $this->container['emails_to_notify'] = $emailsToNotify;
-        $this->container['defaults'] = $defaults;
-        $this->container['name'] = $name;
+        $this->container['sides'] = null;
+
+        if ($sides !== \TradersPost\Omitted::Value) {
+            $this->setSides($sides);
+        }
+
+        $this->container['sides_swapping_enabled'] = null;
+
+        if ($sidesSwappingEnabled !== null) {
+            $this->setSidesSwappingEnabled($sidesSwappingEnabled);
+        }
+
+        $this->container['sides_isolated'] = null;
+
+        if ($sidesIsolated !== null) {
+            $this->setSidesIsolated($sidesIsolated);
+        }
+
+        $this->container['ignore_exits'] = null;
+
+        if ($ignoreExits !== null) {
+            $this->setIgnoreExits($ignoreExits);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== \TradersPost\Omitted::Value) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['option_type'] = null;
+
+        if ($optionType !== \TradersPost\Omitted::Value) {
+            $this->setOptionType($optionType);
+        }
+
+        $this->container['invert_puts'] = null;
+
+        if ($invertPuts !== null) {
+            $this->setInvertPuts($invertPuts);
+        }
+
+        $this->container['intrinsic_value'] = null;
+
+        if ($intrinsicValue !== \TradersPost\Omitted::Value) {
+            $this->setIntrinsicValue($intrinsicValue);
+        }
+
+        $this->container['expiration_type'] = null;
+
+        if ($expirationType !== \TradersPost\Omitted::Value) {
+            $this->setExpirationType($expirationType);
+        }
+
+        $this->container['expiration'] = null;
+
+        if ($expiration !== \TradersPost\Omitted::Value) {
+            $this->setExpiration($expiration);
+        }
+
+        $this->container['strike_count'] = null;
+
+        if ($strikeCount !== \TradersPost\Omitted::Value) {
+            $this->setStrikeCount($strikeCount);
+        }
+
+        $this->container['strikes_away'] = null;
+
+        if ($strikesAway !== \TradersPost\Omitted::Value) {
+            $this->setStrikesAway($strikesAway);
+        }
+
+        $this->container['quantity_calculation_method'] = null;
+
+        if ($quantityCalculationMethod !== \TradersPost\Omitted::Value) {
+            $this->setQuantityCalculationMethod($quantityCalculationMethod);
+        }
+
+        $this->container['amount_per_position'] = null;
+
+        if ($amountPerPosition !== \TradersPost\Omitted::Value) {
+            $this->setAmountPerPosition($amountPerPosition);
+        }
+
+        $this->container['risk_per_position'] = null;
+
+        if ($riskPerPosition !== \TradersPost\Omitted::Value) {
+            $this->setRiskPerPosition($riskPerPosition);
+        }
+
+        $this->container['risk_percent_per_position'] = null;
+
+        if ($riskPercentPerPosition !== \TradersPost\Omitted::Value) {
+            $this->setRiskPercentPerPosition($riskPercentPerPosition);
+        }
+
+        $this->container['percent_of_buying_power'] = null;
+
+        if ($percentOfBuyingPower !== \TradersPost\Omitted::Value) {
+            $this->setPercentOfBuyingPower($percentOfBuyingPower);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== \TradersPost\Omitted::Value) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['signal_quantity_multiplier'] = null;
+
+        if ($signalQuantityMultiplier !== \TradersPost\Omitted::Value) {
+            $this->setSignalQuantityMultiplier($signalQuantityMultiplier);
+        }
+
+        $this->container['take_profit_value_type'] = null;
+
+        if ($takeProfitValueType !== \TradersPost\Omitted::Value) {
+            $this->setTakeProfitValueType($takeProfitValueType);
+        }
+
+        $this->container['take_profit_percent'] = null;
+
+        if ($takeProfitPercent !== \TradersPost\Omitted::Value) {
+            $this->setTakeProfitPercent($takeProfitPercent);
+        }
+
+        $this->container['take_profit_amount'] = null;
+
+        if ($takeProfitAmount !== \TradersPost\Omitted::Value) {
+            $this->setTakeProfitAmount($takeProfitAmount);
+        }
+
+        $this->container['take_profit_pnl_amount'] = null;
+
+        if ($takeProfitPnlAmount !== \TradersPost\Omitted::Value) {
+            $this->setTakeProfitPnlAmount($takeProfitPnlAmount);
+        }
+
+        $this->container['stop_loss_value_type'] = null;
+
+        if ($stopLossValueType !== \TradersPost\Omitted::Value) {
+            $this->setStopLossValueType($stopLossValueType);
+        }
+
+        $this->container['stop_loss_percent'] = null;
+
+        if ($stopLossPercent !== \TradersPost\Omitted::Value) {
+            $this->setStopLossPercent($stopLossPercent);
+        }
+
+        $this->container['stop_loss_amount'] = null;
+
+        if ($stopLossAmount !== \TradersPost\Omitted::Value) {
+            $this->setStopLossAmount($stopLossAmount);
+        }
+
+        $this->container['stop_loss_pnl_amount'] = null;
+
+        if ($stopLossPnlAmount !== \TradersPost\Omitted::Value) {
+            $this->setStopLossPnlAmount($stopLossPnlAmount);
+        }
+
+        $this->container['allow_add_to_position'] = null;
+
+        if ($allowAddToPosition !== null) {
+            $this->setAllowAddToPosition($allowAddToPosition);
+        }
+
+        $this->container['allow_entry_extended_hours'] = null;
+
+        if ($allowEntryExtendedHours !== null) {
+            $this->setAllowEntryExtendedHours($allowEntryExtendedHours);
+        }
+
+        $this->container['allow_exit_extended_hours'] = null;
+
+        if ($allowExitExtendedHours !== null) {
+            $this->setAllowExitExtendedHours($allowExitExtendedHours);
+        }
+
+        $this->container['entry_trail_type'] = null;
+
+        if ($entryTrailType !== \TradersPost\Omitted::Value) {
+            $this->setEntryTrailType($entryTrailType);
+        }
+
+        $this->container['entry_trail_amount'] = null;
+
+        if ($entryTrailAmount !== \TradersPost\Omitted::Value) {
+            $this->setEntryTrailAmount($entryTrailAmount);
+        }
+
+        $this->container['entry_trail_percent'] = null;
+
+        if ($entryTrailPercent !== \TradersPost\Omitted::Value) {
+            $this->setEntryTrailPercent($entryTrailPercent);
+        }
+
+        $this->container['entry_bid_ask_spread_value_type'] = null;
+
+        if ($entryBidAskSpreadValueType !== \TradersPost\Omitted::Value) {
+            $this->setEntryBidAskSpreadValueType($entryBidAskSpreadValueType);
+        }
+
+        $this->container['entry_bid_ask_spread_filter'] = null;
+
+        if ($entryBidAskSpreadFilter !== \TradersPost\Omitted::Value) {
+            $this->setEntryBidAskSpreadFilter($entryBidAskSpreadFilter);
+        }
+
+        $this->container['entry_bid_ask_spread_filter_percent'] = null;
+
+        if ($entryBidAskSpreadFilterPercent !== \TradersPost\Omitted::Value) {
+            $this->setEntryBidAskSpreadFilterPercent($entryBidAskSpreadFilterPercent);
+        }
+
+        $this->container['use_signal_entry_bid_ask_spread_filter'] = null;
+
+        if ($useSignalEntryBidAskSpreadFilter !== null) {
+            $this->setUseSignalEntryBidAskSpreadFilter($useSignalEntryBidAskSpreadFilter);
+        }
+
+        $this->container['entry_cancel_after'] = null;
+
+        if ($entryCancelAfter !== \TradersPost\Omitted::Value) {
+            $this->setEntryCancelAfter($entryCancelAfter);
+        }
+
+        $this->container['use_signal_entry_cancel_after'] = null;
+
+        if ($useSignalEntryCancelAfter !== null) {
+            $this->setUseSignalEntryCancelAfter($useSignalEntryCancelAfter);
+        }
+
+        $this->container['entry_reject_after'] = null;
+
+        if ($entryRejectAfter !== \TradersPost\Omitted::Value) {
+            $this->setEntryRejectAfter($entryRejectAfter);
+        }
+
+        $this->container['use_signal_entry_reject_after'] = null;
+
+        if ($useSignalEntryRejectAfter !== null) {
+            $this->setUseSignalEntryRejectAfter($useSignalEntryRejectAfter);
+        }
+
+        $this->container['exit_trail_type'] = null;
+
+        if ($exitTrailType !== \TradersPost\Omitted::Value) {
+            $this->setExitTrailType($exitTrailType);
+        }
+
+        $this->container['exit_trail_amount'] = null;
+
+        if ($exitTrailAmount !== \TradersPost\Omitted::Value) {
+            $this->setExitTrailAmount($exitTrailAmount);
+        }
+
+        $this->container['exit_trail_percent'] = null;
+
+        if ($exitTrailPercent !== \TradersPost\Omitted::Value) {
+            $this->setExitTrailPercent($exitTrailPercent);
+        }
+
+        $this->container['exit_cancel_after'] = null;
+
+        if ($exitCancelAfter !== \TradersPost\Omitted::Value) {
+            $this->setExitCancelAfter($exitCancelAfter);
+        }
+
+        $this->container['use_signal_exit_cancel_after'] = null;
+
+        if ($useSignalExitCancelAfter !== null) {
+            $this->setUseSignalExitCancelAfter($useSignalExitCancelAfter);
+        }
+
+        $this->container['exit_bid_ask_spread_value_type'] = null;
+
+        if ($exitBidAskSpreadValueType !== \TradersPost\Omitted::Value) {
+            $this->setExitBidAskSpreadValueType($exitBidAskSpreadValueType);
+        }
+
+        $this->container['exit_bid_ask_spread_filter'] = null;
+
+        if ($exitBidAskSpreadFilter !== \TradersPost\Omitted::Value) {
+            $this->setExitBidAskSpreadFilter($exitBidAskSpreadFilter);
+        }
+
+        $this->container['exit_bid_ask_spread_filter_percent'] = null;
+
+        if ($exitBidAskSpreadFilterPercent !== \TradersPost\Omitted::Value) {
+            $this->setExitBidAskSpreadFilterPercent($exitBidAskSpreadFilterPercent);
+        }
+
+        $this->container['use_signal_exit_bid_ask_spread_filter'] = null;
+
+        if ($useSignalExitBidAskSpreadFilter !== null) {
+            $this->setUseSignalExitBidAskSpreadFilter($useSignalExitBidAskSpreadFilter);
+        }
+
+        $this->container['exit_reject_after'] = null;
+
+        if ($exitRejectAfter !== \TradersPost\Omitted::Value) {
+            $this->setExitRejectAfter($exitRejectAfter);
+        }
+
+        $this->container['use_signal_exit_reject_after'] = null;
+
+        if ($useSignalExitRejectAfter !== null) {
+            $this->setUseSignalExitRejectAfter($useSignalExitRejectAfter);
+        }
+
+        $this->container['cancel_enabled'] = null;
+
+        if ($cancelEnabled !== null) {
+            $this->setCancelEnabled($cancelEnabled);
+        }
+
+        $this->container['cancel_wait_timeout'] = null;
+
+        if ($cancelWaitTimeout !== \TradersPost\Omitted::Value) {
+            $this->setCancelWaitTimeout($cancelWaitTimeout);
+        }
+
+        $this->container['exit_wait_timeout'] = null;
+
+        if ($exitWaitTimeout !== \TradersPost\Omitted::Value) {
+            $this->setExitWaitTimeout($exitWaitTimeout);
+        }
+
+        $this->container['retry_failed_to_plan'] = null;
+
+        if ($retryFailedToPlan !== null) {
+            $this->setRetryFailedToPlan($retryFailedToPlan);
+        }
+
+        $this->container['retry_max_retries'] = null;
+
+        if ($retryMaxRetries !== \TradersPost\Omitted::Value) {
+            $this->setRetryMaxRetries($retryMaxRetries);
+        }
+
+        $this->container['retry_delay_milliseconds'] = null;
+
+        if ($retryDelayMilliseconds !== \TradersPost\Omitted::Value) {
+            $this->setRetryDelayMilliseconds($retryDelayMilliseconds);
+        }
+
+        $this->container['retry_multiplier'] = null;
+
+        if ($retryMultiplier !== \TradersPost\Omitted::Value) {
+            $this->setRetryMultiplier($retryMultiplier);
+        }
+
+        $this->container['retry_max_delay_milliseconds'] = null;
+
+        if ($retryMaxDelayMilliseconds !== \TradersPost\Omitted::Value) {
+            $this->setRetryMaxDelayMilliseconds($retryMaxDelayMilliseconds);
+        }
+
+        $this->container['trade_locking_enabled'] = null;
+
+        if ($tradeLockingEnabled !== null) {
+            $this->setTradeLockingEnabled($tradeLockingEnabled);
+        }
+
+        $this->container['subtract_exit_quantity'] = null;
+
+        if ($subtractExitQuantity !== null) {
+            $this->setSubtractExitQuantity($subtractExitQuantity);
+        }
+
+        $this->container['use_fractional_quantity'] = null;
+
+        if ($useFractionalQuantity !== null) {
+            $this->setUseFractionalQuantity($useFractionalQuantity);
+        }
+
+        $this->container['timezone'] = null;
+
+        if ($timezone !== \TradersPost\Omitted::Value) {
+            $this->setTimezone($timezone);
+        }
+
+        $this->container['allow_exit_outside_trading_windows'] = null;
+
+        if ($allowExitOutsideTradingWindows !== null) {
+            $this->setAllowExitOutsideTradingWindows($allowExitOutsideTradingWindows);
+        }
+
+        $this->container['entry_market_price_type'] = null;
+
+        if ($entryMarketPriceType !== \TradersPost\Omitted::Value) {
+            $this->setEntryMarketPriceType($entryMarketPriceType);
+        }
+
+        $this->container['exit_market_price_type'] = null;
+
+        if ($exitMarketPriceType !== \TradersPost\Omitted::Value) {
+            $this->setExitMarketPriceType($exitMarketPriceType);
+        }
+
+        $this->container['exit_breakeven_offset'] = null;
+
+        if ($exitBreakevenOffset !== \TradersPost\Omitted::Value) {
+            $this->setExitBreakevenOffset($exitBreakevenOffset);
+        }
+
+        $this->container['trading_windows'] = null;
+
+        if ($tradingWindows !== \TradersPost\Omitted::Value) {
+            $this->setTradingWindows($tradingWindows);
+        }
+
+        $this->container['entry_order_type'] = null;
+
+        if ($entryOrderType !== \TradersPost\Omitted::Value) {
+            $this->setEntryOrderType($entryOrderType);
+        }
+
+        $this->container['exit_order_type'] = null;
+
+        if ($exitOrderType !== \TradersPost\Omitted::Value) {
+            $this->setExitOrderType($exitOrderType);
+        }
+
+        $this->container['entry_time_in_force'] = null;
+
+        if ($entryTimeInForce !== \TradersPost\Omitted::Value) {
+            $this->setEntryTimeInForce($entryTimeInForce);
+        }
+
+        $this->container['exit_time_in_force'] = null;
+
+        if ($exitTimeInForce !== \TradersPost\Omitted::Value) {
+            $this->setExitTimeInForce($exitTimeInForce);
+        }
+
+        $this->container['stop_loss_type'] = null;
+
+        if ($stopLossType !== \TradersPost\Omitted::Value) {
+            $this->setStopLossType($stopLossType);
+        }
+
+        $this->container['use_signal_settings'] = null;
+
+        if ($useSignalSettings !== null) {
+            $this->setUseSignalSettings($useSignalSettings);
+        }
+
+        $this->container['use_signal_contract'] = null;
+
+        if ($useSignalContract !== null) {
+            $this->setUseSignalContract($useSignalContract);
+        }
+
+        $this->container['use_signal_quantity'] = null;
+
+        if ($useSignalQuantity !== null) {
+            $this->setUseSignalQuantity($useSignalQuantity);
+        }
+
+        $this->container['use_signal_take_profit'] = null;
+
+        if ($useSignalTakeProfit !== null) {
+            $this->setUseSignalTakeProfit($useSignalTakeProfit);
+        }
+
+        $this->container['use_signal_stop_loss'] = null;
+
+        if ($useSignalStopLoss !== null) {
+            $this->setUseSignalStopLoss($useSignalStopLoss);
+        }
+
+        $this->container['use_signal_entry_order_type'] = null;
+
+        if ($useSignalEntryOrderType !== null) {
+            $this->setUseSignalEntryOrderType($useSignalEntryOrderType);
+        }
+
+        $this->container['use_signal_exit_order_type'] = null;
+
+        if ($useSignalExitOrderType !== null) {
+            $this->setUseSignalExitOrderType($useSignalExitOrderType);
+        }
+
+        $this->container['use_signal_entry_time_in_force'] = null;
+
+        if ($useSignalEntryTimeInForce !== null) {
+            $this->setUseSignalEntryTimeInForce($useSignalEntryTimeInForce);
+        }
+
+        $this->container['use_signal_exit_time_in_force'] = null;
+
+        if ($useSignalExitTimeInForce !== null) {
+            $this->setUseSignalExitTimeInForce($useSignalExitTimeInForce);
+        }
+
+        $this->container['use_signal_entry_price'] = null;
+
+        if ($useSignalEntryPrice !== null) {
+            $this->setUseSignalEntryPrice($useSignalEntryPrice);
+        }
+
+        $this->container['use_signal_exit_price'] = null;
+
+        if ($useSignalExitPrice !== null) {
+            $this->setUseSignalExitPrice($useSignalExitPrice);
+        }
+
+        $this->container['description'] = null;
+
+        if ($description !== \TradersPost\Omitted::Value) {
+            $this->setDescription($description);
+        }
+
+        $this->container['style'] = null;
+
+        if ($style !== \TradersPost\Omitted::Value) {
+            $this->setStyle($style);
+        }
+
+        $this->container['allow_auto_submit'] = null;
+
+        if ($allowAutoSubmit !== null) {
+            $this->setAllowAutoSubmit($allowAutoSubmit);
+        }
+
+        $this->container['allow_live_trading'] = null;
+
+        if ($allowLiveTrading !== null) {
+            $this->setAllowLiveTrading($allowLiveTrading);
+        }
+
+        $this->container['allow_batch_signals'] = null;
+
+        if ($allowBatchSignals !== null) {
+            $this->setAllowBatchSignals($allowBatchSignals);
+        }
+
+        $this->container['allow_any_ticker'] = null;
+
+        if ($allowAnyTicker !== null) {
+            $this->setAllowAnyTicker($allowAnyTicker);
+        }
+
+        $this->container['tickers'] = null;
+
+        if ($tickers !== \TradersPost\Omitted::Value) {
+            $this->setTickers($tickers);
+        }
+
+        $this->container['allowed_sender'] = null;
+
+        if ($allowedSender !== \TradersPost\Omitted::Value) {
+            $this->setAllowedSender($allowedSender);
+        }
+
+        $this->container['limit_to_ip_addresses'] = null;
+
+        if ($limitToIpAddresses !== \TradersPost\Omitted::Value) {
+            $this->setLimitToIpAddresses($limitToIpAddresses);
+        }
+
+        $this->container['notifications_choice'] = null;
+
+        if ($notificationsChoice !== \TradersPost\Omitted::Value) {
+            $this->setNotificationsChoice($notificationsChoice);
+        }
+
+        $this->container['emails_to_notify'] = null;
+
+        if ($emailsToNotify !== \TradersPost\Omitted::Value) {
+            $this->setEmailsToNotify($emailsToNotify);
+        }
+
+        $this->container['defaults'] = null;
+
+        if ($defaults !== null) {
+            $this->setDefaults($defaults);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
     }
 
     /**
@@ -1353,7 +1844,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSides(): ?\TradersPost\Model\AllowedSides
     {
-        return $this->container['sides'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sides'] ?? null);
     }
 
     /**
@@ -1376,7 +1867,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['sides'] = $sides;
+        $this->container['sides'] = $this->held('sides', $sides);
 
         return $this;
     }
@@ -1388,7 +1879,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSidesSwappingEnabled(): ?bool
     {
-        return $this->container['sides_swapping_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sides_swapping_enabled'] ?? null);
     }
 
     /**
@@ -1404,7 +1895,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($sides_swapping_enabled)) {
             throw new InvalidArgumentException('non-nullable sides_swapping_enabled cannot be null');
         }
-        $this->container['sides_swapping_enabled'] = $sides_swapping_enabled;
+        $this->container['sides_swapping_enabled'] = $this->held('sides_swapping_enabled', $sides_swapping_enabled);
 
         return $this;
     }
@@ -1416,7 +1907,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSidesIsolated(): ?bool
     {
-        return $this->container['sides_isolated'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sides_isolated'] ?? null);
     }
 
     /**
@@ -1432,7 +1923,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($sides_isolated)) {
             throw new InvalidArgumentException('non-nullable sides_isolated cannot be null');
         }
-        $this->container['sides_isolated'] = $sides_isolated;
+        $this->container['sides_isolated'] = $this->held('sides_isolated', $sides_isolated);
 
         return $this;
     }
@@ -1444,7 +1935,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getIgnoreExits(): ?bool
     {
-        return $this->container['ignore_exits'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ignore_exits'] ?? null);
     }
 
     /**
@@ -1460,7 +1951,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($ignore_exits)) {
             throw new InvalidArgumentException('non-nullable ignore_exits cannot be null');
         }
-        $this->container['ignore_exits'] = $ignore_exits;
+        $this->container['ignore_exits'] = $this->held('ignore_exits', $ignore_exits);
 
         return $this;
     }
@@ -1472,7 +1963,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAssetClass(): ?\TradersPost\Model\AssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -1495,7 +1986,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -1507,7 +1998,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getOptionType(): ?\TradersPost\Model\OptionTypeFilter
     {
-        return $this->container['option_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['option_type'] ?? null);
     }
 
     /**
@@ -1530,7 +2021,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['option_type'] = $option_type;
+        $this->container['option_type'] = $this->held('option_type', $option_type);
 
         return $this;
     }
@@ -1542,7 +2033,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getInvertPuts(): ?bool
     {
-        return $this->container['invert_puts'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['invert_puts'] ?? null);
     }
 
     /**
@@ -1558,7 +2049,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($invert_puts)) {
             throw new InvalidArgumentException('non-nullable invert_puts cannot be null');
         }
-        $this->container['invert_puts'] = $invert_puts;
+        $this->container['invert_puts'] = $this->held('invert_puts', $invert_puts);
 
         return $this;
     }
@@ -1570,7 +2061,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getIntrinsicValue(): ?\TradersPost\Model\IntrinsicValue
     {
-        return $this->container['intrinsic_value'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['intrinsic_value'] ?? null);
     }
 
     /**
@@ -1593,7 +2084,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['intrinsic_value'] = $intrinsic_value;
+        $this->container['intrinsic_value'] = $this->held('intrinsic_value', $intrinsic_value);
 
         return $this;
     }
@@ -1605,7 +2096,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExpirationType(): ?\TradersPost\Model\ExpirationType
     {
-        return $this->container['expiration_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_type'] ?? null);
     }
 
     /**
@@ -1628,7 +2119,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration_type'] = $expiration_type;
+        $this->container['expiration_type'] = $this->held('expiration_type', $expiration_type);
 
         return $this;
     }
@@ -1640,7 +2131,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExpiration(): ?string
     {
-        return $this->container['expiration'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration'] ?? null);
     }
 
     /**
@@ -1663,7 +2154,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration'] = $expiration;
+        $this->container['expiration'] = $this->held('expiration', $expiration);
 
         return $this;
     }
@@ -1675,7 +2166,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStrikeCount(): ?int
     {
-        return $this->container['strike_count'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strike_count'] ?? null);
     }
 
     /**
@@ -1705,7 +2196,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $strike_count when calling UpdateStrategyInput., must be bigger than or equal to 2.');
         }
 
-        $this->container['strike_count'] = $strike_count;
+        $this->container['strike_count'] = $this->held('strike_count', $strike_count);
 
         return $this;
     }
@@ -1717,7 +2208,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStrikesAway(): ?int
     {
-        return $this->container['strikes_away'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strikes_away'] ?? null);
     }
 
     /**
@@ -1744,7 +2235,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $strikes_away when calling UpdateStrategyInput., must be smaller than or equal to 10.');
         }
 
-        $this->container['strikes_away'] = $strikes_away;
+        $this->container['strikes_away'] = $this->held('strikes_away', $strikes_away);
 
         return $this;
     }
@@ -1756,7 +2247,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getQuantityCalculationMethod(): ?\TradersPost\Model\QuantityCalculationMethod
     {
-        return $this->container['quantity_calculation_method'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity_calculation_method'] ?? null);
     }
 
     /**
@@ -1779,7 +2270,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['quantity_calculation_method'] = $quantity_calculation_method;
+        $this->container['quantity_calculation_method'] = $this->held('quantity_calculation_method', $quantity_calculation_method);
 
         return $this;
     }
@@ -1791,7 +2282,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAmountPerPosition(): ?string
     {
-        return $this->container['amount_per_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['amount_per_position'] ?? null);
     }
 
     /**
@@ -1819,7 +2310,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$amount_per_position when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['amount_per_position'] = $amount_per_position;
+        $this->container['amount_per_position'] = $this->held('amount_per_position', $amount_per_position);
 
         return $this;
     }
@@ -1831,7 +2322,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRiskPerPosition(): ?string
     {
-        return $this->container['risk_per_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['risk_per_position'] ?? null);
     }
 
     /**
@@ -1859,7 +2350,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$risk_per_position when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['risk_per_position'] = $risk_per_position;
+        $this->container['risk_per_position'] = $this->held('risk_per_position', $risk_per_position);
 
         return $this;
     }
@@ -1871,7 +2362,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRiskPercentPerPosition(): ?string
     {
-        return $this->container['risk_percent_per_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['risk_percent_per_position'] ?? null);
     }
 
     /**
@@ -1899,7 +2390,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$risk_percent_per_position when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['risk_percent_per_position'] = $risk_percent_per_position;
+        $this->container['risk_percent_per_position'] = $this->held('risk_percent_per_position', $risk_percent_per_position);
 
         return $this;
     }
@@ -1911,7 +2402,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getPercentOfBuyingPower(): ?string
     {
-        return $this->container['percent_of_buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['percent_of_buying_power'] ?? null);
     }
 
     /**
@@ -1939,7 +2430,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$percent_of_buying_power when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['percent_of_buying_power'] = $percent_of_buying_power;
+        $this->container['percent_of_buying_power'] = $this->held('percent_of_buying_power', $percent_of_buying_power);
 
         return $this;
     }
@@ -1951,7 +2442,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -1979,7 +2470,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$quantity when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -1991,7 +2482,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSignalQuantityMultiplier(): ?string
     {
-        return $this->container['signal_quantity_multiplier'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['signal_quantity_multiplier'] ?? null);
     }
 
     /**
@@ -2019,7 +2510,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$signal_quantity_multiplier when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['signal_quantity_multiplier'] = $signal_quantity_multiplier;
+        $this->container['signal_quantity_multiplier'] = $this->held('signal_quantity_multiplier', $signal_quantity_multiplier);
 
         return $this;
     }
@@ -2031,7 +2522,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitValueType(): ?\TradersPost\Model\ProfitLossValueType
     {
-        return $this->container['take_profit_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_value_type'] ?? null);
     }
 
     /**
@@ -2054,7 +2545,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['take_profit_value_type'] = $take_profit_value_type;
+        $this->container['take_profit_value_type'] = $this->held('take_profit_value_type', $take_profit_value_type);
 
         return $this;
     }
@@ -2066,7 +2557,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitPercent(): ?string
     {
-        return $this->container['take_profit_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_percent'] ?? null);
     }
 
     /**
@@ -2094,7 +2585,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$take_profit_percent when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['take_profit_percent'] = $take_profit_percent;
+        $this->container['take_profit_percent'] = $this->held('take_profit_percent', $take_profit_percent);
 
         return $this;
     }
@@ -2106,7 +2597,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitAmount(): ?string
     {
-        return $this->container['take_profit_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_amount'] ?? null);
     }
 
     /**
@@ -2134,7 +2625,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$take_profit_amount when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['take_profit_amount'] = $take_profit_amount;
+        $this->container['take_profit_amount'] = $this->held('take_profit_amount', $take_profit_amount);
 
         return $this;
     }
@@ -2146,7 +2637,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitPnlAmount(): ?string
     {
-        return $this->container['take_profit_pnl_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_pnl_amount'] ?? null);
     }
 
     /**
@@ -2174,7 +2665,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$take_profit_pnl_amount when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['take_profit_pnl_amount'] = $take_profit_pnl_amount;
+        $this->container['take_profit_pnl_amount'] = $this->held('take_profit_pnl_amount', $take_profit_pnl_amount);
 
         return $this;
     }
@@ -2186,7 +2677,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossValueType(): ?\TradersPost\Model\ProfitLossValueType
     {
-        return $this->container['stop_loss_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_value_type'] ?? null);
     }
 
     /**
@@ -2209,7 +2700,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_loss_value_type'] = $stop_loss_value_type;
+        $this->container['stop_loss_value_type'] = $this->held('stop_loss_value_type', $stop_loss_value_type);
 
         return $this;
     }
@@ -2221,7 +2712,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossPercent(): ?string
     {
-        return $this->container['stop_loss_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_percent'] ?? null);
     }
 
     /**
@@ -2249,7 +2740,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$stop_loss_percent when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_loss_percent'] = $stop_loss_percent;
+        $this->container['stop_loss_percent'] = $this->held('stop_loss_percent', $stop_loss_percent);
 
         return $this;
     }
@@ -2261,7 +2752,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossAmount(): ?string
     {
-        return $this->container['stop_loss_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_amount'] ?? null);
     }
 
     /**
@@ -2289,7 +2780,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$stop_loss_amount when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_loss_amount'] = $stop_loss_amount;
+        $this->container['stop_loss_amount'] = $this->held('stop_loss_amount', $stop_loss_amount);
 
         return $this;
     }
@@ -2301,7 +2792,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossPnlAmount(): ?string
     {
-        return $this->container['stop_loss_pnl_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_pnl_amount'] ?? null);
     }
 
     /**
@@ -2329,7 +2820,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$stop_loss_pnl_amount when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_loss_pnl_amount'] = $stop_loss_pnl_amount;
+        $this->container['stop_loss_pnl_amount'] = $this->held('stop_loss_pnl_amount', $stop_loss_pnl_amount);
 
         return $this;
     }
@@ -2341,7 +2832,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowAddToPosition(): ?bool
     {
-        return $this->container['allow_add_to_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_add_to_position'] ?? null);
     }
 
     /**
@@ -2357,7 +2848,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_add_to_position)) {
             throw new InvalidArgumentException('non-nullable allow_add_to_position cannot be null');
         }
-        $this->container['allow_add_to_position'] = $allow_add_to_position;
+        $this->container['allow_add_to_position'] = $this->held('allow_add_to_position', $allow_add_to_position);
 
         return $this;
     }
@@ -2369,7 +2860,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowEntryExtendedHours(): ?bool
     {
-        return $this->container['allow_entry_extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_entry_extended_hours'] ?? null);
     }
 
     /**
@@ -2385,7 +2876,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_entry_extended_hours)) {
             throw new InvalidArgumentException('non-nullable allow_entry_extended_hours cannot be null');
         }
-        $this->container['allow_entry_extended_hours'] = $allow_entry_extended_hours;
+        $this->container['allow_entry_extended_hours'] = $this->held('allow_entry_extended_hours', $allow_entry_extended_hours);
 
         return $this;
     }
@@ -2397,7 +2888,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowExitExtendedHours(): ?bool
     {
-        return $this->container['allow_exit_extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_exit_extended_hours'] ?? null);
     }
 
     /**
@@ -2413,7 +2904,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_exit_extended_hours)) {
             throw new InvalidArgumentException('non-nullable allow_exit_extended_hours cannot be null');
         }
-        $this->container['allow_exit_extended_hours'] = $allow_exit_extended_hours;
+        $this->container['allow_exit_extended_hours'] = $this->held('allow_exit_extended_hours', $allow_exit_extended_hours);
 
         return $this;
     }
@@ -2425,7 +2916,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['entry_trail_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_trail_type'] ?? null);
     }
 
     /**
@@ -2448,7 +2939,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_trail_type'] = $entry_trail_type;
+        $this->container['entry_trail_type'] = $this->held('entry_trail_type', $entry_trail_type);
 
         return $this;
     }
@@ -2460,7 +2951,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTrailAmount(): ?string
     {
-        return $this->container['entry_trail_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_trail_amount'] ?? null);
     }
 
     /**
@@ -2488,7 +2979,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_trail_amount when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_trail_amount'] = $entry_trail_amount;
+        $this->container['entry_trail_amount'] = $this->held('entry_trail_amount', $entry_trail_amount);
 
         return $this;
     }
@@ -2500,7 +2991,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTrailPercent(): ?string
     {
-        return $this->container['entry_trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_trail_percent'] ?? null);
     }
 
     /**
@@ -2528,7 +3019,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_trail_percent when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_trail_percent'] = $entry_trail_percent;
+        $this->container['entry_trail_percent'] = $this->held('entry_trail_percent', $entry_trail_percent);
 
         return $this;
     }
@@ -2540,7 +3031,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryBidAskSpreadValueType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['entry_bid_ask_spread_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_bid_ask_spread_value_type'] ?? null);
     }
 
     /**
@@ -2563,7 +3054,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_bid_ask_spread_value_type'] = $entry_bid_ask_spread_value_type;
+        $this->container['entry_bid_ask_spread_value_type'] = $this->held('entry_bid_ask_spread_value_type', $entry_bid_ask_spread_value_type);
 
         return $this;
     }
@@ -2575,7 +3066,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryBidAskSpreadFilter(): ?string
     {
-        return $this->container['entry_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -2603,7 +3094,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_bid_ask_spread_filter when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_bid_ask_spread_filter'] = $entry_bid_ask_spread_filter;
+        $this->container['entry_bid_ask_spread_filter'] = $this->held('entry_bid_ask_spread_filter', $entry_bid_ask_spread_filter);
 
         return $this;
     }
@@ -2615,7 +3106,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryBidAskSpreadFilterPercent(): ?string
     {
-        return $this->container['entry_bid_ask_spread_filter_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_bid_ask_spread_filter_percent'] ?? null);
     }
 
     /**
@@ -2643,7 +3134,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_bid_ask_spread_filter_percent when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_bid_ask_spread_filter_percent'] = $entry_bid_ask_spread_filter_percent;
+        $this->container['entry_bid_ask_spread_filter_percent'] = $this->held('entry_bid_ask_spread_filter_percent', $entry_bid_ask_spread_filter_percent);
 
         return $this;
     }
@@ -2655,7 +3146,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryBidAskSpreadFilter(): ?bool
     {
-        return $this->container['use_signal_entry_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -2671,7 +3162,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_bid_ask_spread_filter)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_bid_ask_spread_filter cannot be null');
         }
-        $this->container['use_signal_entry_bid_ask_spread_filter'] = $use_signal_entry_bid_ask_spread_filter;
+        $this->container['use_signal_entry_bid_ask_spread_filter'] = $this->held('use_signal_entry_bid_ask_spread_filter', $use_signal_entry_bid_ask_spread_filter);
 
         return $this;
     }
@@ -2683,7 +3174,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryCancelAfter(): ?int
     {
-        return $this->container['entry_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_cancel_after'] ?? null);
     }
 
     /**
@@ -2713,7 +3204,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $entry_cancel_after when calling UpdateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['entry_cancel_after'] = $entry_cancel_after;
+        $this->container['entry_cancel_after'] = $this->held('entry_cancel_after', $entry_cancel_after);
 
         return $this;
     }
@@ -2725,7 +3216,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryCancelAfter(): ?bool
     {
-        return $this->container['use_signal_entry_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_cancel_after'] ?? null);
     }
 
     /**
@@ -2741,7 +3232,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_cancel_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_cancel_after cannot be null');
         }
-        $this->container['use_signal_entry_cancel_after'] = $use_signal_entry_cancel_after;
+        $this->container['use_signal_entry_cancel_after'] = $this->held('use_signal_entry_cancel_after', $use_signal_entry_cancel_after);
 
         return $this;
     }
@@ -2753,7 +3244,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryRejectAfter(): ?int
     {
-        return $this->container['entry_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_reject_after'] ?? null);
     }
 
     /**
@@ -2783,7 +3274,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $entry_reject_after when calling UpdateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['entry_reject_after'] = $entry_reject_after;
+        $this->container['entry_reject_after'] = $this->held('entry_reject_after', $entry_reject_after);
 
         return $this;
     }
@@ -2795,7 +3286,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryRejectAfter(): ?bool
     {
-        return $this->container['use_signal_entry_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_reject_after'] ?? null);
     }
 
     /**
@@ -2811,7 +3302,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_reject_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_reject_after cannot be null');
         }
-        $this->container['use_signal_entry_reject_after'] = $use_signal_entry_reject_after;
+        $this->container['use_signal_entry_reject_after'] = $this->held('use_signal_entry_reject_after', $use_signal_entry_reject_after);
 
         return $this;
     }
@@ -2823,7 +3314,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['exit_trail_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_trail_type'] ?? null);
     }
 
     /**
@@ -2846,7 +3337,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_trail_type'] = $exit_trail_type;
+        $this->container['exit_trail_type'] = $this->held('exit_trail_type', $exit_trail_type);
 
         return $this;
     }
@@ -2858,7 +3349,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTrailAmount(): ?string
     {
-        return $this->container['exit_trail_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_trail_amount'] ?? null);
     }
 
     /**
@@ -2886,7 +3377,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_trail_amount when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_trail_amount'] = $exit_trail_amount;
+        $this->container['exit_trail_amount'] = $this->held('exit_trail_amount', $exit_trail_amount);
 
         return $this;
     }
@@ -2898,7 +3389,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTrailPercent(): ?string
     {
-        return $this->container['exit_trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_trail_percent'] ?? null);
     }
 
     /**
@@ -2926,7 +3417,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_trail_percent when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_trail_percent'] = $exit_trail_percent;
+        $this->container['exit_trail_percent'] = $this->held('exit_trail_percent', $exit_trail_percent);
 
         return $this;
     }
@@ -2938,7 +3429,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitCancelAfter(): ?int
     {
-        return $this->container['exit_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_cancel_after'] ?? null);
     }
 
     /**
@@ -2968,7 +3459,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $exit_cancel_after when calling UpdateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['exit_cancel_after'] = $exit_cancel_after;
+        $this->container['exit_cancel_after'] = $this->held('exit_cancel_after', $exit_cancel_after);
 
         return $this;
     }
@@ -2980,7 +3471,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitCancelAfter(): ?bool
     {
-        return $this->container['use_signal_exit_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_cancel_after'] ?? null);
     }
 
     /**
@@ -2996,7 +3487,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_cancel_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_cancel_after cannot be null');
         }
-        $this->container['use_signal_exit_cancel_after'] = $use_signal_exit_cancel_after;
+        $this->container['use_signal_exit_cancel_after'] = $this->held('use_signal_exit_cancel_after', $use_signal_exit_cancel_after);
 
         return $this;
     }
@@ -3008,7 +3499,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBidAskSpreadValueType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['exit_bid_ask_spread_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_bid_ask_spread_value_type'] ?? null);
     }
 
     /**
@@ -3031,7 +3522,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_bid_ask_spread_value_type'] = $exit_bid_ask_spread_value_type;
+        $this->container['exit_bid_ask_spread_value_type'] = $this->held('exit_bid_ask_spread_value_type', $exit_bid_ask_spread_value_type);
 
         return $this;
     }
@@ -3043,7 +3534,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBidAskSpreadFilter(): ?string
     {
-        return $this->container['exit_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -3071,7 +3562,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_bid_ask_spread_filter when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_bid_ask_spread_filter'] = $exit_bid_ask_spread_filter;
+        $this->container['exit_bid_ask_spread_filter'] = $this->held('exit_bid_ask_spread_filter', $exit_bid_ask_spread_filter);
 
         return $this;
     }
@@ -3083,7 +3574,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBidAskSpreadFilterPercent(): ?string
     {
-        return $this->container['exit_bid_ask_spread_filter_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_bid_ask_spread_filter_percent'] ?? null);
     }
 
     /**
@@ -3111,7 +3602,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_bid_ask_spread_filter_percent when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_bid_ask_spread_filter_percent'] = $exit_bid_ask_spread_filter_percent;
+        $this->container['exit_bid_ask_spread_filter_percent'] = $this->held('exit_bid_ask_spread_filter_percent', $exit_bid_ask_spread_filter_percent);
 
         return $this;
     }
@@ -3123,7 +3614,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitBidAskSpreadFilter(): ?bool
     {
-        return $this->container['use_signal_exit_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -3139,7 +3630,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_bid_ask_spread_filter)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_bid_ask_spread_filter cannot be null');
         }
-        $this->container['use_signal_exit_bid_ask_spread_filter'] = $use_signal_exit_bid_ask_spread_filter;
+        $this->container['use_signal_exit_bid_ask_spread_filter'] = $this->held('use_signal_exit_bid_ask_spread_filter', $use_signal_exit_bid_ask_spread_filter);
 
         return $this;
     }
@@ -3151,7 +3642,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitRejectAfter(): ?int
     {
-        return $this->container['exit_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_reject_after'] ?? null);
     }
 
     /**
@@ -3181,7 +3672,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $exit_reject_after when calling UpdateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['exit_reject_after'] = $exit_reject_after;
+        $this->container['exit_reject_after'] = $this->held('exit_reject_after', $exit_reject_after);
 
         return $this;
     }
@@ -3193,7 +3684,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitRejectAfter(): ?bool
     {
-        return $this->container['use_signal_exit_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_reject_after'] ?? null);
     }
 
     /**
@@ -3209,7 +3700,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_reject_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_reject_after cannot be null');
         }
-        $this->container['use_signal_exit_reject_after'] = $use_signal_exit_reject_after;
+        $this->container['use_signal_exit_reject_after'] = $this->held('use_signal_exit_reject_after', $use_signal_exit_reject_after);
 
         return $this;
     }
@@ -3221,7 +3712,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getCancelEnabled(): ?bool
     {
-        return $this->container['cancel_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel_enabled'] ?? null);
     }
 
     /**
@@ -3237,7 +3728,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($cancel_enabled)) {
             throw new InvalidArgumentException('non-nullable cancel_enabled cannot be null');
         }
-        $this->container['cancel_enabled'] = $cancel_enabled;
+        $this->container['cancel_enabled'] = $this->held('cancel_enabled', $cancel_enabled);
 
         return $this;
     }
@@ -3249,7 +3740,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getCancelWaitTimeout(): ?int
     {
-        return $this->container['cancel_wait_timeout'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel_wait_timeout'] ?? null);
     }
 
     /**
@@ -3279,7 +3770,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $cancel_wait_timeout when calling UpdateStrategyInput., must be bigger than or equal to 60.');
         }
 
-        $this->container['cancel_wait_timeout'] = $cancel_wait_timeout;
+        $this->container['cancel_wait_timeout'] = $this->held('cancel_wait_timeout', $cancel_wait_timeout);
 
         return $this;
     }
@@ -3291,7 +3782,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitWaitTimeout(): ?int
     {
-        return $this->container['exit_wait_timeout'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_wait_timeout'] ?? null);
     }
 
     /**
@@ -3321,7 +3812,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $exit_wait_timeout when calling UpdateStrategyInput., must be bigger than or equal to 60.');
         }
 
-        $this->container['exit_wait_timeout'] = $exit_wait_timeout;
+        $this->container['exit_wait_timeout'] = $this->held('exit_wait_timeout', $exit_wait_timeout);
 
         return $this;
     }
@@ -3333,7 +3824,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryFailedToPlan(): ?bool
     {
-        return $this->container['retry_failed_to_plan'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_failed_to_plan'] ?? null);
     }
 
     /**
@@ -3349,7 +3840,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($retry_failed_to_plan)) {
             throw new InvalidArgumentException('non-nullable retry_failed_to_plan cannot be null');
         }
-        $this->container['retry_failed_to_plan'] = $retry_failed_to_plan;
+        $this->container['retry_failed_to_plan'] = $this->held('retry_failed_to_plan', $retry_failed_to_plan);
 
         return $this;
     }
@@ -3361,7 +3852,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryMaxRetries(): ?int
     {
-        return $this->container['retry_max_retries'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_max_retries'] ?? null);
     }
 
     /**
@@ -3391,7 +3882,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $retry_max_retries when calling UpdateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['retry_max_retries'] = $retry_max_retries;
+        $this->container['retry_max_retries'] = $this->held('retry_max_retries', $retry_max_retries);
 
         return $this;
     }
@@ -3403,7 +3894,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryDelayMilliseconds(): ?int
     {
-        return $this->container['retry_delay_milliseconds'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_delay_milliseconds'] ?? null);
     }
 
     /**
@@ -3433,7 +3924,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $retry_delay_milliseconds when calling UpdateStrategyInput., must be bigger than or equal to 1000.');
         }
 
-        $this->container['retry_delay_milliseconds'] = $retry_delay_milliseconds;
+        $this->container['retry_delay_milliseconds'] = $this->held('retry_delay_milliseconds', $retry_delay_milliseconds);
 
         return $this;
     }
@@ -3445,7 +3936,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryMultiplier(): ?string
     {
-        return $this->container['retry_multiplier'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_multiplier'] ?? null);
     }
 
     /**
@@ -3473,7 +3964,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$retry_multiplier when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['retry_multiplier'] = $retry_multiplier;
+        $this->container['retry_multiplier'] = $this->held('retry_multiplier', $retry_multiplier);
 
         return $this;
     }
@@ -3485,7 +3976,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryMaxDelayMilliseconds(): ?int
     {
-        return $this->container['retry_max_delay_milliseconds'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_max_delay_milliseconds'] ?? null);
     }
 
     /**
@@ -3515,7 +4006,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $retry_max_delay_milliseconds when calling UpdateStrategyInput., must be bigger than or equal to 1000.');
         }
 
-        $this->container['retry_max_delay_milliseconds'] = $retry_max_delay_milliseconds;
+        $this->container['retry_max_delay_milliseconds'] = $this->held('retry_max_delay_milliseconds', $retry_max_delay_milliseconds);
 
         return $this;
     }
@@ -3527,7 +4018,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTradeLockingEnabled(): ?bool
     {
-        return $this->container['trade_locking_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trade_locking_enabled'] ?? null);
     }
 
     /**
@@ -3543,7 +4034,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($trade_locking_enabled)) {
             throw new InvalidArgumentException('non-nullable trade_locking_enabled cannot be null');
         }
-        $this->container['trade_locking_enabled'] = $trade_locking_enabled;
+        $this->container['trade_locking_enabled'] = $this->held('trade_locking_enabled', $trade_locking_enabled);
 
         return $this;
     }
@@ -3555,7 +4046,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSubtractExitQuantity(): ?bool
     {
-        return $this->container['subtract_exit_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['subtract_exit_quantity'] ?? null);
     }
 
     /**
@@ -3571,7 +4062,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($subtract_exit_quantity)) {
             throw new InvalidArgumentException('non-nullable subtract_exit_quantity cannot be null');
         }
-        $this->container['subtract_exit_quantity'] = $subtract_exit_quantity;
+        $this->container['subtract_exit_quantity'] = $this->held('subtract_exit_quantity', $subtract_exit_quantity);
 
         return $this;
     }
@@ -3583,7 +4074,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseFractionalQuantity(): ?bool
     {
-        return $this->container['use_fractional_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_fractional_quantity'] ?? null);
     }
 
     /**
@@ -3599,7 +4090,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_fractional_quantity)) {
             throw new InvalidArgumentException('non-nullable use_fractional_quantity cannot be null');
         }
-        $this->container['use_fractional_quantity'] = $use_fractional_quantity;
+        $this->container['use_fractional_quantity'] = $this->held('use_fractional_quantity', $use_fractional_quantity);
 
         return $this;
     }
@@ -3611,7 +4102,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTimezone(): ?string
     {
-        return $this->container['timezone'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['timezone'] ?? null);
     }
 
     /**
@@ -3634,7 +4125,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['timezone'] = $timezone;
+        $this->container['timezone'] = $this->held('timezone', $timezone);
 
         return $this;
     }
@@ -3646,7 +4137,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowExitOutsideTradingWindows(): ?bool
     {
-        return $this->container['allow_exit_outside_trading_windows'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_exit_outside_trading_windows'] ?? null);
     }
 
     /**
@@ -3662,7 +4153,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_exit_outside_trading_windows)) {
             throw new InvalidArgumentException('non-nullable allow_exit_outside_trading_windows cannot be null');
         }
-        $this->container['allow_exit_outside_trading_windows'] = $allow_exit_outside_trading_windows;
+        $this->container['allow_exit_outside_trading_windows'] = $this->held('allow_exit_outside_trading_windows', $allow_exit_outside_trading_windows);
 
         return $this;
     }
@@ -3674,7 +4165,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryMarketPriceType(): ?\TradersPost\Model\MarketPriceType
     {
-        return $this->container['entry_market_price_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_market_price_type'] ?? null);
     }
 
     /**
@@ -3697,7 +4188,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_market_price_type'] = $entry_market_price_type;
+        $this->container['entry_market_price_type'] = $this->held('entry_market_price_type', $entry_market_price_type);
 
         return $this;
     }
@@ -3709,7 +4200,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitMarketPriceType(): ?\TradersPost\Model\MarketPriceType
     {
-        return $this->container['exit_market_price_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_market_price_type'] ?? null);
     }
 
     /**
@@ -3732,7 +4223,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_market_price_type'] = $exit_market_price_type;
+        $this->container['exit_market_price_type'] = $this->held('exit_market_price_type', $exit_market_price_type);
 
         return $this;
     }
@@ -3744,7 +4235,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBreakevenOffset(): ?string
     {
-        return $this->container['exit_breakeven_offset'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_breakeven_offset'] ?? null);
     }
 
     /**
@@ -3772,7 +4263,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_breakeven_offset when calling UpdateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_breakeven_offset'] = $exit_breakeven_offset;
+        $this->container['exit_breakeven_offset'] = $this->held('exit_breakeven_offset', $exit_breakeven_offset);
 
         return $this;
     }
@@ -3784,7 +4275,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTradingWindows(): ?array
     {
-        return $this->container['trading_windows'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trading_windows'] ?? null);
     }
 
     /**
@@ -3807,7 +4298,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trading_windows'] = $trading_windows;
+        $this->container['trading_windows'] = $this->held('trading_windows', $trading_windows);
 
         return $this;
     }
@@ -3819,7 +4310,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryOrderType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['entry_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_order_type'] ?? null);
     }
 
     /**
@@ -3842,7 +4333,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_order_type'] = $entry_order_type;
+        $this->container['entry_order_type'] = $this->held('entry_order_type', $entry_order_type);
 
         return $this;
     }
@@ -3854,7 +4345,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitOrderType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['exit_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_order_type'] ?? null);
     }
 
     /**
@@ -3877,7 +4368,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_order_type'] = $exit_order_type;
+        $this->container['exit_order_type'] = $this->held('exit_order_type', $exit_order_type);
 
         return $this;
     }
@@ -3889,7 +4380,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
-        return $this->container['entry_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_time_in_force'] ?? null);
     }
 
     /**
@@ -3912,7 +4403,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_time_in_force'] = $entry_time_in_force;
+        $this->container['entry_time_in_force'] = $this->held('entry_time_in_force', $entry_time_in_force);
 
         return $this;
     }
@@ -3924,7 +4415,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
-        return $this->container['exit_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_time_in_force'] ?? null);
     }
 
     /**
@@ -3947,7 +4438,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_time_in_force'] = $exit_time_in_force;
+        $this->container['exit_time_in_force'] = $this->held('exit_time_in_force', $exit_time_in_force);
 
         return $this;
     }
@@ -3959,7 +4450,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossType(): ?\TradersPost\Model\StopLossOrderType
     {
-        return $this->container['stop_loss_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_type'] ?? null);
     }
 
     /**
@@ -3982,7 +4473,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_loss_type'] = $stop_loss_type;
+        $this->container['stop_loss_type'] = $this->held('stop_loss_type', $stop_loss_type);
 
         return $this;
     }
@@ -3994,7 +4485,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalSettings(): ?bool
     {
-        return $this->container['use_signal_settings'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_settings'] ?? null);
     }
 
     /**
@@ -4010,7 +4501,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_settings)) {
             throw new InvalidArgumentException('non-nullable use_signal_settings cannot be null');
         }
-        $this->container['use_signal_settings'] = $use_signal_settings;
+        $this->container['use_signal_settings'] = $this->held('use_signal_settings', $use_signal_settings);
 
         return $this;
     }
@@ -4022,7 +4513,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalContract(): ?bool
     {
-        return $this->container['use_signal_contract'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_contract'] ?? null);
     }
 
     /**
@@ -4038,7 +4529,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_contract)) {
             throw new InvalidArgumentException('non-nullable use_signal_contract cannot be null');
         }
-        $this->container['use_signal_contract'] = $use_signal_contract;
+        $this->container['use_signal_contract'] = $this->held('use_signal_contract', $use_signal_contract);
 
         return $this;
     }
@@ -4050,7 +4541,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalQuantity(): ?bool
     {
-        return $this->container['use_signal_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_quantity'] ?? null);
     }
 
     /**
@@ -4066,7 +4557,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_quantity)) {
             throw new InvalidArgumentException('non-nullable use_signal_quantity cannot be null');
         }
-        $this->container['use_signal_quantity'] = $use_signal_quantity;
+        $this->container['use_signal_quantity'] = $this->held('use_signal_quantity', $use_signal_quantity);
 
         return $this;
     }
@@ -4078,7 +4569,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalTakeProfit(): ?bool
     {
-        return $this->container['use_signal_take_profit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_take_profit'] ?? null);
     }
 
     /**
@@ -4094,7 +4585,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_take_profit)) {
             throw new InvalidArgumentException('non-nullable use_signal_take_profit cannot be null');
         }
-        $this->container['use_signal_take_profit'] = $use_signal_take_profit;
+        $this->container['use_signal_take_profit'] = $this->held('use_signal_take_profit', $use_signal_take_profit);
 
         return $this;
     }
@@ -4106,7 +4597,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalStopLoss(): ?bool
     {
-        return $this->container['use_signal_stop_loss'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_stop_loss'] ?? null);
     }
 
     /**
@@ -4122,7 +4613,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_stop_loss)) {
             throw new InvalidArgumentException('non-nullable use_signal_stop_loss cannot be null');
         }
-        $this->container['use_signal_stop_loss'] = $use_signal_stop_loss;
+        $this->container['use_signal_stop_loss'] = $this->held('use_signal_stop_loss', $use_signal_stop_loss);
 
         return $this;
     }
@@ -4134,7 +4625,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryOrderType(): ?bool
     {
-        return $this->container['use_signal_entry_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_order_type'] ?? null);
     }
 
     /**
@@ -4150,7 +4641,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_order_type)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_order_type cannot be null');
         }
-        $this->container['use_signal_entry_order_type'] = $use_signal_entry_order_type;
+        $this->container['use_signal_entry_order_type'] = $this->held('use_signal_entry_order_type', $use_signal_entry_order_type);
 
         return $this;
     }
@@ -4162,7 +4653,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitOrderType(): ?bool
     {
-        return $this->container['use_signal_exit_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_order_type'] ?? null);
     }
 
     /**
@@ -4178,7 +4669,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_order_type)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_order_type cannot be null');
         }
-        $this->container['use_signal_exit_order_type'] = $use_signal_exit_order_type;
+        $this->container['use_signal_exit_order_type'] = $this->held('use_signal_exit_order_type', $use_signal_exit_order_type);
 
         return $this;
     }
@@ -4190,7 +4681,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryTimeInForce(): ?bool
     {
-        return $this->container['use_signal_entry_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_time_in_force'] ?? null);
     }
 
     /**
@@ -4206,7 +4697,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_time_in_force)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_time_in_force cannot be null');
         }
-        $this->container['use_signal_entry_time_in_force'] = $use_signal_entry_time_in_force;
+        $this->container['use_signal_entry_time_in_force'] = $this->held('use_signal_entry_time_in_force', $use_signal_entry_time_in_force);
 
         return $this;
     }
@@ -4218,7 +4709,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitTimeInForce(): ?bool
     {
-        return $this->container['use_signal_exit_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_time_in_force'] ?? null);
     }
 
     /**
@@ -4234,7 +4725,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_time_in_force)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_time_in_force cannot be null');
         }
-        $this->container['use_signal_exit_time_in_force'] = $use_signal_exit_time_in_force;
+        $this->container['use_signal_exit_time_in_force'] = $this->held('use_signal_exit_time_in_force', $use_signal_exit_time_in_force);
 
         return $this;
     }
@@ -4246,7 +4737,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryPrice(): ?bool
     {
-        return $this->container['use_signal_entry_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_price'] ?? null);
     }
 
     /**
@@ -4262,7 +4753,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_price)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_price cannot be null');
         }
-        $this->container['use_signal_entry_price'] = $use_signal_entry_price;
+        $this->container['use_signal_entry_price'] = $this->held('use_signal_entry_price', $use_signal_entry_price);
 
         return $this;
     }
@@ -4274,7 +4765,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitPrice(): ?bool
     {
-        return $this->container['use_signal_exit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_price'] ?? null);
     }
 
     /**
@@ -4290,7 +4781,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_price)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_price cannot be null');
         }
-        $this->container['use_signal_exit_price'] = $use_signal_exit_price;
+        $this->container['use_signal_exit_price'] = $this->held('use_signal_exit_price', $use_signal_exit_price);
 
         return $this;
     }
@@ -4302,7 +4793,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getDescription(): ?string
     {
-        return $this->container['description'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['description'] ?? null);
     }
 
     /**
@@ -4325,7 +4816,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['description'] = $description;
+        $this->container['description'] = $this->held('description', $description);
 
         return $this;
     }
@@ -4337,7 +4828,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStyle(): ?\TradersPost\Model\StrategyStyle
     {
-        return $this->container['style'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['style'] ?? null);
     }
 
     /**
@@ -4360,7 +4851,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['style'] = $style;
+        $this->container['style'] = $this->held('style', $style);
 
         return $this;
     }
@@ -4372,7 +4863,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowAutoSubmit(): ?bool
     {
-        return $this->container['allow_auto_submit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_auto_submit'] ?? null);
     }
 
     /**
@@ -4388,7 +4879,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_auto_submit)) {
             throw new InvalidArgumentException('non-nullable allow_auto_submit cannot be null');
         }
-        $this->container['allow_auto_submit'] = $allow_auto_submit;
+        $this->container['allow_auto_submit'] = $this->held('allow_auto_submit', $allow_auto_submit);
 
         return $this;
     }
@@ -4400,7 +4891,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowLiveTrading(): ?bool
     {
-        return $this->container['allow_live_trading'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_live_trading'] ?? null);
     }
 
     /**
@@ -4416,7 +4907,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_live_trading)) {
             throw new InvalidArgumentException('non-nullable allow_live_trading cannot be null');
         }
-        $this->container['allow_live_trading'] = $allow_live_trading;
+        $this->container['allow_live_trading'] = $this->held('allow_live_trading', $allow_live_trading);
 
         return $this;
     }
@@ -4428,7 +4919,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowBatchSignals(): ?bool
     {
-        return $this->container['allow_batch_signals'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_batch_signals'] ?? null);
     }
 
     /**
@@ -4444,7 +4935,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_batch_signals)) {
             throw new InvalidArgumentException('non-nullable allow_batch_signals cannot be null');
         }
-        $this->container['allow_batch_signals'] = $allow_batch_signals;
+        $this->container['allow_batch_signals'] = $this->held('allow_batch_signals', $allow_batch_signals);
 
         return $this;
     }
@@ -4456,7 +4947,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowAnyTicker(): ?bool
     {
-        return $this->container['allow_any_ticker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_any_ticker'] ?? null);
     }
 
     /**
@@ -4472,7 +4963,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_any_ticker)) {
             throw new InvalidArgumentException('non-nullable allow_any_ticker cannot be null');
         }
-        $this->container['allow_any_ticker'] = $allow_any_ticker;
+        $this->container['allow_any_ticker'] = $this->held('allow_any_ticker', $allow_any_ticker);
 
         return $this;
     }
@@ -4484,7 +4975,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTickers(): ?array
     {
-        return $this->container['tickers'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['tickers'] ?? null);
     }
 
     /**
@@ -4507,7 +4998,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['tickers'] = $tickers;
+        $this->container['tickers'] = $this->held('tickers', $tickers);
 
         return $this;
     }
@@ -4519,7 +5010,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowedSender(): ?\TradersPost\Model\AllowedSender
     {
-        return $this->container['allowed_sender'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allowed_sender'] ?? null);
     }
 
     /**
@@ -4542,7 +5033,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['allowed_sender'] = $allowed_sender;
+        $this->container['allowed_sender'] = $this->held('allowed_sender', $allowed_sender);
 
         return $this;
     }
@@ -4554,7 +5045,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getLimitToIpAddresses(): ?array
     {
-        return $this->container['limit_to_ip_addresses'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_to_ip_addresses'] ?? null);
     }
 
     /**
@@ -4577,7 +5068,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['limit_to_ip_addresses'] = $limit_to_ip_addresses;
+        $this->container['limit_to_ip_addresses'] = $this->held('limit_to_ip_addresses', $limit_to_ip_addresses);
 
         return $this;
     }
@@ -4589,7 +5080,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getNotificationsChoice(): ?\TradersPost\Model\NotificationChoice
     {
-        return $this->container['notifications_choice'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['notifications_choice'] ?? null);
     }
 
     /**
@@ -4612,7 +5103,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['notifications_choice'] = $notifications_choice;
+        $this->container['notifications_choice'] = $this->held('notifications_choice', $notifications_choice);
 
         return $this;
     }
@@ -4624,7 +5115,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEmailsToNotify(): ?array
     {
-        return $this->container['emails_to_notify'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['emails_to_notify'] ?? null);
     }
 
     /**
@@ -4647,7 +5138,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['emails_to_notify'] = $emails_to_notify;
+        $this->container['emails_to_notify'] = $this->held('emails_to_notify', $emails_to_notify);
 
         return $this;
     }
@@ -4659,7 +5150,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getDefaults(): ?bool
     {
-        return $this->container['defaults'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['defaults'] ?? null);
     }
 
     /**
@@ -4675,7 +5166,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($defaults)) {
             throw new InvalidArgumentException('non-nullable defaults cannot be null');
         }
-        $this->container['defaults'] = $defaults;
+        $this->container['defaults'] = $this->held('defaults', $defaults);
 
         return $this;
     }
@@ -4687,7 +5178,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -4710,7 +5201,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$name when calling UpdateStrategyInput., must conform to the pattern /\\S/.");
         }
 
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -4736,7 +5227,7 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -4747,12 +5238,12 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -4781,15 +5272,60 @@ class UpdateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

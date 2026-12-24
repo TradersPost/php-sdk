@@ -305,7 +305,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -335,15 +335,60 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\BrokerFailure $failure = null,
         ?string $message = null
     ) {
-        $this->container['asset_class'] = $assetClass;
-        $this->container['always_open'] = $alwaysOpen;
-        $this->container['open'] = $open;
-        $this->container['checked_at'] = $checkedAt;
-        $this->container['next_open'] = $nextOpen;
-        $this->container['next_close'] = $nextClose;
-        $this->container['error'] = $error;
-        $this->container['failure'] = $failure;
-        $this->container['message'] = $message;
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['always_open'] = null;
+
+        if ($alwaysOpen !== null) {
+            $this->setAlwaysOpen($alwaysOpen);
+        }
+
+        $this->container['open'] = null;
+
+        if ($open !== null) {
+            $this->setOpen($open);
+        }
+
+        $this->container['checked_at'] = null;
+
+        if ($checkedAt !== null) {
+            $this->setCheckedAt($checkedAt);
+        }
+
+        $this->container['next_open'] = null;
+
+        if ($nextOpen !== null) {
+            $this->setNextOpen($nextOpen);
+        }
+
+        $this->container['next_close'] = null;
+
+        if ($nextClose !== null) {
+            $this->setNextClose($nextClose);
+        }
+
+        $this->container['error'] = null;
+
+        if ($error !== null) {
+            $this->setError($error);
+        }
+
+        $this->container['failure'] = null;
+
+        if ($failure !== null) {
+            $this->setFailure($failure);
+        }
+
+        $this->container['message'] = null;
+
+        if ($message !== null) {
+            $this->setMessage($message);
+        }
+
     }
 
     /**
@@ -399,7 +444,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetClass(): ?\TradersPost\Model\TickerAssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -415,7 +460,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -427,7 +472,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAlwaysOpen(): ?bool
     {
-        return $this->container['always_open'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['always_open'] ?? null);
     }
 
     /**
@@ -450,7 +495,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['always_open'] = $always_open;
+        $this->container['always_open'] = $this->held('always_open', $always_open);
 
         return $this;
     }
@@ -462,7 +507,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOpen(): ?bool
     {
-        return $this->container['open'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['open'] ?? null);
     }
 
     /**
@@ -485,7 +530,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['open'] = $open;
+        $this->container['open'] = $this->held('open', $open);
 
         return $this;
     }
@@ -497,7 +542,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCheckedAt(): ?\DateTime
     {
-        return $this->container['checked_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['checked_at'] ?? null);
     }
 
     /**
@@ -520,7 +565,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['checked_at'] = $checked_at;
+        $this->container['checked_at'] = $this->held('checked_at', $checked_at);
 
         return $this;
     }
@@ -532,7 +577,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNextOpen(): ?\DateTime
     {
-        return $this->container['next_open'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next_open'] ?? null);
     }
 
     /**
@@ -555,7 +600,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['next_open'] = $next_open;
+        $this->container['next_open'] = $this->held('next_open', $next_open);
 
         return $this;
     }
@@ -567,7 +612,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNextClose(): ?\DateTime
     {
-        return $this->container['next_close'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next_close'] ?? null);
     }
 
     /**
@@ -590,7 +635,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['next_close'] = $next_close;
+        $this->container['next_close'] = $this->held('next_close', $next_close);
 
         return $this;
     }
@@ -602,7 +647,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getError(): ?string
     {
-        return $this->container['error'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['error'] ?? null);
     }
 
     /**
@@ -625,7 +670,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['error'] = $error;
+        $this->container['error'] = $this->held('error', $error);
 
         return $this;
     }
@@ -637,7 +682,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFailure(): ?\TradersPost\Model\BrokerFailure
     {
-        return $this->container['failure'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['failure'] ?? null);
     }
 
     /**
@@ -660,7 +705,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['failure'] = $failure;
+        $this->container['failure'] = $this->held('failure', $failure);
 
         return $this;
     }
@@ -672,7 +717,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMessage(): ?string
     {
-        return $this->container['message'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['message'] ?? null);
     }
 
     /**
@@ -695,7 +740,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['message'] = $message;
+        $this->container['message'] = $this->held('message', $message);
 
         return $this;
     }
@@ -721,7 +766,7 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -732,12 +777,12 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -766,15 +811,60 @@ class MarketHours implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

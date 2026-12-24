@@ -4,9 +4,17 @@ declare(strict_types=1);
 
 namespace TradersPost\OAuth;
 
-/** The app the server made on `OAuth::register()`. The secret is in the answer once. Printing or serializing the object never shows it. */
+use TradersPost\Internal\Hidden;
+
+/**
+ * The app the server made on `OAuth::register()`. The secret is in the answer once. Printing or serializing the object never shows it.
+ *
+ * @property-read string|null $clientSecret
+ */
 final class RegisteredClient implements \JsonSerializable
 {
+    private readonly ?Hidden $secret;
+
     /**
      * @param list<string> $redirectUris
      * @param list<string> $grantTypes
@@ -15,7 +23,7 @@ final class RegisteredClient implements \JsonSerializable
     public function __construct(
         public readonly string $clientId,
         #[\SensitiveParameter]
-        public readonly ?string $clientSecret = null,
+        ?string $clientSecret = null,
         public readonly int $clientIdIssuedAt = 0,
         public readonly int $clientSecretExpiresAt = 0,
         public readonly string $clientName = '',
@@ -24,6 +32,26 @@ final class RegisteredClient implements \JsonSerializable
         public readonly array $responseTypes = [],
         public readonly string $tokenEndpointAuthMethod = '',
     ) {
+        $this->secret = $clientSecret === null ? null : Hidden::of($clientSecret);
+    }
+
+    /** The secret is read as a property, and is none: no dumper, array cast or `var_export` finds it. */
+    public function __get(string $name): mixed
+    {
+        return match ($name) {
+            'clientSecret' => $this->secret?->reveal(),
+            default => throw new \Error('Undefined property: ' . self::class . '::$' . $name),
+        };
+    }
+
+    public function __isset(string $name): bool
+    {
+        return ($name === 'clientSecret' && $this->secret !== null);
+    }
+
+    public function __set(string $name, #[\SensitiveParameter] mixed $value): void
+    {
+        throw new \Error('Cannot modify ' . self::class . '::$' . $name);
     }
 
     /**

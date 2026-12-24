@@ -275,7 +275,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
         ?\TradersPost\Model\Order $order = null,
         ?array $warnings = null
     ) {
-        $this->container['previous_order_id'] = $previousOrderId;
-        $this->container['modify_returns_new_order_id'] = $modifyReturnsNewOrderId;
-        $this->container['order'] = $order;
-        $this->container['warnings'] = $warnings;
+        $this->container['previous_order_id'] = null;
+
+        if ($previousOrderId !== null) {
+            $this->setPreviousOrderId($previousOrderId);
+        }
+
+        $this->container['modify_returns_new_order_id'] = null;
+
+        if ($modifyReturnsNewOrderId !== null) {
+            $this->setModifyReturnsNewOrderId($modifyReturnsNewOrderId);
+        }
+
+        $this->container['order'] = null;
+
+        if ($order !== null) {
+            $this->setOrder($order);
+        }
+
+        $this->container['warnings'] = null;
+
+        if ($warnings !== null) {
+            $this->setWarnings($warnings);
+        }
+
     }
 
     /**
@@ -339,7 +359,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getPreviousOrderId(): ?string
     {
-        return $this->container['previous_order_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['previous_order_id'] ?? null);
     }
 
     /**
@@ -355,7 +375,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($previous_order_id)) {
             throw new InvalidArgumentException('non-nullable previous_order_id cannot be null');
         }
-        $this->container['previous_order_id'] = $previous_order_id;
+        $this->container['previous_order_id'] = $this->held('previous_order_id', $previous_order_id);
 
         return $this;
     }
@@ -367,7 +387,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getModifyReturnsNewOrderId(): ?bool
     {
-        return $this->container['modify_returns_new_order_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['modify_returns_new_order_id'] ?? null);
     }
 
     /**
@@ -383,7 +403,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($modify_returns_new_order_id)) {
             throw new InvalidArgumentException('non-nullable modify_returns_new_order_id cannot be null');
         }
-        $this->container['modify_returns_new_order_id'] = $modify_returns_new_order_id;
+        $this->container['modify_returns_new_order_id'] = $this->held('modify_returns_new_order_id', $modify_returns_new_order_id);
 
         return $this;
     }
@@ -395,7 +415,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getOrder(): ?\TradersPost\Model\Order
     {
-        return $this->container['order'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['order'] ?? null);
     }
 
     /**
@@ -411,7 +431,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($order)) {
             throw new InvalidArgumentException('non-nullable order cannot be null');
         }
-        $this->container['order'] = $order;
+        $this->container['order'] = $this->held('order', $order);
 
         return $this;
     }
@@ -423,7 +443,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getWarnings(): ?array
     {
-        return $this->container['warnings'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['warnings'] ?? null);
     }
 
     /**
@@ -439,7 +459,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($warnings)) {
             throw new InvalidArgumentException('non-nullable warnings cannot be null');
         }
-        $this->container['warnings'] = $warnings;
+        $this->container['warnings'] = $this->held('warnings', $warnings);
 
         return $this;
     }
@@ -465,7 +485,7 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -476,12 +496,12 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -510,15 +530,60 @@ class OrderModifyPreview implements ModelInterface, ArrayAccess, JsonSerializabl
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

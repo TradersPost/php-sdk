@@ -305,7 +305,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -335,15 +335,60 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\TickerContract $currentContract = null,
         ?\TradersPost\Model\TickerContract $nextContract = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['name'] = $name;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['exchange'] = $exchange;
-        $this->container['status'] = $status;
-        $this->container['description'] = $description;
-        $this->container['expiration_date'] = $expirationDate;
-        $this->container['current_contract'] = $currentContract;
-        $this->container['next_contract'] = $nextContract;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['exchange'] = null;
+
+        if ($exchange !== null) {
+            $this->setExchange($exchange);
+        }
+
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['description'] = null;
+
+        if ($description !== null) {
+            $this->setDescription($description);
+        }
+
+        $this->container['expiration_date'] = null;
+
+        if ($expirationDate !== null) {
+            $this->setExpirationDate($expirationDate);
+        }
+
+        $this->container['current_contract'] = null;
+
+        if ($currentContract !== null) {
+            $this->setCurrentContract($currentContract);
+        }
+
+        $this->container['next_contract'] = null;
+
+        if ($nextContract !== null) {
+            $this->setNextContract($nextContract);
+        }
+
     }
 
     /**
@@ -399,7 +444,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -415,7 +460,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -427,7 +472,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -443,7 +488,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -455,7 +500,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetClass(): ?\TradersPost\Model\TickerAssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -471,7 +516,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -483,7 +528,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExchange(): ?\TradersPost\Model\Exchange
     {
-        return $this->container['exchange'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exchange'] ?? null);
     }
 
     /**
@@ -506,7 +551,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exchange'] = $exchange;
+        $this->container['exchange'] = $this->held('exchange', $exchange);
 
         return $this;
     }
@@ -518,7 +563,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?\TradersPost\Model\TickerStatus
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -534,7 +579,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -546,7 +591,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDescription(): ?string
     {
-        return $this->container['description'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['description'] ?? null);
     }
 
     /**
@@ -569,7 +614,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['description'] = $description;
+        $this->container['description'] = $this->held('description', $description);
 
         return $this;
     }
@@ -581,7 +626,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpirationDate(): ?string
     {
-        return $this->container['expiration_date'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_date'] ?? null);
     }
 
     /**
@@ -604,7 +649,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration_date'] = $expiration_date;
+        $this->container['expiration_date'] = $this->held('expiration_date', $expiration_date);
 
         return $this;
     }
@@ -616,7 +661,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCurrentContract(): ?\TradersPost\Model\TickerContract
     {
-        return $this->container['current_contract'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['current_contract'] ?? null);
     }
 
     /**
@@ -639,7 +684,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['current_contract'] = $current_contract;
+        $this->container['current_contract'] = $this->held('current_contract', $current_contract);
 
         return $this;
     }
@@ -651,7 +696,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNextContract(): ?\TradersPost\Model\TickerContract
     {
-        return $this->container['next_contract'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next_contract'] ?? null);
     }
 
     /**
@@ -674,7 +719,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['next_contract'] = $next_contract;
+        $this->container['next_contract'] = $this->held('next_contract', $next_contract);
 
         return $this;
     }
@@ -700,7 +745,7 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -711,12 +756,12 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -745,15 +790,60 @@ class Ticker implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

@@ -293,7 +293,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -319,13 +319,48 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
         ?\DateTime $expiresAt = null,
         ?string $connectionsUrl = null
     ) {
-        $this->container['broker'] = $broker;
-        $this->container['mode'] = $mode;
-        $this->container['flow'] = $flow;
-        $this->container['authorization_url'] = $authorizationUrl;
-        $this->container['steps'] = $steps;
-        $this->container['expires_at'] = $expiresAt;
-        $this->container['connections_url'] = $connectionsUrl;
+        $this->container['broker'] = null;
+
+        if ($broker !== null) {
+            $this->setBroker($broker);
+        }
+
+        $this->container['mode'] = null;
+
+        if ($mode !== null) {
+            $this->setMode($mode);
+        }
+
+        $this->container['flow'] = null;
+
+        if ($flow !== null) {
+            $this->setFlow($flow);
+        }
+
+        $this->container['authorization_url'] = null;
+
+        if ($authorizationUrl !== null) {
+            $this->setAuthorizationUrl($authorizationUrl);
+        }
+
+        $this->container['steps'] = null;
+
+        if ($steps !== null) {
+            $this->setSteps($steps);
+        }
+
+        $this->container['expires_at'] = null;
+
+        if ($expiresAt !== null) {
+            $this->setExpiresAt($expiresAt);
+        }
+
+        $this->container['connections_url'] = null;
+
+        if ($connectionsUrl !== null) {
+            $this->setConnectionsUrl($connectionsUrl);
+        }
+
     }
 
     /**
@@ -375,7 +410,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getBroker(): ?\TradersPost\Model\ConnectBroker
     {
-        return $this->container['broker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker'] ?? null);
     }
 
     /**
@@ -391,7 +426,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
         if (is_null($broker)) {
             throw new InvalidArgumentException('non-nullable broker cannot be null');
         }
-        $this->container['broker'] = $broker;
+        $this->container['broker'] = $this->held('broker', $broker);
 
         return $this;
     }
@@ -403,7 +438,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mode'] ?? null);
     }
 
     /**
@@ -426,7 +461,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['mode'] = $mode;
+        $this->container['mode'] = $this->held('mode', $mode);
 
         return $this;
     }
@@ -438,7 +473,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getFlow(): ?string
     {
-        return $this->container['flow'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['flow'] ?? null);
     }
 
     /**
@@ -454,7 +489,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
         if (is_null($flow)) {
             throw new InvalidArgumentException('non-nullable flow cannot be null');
         }
-        $this->container['flow'] = $flow;
+        $this->container['flow'] = $this->held('flow', $flow);
 
         return $this;
     }
@@ -466,7 +501,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getAuthorizationUrl(): ?string
     {
-        return $this->container['authorization_url'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['authorization_url'] ?? null);
     }
 
     /**
@@ -489,7 +524,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['authorization_url'] = $authorization_url;
+        $this->container['authorization_url'] = $this->held('authorization_url', $authorization_url);
 
         return $this;
     }
@@ -501,7 +536,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getSteps(): ?array
     {
-        return $this->container['steps'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['steps'] ?? null);
     }
 
     /**
@@ -517,7 +552,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
         if (is_null($steps)) {
             throw new InvalidArgumentException('non-nullable steps cannot be null');
         }
-        $this->container['steps'] = $steps;
+        $this->container['steps'] = $this->held('steps', $steps);
 
         return $this;
     }
@@ -529,7 +564,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getExpiresAt(): ?\DateTime
     {
-        return $this->container['expires_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expires_at'] ?? null);
     }
 
     /**
@@ -552,7 +587,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expires_at'] = $expires_at;
+        $this->container['expires_at'] = $this->held('expires_at', $expires_at);
 
         return $this;
     }
@@ -564,7 +599,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getConnectionsUrl(): ?string
     {
-        return $this->container['connections_url'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connections_url'] ?? null);
     }
 
     /**
@@ -580,7 +615,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
         if (is_null($connections_url)) {
             throw new InvalidArgumentException('non-nullable connections_url cannot be null');
         }
-        $this->container['connections_url'] = $connections_url;
+        $this->container['connections_url'] = $this->held('connections_url', $connections_url);
 
         return $this;
     }
@@ -606,7 +641,7 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -617,12 +652,12 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -651,15 +686,60 @@ class ConnectionAuthorization implements ModelInterface, ArrayAccess, JsonSerial
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

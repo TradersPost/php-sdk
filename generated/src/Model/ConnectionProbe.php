@@ -275,7 +275,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $error = null,
         ?\TradersPost\Model\BrokerFailure $failure = null
     ) {
-        $this->container['attempted'] = $attempted;
-        $this->container['reachable'] = $reachable;
-        $this->container['error'] = $error;
-        $this->container['failure'] = $failure;
+        $this->container['attempted'] = null;
+
+        if ($attempted !== null) {
+            $this->setAttempted($attempted);
+        }
+
+        $this->container['reachable'] = null;
+
+        if ($reachable !== null) {
+            $this->setReachable($reachable);
+        }
+
+        $this->container['error'] = null;
+
+        if ($error !== null) {
+            $this->setError($error);
+        }
+
+        $this->container['failure'] = null;
+
+        if ($failure !== null) {
+            $this->setFailure($failure);
+        }
+
     }
 
     /**
@@ -339,7 +359,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAttempted(): ?bool
     {
-        return $this->container['attempted'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['attempted'] ?? null);
     }
 
     /**
@@ -355,7 +375,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($attempted)) {
             throw new InvalidArgumentException('non-nullable attempted cannot be null');
         }
-        $this->container['attempted'] = $attempted;
+        $this->container['attempted'] = $this->held('attempted', $attempted);
 
         return $this;
     }
@@ -367,7 +387,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getReachable(): ?bool
     {
-        return $this->container['reachable'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reachable'] ?? null);
     }
 
     /**
@@ -390,7 +410,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['reachable'] = $reachable;
+        $this->container['reachable'] = $this->held('reachable', $reachable);
 
         return $this;
     }
@@ -402,7 +422,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getError(): ?string
     {
-        return $this->container['error'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['error'] ?? null);
     }
 
     /**
@@ -425,7 +445,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['error'] = $error;
+        $this->container['error'] = $this->held('error', $error);
 
         return $this;
     }
@@ -437,7 +457,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFailure(): ?\TradersPost\Model\BrokerFailure
     {
-        return $this->container['failure'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['failure'] ?? null);
     }
 
     /**
@@ -460,7 +480,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['failure'] = $failure;
+        $this->container['failure'] = $this->held('failure', $failure);
 
         return $this;
     }
@@ -486,7 +506,7 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -497,12 +517,12 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -531,15 +551,60 @@ class ConnectionProbe implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

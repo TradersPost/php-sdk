@@ -383,7 +383,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -439,28 +439,138 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         ?array $supportedModifyFields = null,
         ?bool $modifyReturnsNewOrderId = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['slug'] = $slug;
-        $this->container['name'] = $name;
-        $this->container['modes'] = $modes;
-        $this->container['asset_classes'] = $assetClasses;
-        $this->container['supports_oauth'] = $supportsOauth;
-        $this->container['supports_shorting'] = $supportsShorting;
-        $this->container['supports_fractional'] = $supportsFractional;
-        $this->container['supports_quotes'] = $supportsQuotes;
-        $this->container['supports_trailing_stop'] = $supportsTrailingStop;
-        $this->container['bracket_orders_enabled'] = $bracketOrdersEnabled;
-        $this->container['supported_order_types'] = $supportedOrderTypes;
-        $this->container['time_in_forces'] = $timeInForces;
-        $this->container['default_time_in_force'] = $defaultTimeInForce;
-        $this->container['order_classes'] = $orderClasses;
-        $this->container['extended_hours'] = $extendedHours;
-        $this->container['options_support'] = $optionsSupport;
-        $this->container['index_options_support'] = $indexOptionsSupport;
-        $this->container['futures_support'] = $futuresSupport;
-        $this->container['trailing_stop_leg_support'] = $trailingStopLegSupport;
-        $this->container['supported_modify_fields'] = $supportedModifyFields;
-        $this->container['modify_returns_new_order_id'] = $modifyReturnsNewOrderId;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['slug'] = null;
+
+        if ($slug !== null) {
+            $this->setSlug($slug);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['modes'] = null;
+
+        if ($modes !== null) {
+            $this->setModes($modes);
+        }
+
+        $this->container['asset_classes'] = null;
+
+        if ($assetClasses !== null) {
+            $this->setAssetClasses($assetClasses);
+        }
+
+        $this->container['supports_oauth'] = null;
+
+        if ($supportsOauth !== null) {
+            $this->setSupportsOauth($supportsOauth);
+        }
+
+        $this->container['supports_shorting'] = null;
+
+        if ($supportsShorting !== null) {
+            $this->setSupportsShorting($supportsShorting);
+        }
+
+        $this->container['supports_fractional'] = null;
+
+        if ($supportsFractional !== null) {
+            $this->setSupportsFractional($supportsFractional);
+        }
+
+        $this->container['supports_quotes'] = null;
+
+        if ($supportsQuotes !== null) {
+            $this->setSupportsQuotes($supportsQuotes);
+        }
+
+        $this->container['supports_trailing_stop'] = null;
+
+        if ($supportsTrailingStop !== null) {
+            $this->setSupportsTrailingStop($supportsTrailingStop);
+        }
+
+        $this->container['bracket_orders_enabled'] = null;
+
+        if ($bracketOrdersEnabled !== null) {
+            $this->setBracketOrdersEnabled($bracketOrdersEnabled);
+        }
+
+        $this->container['supported_order_types'] = null;
+
+        if ($supportedOrderTypes !== null) {
+            $this->setSupportedOrderTypes($supportedOrderTypes);
+        }
+
+        $this->container['time_in_forces'] = null;
+
+        if ($timeInForces !== null) {
+            $this->setTimeInForces($timeInForces);
+        }
+
+        $this->container['default_time_in_force'] = null;
+
+        if ($defaultTimeInForce !== null) {
+            $this->setDefaultTimeInForce($defaultTimeInForce);
+        }
+
+        $this->container['order_classes'] = null;
+
+        if ($orderClasses !== null) {
+            $this->setOrderClasses($orderClasses);
+        }
+
+        $this->container['extended_hours'] = null;
+
+        if ($extendedHours !== null) {
+            $this->setExtendedHours($extendedHours);
+        }
+
+        $this->container['options_support'] = null;
+
+        if ($optionsSupport !== null) {
+            $this->setOptionsSupport($optionsSupport);
+        }
+
+        $this->container['index_options_support'] = null;
+
+        if ($indexOptionsSupport !== null) {
+            $this->setIndexOptionsSupport($indexOptionsSupport);
+        }
+
+        $this->container['futures_support'] = null;
+
+        if ($futuresSupport !== null) {
+            $this->setFuturesSupport($futuresSupport);
+        }
+
+        $this->container['trailing_stop_leg_support'] = null;
+
+        if ($trailingStopLegSupport !== null) {
+            $this->setTrailingStopLegSupport($trailingStopLegSupport);
+        }
+
+        $this->container['supported_modify_fields'] = null;
+
+        if ($supportedModifyFields !== null) {
+            $this->setSupportedModifyFields($supportedModifyFields);
+        }
+
+        $this->container['modify_returns_new_order_id'] = null;
+
+        if ($modifyReturnsNewOrderId !== null) {
+            $this->setModifyReturnsNewOrderId($modifyReturnsNewOrderId);
+        }
+
     }
 
     /**
@@ -555,7 +665,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -571,7 +681,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -583,7 +693,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSlug(): ?string
     {
-        return $this->container['slug'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['slug'] ?? null);
     }
 
     /**
@@ -599,7 +709,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($slug)) {
             throw new InvalidArgumentException('non-nullable slug cannot be null');
         }
-        $this->container['slug'] = $slug;
+        $this->container['slug'] = $this->held('slug', $slug);
 
         return $this;
     }
@@ -611,7 +721,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -627,7 +737,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -639,7 +749,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getModes(): ?array
     {
-        return $this->container['modes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['modes'] ?? null);
     }
 
     /**
@@ -655,7 +765,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($modes)) {
             throw new InvalidArgumentException('non-nullable modes cannot be null');
         }
-        $this->container['modes'] = $modes;
+        $this->container['modes'] = $this->held('modes', $modes);
 
         return $this;
     }
@@ -667,7 +777,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getAssetClasses(): ?array
     {
-        return $this->container['asset_classes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_classes'] ?? null);
     }
 
     /**
@@ -683,7 +793,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($asset_classes)) {
             throw new InvalidArgumentException('non-nullable asset_classes cannot be null');
         }
-        $this->container['asset_classes'] = $asset_classes;
+        $this->container['asset_classes'] = $this->held('asset_classes', $asset_classes);
 
         return $this;
     }
@@ -695,7 +805,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportsOauth(): ?bool
     {
-        return $this->container['supports_oauth'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supports_oauth'] ?? null);
     }
 
     /**
@@ -711,7 +821,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supports_oauth)) {
             throw new InvalidArgumentException('non-nullable supports_oauth cannot be null');
         }
-        $this->container['supports_oauth'] = $supports_oauth;
+        $this->container['supports_oauth'] = $this->held('supports_oauth', $supports_oauth);
 
         return $this;
     }
@@ -723,7 +833,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportsShorting(): ?bool
     {
-        return $this->container['supports_shorting'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supports_shorting'] ?? null);
     }
 
     /**
@@ -739,7 +849,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supports_shorting)) {
             throw new InvalidArgumentException('non-nullable supports_shorting cannot be null');
         }
-        $this->container['supports_shorting'] = $supports_shorting;
+        $this->container['supports_shorting'] = $this->held('supports_shorting', $supports_shorting);
 
         return $this;
     }
@@ -751,7 +861,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportsFractional(): ?bool
     {
-        return $this->container['supports_fractional'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supports_fractional'] ?? null);
     }
 
     /**
@@ -767,7 +877,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supports_fractional)) {
             throw new InvalidArgumentException('non-nullable supports_fractional cannot be null');
         }
-        $this->container['supports_fractional'] = $supports_fractional;
+        $this->container['supports_fractional'] = $this->held('supports_fractional', $supports_fractional);
 
         return $this;
     }
@@ -779,7 +889,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportsQuotes(): ?bool
     {
-        return $this->container['supports_quotes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supports_quotes'] ?? null);
     }
 
     /**
@@ -795,7 +905,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supports_quotes)) {
             throw new InvalidArgumentException('non-nullable supports_quotes cannot be null');
         }
-        $this->container['supports_quotes'] = $supports_quotes;
+        $this->container['supports_quotes'] = $this->held('supports_quotes', $supports_quotes);
 
         return $this;
     }
@@ -807,7 +917,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportsTrailingStop(): ?bool
     {
-        return $this->container['supports_trailing_stop'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supports_trailing_stop'] ?? null);
     }
 
     /**
@@ -823,7 +933,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supports_trailing_stop)) {
             throw new InvalidArgumentException('non-nullable supports_trailing_stop cannot be null');
         }
-        $this->container['supports_trailing_stop'] = $supports_trailing_stop;
+        $this->container['supports_trailing_stop'] = $this->held('supports_trailing_stop', $supports_trailing_stop);
 
         return $this;
     }
@@ -835,7 +945,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getBracketOrdersEnabled(): ?bool
     {
-        return $this->container['bracket_orders_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['bracket_orders_enabled'] ?? null);
     }
 
     /**
@@ -851,7 +961,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($bracket_orders_enabled)) {
             throw new InvalidArgumentException('non-nullable bracket_orders_enabled cannot be null');
         }
-        $this->container['bracket_orders_enabled'] = $bracket_orders_enabled;
+        $this->container['bracket_orders_enabled'] = $this->held('bracket_orders_enabled', $bracket_orders_enabled);
 
         return $this;
     }
@@ -863,7 +973,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportedOrderTypes(): ?array
     {
-        return $this->container['supported_order_types'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supported_order_types'] ?? null);
     }
 
     /**
@@ -879,7 +989,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supported_order_types)) {
             throw new InvalidArgumentException('non-nullable supported_order_types cannot be null');
         }
-        $this->container['supported_order_types'] = $supported_order_types;
+        $this->container['supported_order_types'] = $this->held('supported_order_types', $supported_order_types);
 
         return $this;
     }
@@ -891,7 +1001,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getTimeInForces(): ?array
     {
-        return $this->container['time_in_forces'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['time_in_forces'] ?? null);
     }
 
     /**
@@ -907,7 +1017,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($time_in_forces)) {
             throw new InvalidArgumentException('non-nullable time_in_forces cannot be null');
         }
-        $this->container['time_in_forces'] = $time_in_forces;
+        $this->container['time_in_forces'] = $this->held('time_in_forces', $time_in_forces);
 
         return $this;
     }
@@ -919,7 +1029,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getDefaultTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
-        return $this->container['default_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['default_time_in_force'] ?? null);
     }
 
     /**
@@ -935,7 +1045,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($default_time_in_force)) {
             throw new InvalidArgumentException('non-nullable default_time_in_force cannot be null');
         }
-        $this->container['default_time_in_force'] = $default_time_in_force;
+        $this->container['default_time_in_force'] = $this->held('default_time_in_force', $default_time_in_force);
 
         return $this;
     }
@@ -947,7 +1057,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getOrderClasses(): ?array
     {
-        return $this->container['order_classes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['order_classes'] ?? null);
     }
 
     /**
@@ -963,7 +1073,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($order_classes)) {
             throw new InvalidArgumentException('non-nullable order_classes cannot be null');
         }
-        $this->container['order_classes'] = $order_classes;
+        $this->container['order_classes'] = $this->held('order_classes', $order_classes);
 
         return $this;
     }
@@ -975,7 +1085,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getExtendedHours(): ?bool
     {
-        return $this->container['extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['extended_hours'] ?? null);
     }
 
     /**
@@ -991,7 +1101,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($extended_hours)) {
             throw new InvalidArgumentException('non-nullable extended_hours cannot be null');
         }
-        $this->container['extended_hours'] = $extended_hours;
+        $this->container['extended_hours'] = $this->held('extended_hours', $extended_hours);
 
         return $this;
     }
@@ -1003,7 +1113,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getOptionsSupport(): ?bool
     {
-        return $this->container['options_support'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['options_support'] ?? null);
     }
 
     /**
@@ -1019,7 +1129,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($options_support)) {
             throw new InvalidArgumentException('non-nullable options_support cannot be null');
         }
-        $this->container['options_support'] = $options_support;
+        $this->container['options_support'] = $this->held('options_support', $options_support);
 
         return $this;
     }
@@ -1031,7 +1141,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getIndexOptionsSupport(): ?bool
     {
-        return $this->container['index_options_support'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['index_options_support'] ?? null);
     }
 
     /**
@@ -1047,7 +1157,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($index_options_support)) {
             throw new InvalidArgumentException('non-nullable index_options_support cannot be null');
         }
-        $this->container['index_options_support'] = $index_options_support;
+        $this->container['index_options_support'] = $this->held('index_options_support', $index_options_support);
 
         return $this;
     }
@@ -1059,7 +1169,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getFuturesSupport(): ?bool
     {
-        return $this->container['futures_support'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['futures_support'] ?? null);
     }
 
     /**
@@ -1075,7 +1185,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($futures_support)) {
             throw new InvalidArgumentException('non-nullable futures_support cannot be null');
         }
-        $this->container['futures_support'] = $futures_support;
+        $this->container['futures_support'] = $this->held('futures_support', $futures_support);
 
         return $this;
     }
@@ -1087,7 +1197,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getTrailingStopLegSupport(): ?bool
     {
-        return $this->container['trailing_stop_leg_support'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trailing_stop_leg_support'] ?? null);
     }
 
     /**
@@ -1103,7 +1213,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($trailing_stop_leg_support)) {
             throw new InvalidArgumentException('non-nullable trailing_stop_leg_support cannot be null');
         }
-        $this->container['trailing_stop_leg_support'] = $trailing_stop_leg_support;
+        $this->container['trailing_stop_leg_support'] = $this->held('trailing_stop_leg_support', $trailing_stop_leg_support);
 
         return $this;
     }
@@ -1115,7 +1225,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getSupportedModifyFields(): ?array
     {
-        return $this->container['supported_modify_fields'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['supported_modify_fields'] ?? null);
     }
 
     /**
@@ -1131,7 +1241,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($supported_modify_fields)) {
             throw new InvalidArgumentException('non-nullable supported_modify_fields cannot be null');
         }
-        $this->container['supported_modify_fields'] = $supported_modify_fields;
+        $this->container['supported_modify_fields'] = $this->held('supported_modify_fields', $supported_modify_fields);
 
         return $this;
     }
@@ -1143,7 +1253,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      */
     public function getModifyReturnsNewOrderId(): ?bool
     {
-        return $this->container['modify_returns_new_order_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['modify_returns_new_order_id'] ?? null);
     }
 
     /**
@@ -1159,7 +1269,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
         if (is_null($modify_returns_new_order_id)) {
             throw new InvalidArgumentException('non-nullable modify_returns_new_order_id cannot be null');
         }
-        $this->container['modify_returns_new_order_id'] = $modify_returns_new_order_id;
+        $this->container['modify_returns_new_order_id'] = $this->held('modify_returns_new_order_id', $modify_returns_new_order_id);
 
         return $this;
     }
@@ -1185,7 +1295,7 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -1196,12 +1306,12 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -1230,15 +1340,60 @@ class BrokerCapabilities implements ModelInterface, ArrayAccess, JsonSerializabl
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

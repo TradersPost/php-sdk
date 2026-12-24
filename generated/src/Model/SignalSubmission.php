@@ -281,7 +281,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -303,11 +303,36 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\SignalExpected $expected = null,
         ?\TradersPost\Model\MarketHours $marketHours = null
     ) {
-        $this->container['signal'] = $signal;
-        $this->container['signal_id'] = $signalId;
-        $this->container['verification'] = $verification;
-        $this->container['expected'] = $expected;
-        $this->container['market_hours'] = $marketHours;
+        $this->container['signal'] = null;
+
+        if ($signal !== null) {
+            $this->setSignal($signal);
+        }
+
+        $this->container['signal_id'] = null;
+
+        if ($signalId !== null) {
+            $this->setSignalId($signalId);
+        }
+
+        $this->container['verification'] = null;
+
+        if ($verification !== null) {
+            $this->setVerification($verification);
+        }
+
+        $this->container['expected'] = null;
+
+        if ($expected !== null) {
+            $this->setExpected($expected);
+        }
+
+        $this->container['market_hours'] = null;
+
+        if ($marketHours !== null) {
+            $this->setMarketHours($marketHours);
+        }
+
     }
 
     /**
@@ -351,7 +376,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSignal(): ?\TradersPost\Model\Signal
     {
-        return $this->container['signal'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['signal'] ?? null);
     }
 
     /**
@@ -367,7 +392,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($signal)) {
             throw new InvalidArgumentException('non-nullable signal cannot be null');
         }
-        $this->container['signal'] = $signal;
+        $this->container['signal'] = $this->held('signal', $signal);
 
         return $this;
     }
@@ -379,7 +404,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSignalId(): ?string
     {
-        return $this->container['signal_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['signal_id'] ?? null);
     }
 
     /**
@@ -395,7 +420,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($signal_id)) {
             throw new InvalidArgumentException('non-nullable signal_id cannot be null');
         }
-        $this->container['signal_id'] = $signal_id;
+        $this->container['signal_id'] = $this->held('signal_id', $signal_id);
 
         return $this;
     }
@@ -407,7 +432,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getVerification(): ?\TradersPost\Model\SignalVerification
     {
-        return $this->container['verification'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['verification'] ?? null);
     }
 
     /**
@@ -423,7 +448,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($verification)) {
             throw new InvalidArgumentException('non-nullable verification cannot be null');
         }
-        $this->container['verification'] = $verification;
+        $this->container['verification'] = $this->held('verification', $verification);
 
         return $this;
     }
@@ -435,7 +460,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpected(): ?\TradersPost\Model\SignalExpected
     {
-        return $this->container['expected'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expected'] ?? null);
     }
 
     /**
@@ -451,7 +476,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expected)) {
             throw new InvalidArgumentException('non-nullable expected cannot be null');
         }
-        $this->container['expected'] = $expected;
+        $this->container['expected'] = $this->held('expected', $expected);
 
         return $this;
     }
@@ -463,7 +488,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMarketHours(): ?\TradersPost\Model\MarketHours
     {
-        return $this->container['market_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['market_hours'] ?? null);
     }
 
     /**
@@ -479,7 +504,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($market_hours)) {
             throw new InvalidArgumentException('non-nullable market_hours cannot be null');
         }
-        $this->container['market_hours'] = $market_hours;
+        $this->container['market_hours'] = $this->held('market_hours', $market_hours);
 
         return $this;
     }
@@ -505,7 +530,7 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -516,12 +541,12 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -550,15 +575,60 @@ class SignalSubmission implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

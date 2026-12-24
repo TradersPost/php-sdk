@@ -371,7 +371,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -423,26 +423,126 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         ?bool $entryLocked = null,
         ?\DateTime $entryLockUntil = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['name'] = $name;
-        $this->container['broker_id'] = $brokerId;
-        $this->container['broker'] = $broker;
-        $this->container['broker_slug'] = $brokerSlug;
-        $this->container['platform_broker_slug'] = $platformBrokerSlug;
-        $this->container['mode'] = $mode;
-        $this->container['active'] = $active;
-        $this->container['expired'] = $expired;
-        $this->container['expiring_soon'] = $expiringSoon;
-        $this->container['trouble_connecting'] = $troubleConnecting;
-        $this->container['reconnect_required'] = $reconnectRequired;
-        $this->container['next_steps'] = $nextSteps;
-        $this->container['accounts'] = $accounts;
-        $this->container['expires_at'] = $expiresAt;
-        $this->container['refreshed_at'] = $refreshedAt;
-        $this->container['created_at'] = $createdAt;
-        $this->container['updated_at'] = $updatedAt;
-        $this->container['entry_locked'] = $entryLocked;
-        $this->container['entry_lock_until'] = $entryLockUntil;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['broker_id'] = null;
+
+        if ($brokerId !== null) {
+            $this->setBrokerId($brokerId);
+        }
+
+        $this->container['broker'] = null;
+
+        if ($broker !== null) {
+            $this->setBroker($broker);
+        }
+
+        $this->container['broker_slug'] = null;
+
+        if ($brokerSlug !== null) {
+            $this->setBrokerSlug($brokerSlug);
+        }
+
+        $this->container['platform_broker_slug'] = null;
+
+        if ($platformBrokerSlug !== null) {
+            $this->setPlatformBrokerSlug($platformBrokerSlug);
+        }
+
+        $this->container['mode'] = null;
+
+        if ($mode !== null) {
+            $this->setMode($mode);
+        }
+
+        $this->container['active'] = null;
+
+        if ($active !== null) {
+            $this->setActive($active);
+        }
+
+        $this->container['expired'] = null;
+
+        if ($expired !== null) {
+            $this->setExpired($expired);
+        }
+
+        $this->container['expiring_soon'] = null;
+
+        if ($expiringSoon !== null) {
+            $this->setExpiringSoon($expiringSoon);
+        }
+
+        $this->container['trouble_connecting'] = null;
+
+        if ($troubleConnecting !== null) {
+            $this->setTroubleConnecting($troubleConnecting);
+        }
+
+        $this->container['reconnect_required'] = null;
+
+        if ($reconnectRequired !== null) {
+            $this->setReconnectRequired($reconnectRequired);
+        }
+
+        $this->container['next_steps'] = null;
+
+        if ($nextSteps !== null) {
+            $this->setNextSteps($nextSteps);
+        }
+
+        $this->container['accounts'] = null;
+
+        if ($accounts !== null) {
+            $this->setAccounts($accounts);
+        }
+
+        $this->container['expires_at'] = null;
+
+        if ($expiresAt !== null) {
+            $this->setExpiresAt($expiresAt);
+        }
+
+        $this->container['refreshed_at'] = null;
+
+        if ($refreshedAt !== null) {
+            $this->setRefreshedAt($refreshedAt);
+        }
+
+        $this->container['created_at'] = null;
+
+        if ($createdAt !== null) {
+            $this->setCreatedAt($createdAt);
+        }
+
+        $this->container['updated_at'] = null;
+
+        if ($updatedAt !== null) {
+            $this->setUpdatedAt($updatedAt);
+        }
+
+        $this->container['entry_locked'] = null;
+
+        if ($entryLocked !== null) {
+            $this->setEntryLocked($entryLocked);
+        }
+
+        $this->container['entry_lock_until'] = null;
+
+        if ($entryLockUntil !== null) {
+            $this->setEntryLockUntil($entryLockUntil);
+        }
+
     }
 
     /**
@@ -531,7 +631,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -547,7 +647,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -559,7 +659,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -575,7 +675,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -587,7 +687,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBrokerId(): ?string
     {
-        return $this->container['broker_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker_id'] ?? null);
     }
 
     /**
@@ -603,7 +703,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($broker_id)) {
             throw new InvalidArgumentException('non-nullable broker_id cannot be null');
         }
-        $this->container['broker_id'] = $broker_id;
+        $this->container['broker_id'] = $this->held('broker_id', $broker_id);
 
         return $this;
     }
@@ -615,7 +715,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBroker(): ?string
     {
-        return $this->container['broker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker'] ?? null);
     }
 
     /**
@@ -631,7 +731,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($broker)) {
             throw new InvalidArgumentException('non-nullable broker cannot be null');
         }
-        $this->container['broker'] = $broker;
+        $this->container['broker'] = $this->held('broker', $broker);
 
         return $this;
     }
@@ -643,7 +743,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBrokerSlug(): ?string
     {
-        return $this->container['broker_slug'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker_slug'] ?? null);
     }
 
     /**
@@ -659,7 +759,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($broker_slug)) {
             throw new InvalidArgumentException('non-nullable broker_slug cannot be null');
         }
-        $this->container['broker_slug'] = $broker_slug;
+        $this->container['broker_slug'] = $this->held('broker_slug', $broker_slug);
 
         return $this;
     }
@@ -671,7 +771,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPlatformBrokerSlug(): ?string
     {
-        return $this->container['platform_broker_slug'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['platform_broker_slug'] ?? null);
     }
 
     /**
@@ -687,7 +787,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($platform_broker_slug)) {
             throw new InvalidArgumentException('non-nullable platform_broker_slug cannot be null');
         }
-        $this->container['platform_broker_slug'] = $platform_broker_slug;
+        $this->container['platform_broker_slug'] = $this->held('platform_broker_slug', $platform_broker_slug);
 
         return $this;
     }
@@ -699,7 +799,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mode'] ?? null);
     }
 
     /**
@@ -722,7 +822,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['mode'] = $mode;
+        $this->container['mode'] = $this->held('mode', $mode);
 
         return $this;
     }
@@ -734,7 +834,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getActive(): ?bool
     {
-        return $this->container['active'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['active'] ?? null);
     }
 
     /**
@@ -750,7 +850,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($active)) {
             throw new InvalidArgumentException('non-nullable active cannot be null');
         }
-        $this->container['active'] = $active;
+        $this->container['active'] = $this->held('active', $active);
 
         return $this;
     }
@@ -762,7 +862,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpired(): ?bool
     {
-        return $this->container['expired'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expired'] ?? null);
     }
 
     /**
@@ -778,7 +878,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expired)) {
             throw new InvalidArgumentException('non-nullable expired cannot be null');
         }
-        $this->container['expired'] = $expired;
+        $this->container['expired'] = $this->held('expired', $expired);
 
         return $this;
     }
@@ -790,7 +890,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpiringSoon(): ?bool
     {
-        return $this->container['expiring_soon'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiring_soon'] ?? null);
     }
 
     /**
@@ -806,7 +906,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expiring_soon)) {
             throw new InvalidArgumentException('non-nullable expiring_soon cannot be null');
         }
-        $this->container['expiring_soon'] = $expiring_soon;
+        $this->container['expiring_soon'] = $this->held('expiring_soon', $expiring_soon);
 
         return $this;
     }
@@ -818,7 +918,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTroubleConnecting(): ?bool
     {
-        return $this->container['trouble_connecting'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trouble_connecting'] ?? null);
     }
 
     /**
@@ -834,7 +934,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($trouble_connecting)) {
             throw new InvalidArgumentException('non-nullable trouble_connecting cannot be null');
         }
-        $this->container['trouble_connecting'] = $trouble_connecting;
+        $this->container['trouble_connecting'] = $this->held('trouble_connecting', $trouble_connecting);
 
         return $this;
     }
@@ -846,7 +946,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getReconnectRequired(): ?bool
     {
-        return $this->container['reconnect_required'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reconnect_required'] ?? null);
     }
 
     /**
@@ -862,7 +962,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($reconnect_required)) {
             throw new InvalidArgumentException('non-nullable reconnect_required cannot be null');
         }
-        $this->container['reconnect_required'] = $reconnect_required;
+        $this->container['reconnect_required'] = $this->held('reconnect_required', $reconnect_required);
 
         return $this;
     }
@@ -874,7 +974,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNextSteps(): ?array
     {
-        return $this->container['next_steps'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next_steps'] ?? null);
     }
 
     /**
@@ -890,7 +990,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($next_steps)) {
             throw new InvalidArgumentException('non-nullable next_steps cannot be null');
         }
-        $this->container['next_steps'] = $next_steps;
+        $this->container['next_steps'] = $this->held('next_steps', $next_steps);
 
         return $this;
     }
@@ -902,7 +1002,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAccounts(): ?array
     {
-        return $this->container['accounts'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['accounts'] ?? null);
     }
 
     /**
@@ -918,7 +1018,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($accounts)) {
             throw new InvalidArgumentException('non-nullable accounts cannot be null');
         }
-        $this->container['accounts'] = $accounts;
+        $this->container['accounts'] = $this->held('accounts', $accounts);
 
         return $this;
     }
@@ -930,7 +1030,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpiresAt(): ?\DateTime
     {
-        return $this->container['expires_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expires_at'] ?? null);
     }
 
     /**
@@ -953,7 +1053,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expires_at'] = $expires_at;
+        $this->container['expires_at'] = $this->held('expires_at', $expires_at);
 
         return $this;
     }
@@ -965,7 +1065,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRefreshedAt(): ?\DateTime
     {
-        return $this->container['refreshed_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['refreshed_at'] ?? null);
     }
 
     /**
@@ -981,7 +1081,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($refreshed_at)) {
             throw new InvalidArgumentException('non-nullable refreshed_at cannot be null');
         }
-        $this->container['refreshed_at'] = $refreshed_at;
+        $this->container['refreshed_at'] = $this->held('refreshed_at', $refreshed_at);
 
         return $this;
     }
@@ -993,7 +1093,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCreatedAt(): ?\DateTime
     {
-        return $this->container['created_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['created_at'] ?? null);
     }
 
     /**
@@ -1009,7 +1109,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
         }
-        $this->container['created_at'] = $created_at;
+        $this->container['created_at'] = $this->held('created_at', $created_at);
 
         return $this;
     }
@@ -1021,7 +1121,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUpdatedAt(): ?\DateTime
     {
-        return $this->container['updated_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['updated_at'] ?? null);
     }
 
     /**
@@ -1037,7 +1137,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($updated_at)) {
             throw new InvalidArgumentException('non-nullable updated_at cannot be null');
         }
-        $this->container['updated_at'] = $updated_at;
+        $this->container['updated_at'] = $this->held('updated_at', $updated_at);
 
         return $this;
     }
@@ -1049,7 +1149,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getEntryLocked(): ?bool
     {
-        return $this->container['entry_locked'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_locked'] ?? null);
     }
 
     /**
@@ -1065,7 +1165,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($entry_locked)) {
             throw new InvalidArgumentException('non-nullable entry_locked cannot be null');
         }
-        $this->container['entry_locked'] = $entry_locked;
+        $this->container['entry_locked'] = $this->held('entry_locked', $entry_locked);
 
         return $this;
     }
@@ -1077,7 +1177,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getEntryLockUntil(): ?\DateTime
     {
-        return $this->container['entry_lock_until'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_lock_until'] ?? null);
     }
 
     /**
@@ -1100,7 +1200,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_lock_until'] = $entry_lock_until;
+        $this->container['entry_lock_until'] = $this->held('entry_lock_until', $entry_lock_until);
 
         return $this;
     }
@@ -1126,7 +1226,7 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -1137,12 +1237,12 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -1171,15 +1271,60 @@ class Connection implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

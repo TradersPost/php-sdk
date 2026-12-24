@@ -33,9 +33,9 @@ use function Amp\async;
  * other request-per-process runtimes. A stream is read once: build another to read again.
  *
  * What it does for you: a new session for every connection (a ticket works once), `hello` before the first command, your subscriptions sent
- * again after every reconnect, a `ping` every 20 seconds and a reconnect after 60 seconds of silence, the session renewed before it ends
- * without dropping the socket, and reconnects with a back-off that honours `goodbye.reconnect_after_ms` and `Retry-After`. It ends
- * the iteration on an idle close (4410), and throws `StreamException` where reconnecting would be wrong (4403 access removed, 4400 protocol
+ * again after every reconnect (`subscribe()` and `unsubscribe()` change them while it runs), a `ping` every 20 seconds and a reconnect after 60 seconds of silence, the session renewed before it ends
+ * without dropping the socket, and reconnects with a back-off that honours `goodbye.reconnect_after_ms` and `Retry-After`, an idle
+ * close (4410) included while a subscription is live; an endpoint with none ends there. It throws `StreamException` where reconnecting would be wrong (4403 access removed, 4400 protocol
  * error, 4409 replaced), and where the server refused a subscription and no other one is left (`StopReason::SubscriptionRefused`).
  *
  * Backpressure: a bounded queue holds `StreamOptions::$queueSize` messages. When your loop is slower than the socket, the queue fills, the
@@ -46,12 +46,25 @@ use function Amp\async;
  */
 final class Stream implements IteratorAggregate
 {
-    /** @var array<string, list<Subscription>> the subscriptions of each endpoint */
-    private array $byEndpoint = [];
+    private readonly SubscriptionLedger $ledger;
+
+    /** @var list<Endpoint> the endpoints of the subscriptions the stream was opened with */
+    private readonly array $opened;
+
+    /** @var array<string, EndpointLoop> by endpoint, once the stream is read */
+    private array $loops = [];
+
+    /** @var (\Closure(Endpoint): void)|null runs the loop of an endpoint, while the stream is read */
+    private ?\Closure $start = null;
+
+    private int $running = 0;
 
     private readonly DeferredCancellation $stopper;
 
     private bool $started = false;
+
+    /** Whether `stop()` was called: an end of its own, unlike an endpoint that fails, whose earlier messages are delivered first. */
+    private bool $stopped = false;
 
     /**
      * Prefer `Stream::open()`.
@@ -75,13 +88,16 @@ final class Stream implements IteratorAggregate
         }
 
         if ($subscriptions === []) {
-            throw new \InvalidArgumentException('Give at least one subscription.');
+            throw new \TradersPost\Exception\InvalidArgumentException('Give at least one subscription.');
         }
+
+        $this->ledger = new SubscriptionLedger();
 
         foreach ($subscriptions as $subscription) {
-            $this->byEndpoint[$subscription->endpoint->value][] = $subscription;
+            $this->ledger->add($subscription);
         }
 
+        $this->opened = $this->ledger->endpoints();
         $this->stopper = new DeferredCancellation();
     }
 
@@ -99,8 +115,9 @@ final class Stream implements IteratorAggregate
         if ($client instanceof Client) {
             $options = ($options ?? new StreamOptions())->withDefaultGateway($client->streamingSession()->gatewayUrl);
             $caFile = $client->streamingSession()->caFile;
-            $httpClient ??= $caFile === null ? null : AmpTls::trusting($caFile);
+            // the opener makes its own client for a `caFile`, so it is told only of one you gave
             $opener = new SessionOpener($client->streamingSession(), $httpClient);
+            $httpClient ??= $caFile === null ? null : AmpTls::trusting($caFile);
             $openSession = static fn (?Cancellation $cancellation = null): StreamingSession => $opener->open($cancellation);
         } else {
             // a test double of the client: its own `streaming()->open()` is all there is
@@ -117,7 +134,7 @@ final class Stream implements IteratorAggregate
     }
 
     /**
-     * Read the stream until it ends: `stop()`, a cancellation, an idle close on every endpoint, or an exception.
+     * Read the stream until it ends: `stop()`, a cancellation, an idle close on every endpoint with nothing subscribed, or an exception.
      *
      * @param Cancellation|null $cancellation for a signal handler (`new \Amp\DeferredCancellation()` and `EventLoop::onSignal`)
      *
@@ -137,36 +154,43 @@ final class Stream implements IteratorAggregate
         /** @var Queue<Message> $queue */
         $queue = new Queue($this->options->queueSize);
         $iterator = $queue->iterate();
-        $running = count($this->byEndpoint);
         $connector = $this->connector ?? new AmpConnector();
         $clock = $this->clock ?? new SystemClock();
 
-        $emit = static function (Message $message) use ($queue): void {
+        // A full queue makes the loop wait for the reader, but never past the end of the stream: the socket is closed however slow it is.
+        $emit = static function (Message $message) use ($queue, $cancel): void {
             try {
                 if (!$queue->isComplete()) {
-                    $queue->push($message);
+                    $pushed = $queue->pushAsync($message);
+                    $pushed->ignore();
+                    $pushed->await($cancel);
                 }
             } catch (DisposedException) {
                 // the reader is gone: the loop is being cancelled
+            } catch (CancelledException) {
+                // the stream is ending: the message stays queued, and nothing more is read
             }
         };
 
         // The session of a call holds a ticket for each endpoint: the first connection of every endpoint takes it from one shared call, so
         // a stream on both endpoints opens one session, not two. Every later connection and every renewal opens its own.
         $first = null;
+        // awaited with the cancellation too: a token provider that waits takes none, and `stop()` must not wait for it
         $shared = function (Cancellation $cancel) use (&$first): StreamingSession {
-            return ($first ??= async(fn (): StreamingSession => ($this->openSession)($cancel)))->await();
+            if ($first === null) {
+                $first = async(fn (): StreamingSession => ($this->openSession)($cancel));
+                $first->ignore();
+            }
+
+            return $first->await($cancel);
         };
 
-        $ledger = new SubscriptionLedger();
+        $endpoints = $this->ledger->endpoints();
+        $share = count($endpoints) > 1;
 
-        foreach ($this->byEndpoint as $name => $subscriptions) {
-            $ledger->add(Endpoint::from($name), array_map(static fn (int $index): string => 's' . ($index + 1), array_keys($subscriptions)));
-        }
-
-        foreach ($this->byEndpoint as $name => $subscriptions) {
+        $this->start = function (Endpoint $endpoint) use ($cancel, $emit, $queue, $connector, $clock, $shared, &$share): void {
             $fresh = new \stdClass(); // this endpoint's own flag: whether its first connection still takes the shared session
-            $fresh->first = count($this->byEndpoint) > 1;
+            $fresh->first = $share;
             $open = function (?Cancellation $c = null) use ($fresh, $shared, $cancel): StreamingSession {
                 if ($fresh->first) {
                     $fresh->first = false;
@@ -174,11 +198,19 @@ final class Stream implements IteratorAggregate
                     return $shared($cancel);
                 }
 
-                return ($this->openSession)($c);
-            };
-            $loop = new EndpointLoop(Endpoint::from($name), $open, $subscriptions, $connector, $clock, $this->options, $ledger);
+                if ($c === null) {
+                    return ($this->openSession)();
+                }
 
-            async(function () use ($loop, $cancel, $emit, $queue, &$running): void {
+                $session = async(fn (): StreamingSession => ($this->openSession)($c));
+                $session->ignore();
+
+                return $session->await($c);
+            };
+            $loop = $this->loops[$endpoint->value] = new EndpointLoop($endpoint, $open, $connector, $clock, $this->options, $this->ledger, !in_array($endpoint, $this->opened, true));
+            ++$this->running;
+
+            async(function () use ($loop, $cancel, $emit, $queue): void {
                 try {
                     $loop->run($cancel, $emit);
                 } catch (Throwable $e) {
@@ -188,15 +220,27 @@ final class Stream implements IteratorAggregate
 
                     $this->stopper->cancel(); // the other endpoints end with it
                 } finally {
-                    if (--$running === 0 && !$queue->isComplete()) {
+                    if (--$this->running === 0 && !$queue->isComplete()) {
                         $queue->complete();
                     }
                 }
             })->ignore();
+        };
+
+        foreach ($endpoints as $endpoint) {
+            ($this->start)($endpoint);
+        }
+
+        $share = false;
+
+        // every subscription was ended before the stream was read
+        if ($endpoints === []) {
+            $queue->complete();
         }
 
         try {
-            while ($iterator->continue($cancellation)) {
+            // `stop()` and a cancellation end the iteration at once, a backlog or not
+            while (!$this->stopped && !$cancellation?->isRequested() && $iterator->continue($cancellation) && !$this->stopped) {
                 yield $iterator->getValue();
             }
         } catch (CancelledException) {
@@ -207,15 +251,67 @@ final class Stream implements IteratorAggregate
         }
     }
 
+    /**
+     * Add a subscription, before the stream is read or while it runs: it is sent on the live socket, or once its endpoint connects, and
+     * again after every reconnect. An endpoint the stream does not have yet, or one that ended as idle, is connected.
+     *
+     * @return string the request id, which `Subscribed` and `ErrorMessage` carry and `unsubscribe()` takes
+     *
+     * @throws LogicException when the stream has ended: build another
+     */
+    public function subscribe(Subscription $subscription): string
+    {
+        if ($this->stopper->getCancellation()->isRequested() || $this->ledger->over || ($this->started && $this->running === 0)) {
+            throw new LogicException('The stream has ended: build another.');
+        }
+
+        $requestId = $this->ledger->add($subscription);
+
+        if ($this->start !== null) {
+            $loop = $this->loops[$subscription->endpoint->value] ?? null;
+
+            if ($loop === null || $loop->hasEnded()) {
+                ($this->start)($subscription->endpoint);
+            } else {
+                $loop->subscribed($requestId);
+            }
+        }
+
+        return $requestId;
+    }
+
+    /**
+     * End a subscription: the server is told, and it is not sent again. The ones the stream was opened with are `s1`, `s2` ... in their order.
+     *
+     * @return bool false when the id names no subscription of the stream
+     */
+    public function unsubscribe(string $requestId): bool
+    {
+        $removed = $this->ledger->remove($requestId);
+
+        if ($removed === null) {
+            return false;
+        }
+
+        [$endpoint, $subscriptionId, $pending] = $removed;
+        ($this->loops[$endpoint->value] ?? null)?->unsubscribed($requestId, $subscriptionId, $pending);
+
+        return true;
+    }
+
     /** @return \Generator<int, Message> */
     public function getIterator(): \Generator
     {
         return $this->messages();
     }
 
-    /** End the stream: the sockets are closed (code 1000) and the iteration finishes after the messages already queued. Safe to call twice. */
+    /**
+     * End the stream: the sockets are closed (code 1000) and the iteration ends after the message in hand. What still waits to be read,
+     * up to `queueSize` messages, is dropped. Safe to call twice.
+     */
     public function stop(): void
     {
+        $this->stopped = true;
         $this->stopper->cancel();
     }
 }

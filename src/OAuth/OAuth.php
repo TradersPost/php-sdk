@@ -15,6 +15,7 @@ use GuzzleHttp\Psr7\Uri;
 use GuzzleHttp\Psr7\Utils;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface as HttpClient;
+use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\StreamInterface;
 use Throwable;
 use TradersPost\Client;
@@ -22,8 +23,11 @@ use TradersPost\Exception\ConfigurationException;
 use TradersPost\Exception\ConnectionException;
 use TradersPost\Exception\InvalidArgumentException;
 use TradersPost\Exception\TimeoutException;
+use TradersPost\Exception\TransportError;
 use TradersPost\Internal\BoundedSink;
 use TradersPost\Internal\CaFile;
+use TradersPost\Internal\Hidden;
+use TradersPost\Internal\Traces;
 
 /**
  * The sign-in of an app that acts for other people (OAuth 2.1 authorization code with PKCE): it builds the authorization request,
@@ -49,6 +53,9 @@ final class OAuth
     /** The most an OAuth endpoint's answer is read to: they are small, and a larger one is not one of theirs. */
     private const BODY_LIMIT = 1048576;
 
+    /** Nanoseconds in which the answer in hand is read, however late the client that made the call was. */
+    private const RECEIVED_GRACE = 100_000_000;
+
     /** The longest timeout, in seconds, that is taken as given: a longer one is cut to it. */
     public const MAX_TIMEOUT = 3600.0;
 
@@ -57,6 +64,7 @@ final class OAuth
 
     private readonly string $baseUrl;
     private readonly ClientAuthMethod $clientAuth;
+    private readonly ?Hidden $secret;
     private readonly ?HttpClient $httpClient;
     private readonly float $timeout;
     private readonly ?string $authorizationEndpoint;
@@ -71,7 +79,7 @@ final class OAuth
      * @param string|null           $clientSecret          the secret of a confidential app, null for a public one; keep it out of source control
      * @param ClientAuthMethod|null $clientAuth            how the secret is sent; `CLIENT_SECRET_POST` when there is a secret, else `NONE`
      * @param HttpClient|null       $httpClient            the PSR-18 client that sends the requests (a Guzzle client keeps its own timeouts and proxy and is told to follow no redirect; configure any other client to follow none, since a token request carries the secret); Guzzle by default
-     * @param float                 $timeout               seconds a request may take in all, headers and answer included: the default client enforces it (with ext-curl), and it bounds the reading of the answer of any client; positive and finite, and cut to `MAX_TIMEOUT` (3600) when longer
+     * @param float                 $timeout               seconds a request may take in all, headers and answer included: the default client enforces it (with ext-curl), and it bounds the reading of the answer of any client (one the client already holds in full is kept, however late it came); positive and finite, and cut to `MAX_TIMEOUT` (3600) when longer
      * @param string|null           $authorizationEndpoint overrides the sign-in page; `withMetadata()` sets it from what the server said about itself
      * @param string|null           $tokenEndpoint         overrides `{baseUrl}/oauth/token`
      * @param string|null           $registrationEndpoint  overrides `{baseUrl}/oauth/register`
@@ -80,21 +88,30 @@ final class OAuth
      * @throws ConfigurationException for a base URL or an endpoint (null leaves it unset, an empty one is refused) that is not an https address (http is allowed for localhost, 127.0.0.1 and [::1]) or one with user information, whitespace, a control character or a backslash, a timeout that is not positive and finite, or a secret method without a secret
      */
     public function __construct(
+        #[\SensitiveParameter]
         ?string $baseUrl = null,
         private readonly string $clientId = '',
         #[\SensitiveParameter]
-        private readonly ?string $clientSecret = null,
+        ?string $clientSecret = null,
         ?ClientAuthMethod $clientAuth = null,
         ?HttpClient $httpClient = null,
         float $timeout = 30.0,
+        #[\SensitiveParameter]
         ?string $authorizationEndpoint = null,
+        #[\SensitiveParameter]
         ?string $tokenEndpoint = null,
+        #[\SensitiveParameter]
         ?string $registrationEndpoint = null,
         ?string $caFile = null,
     ) {
         $baseUrl = rtrim($baseUrl ?? self::DEFAULT_BASE_URL, '/');
 
         self::requireHttps($baseUrl, 'The base URL');
+
+        // the endpoints are appended to it
+        if (strpbrk($baseUrl, '?#') !== false) {
+            throw new ConfigurationException('The base URL of the OAuth helpers must not hold a query or a fragment.');
+        }
 
         foreach (['The authorization endpoint' => $authorizationEndpoint, 'The token endpoint' => $tokenEndpoint, 'The registration endpoint' => $registrationEndpoint] as $what => $endpoint) {
             if ($endpoint !== null) {
@@ -113,6 +130,7 @@ final class OAuth
             throw new ConfigurationException('The client authentication method ' . $clientAuth->value . ' needs a client secret.');
         }
 
+        $this->secret                = $secret === null ? null : Hidden::of($secret);
         $this->baseUrl               = $baseUrl;
         $this->clientAuth            = $clientAuth;
         $this->httpClient            = $httpClient;
@@ -138,7 +156,7 @@ final class OAuth
         return new self(
             $this->baseUrl,
             $this->clientId,
-            $this->clientSecret,
+            $this->secret?->reveal(),
             $this->clientAuth,
             $this->httpClient,
             $this->timeout,
@@ -152,7 +170,7 @@ final class OAuth
     /** @return array<string, mixed> */
     public function __debugInfo(): array
     {
-        return ['baseUrl' => $this->baseUrl, 'clientId' => $this->clientId, 'clientSecret' => $this->clientSecret === null ? null : '***', 'clientAuth' => $this->clientAuth->value];
+        return ['baseUrl' => $this->baseUrl, 'clientId' => $this->clientId, 'clientSecret' => $this->secret === null ? null : '***', 'clientAuth' => $this->clientAuth->value];
     }
 
     public function __toString(): string
@@ -278,7 +296,7 @@ final class OAuth
      *
      * @throws InvalidArgumentException for no client id, no redirect URI, or another server than the production one with no sign-in page
      */
-    public function newAuthorizationRequest(string $redirectUri, iterable $scopes = [], ?string $state = null, ?string $resource = null): AuthorizationRequest
+    public function newAuthorizationRequest(string $redirectUri, iterable $scopes = [], #[\SensitiveParameter] ?string $state = null, ?string $resource = null): AuthorizationRequest
     {
         if ($this->clientId === '') {
             throw new InvalidArgumentException('An authorization request needs the client id of the app.');
@@ -365,7 +383,8 @@ final class OAuth
     }
 
     /**
-     * Trades the code for tokens. A code works once: using it again is an `invalid_grant` that also revokes what it issued.
+     * Trades the code for tokens. A code works once: using it again is an `invalid_grant` that also revokes what it issued. After a
+     * timeout, a connection error or an answer that cannot be used (a 5xx, not JSON, too large), take the code as spent.
      *
      * @param string      $redirectUri  the one of the authorization request, exactly
      * @param string      $codeVerifier the one of the `AuthorizationRequest`
@@ -395,7 +414,8 @@ final class OAuth
 
     /**
      * Renews the access token. The refresh token rotates: store the one in the result. A server that answers none keeps the old one
-     * valid, so the result carries it.
+     * valid, so the result carries it. After a timeout, a connection error or an answer that cannot be used (a 5xx, not JSON, too
+     * large), take the refresh token as spent: sign the person in again rather than send it twice.
      *
      * @param iterable<Scope|string> $scopes asks for fewer scopes than the grant has; a scope the grant never had is an `invalid_scope`
      *
@@ -429,12 +449,12 @@ final class OAuth
 
         if ($this->clientAuth === ClientAuthMethod::CLIENT_SECRET_BASIC) {
             // The id is in the Basic header, and Basic and a secret in the body are never both.
-            $headers['Authorization'] = 'Basic ' . base64_encode(self::formEncode($this->clientId) . ':' . self::formEncode((string) $this->clientSecret));
+            $headers['Authorization'] = 'Basic ' . base64_encode(self::formEncode($this->clientId) . ':' . self::formEncode($this->secret?->reveal() ?? ''));
         } else {
             $form['client_id'] = $this->clientId;
 
             if ($this->clientAuth === ClientAuthMethod::CLIENT_SECRET_POST) {
-                $form['client_secret'] = (string) $this->clientSecret;
+                $form['client_secret'] = $this->secret?->reveal() ?? '';
             }
         }
 
@@ -513,7 +533,7 @@ final class OAuth
         return self::base64Url(random_bytes($bytes));
     }
 
-    private static function base64Url(string $raw): string
+    private static function base64Url(#[\SensitiveParameter] string $raw): string
     {
         return rtrim(strtr(base64_encode($raw), '+/', '-_'), '=');
     }
@@ -539,7 +559,7 @@ final class OAuth
     }
 
     /** The host and port of a request, for the messages: never user information. */
-    private static function originOf(Request $request): string
+    private static function originOf(#[\SensitiveParameter] Request $request): string
     {
         $uri = $request->getUri();
 
@@ -557,7 +577,7 @@ final class OAuth
      *                                user information, whitespace, a control character or a backslash (a transport and a parser can
      *                                read such an address as two different hosts). The address is never put in the message.
      */
-    private static function requireHttps(string $url, string $what): void
+    private static function requireHttps(#[\SensitiveParameter] string $url, string $what): void
     {
         if (preg_match('/[\\\\\x00-\x20\x7f]/', $url) === 1) {
             throw new ConfigurationException($what . ' of the OAuth helpers must not contain whitespace, a control character or a backslash.');
@@ -579,7 +599,7 @@ final class OAuth
     }
 
     /** @param array<string, string> $headers */
-    private function request(string $method, string $url, #[\SensitiveParameter] string $body, string $contentType, array $headers = []): Request
+    private function request(string $method, string $url, #[\SensitiveParameter] string $body, string $contentType, #[\SensitiveParameter] array $headers = []): Request
     {
         // The address is parsed on its own and the exception is not chained: the trace of one raised while the request is made holds the body.
         return new Request($method, self::uri($url), $headers + ['Content-Type' => $contentType], $body);
@@ -587,7 +607,9 @@ final class OAuth
 
     private function newDefaultClient(): GuzzleClient
     {
-        $options = ['timeout' => $this->timeout, 'connect_timeout' => min($this->timeout, 10.0), 'decode_content' => false];
+        // A new connection for each call: curl sends a request again when a kept connection turns out to be dead, and a refresh token or a
+        // code that arrives twice revokes the grant.
+        $options = ['timeout' => $this->timeout, 'connect_timeout' => min($this->timeout, 10.0), 'decode_content' => false, 'curl' => [\CURLOPT_FRESH_CONNECT => true]];
 
         if ($this->caFile !== null) {
             $options['verify'] = $this->caFile;
@@ -634,12 +656,15 @@ final class OAuth
         $host    = self::originOf($request);
         $http    = $this->httpClient ?? ($this->defaultClient ??= $this->newDefaultClient());
         $sink    = null;
+        $head    = null;
 
         try {
             if ($http === $this->defaultClient && $this->defaultClient !== null) {
                 // The curl handler: its timeout is the one of the whole transfer, the headers too, and the answer goes to a sink that is cut at the limit.
                 $sink     = new BoundedSink(Utils::streamFor(fopen('php://temp', 'w+')), self::BODY_LIMIT + 1);
-                $response = $http->send($request, ['allow_redirects' => false, 'http_errors' => false, 'sink' => $sink]);
+                $response = $http->send($request, ['allow_redirects' => false, 'http_errors' => false, 'sink' => $sink, 'on_headers' => static function (#[\SensitiveParameter] ResponseInterface $answer) use (&$head): void {
+                    $head = $answer;
+                }]);
             } elseif ($http instanceof GuzzleClient) {
                 $response = $http->send($request, ['allow_redirects' => false, 'http_errors' => false, 'stream' => true]);
             } else {
@@ -650,16 +675,39 @@ final class OAuth
                 throw new OAuthException(OAuthException::BAD_RESPONSE, 'The answer of ' . $host . ' is larger than ' . self::BODY_LIMIT . ' bytes.', 200);
             }
 
-            $message = 'The OAuth request to ' . $host . ' failed: ' . preg_replace('#(://)[^/@\s]*@#', '$1', $e->getMessage());
+            // The connection can break after a whole answer: it holds the only copy of a rotated refresh token. An object that is cut
+            // anywhere inside is no JSON, so it is never taken for a whole one.
+            if ($request->getMethod() === 'POST' && $head !== null && $head->getStatusCode() < 300) {
+                $received = (string) $sink;
+
+                if (json_decode($received) instanceof \stdClass) {
+                    return (array) json_decode($received, true);
+                }
+            }
+
+            $message = 'The OAuth request to ' . $host . ' failed: ' . self::withoutSecrets($e->getMessage(), $request);
 
             // The cause is not chained: a transport exception carries the request, whose body holds the secret, the code and the verifier.
             throw self::timedOut($e) ? new TimeoutException($message) : new ConnectionException($message);
+        } catch (Throwable $e) {
+            // a given client may raise anything: a call that carried a token or a code is a failed call like any other, and spent
+            if ($request->getMethod() !== 'POST' || $e instanceof \Amp\CancelledException || $e instanceof \Error) {
+                Traces::withoutArguments($e); // raised inside the client, whose frames hold the request
+
+                throw $e;
+            }
+
+            $words = self::withoutSecrets($e->getMessage(), $request);
+
+            throw new ConnectionException('The OAuth request to ' . $host . ' failed: ' . $words, previous: new TransportError($e::class, $words));
         }
 
         $status = $response->getStatusCode();
 
         try {
-            $body = self::read($response->getBody(), $deadline);
+            // A client that overran may hand over a complete answer after the deadline, and it may hold the only copy of a rotated
+            // refresh token: what is already there is still read. A body that is still arriving is cut off after this moment.
+            $body = self::read($response->getBody(), max($deadline, hrtime(true) + self::RECEIVED_GRACE), self::lengthOf($response));
         } catch (TimeoutException $e) {
             throw new TimeoutException('The OAuth answer of ' . $host . ' was not complete within ' . $this->timeout . ' seconds.');
         } catch (Throwable $e) {
@@ -693,13 +741,43 @@ final class OAuth
         return $decoded;
     }
 
+    /** What a client said, without what the request carried: it may quote the body or a header. */
+    private static function withoutSecrets(string $words, #[\SensitiveParameter] Request $request): string
+    {
+        parse_str((string) $request->getBody(), $form);
+        $secrets = [(string) $request->getBody(), substr($request->getHeaderLine('Authorization'), strlen('Basic '))];
+
+        foreach (['code', 'code_verifier', 'refresh_token', 'client_secret'] as $field) {
+            $secrets[] = is_string($form[$field] ?? null) ? $form[$field] : '';
+        }
+
+        $secrets = array_filter($secrets, static fn (#[\SensitiveParameter] string $secret): bool => strlen($secret) >= 8);
+        // also as each one is written in a form body
+        $words = str_replace([...$secrets, ...array_map(urlencode(...), $secrets)], '***', $words);
+
+        return preg_replace('#(://)[^/@\s]*@#', '$1', $words) ?? '';
+    }
+
+    /** The bytes the body has, when the answer says so of the very bytes that are read: a compressed body is counted before it is decoded. */
+    private static function lengthOf(#[\SensitiveParameter] ResponseInterface $response): ?int
+    {
+        $length   = $response->getHeaderLine('Content-Length');
+        $encoding = strtolower($response->getHeaderLine('Content-Encoding'));
+
+        if (! ctype_digit($length) || ($encoding !== '' && $encoding !== 'identity') || $response->hasHeader('Transfer-Encoding')) {
+            return null;
+        }
+
+        return (int) $length <= self::BODY_LIMIT ? (int) $length : null;
+    }
+
     /**
      * Reads the answer up to the limit, and gives up at the deadline (`hrtime(true)` nanoseconds): a body that drips a byte at a time must
      * not outlast the timeout. Null when the answer is larger than the limit.
      *
      * @throws TimeoutException when the deadline passes before the body ends
      */
-    private static function read(StreamInterface $stream, int $deadline): ?string
+    private static function read(StreamInterface $stream, int $deadline, ?int $length): ?string
     {
         // A socket stream (the one of the stream handler of Guzzle) has a timeout of its own for each read, which a slow drip never reaches:
         // take the resource, and shorten that timeout to what is left before the deadline, so that no single read blocks past it. Only a
@@ -709,13 +787,17 @@ final class OAuth
         $body     = '';
 
         while (true) {
+            if ($length !== null && strlen($body) >= $length) {
+                return $body; // all of it, though the server may keep the connection open
+            }
+
             $left = $deadline - hrtime(true);
 
             if ($left <= 0) {
                 throw new TimeoutException('The deadline passed while the answer was read.');
             }
 
-            $size = min(65536, self::BODY_LIMIT + 1 - strlen($body));
+            $size = min(65536, self::BODY_LIMIT + 1 - strlen($body), $length === null ? PHP_INT_MAX : $length - strlen($body));
 
             if (is_resource($resource)) {
                 stream_set_timeout($resource, intdiv($left, 1_000_000_000), intdiv($left % 1_000_000_000, 1000));
@@ -748,7 +830,7 @@ final class OAuth
     }
 
     /** Whether the failure is a deadline that passed: a curl timeout (error 28) or a client that says it timed out. */
-    private static function timedOut(ClientExceptionInterface $e): bool
+    private static function timedOut(#[\SensitiveParameter] ClientExceptionInterface $e): bool
     {
         $errno = $e instanceof ConnectException ? ($e->getHandlerContext()['errno'] ?? 0) : 0;
 

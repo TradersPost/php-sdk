@@ -34,4 +34,17 @@ final class StubHttpClient implements ClientInterface
 
         return $answer;
     }
+
+    /**
+     * Has the client treat its HTTP client as the SDK's default one, whose errors alone can prove that a write was not sent: the only
+     * way to give it what cURL says without a network.
+     */
+    public static function asTheDefaultClient(\TradersPost\Client $client): \TradersPost\Client
+    {
+        $transport = (new \ReflectionProperty($client, 'transport'))->getValue($client);
+        (new \ReflectionProperty($transport, 'ownClient'))->setValue($transport, true);
+
+        return $client;
+    }
 }
+

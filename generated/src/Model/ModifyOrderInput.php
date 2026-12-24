@@ -293,7 +293,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -319,13 +319,48 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\TimeInForceInput $timeInForce = null,
         ?\TradersPost\Model\TradingMode $mode = null
     ) {
-        $this->container['quantity'] = $quantity;
-        $this->container['limit_price'] = $limitPrice;
-        $this->container['stop_price'] = $stopPrice;
-        $this->container['trail_amount'] = $trailAmount;
-        $this->container['trail_percent'] = $trailPercent;
-        $this->container['time_in_force'] = $timeInForce;
-        $this->container['mode'] = $mode;
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['limit_price'] = null;
+
+        if ($limitPrice !== null) {
+            $this->setLimitPrice($limitPrice);
+        }
+
+        $this->container['stop_price'] = null;
+
+        if ($stopPrice !== null) {
+            $this->setStopPrice($stopPrice);
+        }
+
+        $this->container['trail_amount'] = null;
+
+        if ($trailAmount !== null) {
+            $this->setTrailAmount($trailAmount);
+        }
+
+        $this->container['trail_percent'] = null;
+
+        if ($trailPercent !== null) {
+            $this->setTrailPercent($trailPercent);
+        }
+
+        $this->container['time_in_force'] = null;
+
+        if ($timeInForce !== null) {
+            $this->setTimeInForce($timeInForce);
+        }
+
+        $this->container['mode'] = null;
+
+        if ($mode !== null) {
+            $this->setMode($mode);
+        }
+
     }
 
     /**
@@ -374,7 +409,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -402,7 +437,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$quantity when calling ModifyOrderInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -414,7 +449,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLimitPrice(): ?string
     {
-        return $this->container['limit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_price'] ?? null);
     }
 
     /**
@@ -442,7 +477,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$limit_price when calling ModifyOrderInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['limit_price'] = $limit_price;
+        $this->container['limit_price'] = $this->held('limit_price', $limit_price);
 
         return $this;
     }
@@ -454,7 +489,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopPrice(): ?string
     {
-        return $this->container['stop_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_price'] ?? null);
     }
 
     /**
@@ -482,7 +517,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$stop_price when calling ModifyOrderInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_price'] = $stop_price;
+        $this->container['stop_price'] = $this->held('stop_price', $stop_price);
 
         return $this;
     }
@@ -494,7 +529,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailAmount(): ?string
     {
-        return $this->container['trail_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_amount'] ?? null);
     }
 
     /**
@@ -522,7 +557,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$trail_amount when calling ModifyOrderInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['trail_amount'] = $trail_amount;
+        $this->container['trail_amount'] = $this->held('trail_amount', $trail_amount);
 
         return $this;
     }
@@ -534,7 +569,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailPercent(): ?string
     {
-        return $this->container['trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_percent'] ?? null);
     }
 
     /**
@@ -562,7 +597,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException("invalid value for \$trail_percent when calling ModifyOrderInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['trail_percent'] = $trail_percent;
+        $this->container['trail_percent'] = $this->held('trail_percent', $trail_percent);
 
         return $this;
     }
@@ -574,7 +609,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTimeInForce(): ?\TradersPost\Model\TimeInForceInput
     {
-        return $this->container['time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['time_in_force'] ?? null);
     }
 
     /**
@@ -590,7 +625,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($time_in_force)) {
             throw new InvalidArgumentException('non-nullable time_in_force cannot be null');
         }
-        $this->container['time_in_force'] = $time_in_force;
+        $this->container['time_in_force'] = $this->held('time_in_force', $time_in_force);
 
         return $this;
     }
@@ -602,7 +637,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mode'] ?? null);
     }
 
     /**
@@ -625,7 +660,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['mode'] = $mode;
+        $this->container['mode'] = $this->held('mode', $mode);
 
         return $this;
     }
@@ -651,7 +686,7 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -662,12 +697,12 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -696,15 +731,60 @@ class ModifyOrderInput implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

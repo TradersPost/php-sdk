@@ -21,6 +21,7 @@ use TradersPost\Streaming\Stream;
 use TradersPost\Streaming\StreamOptions;
 use TradersPost\Streaming\Subscription;
 use TradersPost\Tests\Streaming\AmpGateway;
+use TradersPost\Tests\Streaming\FakeClock;
 use TradersPost\Tests\Streaming\LoopGuards;
 use TradersPost\Tests\Streaming\SessionServer;
 use TradersPost\Tests\Support\TestCa;
@@ -111,7 +112,7 @@ final class PrivateCaTest extends TestCase
             $this->assertCount(1, $gateway->connections);
 
             // without the CA the very same stream is refused at the TLS handshake
-            $untrusting = Stream::open($client, [Subscription::quotes(['AAPL'])], new StreamOptions(maxAttempts: 1));
+            $untrusting = Stream::open($client, [Subscription::quotes(['AAPL'])], new StreamOptions(maxAttempts: 1), clock: new FakeClock()); // the back-off takes no time
             $this->guard(10.0, $untrusting->stop(...));
             $reached = false;
 
@@ -164,6 +165,33 @@ final class PrivateCaTest extends TestCase
         } finally {
             $sessions->stop();
             $gateway->stop();
+        }
+    }
+
+    public function testACaFileWithNoCertificateIsRefusedWhenTheClientIsBuilt(): void
+    {
+        $file = tempnam(sys_get_temp_dir(), 'ca');
+
+        try {
+            foreach (['', 'not a certificate', "-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n"] as $content) {
+                file_put_contents($file, $content);
+
+                foreach ([static fn () => new Client('token', caFile: $file), static fn () => new OAuth(caFile: $file)] as $build) {
+                    try {
+                        $build();
+                        $this->fail('accepted: ' . $content);
+                    } catch (\TradersPost\Exception\ConfigurationException $e) {
+                        $this->assertStringContainsString('holds no certificate', $e->getMessage());
+                    }
+                }
+            }
+
+            foreach (['CERTIFICATE', 'TRUSTED CERTIFICATE', 'X509 CERTIFICATE'] as $label) {
+                file_put_contents($file, "# a comment\n-----BEGIN $label-----\n");
+                $this->assertNotNull(new Client('token', caFile: $file));
+            }
+        } finally {
+            unlink($file);
         }
     }
 

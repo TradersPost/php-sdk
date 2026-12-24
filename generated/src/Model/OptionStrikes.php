@@ -269,7 +269,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -287,9 +287,24 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
         ?int $total = null,
         ?bool $truncated = null
     ) {
-        $this->container['data'] = $data;
-        $this->container['total'] = $total;
-        $this->container['truncated'] = $truncated;
+        $this->container['data'] = null;
+
+        if ($data !== null) {
+            $this->setData($data);
+        }
+
+        $this->container['total'] = null;
+
+        if ($total !== null) {
+            $this->setTotal($total);
+        }
+
+        $this->container['truncated'] = null;
+
+        if ($truncated !== null) {
+            $this->setTruncated($truncated);
+        }
+
     }
 
     /**
@@ -327,7 +342,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getData(): ?array
     {
-        return $this->container['data'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['data'] ?? null);
     }
 
     /**
@@ -343,7 +358,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($data)) {
             throw new InvalidArgumentException('non-nullable data cannot be null');
         }
-        $this->container['data'] = $data;
+        $this->container['data'] = $this->held('data', $data);
 
         return $this;
     }
@@ -355,7 +370,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTotal(): ?int
     {
-        return $this->container['total'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['total'] ?? null);
     }
 
     /**
@@ -371,7 +386,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($total)) {
             throw new InvalidArgumentException('non-nullable total cannot be null');
         }
-        $this->container['total'] = $total;
+        $this->container['total'] = $this->held('total', $total);
 
         return $this;
     }
@@ -383,7 +398,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTruncated(): ?bool
     {
-        return $this->container['truncated'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['truncated'] ?? null);
     }
 
     /**
@@ -399,7 +414,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($truncated)) {
             throw new InvalidArgumentException('non-nullable truncated cannot be null');
         }
-        $this->container['truncated'] = $truncated;
+        $this->container['truncated'] = $this->held('truncated', $truncated);
 
         return $this;
     }
@@ -425,7 +440,7 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -436,12 +451,12 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -470,15 +485,60 @@ class OptionStrikes implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

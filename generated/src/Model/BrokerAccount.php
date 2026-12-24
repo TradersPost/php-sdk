@@ -287,7 +287,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -311,12 +311,42 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\BuyingPower $buyingPower = null,
         ?array $balances = null
     ) {
-        $this->container['type'] = $type;
-        $this->container['currency'] = $currency;
-        $this->container['cash'] = $cash;
-        $this->container['equity'] = $equity;
-        $this->container['buying_power'] = $buyingPower;
-        $this->container['balances'] = $balances;
+        $this->container['type'] = null;
+
+        if ($type !== null) {
+            $this->setType($type);
+        }
+
+        $this->container['currency'] = null;
+
+        if ($currency !== null) {
+            $this->setCurrency($currency);
+        }
+
+        $this->container['cash'] = null;
+
+        if ($cash !== null) {
+            $this->setCash($cash);
+        }
+
+        $this->container['equity'] = null;
+
+        if ($equity !== null) {
+            $this->setEquity($equity);
+        }
+
+        $this->container['buying_power'] = null;
+
+        if ($buyingPower !== null) {
+            $this->setBuyingPower($buyingPower);
+        }
+
+        $this->container['balances'] = null;
+
+        if ($balances !== null) {
+            $this->setBalances($balances);
+        }
+
     }
 
     /**
@@ -363,7 +393,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getType(): ?string
     {
-        return $this->container['type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['type'] ?? null);
     }
 
     /**
@@ -379,7 +409,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
         }
-        $this->container['type'] = $type;
+        $this->container['type'] = $this->held('type', $type);
 
         return $this;
     }
@@ -391,7 +421,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCurrency(): ?string
     {
-        return $this->container['currency'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['currency'] ?? null);
     }
 
     /**
@@ -407,7 +437,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($currency)) {
             throw new InvalidArgumentException('non-nullable currency cannot be null');
         }
-        $this->container['currency'] = $currency;
+        $this->container['currency'] = $this->held('currency', $currency);
 
         return $this;
     }
@@ -419,7 +449,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCash(): ?string
     {
-        return $this->container['cash'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cash'] ?? null);
     }
 
     /**
@@ -442,7 +472,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['cash'] = $cash;
+        $this->container['cash'] = $this->held('cash', $cash);
 
         return $this;
     }
@@ -454,7 +484,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getEquity(): ?string
     {
-        return $this->container['equity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['equity'] ?? null);
     }
 
     /**
@@ -470,7 +500,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($equity)) {
             throw new InvalidArgumentException('non-nullable equity cannot be null');
         }
-        $this->container['equity'] = $equity;
+        $this->container['equity'] = $this->held('equity', $equity);
 
         return $this;
     }
@@ -482,7 +512,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBuyingPower(): ?\TradersPost\Model\BuyingPower
     {
-        return $this->container['buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['buying_power'] ?? null);
     }
 
     /**
@@ -505,7 +535,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['buying_power'] = $buying_power;
+        $this->container['buying_power'] = $this->held('buying_power', $buying_power);
 
         return $this;
     }
@@ -517,7 +547,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBalances(): ?array
     {
-        return $this->container['balances'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['balances'] ?? null);
     }
 
     /**
@@ -533,7 +563,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($balances)) {
             throw new InvalidArgumentException('non-nullable balances cannot be null');
         }
-        $this->container['balances'] = $balances;
+        $this->container['balances'] = $this->held('balances', $balances);
 
         return $this;
     }
@@ -559,7 +589,7 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -570,12 +600,12 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -604,15 +634,60 @@ class BrokerAccount implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

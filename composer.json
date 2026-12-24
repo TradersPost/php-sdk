@@ -23,6 +23,9 @@
         "psr/http-client": "^1.0",
         "psr/http-message": "^1.1 || ^2.0"
     },
+    "conflict": {
+        "amphp/socket": ">=2.0 <2.2.2"
+    },
     "require-dev": {
         "amphp/http-client-psr7": "^1.1",
         "amphp/websocket-client": "^2.0",

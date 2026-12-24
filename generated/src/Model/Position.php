@@ -323,7 +323,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -359,18 +359,78 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\OptionType $optionType = null,
         ?string $expirationDate = null
     ) {
-        $this->container['symbol'] = $symbol;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['side'] = $side;
-        $this->container['quantity'] = $quantity;
-        $this->container['average_entry_price'] = $averageEntryPrice;
-        $this->container['current_price'] = $currentPrice;
-        $this->container['unrealized_pl'] = $unrealizedPl;
-        $this->container['market_value'] = $marketValue;
-        $this->container['underlying_symbol'] = $underlyingSymbol;
-        $this->container['strike_price'] = $strikePrice;
-        $this->container['option_type'] = $optionType;
-        $this->container['expiration_date'] = $expirationDate;
+        $this->container['symbol'] = null;
+
+        if ($symbol !== null) {
+            $this->setSymbol($symbol);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['side'] = null;
+
+        if ($side !== null) {
+            $this->setSide($side);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['average_entry_price'] = null;
+
+        if ($averageEntryPrice !== null) {
+            $this->setAverageEntryPrice($averageEntryPrice);
+        }
+
+        $this->container['current_price'] = null;
+
+        if ($currentPrice !== null) {
+            $this->setCurrentPrice($currentPrice);
+        }
+
+        $this->container['unrealized_pl'] = null;
+
+        if ($unrealizedPl !== null) {
+            $this->setUnrealizedPl($unrealizedPl);
+        }
+
+        $this->container['market_value'] = null;
+
+        if ($marketValue !== null) {
+            $this->setMarketValue($marketValue);
+        }
+
+        $this->container['underlying_symbol'] = null;
+
+        if ($underlyingSymbol !== null) {
+            $this->setUnderlyingSymbol($underlyingSymbol);
+        }
+
+        $this->container['strike_price'] = null;
+
+        if ($strikePrice !== null) {
+            $this->setStrikePrice($strikePrice);
+        }
+
+        $this->container['option_type'] = null;
+
+        if ($optionType !== null) {
+            $this->setOptionType($optionType);
+        }
+
+        $this->container['expiration_date'] = null;
+
+        if ($expirationDate !== null) {
+            $this->setExpirationDate($expirationDate);
+        }
+
     }
 
     /**
@@ -435,7 +495,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSymbol(): ?string
     {
-        return $this->container['symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['symbol'] ?? null);
     }
 
     /**
@@ -451,7 +511,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($symbol)) {
             throw new InvalidArgumentException('non-nullable symbol cannot be null');
         }
-        $this->container['symbol'] = $symbol;
+        $this->container['symbol'] = $this->held('symbol', $symbol);
 
         return $this;
     }
@@ -463,7 +523,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetClass(): ?\TradersPost\Model\AssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -479,7 +539,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -491,7 +551,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSide(): ?\TradersPost\Model\PositionSide
     {
-        return $this->container['side'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['side'] ?? null);
     }
 
     /**
@@ -507,7 +567,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($side)) {
             throw new InvalidArgumentException('non-nullable side cannot be null');
         }
-        $this->container['side'] = $side;
+        $this->container['side'] = $this->held('side', $side);
 
         return $this;
     }
@@ -519,7 +579,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -535,7 +595,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($quantity)) {
             throw new InvalidArgumentException('non-nullable quantity cannot be null');
         }
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -547,7 +607,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAverageEntryPrice(): ?string
     {
-        return $this->container['average_entry_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['average_entry_price'] ?? null);
     }
 
     /**
@@ -563,7 +623,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($average_entry_price)) {
             throw new InvalidArgumentException('non-nullable average_entry_price cannot be null');
         }
-        $this->container['average_entry_price'] = $average_entry_price;
+        $this->container['average_entry_price'] = $this->held('average_entry_price', $average_entry_price);
 
         return $this;
     }
@@ -575,7 +635,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCurrentPrice(): ?string
     {
-        return $this->container['current_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['current_price'] ?? null);
     }
 
     /**
@@ -598,7 +658,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['current_price'] = $current_price;
+        $this->container['current_price'] = $this->held('current_price', $current_price);
 
         return $this;
     }
@@ -610,7 +670,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUnrealizedPl(): ?string
     {
-        return $this->container['unrealized_pl'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['unrealized_pl'] ?? null);
     }
 
     /**
@@ -626,7 +686,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($unrealized_pl)) {
             throw new InvalidArgumentException('non-nullable unrealized_pl cannot be null');
         }
-        $this->container['unrealized_pl'] = $unrealized_pl;
+        $this->container['unrealized_pl'] = $this->held('unrealized_pl', $unrealized_pl);
 
         return $this;
     }
@@ -638,7 +698,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMarketValue(): ?string
     {
-        return $this->container['market_value'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['market_value'] ?? null);
     }
 
     /**
@@ -654,7 +714,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($market_value)) {
             throw new InvalidArgumentException('non-nullable market_value cannot be null');
         }
-        $this->container['market_value'] = $market_value;
+        $this->container['market_value'] = $this->held('market_value', $market_value);
 
         return $this;
     }
@@ -666,7 +726,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUnderlyingSymbol(): ?string
     {
-        return $this->container['underlying_symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['underlying_symbol'] ?? null);
     }
 
     /**
@@ -689,7 +749,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['underlying_symbol'] = $underlying_symbol;
+        $this->container['underlying_symbol'] = $this->held('underlying_symbol', $underlying_symbol);
 
         return $this;
     }
@@ -701,7 +761,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStrikePrice(): ?string
     {
-        return $this->container['strike_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strike_price'] ?? null);
     }
 
     /**
@@ -724,7 +784,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['strike_price'] = $strike_price;
+        $this->container['strike_price'] = $this->held('strike_price', $strike_price);
 
         return $this;
     }
@@ -736,7 +796,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOptionType(): ?\TradersPost\Model\OptionType
     {
-        return $this->container['option_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['option_type'] ?? null);
     }
 
     /**
@@ -759,7 +819,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['option_type'] = $option_type;
+        $this->container['option_type'] = $this->held('option_type', $option_type);
 
         return $this;
     }
@@ -771,7 +831,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpirationDate(): ?string
     {
-        return $this->container['expiration_date'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_date'] ?? null);
     }
 
     /**
@@ -794,7 +854,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration_date'] = $expiration_date;
+        $this->container['expiration_date'] = $this->held('expiration_date', $expiration_date);
 
         return $this;
     }
@@ -820,7 +880,7 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -831,12 +891,12 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -865,15 +925,60 @@ class Position implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

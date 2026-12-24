@@ -311,7 +311,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -343,16 +343,66 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
         ?array $takeProfit = null,
         ?array $stopLoss = null
     ) {
-        $this->container['ticker'] = $ticker;
-        $this->container['action'] = $action;
-        $this->container['sentiment'] = $sentiment;
-        $this->container['order_type'] = $orderType;
-        $this->container['quantity'] = $quantity;
-        $this->container['quantity_type'] = $quantityType;
-        $this->container['limit_price'] = $limitPrice;
-        $this->container['stop_price'] = $stopPrice;
-        $this->container['take_profit'] = $takeProfit;
-        $this->container['stop_loss'] = $stopLoss;
+        $this->container['ticker'] = null;
+
+        if ($ticker !== null) {
+            $this->setTicker($ticker);
+        }
+
+        $this->container['action'] = null;
+
+        if ($action !== null) {
+            $this->setAction($action);
+        }
+
+        $this->container['sentiment'] = null;
+
+        if ($sentiment !== null) {
+            $this->setSentiment($sentiment);
+        }
+
+        $this->container['order_type'] = null;
+
+        if ($orderType !== null) {
+            $this->setOrderType($orderType);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['quantity_type'] = null;
+
+        if ($quantityType !== null) {
+            $this->setQuantityType($quantityType);
+        }
+
+        $this->container['limit_price'] = null;
+
+        if ($limitPrice !== null) {
+            $this->setLimitPrice($limitPrice);
+        }
+
+        $this->container['stop_price'] = null;
+
+        if ($stopPrice !== null) {
+            $this->setStopPrice($stopPrice);
+        }
+
+        $this->container['take_profit'] = null;
+
+        if ($takeProfit !== null) {
+            $this->setTakeProfit($takeProfit);
+        }
+
+        $this->container['stop_loss'] = null;
+
+        if ($stopLoss !== null) {
+            $this->setStopLoss($stopLoss);
+        }
+
     }
 
     /**
@@ -411,7 +461,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTicker(): ?string
     {
-        return $this->container['ticker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ticker'] ?? null);
     }
 
     /**
@@ -434,7 +484,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['ticker'] = $ticker;
+        $this->container['ticker'] = $this->held('ticker', $ticker);
 
         return $this;
     }
@@ -446,7 +496,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAction(): ?\TradersPost\Model\SignalAction
     {
-        return $this->container['action'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['action'] ?? null);
     }
 
     /**
@@ -469,7 +519,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['action'] = $action;
+        $this->container['action'] = $this->held('action', $action);
 
         return $this;
     }
@@ -481,7 +531,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSentiment(): ?\TradersPost\Model\Sentiment
     {
-        return $this->container['sentiment'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sentiment'] ?? null);
     }
 
     /**
@@ -504,7 +554,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['sentiment'] = $sentiment;
+        $this->container['sentiment'] = $this->held('sentiment', $sentiment);
 
         return $this;
     }
@@ -516,7 +566,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOrderType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['order_type'] ?? null);
     }
 
     /**
@@ -539,7 +589,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['order_type'] = $order_type;
+        $this->container['order_type'] = $this->held('order_type', $order_type);
 
         return $this;
     }
@@ -551,7 +601,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -574,7 +624,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -586,7 +636,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantityType(): ?\TradersPost\Model\QuantityType
     {
-        return $this->container['quantity_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity_type'] ?? null);
     }
 
     /**
@@ -609,7 +659,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['quantity_type'] = $quantity_type;
+        $this->container['quantity_type'] = $this->held('quantity_type', $quantity_type);
 
         return $this;
     }
@@ -621,7 +671,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLimitPrice(): ?string
     {
-        return $this->container['limit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_price'] ?? null);
     }
 
     /**
@@ -644,7 +694,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['limit_price'] = $limit_price;
+        $this->container['limit_price'] = $this->held('limit_price', $limit_price);
 
         return $this;
     }
@@ -656,7 +706,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopPrice(): ?string
     {
-        return $this->container['stop_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_price'] ?? null);
     }
 
     /**
@@ -679,7 +729,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_price'] = $stop_price;
+        $this->container['stop_price'] = $this->held('stop_price', $stop_price);
 
         return $this;
     }
@@ -691,7 +741,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTakeProfit(): ?array
     {
-        return $this->container['take_profit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit'] ?? null);
     }
 
     /**
@@ -714,7 +764,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['take_profit'] = $take_profit;
+        $this->container['take_profit'] = $this->held('take_profit', $take_profit);
 
         return $this;
     }
@@ -726,7 +776,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopLoss(): ?array
     {
-        return $this->container['stop_loss'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss'] ?? null);
     }
 
     /**
@@ -749,7 +799,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_loss'] = $stop_loss;
+        $this->container['stop_loss'] = $this->held('stop_loss', $stop_loss);
 
         return $this;
     }
@@ -775,7 +825,7 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -786,12 +836,12 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -820,15 +870,60 @@ class SignalExpected implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }
