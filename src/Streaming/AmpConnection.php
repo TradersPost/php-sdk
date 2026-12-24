@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace TradersPost\Streaming;
 
+use Amp\ByteStream\StreamException;
 use Amp\Cancellation;
 use Amp\Websocket\WebsocketClient;
 use Amp\Websocket\WebsocketException;
@@ -17,16 +18,20 @@ final class AmpConnection implements Connection
 
     public function receive(?Cancellation $cancellation = null): ?string
     {
-        while (($message = $this->client->receive($cancellation)) !== null) {
-            if ($message->isText()) {
-                return $message->buffer($cancellation);
+        try {
+            while (($message = $this->client->receive($cancellation)) !== null) {
+                if ($message->isText()) {
+                    return $message->buffer($cancellation);
+                }
             }
+        } catch (WebsocketException | StreamException) {
+            // dropped inside a message: the connection ended, as when it drops between two
         }
 
         return null;
     }
 
-    public function send(string $text): void
+    public function send(#[\SensitiveParameter] string $text): void
     {
         try {
             $this->client->sendText($text);

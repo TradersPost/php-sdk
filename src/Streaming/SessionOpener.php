@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace TradersPost\Streaming;
 
+use Amp\ByteStream\BufferException;
+use Amp\ByteStream\StreamException;
 use Amp\Cancellation;
 use Amp\Http\Client\HttpClient;
 use Amp\Http\Client\HttpClientBuilder;
@@ -12,12 +14,18 @@ use Amp\Http\Client\Request;
 use Amp\Http\Client\SocketException;
 use Amp\Http\Client\TlsException;
 use GuzzleHttp\Psr7\Response;
+use Throwable;
 use TradersPost\Exception\ApiErrorException;
 use TradersPost\Exception\ConnectionException;
 use TradersPost\Exception\TradersPostException;
+use TradersPost\Exception\TransportError;
+use TradersPost\Internal\Hidden;
+use TradersPost\Internal\Traces;
 use TradersPost\Internal\Transport;
 use TradersPost\Model\StreamingSession;
 use TradersPost\ObjectSerializer;
+
+use function Amp\async;
 
 /**
  * `POST /v1/streaming/sessions` on the event loop: a stream opens a session for every connection and every renewal, and the blocking
@@ -33,11 +41,15 @@ final class SessionOpener
 {
     private ?HttpClient $http;
 
+    /** Only the default client's errors can prove the call was not sent: a given one may retry and report its last attempt alone. */
+    private readonly bool $ownClient;
+
     public function __construct(private readonly SessionSettings $settings, ?HttpClient $http = null)
     {
         Dependencies::require(HttpClientBuilder::class, 'amphp/http-client');
 
         $this->http = $http;
+        $this->ownClient = $http === null;
     }
 
     /**
@@ -46,8 +58,11 @@ final class SessionOpener
      */
     public function open(?Cancellation $cancellation = null): StreamingSession
     {
-        $this->http ??= $this->settings->caFile === null ? HttpClientBuilder::buildDefault() : AmpTls::trusting($this->settings->caFile);
+        // the default client follows no redirect and retries nothing: the call holds the token, and one call is one request
+        $this->http ??= $this->settings->caFile === null ? OneAttemptConnector::client() : AmpTls::trusting($this->settings->caFile);
         $token = $this->settings->tokens->token();
+        // a provider that waited past a `stop()` opens nothing: its token came for a stream that has ended
+        $cancellation?->throwIfRequested();
         $key = Transport::uuid();
 
         $request = new Request(rtrim($this->settings->baseUrl, '/') . '/v1/streaming/sessions', 'POST');
@@ -59,22 +74,61 @@ final class SessionOpener
         $request->setBody('{}');
         $request->setTransferTimeout(30);
 
-        try {
-            $answer = $this->http->request($request, $cancellation);
-            $body = $answer->getBody()->buffer($cancellation, 1_048_576);
-        } catch (HttpException $e) {
-            $notSent = ($e instanceof SocketException && $e->getPrevious() instanceof \Amp\Socket\ConnectException) || $e instanceof TlsException;
+        // The request runs in a fiber of its own, which answers plain values and a sealed body: PHP records in every trace what a fiber was
+        // resumed with, and Amp's response and exceptions hold the request, whose header holds the token.
+        $http = $this->http;
+        $ownClient = $this->ownClient;
+        $answer = async(static function () use ($http, $ownClient, $request, $cancellation, $token): array {
+            $failed = static fn (Throwable $e): array => [
+                'class' => $e::class,
+                'message' => preg_replace('#(://)[^/@\s]*@#', '$1', str_replace($token, '***', $e->getMessage())) ?? '',
+                'notSent' => $ownClient && (($e instanceof SocketException && $e->getPrevious() instanceof \Amp\Socket\ConnectException) || $e instanceof TlsException),
+            ];
 
-            throw new ConnectionException('Could not get an answer from the TradersPost API: ' . $e::class, retryable: $notSent, outcomeUnknown: !$notSent, idempotencyKey: $key, previous: $e);
+            try {
+                $response = $http->request($request, $cancellation);
+
+                return ['status' => $response->getStatus(), 'headers' => $response->getHeaders(), 'body' => Hidden::of($response->getBody()->buffer($cancellation, 1_048_576))];
+            } catch (\Amp\CancelledException $e) {
+                Traces::withoutArguments($e);
+
+                throw $e;
+            } catch (BufferException | StreamException $e) {
+                return ['cut' => true] + $failed($e);
+            } catch (\Exception $e) {
+                // HttpException, or what a given client raises of its own, whose trace would hold the request
+                return ['cut' => false] + $failed($e);
+            }
+        })->await();
+
+        if (isset($answer['class'])) {
+            $cause = new TransportError($answer['class'], $answer['message']);
+
+            // the answer broke off or is too large: the session may have been opened
+            if ($answer['cut']) {
+                throw new ConnectionException('Could not read the answer of the TradersPost API: ' . $answer['class'], outcomeUnknown: true, idempotencyKey: $key, previous: $cause);
+            }
+
+            throw new ConnectionException('Could not get a whole answer from the TradersPost API: ' . $answer['class'], retryable: $answer['notSent'], outcomeUnknown: !$answer['notSent'], idempotencyKey: $key, previous: $cause);
         }
 
-        $response = new Response($answer->getStatus(), $answer->getHeaders(), $body);
+        $body = $answer['body']->reveal();
+        $response = new Response($answer['status'], $answer['headers'], $body);
 
         if ($response->getStatusCode() < 300) {
-            $session = ObjectSerializer::deserialize(json_decode($body), StreamingSession::class);
+            $data = json_decode($body);
+
+            try {
+                $session = is_object($data) ? ObjectSerializer::deserialize($data, StreamingSession::class) : null;
+            } catch (Throwable) {
+                $session = null;
+            }
 
             if (!$session instanceof StreamingSession) {
-                throw new ApiErrorException('The answer of the API could not be read.', $response->getStatusCode());
+                $id = $response->getHeaderLine('X-Request-Id');
+
+                // what the parser said is not chained: it may quote the ticket
+                throw new ApiErrorException('The answer of the API could not be read.' . Transport::LEFT_OUT, $response->getStatusCode(), requestId: $id === '' ? null : $id, headers: $response->getHeaders(), idempotencyKey: $key, outcomeUnknown: true);
             }
 
             return $session;

@@ -275,7 +275,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
         ?array $alreadyLocked = null,
         ?array $notFound = null
     ) {
-        $this->container['requested_until'] = $requestedUntil;
-        $this->container['would_lock'] = $wouldLock;
-        $this->container['already_locked'] = $alreadyLocked;
-        $this->container['not_found'] = $notFound;
+        $this->container['requested_until'] = null;
+
+        if ($requestedUntil !== null) {
+            $this->setRequestedUntil($requestedUntil);
+        }
+
+        $this->container['would_lock'] = null;
+
+        if ($wouldLock !== null) {
+            $this->setWouldLock($wouldLock);
+        }
+
+        $this->container['already_locked'] = null;
+
+        if ($alreadyLocked !== null) {
+            $this->setAlreadyLocked($alreadyLocked);
+        }
+
+        $this->container['not_found'] = null;
+
+        if ($notFound !== null) {
+            $this->setNotFound($notFound);
+        }
+
     }
 
     /**
@@ -339,7 +359,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRequestedUntil(): ?\DateTime
     {
-        return $this->container['requested_until'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['requested_until'] ?? null);
     }
 
     /**
@@ -355,7 +375,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($requested_until)) {
             throw new InvalidArgumentException('non-nullable requested_until cannot be null');
         }
-        $this->container['requested_until'] = $requested_until;
+        $this->container['requested_until'] = $this->held('requested_until', $requested_until);
 
         return $this;
     }
@@ -367,7 +387,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getWouldLock(): ?array
     {
-        return $this->container['would_lock'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['would_lock'] ?? null);
     }
 
     /**
@@ -383,7 +403,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($would_lock)) {
             throw new InvalidArgumentException('non-nullable would_lock cannot be null');
         }
-        $this->container['would_lock'] = $would_lock;
+        $this->container['would_lock'] = $this->held('would_lock', $would_lock);
 
         return $this;
     }
@@ -395,7 +415,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAlreadyLocked(): ?array
     {
-        return $this->container['already_locked'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['already_locked'] ?? null);
     }
 
     /**
@@ -411,7 +431,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($already_locked)) {
             throw new InvalidArgumentException('non-nullable already_locked cannot be null');
         }
-        $this->container['already_locked'] = $already_locked;
+        $this->container['already_locked'] = $this->held('already_locked', $already_locked);
 
         return $this;
     }
@@ -423,7 +443,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNotFound(): ?array
     {
-        return $this->container['not_found'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['not_found'] ?? null);
     }
 
     /**
@@ -439,7 +459,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($not_found)) {
             throw new InvalidArgumentException('non-nullable not_found cannot be null');
         }
-        $this->container['not_found'] = $not_found;
+        $this->container['not_found'] = $this->held('not_found', $not_found);
 
         return $this;
     }
@@ -465,7 +485,7 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -476,12 +496,12 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -510,15 +530,60 @@ class LockPreview implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

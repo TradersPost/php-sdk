@@ -491,7 +491,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -583,46 +583,246 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         ?\DateTime $replacedAt = null,
         ?array $legs = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['symbol'] = $symbol;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['side'] = $side;
-        $this->container['instruction'] = $instruction;
-        $this->container['type'] = $type;
-        $this->container['status'] = $status;
-        $this->container['quantity'] = $quantity;
-        $this->container['filled_quantity'] = $filledQuantity;
-        $this->container['notional'] = $notional;
-        $this->container['estimated_quantity'] = $estimatedQuantity;
-        $this->container['limit_price'] = $limitPrice;
-        $this->container['stop_price'] = $stopPrice;
-        $this->container['trail_type'] = $trailType;
-        $this->container['trail_price'] = $trailPrice;
-        $this->container['trail_percent'] = $trailPercent;
-        $this->container['time_in_force'] = $timeInForce;
-        $this->container['good_until_date'] = $goodUntilDate;
-        $this->container['extended_hours'] = $extendedHours;
-        $this->container['client_order_id'] = $clientOrderId;
-        $this->container['order_class'] = $orderClass;
-        $this->container['underlying_symbol'] = $underlyingSymbol;
-        $this->container['strike_price'] = $strikePrice;
-        $this->container['option_type'] = $optionType;
-        $this->container['expiration_date'] = $expirationDate;
-        $this->container['average_fill_price'] = $averageFillPrice;
-        $this->container['fees'] = $fees;
-        $this->container['fee_currency'] = $feeCurrency;
-        $this->container['reject_reason'] = $rejectReason;
-        $this->container['parent_order_id'] = $parentOrderId;
-        $this->container['replaces'] = $replaces;
-        $this->container['replaced_by'] = $replacedBy;
-        $this->container['created_at'] = $createdAt;
-        $this->container['submitted_at'] = $submittedAt;
-        $this->container['filled_at'] = $filledAt;
-        $this->container['expired_at'] = $expiredAt;
-        $this->container['canceled_at'] = $canceledAt;
-        $this->container['failed_at'] = $failedAt;
-        $this->container['replaced_at'] = $replacedAt;
-        $this->container['legs'] = $legs;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['symbol'] = null;
+
+        if ($symbol !== null) {
+            $this->setSymbol($symbol);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['side'] = null;
+
+        if ($side !== null) {
+            $this->setSide($side);
+        }
+
+        $this->container['instruction'] = null;
+
+        if ($instruction !== null) {
+            $this->setInstruction($instruction);
+        }
+
+        $this->container['type'] = null;
+
+        if ($type !== null) {
+            $this->setType($type);
+        }
+
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['filled_quantity'] = null;
+
+        if ($filledQuantity !== null) {
+            $this->setFilledQuantity($filledQuantity);
+        }
+
+        $this->container['notional'] = null;
+
+        if ($notional !== null) {
+            $this->setNotional($notional);
+        }
+
+        $this->container['estimated_quantity'] = null;
+
+        if ($estimatedQuantity !== null) {
+            $this->setEstimatedQuantity($estimatedQuantity);
+        }
+
+        $this->container['limit_price'] = null;
+
+        if ($limitPrice !== null) {
+            $this->setLimitPrice($limitPrice);
+        }
+
+        $this->container['stop_price'] = null;
+
+        if ($stopPrice !== null) {
+            $this->setStopPrice($stopPrice);
+        }
+
+        $this->container['trail_type'] = null;
+
+        if ($trailType !== null) {
+            $this->setTrailType($trailType);
+        }
+
+        $this->container['trail_price'] = null;
+
+        if ($trailPrice !== null) {
+            $this->setTrailPrice($trailPrice);
+        }
+
+        $this->container['trail_percent'] = null;
+
+        if ($trailPercent !== null) {
+            $this->setTrailPercent($trailPercent);
+        }
+
+        $this->container['time_in_force'] = null;
+
+        if ($timeInForce !== null) {
+            $this->setTimeInForce($timeInForce);
+        }
+
+        $this->container['good_until_date'] = null;
+
+        if ($goodUntilDate !== null) {
+            $this->setGoodUntilDate($goodUntilDate);
+        }
+
+        $this->container['extended_hours'] = null;
+
+        if ($extendedHours !== null) {
+            $this->setExtendedHours($extendedHours);
+        }
+
+        $this->container['client_order_id'] = null;
+
+        if ($clientOrderId !== null) {
+            $this->setClientOrderId($clientOrderId);
+        }
+
+        $this->container['order_class'] = null;
+
+        if ($orderClass !== null) {
+            $this->setOrderClass($orderClass);
+        }
+
+        $this->container['underlying_symbol'] = null;
+
+        if ($underlyingSymbol !== null) {
+            $this->setUnderlyingSymbol($underlyingSymbol);
+        }
+
+        $this->container['strike_price'] = null;
+
+        if ($strikePrice !== null) {
+            $this->setStrikePrice($strikePrice);
+        }
+
+        $this->container['option_type'] = null;
+
+        if ($optionType !== null) {
+            $this->setOptionType($optionType);
+        }
+
+        $this->container['expiration_date'] = null;
+
+        if ($expirationDate !== null) {
+            $this->setExpirationDate($expirationDate);
+        }
+
+        $this->container['average_fill_price'] = null;
+
+        if ($averageFillPrice !== null) {
+            $this->setAverageFillPrice($averageFillPrice);
+        }
+
+        $this->container['fees'] = null;
+
+        if ($fees !== null) {
+            $this->setFees($fees);
+        }
+
+        $this->container['fee_currency'] = null;
+
+        if ($feeCurrency !== null) {
+            $this->setFeeCurrency($feeCurrency);
+        }
+
+        $this->container['reject_reason'] = null;
+
+        if ($rejectReason !== null) {
+            $this->setRejectReason($rejectReason);
+        }
+
+        $this->container['parent_order_id'] = null;
+
+        if ($parentOrderId !== null) {
+            $this->setParentOrderId($parentOrderId);
+        }
+
+        $this->container['replaces'] = null;
+
+        if ($replaces !== null) {
+            $this->setReplaces($replaces);
+        }
+
+        $this->container['replaced_by'] = null;
+
+        if ($replacedBy !== null) {
+            $this->setReplacedBy($replacedBy);
+        }
+
+        $this->container['created_at'] = null;
+
+        if ($createdAt !== null) {
+            $this->setCreatedAt($createdAt);
+        }
+
+        $this->container['submitted_at'] = null;
+
+        if ($submittedAt !== null) {
+            $this->setSubmittedAt($submittedAt);
+        }
+
+        $this->container['filled_at'] = null;
+
+        if ($filledAt !== null) {
+            $this->setFilledAt($filledAt);
+        }
+
+        $this->container['expired_at'] = null;
+
+        if ($expiredAt !== null) {
+            $this->setExpiredAt($expiredAt);
+        }
+
+        $this->container['canceled_at'] = null;
+
+        if ($canceledAt !== null) {
+            $this->setCanceledAt($canceledAt);
+        }
+
+        $this->container['failed_at'] = null;
+
+        if ($failedAt !== null) {
+            $this->setFailedAt($failedAt);
+        }
+
+        $this->container['replaced_at'] = null;
+
+        if ($replacedAt !== null) {
+            $this->setReplacedAt($replacedAt);
+        }
+
+        $this->container['legs'] = null;
+
+        if ($legs !== null) {
+            $this->setLegs($legs);
+        }
+
     }
 
     /**
@@ -771,7 +971,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -794,7 +994,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -806,7 +1006,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSymbol(): ?string
     {
-        return $this->container['symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['symbol'] ?? null);
     }
 
     /**
@@ -822,7 +1022,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($symbol)) {
             throw new InvalidArgumentException('non-nullable symbol cannot be null');
         }
-        $this->container['symbol'] = $symbol;
+        $this->container['symbol'] = $this->held('symbol', $symbol);
 
         return $this;
     }
@@ -834,7 +1034,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetClass(): ?\TradersPost\Model\AssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -850,7 +1050,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -862,7 +1062,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSide(): ?\TradersPost\Model\OrderSide
     {
-        return $this->container['side'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['side'] ?? null);
     }
 
     /**
@@ -878,7 +1078,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($side)) {
             throw new InvalidArgumentException('non-nullable side cannot be null');
         }
-        $this->container['side'] = $side;
+        $this->container['side'] = $this->held('side', $side);
 
         return $this;
     }
@@ -890,7 +1090,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getInstruction(): ?\TradersPost\Model\OrderInstruction
     {
-        return $this->container['instruction'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['instruction'] ?? null);
     }
 
     /**
@@ -906,7 +1106,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($instruction)) {
             throw new InvalidArgumentException('non-nullable instruction cannot be null');
         }
-        $this->container['instruction'] = $instruction;
+        $this->container['instruction'] = $this->held('instruction', $instruction);
 
         return $this;
     }
@@ -918,7 +1118,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['type'] ?? null);
     }
 
     /**
@@ -934,7 +1134,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
         }
-        $this->container['type'] = $type;
+        $this->container['type'] = $this->held('type', $type);
 
         return $this;
     }
@@ -946,7 +1146,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?\TradersPost\Model\OrderStatus
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -962,7 +1162,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -974,7 +1174,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -990,7 +1190,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($quantity)) {
             throw new InvalidArgumentException('non-nullable quantity cannot be null');
         }
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -1002,7 +1202,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFilledQuantity(): ?string
     {
-        return $this->container['filled_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['filled_quantity'] ?? null);
     }
 
     /**
@@ -1018,7 +1218,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($filled_quantity)) {
             throw new InvalidArgumentException('non-nullable filled_quantity cannot be null');
         }
-        $this->container['filled_quantity'] = $filled_quantity;
+        $this->container['filled_quantity'] = $this->held('filled_quantity', $filled_quantity);
 
         return $this;
     }
@@ -1030,7 +1230,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNotional(): ?string
     {
-        return $this->container['notional'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['notional'] ?? null);
     }
 
     /**
@@ -1053,7 +1253,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['notional'] = $notional;
+        $this->container['notional'] = $this->held('notional', $notional);
 
         return $this;
     }
@@ -1065,7 +1265,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getEstimatedQuantity(): ?string
     {
-        return $this->container['estimated_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['estimated_quantity'] ?? null);
     }
 
     /**
@@ -1088,7 +1288,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['estimated_quantity'] = $estimated_quantity;
+        $this->container['estimated_quantity'] = $this->held('estimated_quantity', $estimated_quantity);
 
         return $this;
     }
@@ -1100,7 +1300,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLimitPrice(): ?string
     {
-        return $this->container['limit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_price'] ?? null);
     }
 
     /**
@@ -1123,7 +1323,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['limit_price'] = $limit_price;
+        $this->container['limit_price'] = $this->held('limit_price', $limit_price);
 
         return $this;
     }
@@ -1135,7 +1335,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStopPrice(): ?string
     {
-        return $this->container['stop_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_price'] ?? null);
     }
 
     /**
@@ -1158,7 +1358,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_price'] = $stop_price;
+        $this->container['stop_price'] = $this->held('stop_price', $stop_price);
 
         return $this;
     }
@@ -1170,7 +1370,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['trail_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_type'] ?? null);
     }
 
     /**
@@ -1193,7 +1393,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trail_type'] = $trail_type;
+        $this->container['trail_type'] = $this->held('trail_type', $trail_type);
 
         return $this;
     }
@@ -1205,7 +1405,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailPrice(): ?string
     {
-        return $this->container['trail_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_price'] ?? null);
     }
 
     /**
@@ -1228,7 +1428,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trail_price'] = $trail_price;
+        $this->container['trail_price'] = $this->held('trail_price', $trail_price);
 
         return $this;
     }
@@ -1240,7 +1440,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTrailPercent(): ?string
     {
-        return $this->container['trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trail_percent'] ?? null);
     }
 
     /**
@@ -1263,7 +1463,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trail_percent'] = $trail_percent;
+        $this->container['trail_percent'] = $this->held('trail_percent', $trail_percent);
 
         return $this;
     }
@@ -1275,7 +1475,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
-        return $this->container['time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['time_in_force'] ?? null);
     }
 
     /**
@@ -1291,7 +1491,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($time_in_force)) {
             throw new InvalidArgumentException('non-nullable time_in_force cannot be null');
         }
-        $this->container['time_in_force'] = $time_in_force;
+        $this->container['time_in_force'] = $this->held('time_in_force', $time_in_force);
 
         return $this;
     }
@@ -1303,7 +1503,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getGoodUntilDate(): ?\DateTime
     {
-        return $this->container['good_until_date'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['good_until_date'] ?? null);
     }
 
     /**
@@ -1326,7 +1526,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['good_until_date'] = $good_until_date;
+        $this->container['good_until_date'] = $this->held('good_until_date', $good_until_date);
 
         return $this;
     }
@@ -1338,7 +1538,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExtendedHours(): ?bool
     {
-        return $this->container['extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['extended_hours'] ?? null);
     }
 
     /**
@@ -1354,7 +1554,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($extended_hours)) {
             throw new InvalidArgumentException('non-nullable extended_hours cannot be null');
         }
-        $this->container['extended_hours'] = $extended_hours;
+        $this->container['extended_hours'] = $this->held('extended_hours', $extended_hours);
 
         return $this;
     }
@@ -1366,7 +1566,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getClientOrderId(): ?string
     {
-        return $this->container['client_order_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['client_order_id'] ?? null);
     }
 
     /**
@@ -1389,7 +1589,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['client_order_id'] = $client_order_id;
+        $this->container['client_order_id'] = $this->held('client_order_id', $client_order_id);
 
         return $this;
     }
@@ -1401,7 +1601,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOrderClass(): ?\TradersPost\Model\OrderClass
     {
-        return $this->container['order_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['order_class'] ?? null);
     }
 
     /**
@@ -1417,7 +1617,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($order_class)) {
             throw new InvalidArgumentException('non-nullable order_class cannot be null');
         }
-        $this->container['order_class'] = $order_class;
+        $this->container['order_class'] = $this->held('order_class', $order_class);
 
         return $this;
     }
@@ -1429,7 +1629,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUnderlyingSymbol(): ?string
     {
-        return $this->container['underlying_symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['underlying_symbol'] ?? null);
     }
 
     /**
@@ -1452,7 +1652,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['underlying_symbol'] = $underlying_symbol;
+        $this->container['underlying_symbol'] = $this->held('underlying_symbol', $underlying_symbol);
 
         return $this;
     }
@@ -1464,7 +1664,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStrikePrice(): ?string
     {
-        return $this->container['strike_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strike_price'] ?? null);
     }
 
     /**
@@ -1487,7 +1687,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['strike_price'] = $strike_price;
+        $this->container['strike_price'] = $this->held('strike_price', $strike_price);
 
         return $this;
     }
@@ -1499,7 +1699,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOptionType(): ?\TradersPost\Model\OptionType
     {
-        return $this->container['option_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['option_type'] ?? null);
     }
 
     /**
@@ -1522,7 +1722,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['option_type'] = $option_type;
+        $this->container['option_type'] = $this->held('option_type', $option_type);
 
         return $this;
     }
@@ -1534,7 +1734,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpirationDate(): ?string
     {
-        return $this->container['expiration_date'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_date'] ?? null);
     }
 
     /**
@@ -1557,7 +1757,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration_date'] = $expiration_date;
+        $this->container['expiration_date'] = $this->held('expiration_date', $expiration_date);
 
         return $this;
     }
@@ -1569,7 +1769,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAverageFillPrice(): ?string
     {
-        return $this->container['average_fill_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['average_fill_price'] ?? null);
     }
 
     /**
@@ -1592,7 +1792,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['average_fill_price'] = $average_fill_price;
+        $this->container['average_fill_price'] = $this->held('average_fill_price', $average_fill_price);
 
         return $this;
     }
@@ -1604,7 +1804,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFees(): ?string
     {
-        return $this->container['fees'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['fees'] ?? null);
     }
 
     /**
@@ -1627,7 +1827,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['fees'] = $fees;
+        $this->container['fees'] = $this->held('fees', $fees);
 
         return $this;
     }
@@ -1639,7 +1839,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFeeCurrency(): ?string
     {
-        return $this->container['fee_currency'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['fee_currency'] ?? null);
     }
 
     /**
@@ -1662,7 +1862,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['fee_currency'] = $fee_currency;
+        $this->container['fee_currency'] = $this->held('fee_currency', $fee_currency);
 
         return $this;
     }
@@ -1674,7 +1874,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRejectReason(): ?string
     {
-        return $this->container['reject_reason'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reject_reason'] ?? null);
     }
 
     /**
@@ -1697,7 +1897,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['reject_reason'] = $reject_reason;
+        $this->container['reject_reason'] = $this->held('reject_reason', $reject_reason);
 
         return $this;
     }
@@ -1709,7 +1909,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getParentOrderId(): ?string
     {
-        return $this->container['parent_order_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['parent_order_id'] ?? null);
     }
 
     /**
@@ -1732,7 +1932,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['parent_order_id'] = $parent_order_id;
+        $this->container['parent_order_id'] = $this->held('parent_order_id', $parent_order_id);
 
         return $this;
     }
@@ -1744,7 +1944,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getReplaces(): ?string
     {
-        return $this->container['replaces'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['replaces'] ?? null);
     }
 
     /**
@@ -1767,7 +1967,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['replaces'] = $replaces;
+        $this->container['replaces'] = $this->held('replaces', $replaces);
 
         return $this;
     }
@@ -1779,7 +1979,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getReplacedBy(): ?string
     {
-        return $this->container['replaced_by'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['replaced_by'] ?? null);
     }
 
     /**
@@ -1802,7 +2002,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['replaced_by'] = $replaced_by;
+        $this->container['replaced_by'] = $this->held('replaced_by', $replaced_by);
 
         return $this;
     }
@@ -1814,7 +2014,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCreatedAt(): ?\DateTime
     {
-        return $this->container['created_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['created_at'] ?? null);
     }
 
     /**
@@ -1837,7 +2037,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['created_at'] = $created_at;
+        $this->container['created_at'] = $this->held('created_at', $created_at);
 
         return $this;
     }
@@ -1849,7 +2049,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSubmittedAt(): ?\DateTime
     {
-        return $this->container['submitted_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['submitted_at'] ?? null);
     }
 
     /**
@@ -1872,7 +2072,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['submitted_at'] = $submitted_at;
+        $this->container['submitted_at'] = $this->held('submitted_at', $submitted_at);
 
         return $this;
     }
@@ -1884,7 +2084,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFilledAt(): ?\DateTime
     {
-        return $this->container['filled_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['filled_at'] ?? null);
     }
 
     /**
@@ -1907,7 +2107,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['filled_at'] = $filled_at;
+        $this->container['filled_at'] = $this->held('filled_at', $filled_at);
 
         return $this;
     }
@@ -1919,7 +2119,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpiredAt(): ?\DateTime
     {
-        return $this->container['expired_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expired_at'] ?? null);
     }
 
     /**
@@ -1942,7 +2142,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expired_at'] = $expired_at;
+        $this->container['expired_at'] = $this->held('expired_at', $expired_at);
 
         return $this;
     }
@@ -1954,7 +2154,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCanceledAt(): ?\DateTime
     {
-        return $this->container['canceled_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['canceled_at'] ?? null);
     }
 
     /**
@@ -1977,7 +2177,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['canceled_at'] = $canceled_at;
+        $this->container['canceled_at'] = $this->held('canceled_at', $canceled_at);
 
         return $this;
     }
@@ -1989,7 +2189,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getFailedAt(): ?\DateTime
     {
-        return $this->container['failed_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['failed_at'] ?? null);
     }
 
     /**
@@ -2012,7 +2212,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['failed_at'] = $failed_at;
+        $this->container['failed_at'] = $this->held('failed_at', $failed_at);
 
         return $this;
     }
@@ -2024,7 +2224,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getReplacedAt(): ?\DateTime
     {
-        return $this->container['replaced_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['replaced_at'] ?? null);
     }
 
     /**
@@ -2047,7 +2247,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['replaced_at'] = $replaced_at;
+        $this->container['replaced_at'] = $this->held('replaced_at', $replaced_at);
 
         return $this;
     }
@@ -2059,7 +2259,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLegs(): ?array
     {
-        return $this->container['legs'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['legs'] ?? null);
     }
 
     /**
@@ -2075,7 +2275,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($legs)) {
             throw new InvalidArgumentException('non-nullable legs cannot be null');
         }
-        $this->container['legs'] = $legs;
+        $this->container['legs'] = $this->held('legs', $legs);
 
         return $this;
     }
@@ -2101,7 +2301,7 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -2112,12 +2312,12 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -2146,15 +2346,60 @@ class Order implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

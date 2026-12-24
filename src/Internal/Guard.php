@@ -22,10 +22,11 @@ use TypeError;
  */
 final class Guard
 {
-    private static ?RequestOptions $pending = null;
+    /** The call being made, until the transport takes it. */
+    private static ?CallState $pending = null;
 
-    /** @var array{int, ?string}|null the status and Idempotency-Key of the write of the last call, when the API answered it with a 2xx */
-    private static ?array $answered = null;
+    /** The call that returned last, for `unreadable()`: what reads its answer runs as soon as it returns. */
+    private static ?CallState $returned = null;
 
     /**
      * @template T
@@ -38,18 +39,52 @@ final class Guard
      */
     public static function run(Closure $call, ?RequestOptions $options = null): mixed
     {
-        // The generated classes have no place for per-call options: the transport takes them, in the same turn (nothing suspends in between).
-        self::$pending  = $options;
-        self::$answered = null;
+        // The generated classes have no place for per-call state: the transport takes it, in the same turn (nothing suspends in between).
+        // It then stays with this call, whatever other calls are answered while it waits.
+        self::$pending = $state = new CallState($options);
 
         try {
-            return $call();
-        } catch (ApiException $e) {
-            throw self::$answered === null ? ApiErrorException::fromGenerated($e) : self::unreadable('The answer of the API could not be read.', $e);
-        } catch (InvalidArgumentException | TypeError $e) {
-            throw self::$answered === null ? new InvalidArgument(self::publicWords($e->getMessage()), $e) : self::unreadable('The answer of the API could not be read.', $e);
+            $result         = self::answered($call, $state);
+            self::$returned = $state;
+
+            return $result;
+        } catch (Throwable $e) {
+            // The one way out of a call: the frames of the caller's HTTP client, its `onResponse` and ours hold the request, and so the
+            // token. Whatever leaves keeps its class, identity and message, and loses the arguments of its trace, the whole chain.
+            Traces::withoutArguments($e);
+
+            throw $e;
         } finally {
             self::$pending = null;
+        }
+    }
+
+    /**
+     * @template T
+     *
+     * @param Closure(): T $call
+     *
+     * @return T
+     *
+     * @throws Throwable
+     */
+    private static function answered(Closure $call, CallState $pending): mixed
+    {
+        try {
+            return $call();
+        } catch (CallbackFailure $e) {
+            throw $e->thrown; // the caller's own: never read as something the SDK refused or could not read
+        } catch (ApiException $e) {
+            throw $pending->answer === null ? ApiErrorException::fromGenerated($e) : self::unreadableAnswer($pending, 'The answer of the API could not be read.', $e);
+        } catch (TradersPostException $e) {
+            throw $e;
+        } catch (Throwable $e) {
+            // after a 2xx, anything the generated classes throw is an answer they cannot read, a plain `Error` too
+            if ($pending->answer !== null) {
+                throw self::unreadableAnswer($pending, 'The answer of the API could not be read.', $e);
+            }
+
+            throw $e instanceof InvalidArgumentException || $e instanceof TypeError ? new InvalidArgument(self::publicWords($e->getMessage()), $e) : $e;
         }
     }
 
@@ -59,35 +94,43 @@ final class Guard
         $camel = static fn (string $name): string => lcfirst(str_replace('_', '', ucwords($name, '_')));
 
         return preg_replace_callback_array([
+            '/^".*" is not valid header value\.?$/s' => static fn (): string => 'A header value holds a character that cannot be sent.',
             '/^invalid value for "?\$?(\w+)"? when calling [\w.]+?, /' => static fn (array $found): string => $camel($found[1]) . ' ',
             '/^Missing the required parameter \$(\w+) when calling [\w.]+$/' => static fn (array $found): string => $camel($found[1]) . ' is required.',
         ], $message) ?? $message;
     }
 
-    /** The transport notes a 2xx to a write: what goes wrong with its answer from here on leaves the outcome unknown. */
-    public static function answered(int $status, ?string $idempotencyKey): void
+    /** The exception for an answer of the last call that is not what it should be. */
+    public static function unreadable(string $message): TradersPostException
     {
-        self::$answered = [$status, $idempotencyKey];
+        return self::unreadableAnswer(self::$returned, $message);
     }
 
-    /** The exception for an answer of the last call that is not what it should be. */
-    public static function unreadable(string $message, ?Throwable $previous = null): TradersPostException
+    /** The call that is being sent, once: the transport takes it at the start of `send()`. */
+    public static function take(): ?CallState
     {
-        if (self::$answered === null) {
+        $state         = self::$pending;
+        self::$pending = null;
+
+        return $state;
+    }
+
+    private static function unreadableAnswer(#[\SensitiveParameter] ?CallState $state, string $message, #[\SensitiveParameter] ?Throwable $previous = null): TradersPostException
+    {
+        $answer = $state?->answer;
+
+        if ($answer === null) {
             return new TradersPostException($message, $previous);
         }
 
-        [$status, $key] = self::$answered;
+        $id = $answer->getHeaderLine('X-Request-Id');
 
-        return new ApiErrorException($message, $status, previous: $previous, idempotencyKey: $key, outcomeUnknown: true);
-    }
+        // without a body, the answer is of an operation that holds a secret: what a parser said of it may quote it, so it is not chained
+        if ($state->body === null) {
+            $message .= Transport::LEFT_OUT;
+            $previous = null;
+        }
 
-    /** The options of the call that is being sent, once: the transport reads them at the start of `send()`. */
-    public static function take(): ?RequestOptions
-    {
-        $options       = self::$pending;
-        self::$pending = null;
-
-        return $options;
+        return new ApiErrorException($message, $answer->getStatusCode(), requestId: $id === '' ? null : $id, headers: $answer->getHeaders(), previous: $previous, body: $state->body ?? '', idempotencyKey: $state->idempotencyKey, outcomeUnknown: $state->applied);
     }
 }

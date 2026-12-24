@@ -68,7 +68,7 @@ final class AmpClientTest extends TestCase
         $client = new Client(
             token: 'test-token',
             baseUrl: 'http://127.0.0.1:' . $this->port,
-            httpClient: new PsrHttpClient(HttpClientBuilder::buildDefault(), new PsrAdapter(new HttpFactory(), new HttpFactory())),
+            httpClient: new PsrHttpClient((new HttpClientBuilder())->followRedirects(0)->retry(0)->build(), new PsrAdapter(new HttpFactory(), new HttpFactory())),
         );
 
         $account = async(static function () use ($client) {
@@ -86,6 +86,28 @@ final class AmpClientTest extends TestCase
         self::assertSame('Wage Capital', $account->getName());
         self::assertSame(2, $this->requests, 'the 429 and the call of the caller: the SDK sent no third');
         self::assertGreaterThan(10, $ticks, 'the loop kept running while the call and the wait were pending');
+    }
+
+    public function testAnErrorAnswerTheAmpClientCannotInflateKeepsItsStatus(): void
+    {
+        $answer = "HTTP/1.1 503 X\r\nContent-Encoding: gzip\r\nRetry-After: 30\r\nContent-Length: 10\r\nConnection: close\r\n\r\nplain text";
+        $process = proc_open([PHP_BINARY, __DIR__ . '/Support/raw-server.php', base64_encode($answer)], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        $this->assertIsResource($process);
+
+        try {
+            $client = new Client(
+                token: 'test-token',
+                baseUrl: 'http://127.0.0.1:' . (int) trim((string) fgets($pipes[1])),
+                httpClient: new PsrHttpClient((new HttpClientBuilder())->followRedirects(0)->retry(0)->build(), new PsrAdapter(new HttpFactory(), new HttpFactory())),
+            );
+            $client->strategies()->enable('strategy');
+            $this->fail('the call should fail');
+        } catch (\TradersPost\Exception\ServerException $e) {
+            self::assertSame([503, false, true], [$e->status, $e->isRetryable(), $e->outcomeUnknown]);
+        } finally {
+            proc_terminate($process);
+            proc_close($process);
+        }
     }
 
     public function testAConnectFailureOfTheAmpAdapterIsRaisedOnceForAReadAndForAWrite(): void

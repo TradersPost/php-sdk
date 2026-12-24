@@ -62,6 +62,10 @@ final class AmpGateway implements WebsocketClientHandler, WebsocketAcceptor
             return new Response(401, ['content-type' => 'application/problem+json'], '{"code":"invalid_ticket"}');
         }
 
+        if (str_starts_with($ticket, 'dated')) {
+            return new Response(503, ['retry-after' => gmdate('D, d M Y H:i:s', time() + 120) . ' GMT']);
+        }
+
         if (str_starts_with($ticket, 'busy')) {
             return new Response(503, ['retry-after' => '2', 'content-type' => 'application/problem+json'], '{"code":"streaming_busy"}');
         }

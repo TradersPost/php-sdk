@@ -20,7 +20,9 @@ use TradersPost\ObjectSerializer;
  * - `$problemCode` is the API's stable problem code (`not_found`, `validation_failed`, `rate_limited`, ...), when the API sent one;
  * - `getMessage()` is the `detail` of the problem (its `title` when there is no detail), nothing else of the answer;
  * - `$problem` is the parsed `application/problem+json` body, when there was one;
- * - `$headers` are all the response headers, as the server sent them, and `$body` is the raw body;
+ * - `$headers` are all the response headers, as the server sent them, and `$body` is the raw body, empty when it was cut off or could not be
+ *   unpacked. For a success of an operation that answers a secret
+ *   (`getWebhook()`, `rotateWebhook()`, a streaming session) `$body` is always empty, and the message says so;
  * - `$requestId` is the id to quote to TradersPost support (from the problem or the `X-Request-Id` header);
  * - `$retryAfter` is the seconds the API asked to wait (a `Retry-After` of delta-seconds or an HTTP date), null when it did not.
  *
@@ -36,10 +38,10 @@ class ApiErrorException extends TradersPostException
         public readonly ?Problem $problem = null,
         public readonly ?string $requestId = null,
         public readonly ?float $retryAfter = null,
-        public readonly array $headers = [],
+        #[\SensitiveParameter] public readonly array $headers = [],
         bool $retryable = false,
         ?Throwable $previous = null,
-        public readonly string $body = '',
+        #[\SensitiveParameter] public readonly string $body = '',
         ?string $idempotencyKey = null,
         bool $outcomeUnknown = false,
     ) {
@@ -53,10 +55,11 @@ class ApiErrorException extends TradersPostException
      * @param bool        $brokerWrite    whether the call sends an order or closes a position at the broker (see `judge()`)
      * @param string|null $idempotencyKey the key that was sent with the call
      * @param bool        $preview        whether the call is a dry run, whose outcome is never unknown
+     * @param bool        $unread         whether the body could not be unpacked or read: after a 5xx it may have said the outcome is unknown
      *
      * @internal
      */
-    public static function fromResponse(ResponseInterface $response, string $method = 'GET', bool $brokerWrite = false, ?string $idempotencyKey = null, bool $preview = false): self
+    public static function fromResponse(#[\SensitiveParameter] ResponseInterface $response, string $method = 'GET', bool $brokerWrite = false, ?string $idempotencyKey = null, bool $preview = false, bool $unread = false): self
     {
         $status = $response->getStatusCode();
         $body   = (string) $response->getBody();
@@ -72,10 +75,12 @@ class ApiErrorException extends TradersPostException
         [$retryable, $unknown] = self::judge($method, $response, $brokerWrite);
 
         // What the answer to a write says is believed on any status; a read changes nothing, and neither does a preview.
+        $kept = strtolower($response->getHeaderLine('Idempotency-Key-Kept')) === 'true';
+
         if ($preview) {
             $unknown = false;
-        } elseif (! in_array(strtoupper($method), ['GET', 'HEAD', 'OPTIONS'], true) && (($data['outcome_unknown'] ?? false) === true || ($status === 409 && $code === 'idempotency_in_progress'))) {
-            // A key in progress or kept (409) does not say whether the first call was applied.
+        } elseif (! in_array(strtoupper($method), ['GET', 'HEAD', 'OPTIONS'], true) && ($kept || ($unread && $status >= 500) || ($data['outcome_unknown'] ?? false) === true || ($status === 409 && ($code === 'idempotency_in_progress' || ! is_string($code) || $code === '')))) {
+            // A key in progress (409) or kept does not say whether the first call was applied, and a 409 with no readable code may be one.
             [$retryable, $unknown] = [false, true];
         }
 
@@ -108,7 +113,7 @@ class ApiErrorException extends TradersPostException
     }
 
     /** The exception for what the generated client raised on its own: an answer it could not read. @internal */
-    public static function fromGenerated(ApiException $exception): self
+    public static function fromGenerated(#[\SensitiveParameter] ApiException $exception): self
     {
         $status = (int) $exception->getCode();
 
@@ -140,7 +145,7 @@ class ApiErrorException extends TradersPostException
      * neither `outcome_unknown` in its body nor `Idempotency-Key-Kept: true`. The outcome of a write is unknown where it may have been
      * applied and nothing says it was not: a 408, a bare 502, 503 or 504, and a 503 that says so. Any other status (a plain 500 included) is
      * neither: the API answered and the call can be judged by its status. `fromResponse()` adds the one rule that is not about the status:
-     * a write whose answer says `outcome_unknown` is unknown on any.
+     * a write whose answer says `outcome_unknown`, or keeps the Idempotency-Key, is unknown on any.
      *
      * A write that sends an order or closes a position at the broker ($brokerWrite: create, modify or cancel an order, cancel all orders,
      * close or close all positions) is repeatable only after a 429: any 5xx and a 408 leave its outcome unknown, whatever `Retry-After` or the
@@ -150,7 +155,7 @@ class ApiErrorException extends TradersPostException
      *
      * @internal
      */
-    public static function judge(string $method, ResponseInterface $response, bool $brokerWrite = false): array
+    public static function judge(string $method, #[\SensitiveParameter] ResponseInterface $response, bool $brokerWrite = false): array
     {
         $status = $response->getStatusCode();
 
@@ -179,7 +184,7 @@ class ApiErrorException extends TradersPostException
     }
 
     /** @param array<mixed> $data */
-    private static function problemOf(string $body, array $data): ?Problem
+    private static function problemOf(#[\SensitiveParameter] string $body, #[\SensitiveParameter] array $data): ?Problem
     {
         if ($data === []) {
             return null;
@@ -194,7 +199,8 @@ class ApiErrorException extends TradersPostException
         return $problem instanceof Problem ? $problem : null;
     }
 
-    private static function retryAfterOf(string $header): ?float
+    /** The seconds a `Retry-After` header asks to wait (delta-seconds or an HTTP date), null when it says neither. @internal */
+    public static function retryAfterOf(string $header): ?float
     {
         if ($header === '') {
             return null;

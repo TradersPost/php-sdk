@@ -271,7 +271,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -289,9 +289,24 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
         ?\TradersPost\Model\ToggleResult $result = null,
         ?string $preview = null
     ) {
-        $this->container['dry_run'] = $dryRun;
-        $this->container['result'] = $result;
-        $this->container['preview'] = $preview;
+        $this->container['dry_run'] = null;
+
+        if ($dryRun !== null) {
+            $this->setDryRun($dryRun);
+        }
+
+        $this->container['result'] = null;
+
+        if ($result !== null) {
+            $this->setResult($result);
+        }
+
+        $this->container['preview'] = null;
+
+        if ($preview !== null) {
+            $this->setPreview($preview);
+        }
+
     }
 
     /**
@@ -329,7 +344,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
      */
     public function getDryRun(): ?bool
     {
-        return $this->container['dry_run'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['dry_run'] ?? null);
     }
 
     /**
@@ -345,7 +360,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
         if (is_null($dry_run)) {
             throw new InvalidArgumentException('non-nullable dry_run cannot be null');
         }
-        $this->container['dry_run'] = $dry_run;
+        $this->container['dry_run'] = $this->held('dry_run', $dry_run);
 
         return $this;
     }
@@ -357,7 +372,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
      */
     public function getResult(): ?\TradersPost\Model\ToggleResult
     {
-        return $this->container['result'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['result'] ?? null);
     }
 
     /**
@@ -373,7 +388,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
         if (is_null($result)) {
             throw new InvalidArgumentException('non-nullable result cannot be null');
         }
-        $this->container['result'] = $result;
+        $this->container['result'] = $this->held('result', $result);
 
         return $this;
     }
@@ -385,7 +400,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
      */
     public function getPreview(): ?string
     {
-        return $this->container['preview'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['preview'] ?? null);
     }
 
     /**
@@ -408,7 +423,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['preview'] = $preview;
+        $this->container['preview'] = $this->held('preview', $preview);
 
         return $this;
     }
@@ -434,7 +449,7 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -445,12 +460,12 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -479,15 +494,60 @@ class ConnectionsDisableWritten implements ModelInterface, ArrayAccess, JsonSeri
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

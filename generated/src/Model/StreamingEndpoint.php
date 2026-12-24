@@ -269,7 +269,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -287,9 +287,24 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $ticket = null,
         ?\DateTime $expiresAt = null
     ) {
-        $this->container['url'] = $url;
-        $this->container['ticket'] = $ticket;
-        $this->container['expires_at'] = $expiresAt;
+        $this->container['url'] = null;
+
+        if ($url !== null) {
+            $this->setUrl($url);
+        }
+
+        $this->container['ticket'] = null;
+
+        if ($ticket !== null) {
+            $this->setTicket($ticket);
+        }
+
+        $this->container['expires_at'] = null;
+
+        if ($expiresAt !== null) {
+            $this->setExpiresAt($expiresAt);
+        }
+
     }
 
     /**
@@ -327,7 +342,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUrl(): ?string
     {
-        return $this->container['url'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['url'] ?? null);
     }
 
     /**
@@ -343,7 +358,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($url)) {
             throw new InvalidArgumentException('non-nullable url cannot be null');
         }
-        $this->container['url'] = $url;
+        $this->container['url'] = $this->held('url', $url);
 
         return $this;
     }
@@ -355,7 +370,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTicket(): ?string
     {
-        return $this->container['ticket'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ticket'] ?? null);
     }
 
     /**
@@ -371,7 +386,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($ticket)) {
             throw new InvalidArgumentException('non-nullable ticket cannot be null');
         }
-        $this->container['ticket'] = $ticket;
+        $this->container['ticket'] = $this->held('ticket', $ticket);
 
         return $this;
     }
@@ -383,7 +398,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getExpiresAt(): ?\DateTime
     {
-        return $this->container['expires_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expires_at'] ?? null);
     }
 
     /**
@@ -399,7 +414,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($expires_at)) {
             throw new InvalidArgumentException('non-nullable expires_at cannot be null');
         }
-        $this->container['expires_at'] = $expires_at;
+        $this->container['expires_at'] = $this->held('expires_at', $expires_at);
 
         return $this;
     }
@@ -425,7 +440,7 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -436,12 +451,12 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -470,15 +485,60 @@ class StreamingEndpoint implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

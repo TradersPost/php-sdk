@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace TradersPost\Streaming;
 
-use InvalidArgumentException;
+use TradersPost\Exception\InvalidArgumentException;
 
 /** How a stream behaves. The defaults are the streaming guide's; change them only in a test. */
 final class StreamOptions
@@ -31,7 +31,7 @@ final class StreamOptions
         public readonly float $stableAfter = 30.0,
         public readonly bool $reconnectOnReplaced = false,
         public readonly ?int $maxAttempts = null,
-        public readonly ?string $gatewayUrl = null,
+        #[\SensitiveParameter] public readonly ?string $gatewayUrl = null,
         ?\Closure $random = null,
     ) {
         if ($queueSize < 1 || $pingInterval <= 0 || $silenceTimeout <= 0 || $renewLead < 0 || ($maxAttempts !== null && $maxAttempts < 1) || ($gatewayUrl !== null && self::parts($gatewayUrl) === null)) {
@@ -41,8 +41,14 @@ final class StreamOptions
         $this->random = $random ?? static fn (): float => mt_rand() / (mt_getrandmax() + 1);
     }
 
+    /** Whether this can be a `gatewayUrl`. @internal */
+    public static function isGatewayUrl(#[\SensitiveParameter] string $url): bool
+    {
+        return self::parts($url) !== null;
+    }
+
     /** These options with the gateway a client was configured with, unless this already names one. */
-    public function withDefaultGateway(?string $gatewayUrl): self
+    public function withDefaultGateway(#[\SensitiveParameter] ?string $gatewayUrl): self
     {
         if ($this->gatewayUrl !== null || $gatewayUrl === null) {
             return $this;
@@ -52,7 +58,7 @@ final class StreamOptions
     }
 
     /** The URL a socket connects to: the one the session gave, moved to the gateway when `gatewayUrl` is set. */
-    public function endpointUrl(string $url): string
+    public function endpointUrl(#[\SensitiveParameter] string $url): string
     {
         $gateway = $this->gatewayUrl === null ? null : self::parts($this->gatewayUrl);
         $given = parse_url($url);
@@ -66,7 +72,7 @@ final class StreamOptions
     }
 
     /** @return array{scheme: string, host: string, port: ?int, path: string}|null */
-    private static function parts(string $url): ?array
+    private static function parts(#[\SensitiveParameter] string $url): ?array
     {
         $parts = parse_url($url);
         $scheme = match (strtolower((string) ($parts['scheme'] ?? ''))) {
@@ -75,7 +81,8 @@ final class StreamOptions
             default => null,
         };
 
-        if ($parts === false || $scheme === null || ($parts['host'] ?? '') === '') {
+        // a user name or password would be printed with the options and in errors
+        if ($parts === false || $scheme === null || ($parts['host'] ?? '') === '' || isset($parts['user']) || isset($parts['pass'])) {
             return null;
         }
 

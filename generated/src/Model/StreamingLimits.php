@@ -275,7 +275,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
         ?int $maxSymbols = null,
         ?int $maxMessageBytes = null
     ) {
-        $this->container['max_connections'] = $maxConnections;
-        $this->container['max_subscriptions'] = $maxSubscriptions;
-        $this->container['max_symbols'] = $maxSymbols;
-        $this->container['max_message_bytes'] = $maxMessageBytes;
+        $this->container['max_connections'] = null;
+
+        if ($maxConnections !== null) {
+            $this->setMaxConnections($maxConnections);
+        }
+
+        $this->container['max_subscriptions'] = null;
+
+        if ($maxSubscriptions !== null) {
+            $this->setMaxSubscriptions($maxSubscriptions);
+        }
+
+        $this->container['max_symbols'] = null;
+
+        if ($maxSymbols !== null) {
+            $this->setMaxSymbols($maxSymbols);
+        }
+
+        $this->container['max_message_bytes'] = null;
+
+        if ($maxMessageBytes !== null) {
+            $this->setMaxMessageBytes($maxMessageBytes);
+        }
+
     }
 
     /**
@@ -339,7 +359,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMaxConnections(): ?int
     {
-        return $this->container['max_connections'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['max_connections'] ?? null);
     }
 
     /**
@@ -355,7 +375,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($max_connections)) {
             throw new InvalidArgumentException('non-nullable max_connections cannot be null');
         }
-        $this->container['max_connections'] = $max_connections;
+        $this->container['max_connections'] = $this->held('max_connections', $max_connections);
 
         return $this;
     }
@@ -367,7 +387,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMaxSubscriptions(): ?int
     {
-        return $this->container['max_subscriptions'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['max_subscriptions'] ?? null);
     }
 
     /**
@@ -383,7 +403,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($max_subscriptions)) {
             throw new InvalidArgumentException('non-nullable max_subscriptions cannot be null');
         }
-        $this->container['max_subscriptions'] = $max_subscriptions;
+        $this->container['max_subscriptions'] = $this->held('max_subscriptions', $max_subscriptions);
 
         return $this;
     }
@@ -395,7 +415,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMaxSymbols(): ?int
     {
-        return $this->container['max_symbols'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['max_symbols'] ?? null);
     }
 
     /**
@@ -411,7 +431,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($max_symbols)) {
             throw new InvalidArgumentException('non-nullable max_symbols cannot be null');
         }
-        $this->container['max_symbols'] = $max_symbols;
+        $this->container['max_symbols'] = $this->held('max_symbols', $max_symbols);
 
         return $this;
     }
@@ -423,7 +443,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMaxMessageBytes(): ?int
     {
-        return $this->container['max_message_bytes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['max_message_bytes'] ?? null);
     }
 
     /**
@@ -439,7 +459,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($max_message_bytes)) {
             throw new InvalidArgumentException('non-nullable max_message_bytes cannot be null');
         }
-        $this->container['max_message_bytes'] = $max_message_bytes;
+        $this->container['max_message_bytes'] = $this->held('max_message_bytes', $max_message_bytes);
 
         return $this;
     }
@@ -465,7 +485,7 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -476,12 +496,12 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -510,15 +530,60 @@ class StreamingLimits implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

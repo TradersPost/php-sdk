@@ -287,7 +287,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -311,12 +311,42 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
         ?array $recentRollovers = null,
         ?string $recommendation = null
     ) {
-        $this->container['ticker'] = $ticker;
-        $this->container['stale'] = $stale;
-        $this->container['current_front_month'] = $currentFrontMonth;
-        $this->container['next_front_month'] = $nextFrontMonth;
-        $this->container['recent_rollovers'] = $recentRollovers;
-        $this->container['recommendation'] = $recommendation;
+        $this->container['ticker'] = null;
+
+        if ($ticker !== null) {
+            $this->setTicker($ticker);
+        }
+
+        $this->container['stale'] = null;
+
+        if ($stale !== null) {
+            $this->setStale($stale);
+        }
+
+        $this->container['current_front_month'] = null;
+
+        if ($currentFrontMonth !== null) {
+            $this->setCurrentFrontMonth($currentFrontMonth);
+        }
+
+        $this->container['next_front_month'] = null;
+
+        if ($nextFrontMonth !== null) {
+            $this->setNextFrontMonth($nextFrontMonth);
+        }
+
+        $this->container['recent_rollovers'] = null;
+
+        if ($recentRollovers !== null) {
+            $this->setRecentRollovers($recentRollovers);
+        }
+
+        $this->container['recommendation'] = null;
+
+        if ($recommendation !== null) {
+            $this->setRecommendation($recommendation);
+        }
+
     }
 
     /**
@@ -363,7 +393,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTicker(): ?string
     {
-        return $this->container['ticker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ticker'] ?? null);
     }
 
     /**
@@ -379,7 +409,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($ticker)) {
             throw new InvalidArgumentException('non-nullable ticker cannot be null');
         }
-        $this->container['ticker'] = $ticker;
+        $this->container['ticker'] = $this->held('ticker', $ticker);
 
         return $this;
     }
@@ -391,7 +421,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStale(): ?bool
     {
-        return $this->container['stale'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stale'] ?? null);
     }
 
     /**
@@ -407,7 +437,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($stale)) {
             throw new InvalidArgumentException('non-nullable stale cannot be null');
         }
-        $this->container['stale'] = $stale;
+        $this->container['stale'] = $this->held('stale', $stale);
 
         return $this;
     }
@@ -419,7 +449,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCurrentFrontMonth(): ?string
     {
-        return $this->container['current_front_month'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['current_front_month'] ?? null);
     }
 
     /**
@@ -442,7 +472,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['current_front_month'] = $current_front_month;
+        $this->container['current_front_month'] = $this->held('current_front_month', $current_front_month);
 
         return $this;
     }
@@ -454,7 +484,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNextFrontMonth(): ?string
     {
-        return $this->container['next_front_month'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next_front_month'] ?? null);
     }
 
     /**
@@ -477,7 +507,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['next_front_month'] = $next_front_month;
+        $this->container['next_front_month'] = $this->held('next_front_month', $next_front_month);
 
         return $this;
     }
@@ -489,7 +519,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRecentRollovers(): ?array
     {
-        return $this->container['recent_rollovers'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['recent_rollovers'] ?? null);
     }
 
     /**
@@ -505,7 +535,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($recent_rollovers)) {
             throw new InvalidArgumentException('non-nullable recent_rollovers cannot be null');
         }
-        $this->container['recent_rollovers'] = $recent_rollovers;
+        $this->container['recent_rollovers'] = $this->held('recent_rollovers', $recent_rollovers);
 
         return $this;
     }
@@ -517,7 +547,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRecommendation(): ?string
     {
-        return $this->container['recommendation'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['recommendation'] ?? null);
     }
 
     /**
@@ -540,7 +570,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['recommendation'] = $recommendation;
+        $this->container['recommendation'] = $this->held('recommendation', $recommendation);
 
         return $this;
     }
@@ -566,7 +596,7 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -577,12 +607,12 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -611,15 +641,60 @@ class TickerRollover implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

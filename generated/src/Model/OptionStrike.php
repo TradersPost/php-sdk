@@ -269,7 +269,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -287,9 +287,24 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $root = null,
         ?string $symbol = null
     ) {
-        $this->container['price'] = $price;
-        $this->container['root'] = $root;
-        $this->container['symbol'] = $symbol;
+        $this->container['price'] = null;
+
+        if ($price !== null) {
+            $this->setPrice($price);
+        }
+
+        $this->container['root'] = null;
+
+        if ($root !== null) {
+            $this->setRoot($root);
+        }
+
+        $this->container['symbol'] = null;
+
+        if ($symbol !== null) {
+            $this->setSymbol($symbol);
+        }
+
     }
 
     /**
@@ -327,7 +342,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPrice(): ?string
     {
-        return $this->container['price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['price'] ?? null);
     }
 
     /**
@@ -343,7 +358,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($price)) {
             throw new InvalidArgumentException('non-nullable price cannot be null');
         }
-        $this->container['price'] = $price;
+        $this->container['price'] = $this->held('price', $price);
 
         return $this;
     }
@@ -355,7 +370,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRoot(): ?string
     {
-        return $this->container['root'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['root'] ?? null);
     }
 
     /**
@@ -371,7 +386,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($root)) {
             throw new InvalidArgumentException('non-nullable root cannot be null');
         }
-        $this->container['root'] = $root;
+        $this->container['root'] = $this->held('root', $root);
 
         return $this;
     }
@@ -383,7 +398,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSymbol(): ?string
     {
-        return $this->container['symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['symbol'] ?? null);
     }
 
     /**
@@ -406,7 +421,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['symbol'] = $symbol;
+        $this->container['symbol'] = $this->held('symbol', $symbol);
 
         return $this;
     }
@@ -432,7 +447,7 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -443,12 +458,12 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -477,15 +492,60 @@ class OptionStrike implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

@@ -257,7 +257,7 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -271,7 +271,12 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
     public function __construct(
         ?\TradersPost\Model\Strategy $strategy = null
     ) {
-        $this->container['strategy'] = $strategy;
+        $this->container['strategy'] = null;
+
+        if ($strategy !== null) {
+            $this->setStrategy($strategy);
+        }
+
     }
 
     /**
@@ -303,7 +308,7 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
      */
     public function getStrategy(): ?\TradersPost\Model\Strategy
     {
-        return $this->container['strategy'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strategy'] ?? null);
     }
 
     /**
@@ -319,7 +324,7 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
         if (is_null($strategy)) {
             throw new InvalidArgumentException('non-nullable strategy cannot be null');
         }
-        $this->container['strategy'] = $strategy;
+        $this->container['strategy'] = $this->held('strategy', $strategy);
 
         return $this;
     }
@@ -345,7 +350,7 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -356,12 +361,12 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -390,15 +395,60 @@ class StrategyCreatePreview implements ModelInterface, ArrayAccess, JsonSerializ
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

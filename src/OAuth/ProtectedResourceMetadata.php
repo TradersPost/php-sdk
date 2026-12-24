@@ -25,7 +25,7 @@ final class ProtectedResourceMetadata
      *
      * @internal
      */
-    public static function fromArray(array $data): self
+    public static function fromArray(#[\SensitiveParameter] array $data): self
     {
         return new self(
             Json::string($data, 'resource'),

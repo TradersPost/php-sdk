@@ -275,7 +275,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -295,10 +295,30 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
         ?bool $enabled = null,
         ?bool $changed = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['mode'] = $mode;
-        $this->container['enabled'] = $enabled;
-        $this->container['changed'] = $changed;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['mode'] = null;
+
+        if ($mode !== null) {
+            $this->setMode($mode);
+        }
+
+        $this->container['enabled'] = null;
+
+        if ($enabled !== null) {
+            $this->setEnabled($enabled);
+        }
+
+        $this->container['changed'] = null;
+
+        if ($changed !== null) {
+            $this->setChanged($changed);
+        }
+
     }
 
     /**
@@ -339,7 +359,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -355,7 +375,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -367,7 +387,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
      */
     public function getMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mode'] ?? null);
     }
 
     /**
@@ -383,7 +403,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');
         }
-        $this->container['mode'] = $mode;
+        $this->container['mode'] = $this->held('mode', $mode);
 
         return $this;
     }
@@ -395,7 +415,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
      */
     public function getEnabled(): ?bool
     {
-        return $this->container['enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['enabled'] ?? null);
     }
 
     /**
@@ -411,7 +431,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
         if (is_null($enabled)) {
             throw new InvalidArgumentException('non-nullable enabled cannot be null');
         }
-        $this->container['enabled'] = $enabled;
+        $this->container['enabled'] = $this->held('enabled', $enabled);
 
         return $this;
     }
@@ -423,7 +443,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
      */
     public function getChanged(): ?bool
     {
-        return $this->container['changed'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['changed'] ?? null);
     }
 
     /**
@@ -439,7 +459,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
         if (is_null($changed)) {
             throw new InvalidArgumentException('non-nullable changed cannot be null');
         }
-        $this->container['changed'] = $changed;
+        $this->container['changed'] = $this->held('changed', $changed);
 
         return $this;
     }
@@ -465,7 +485,7 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -476,12 +496,12 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -510,15 +530,60 @@ class ConnectionAccountToggleResult implements ModelInterface, ArrayAccess, Json
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

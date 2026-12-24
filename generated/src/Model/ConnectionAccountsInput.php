@@ -257,7 +257,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -271,7 +271,12 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
     public function __construct(
         ?array $accounts = null
     ) {
-        $this->container['accounts'] = $accounts;
+        $this->container['accounts'] = null;
+
+        if ($accounts !== null) {
+            $this->setAccounts($accounts);
+        }
+
     }
 
     /**
@@ -311,7 +316,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getAccounts(): ?array
     {
-        return $this->container['accounts'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['accounts'] ?? null);
     }
 
     /**
@@ -333,7 +338,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
         if ((count($accounts) < 1)) {
             throw new InvalidArgumentException('invalid length for $accounts when calling ConnectionAccountsInput., number of items must be greater than or equal to 1.');
         }
-        $this->container['accounts'] = $accounts;
+        $this->container['accounts'] = $this->held('accounts', $accounts);
 
         return $this;
     }
@@ -359,7 +364,7 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -370,12 +375,12 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -404,15 +409,60 @@ class ConnectionAccountsInput implements ModelInterface, ArrayAccess, JsonSerial
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

@@ -287,7 +287,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -311,12 +311,42 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $name = null,
         ?array $channels = null
     ) {
-        $this->container['connection_account_id'] = $connectionAccountId;
-        $this->container['mode'] = $mode;
-        $this->container['broker_slug'] = $brokerSlug;
-        $this->container['platform_broker_slug'] = $platformBrokerSlug;
-        $this->container['name'] = $name;
-        $this->container['channels'] = $channels;
+        $this->container['connection_account_id'] = null;
+
+        if ($connectionAccountId !== null) {
+            $this->setConnectionAccountId($connectionAccountId);
+        }
+
+        $this->container['mode'] = null;
+
+        if ($mode !== null) {
+            $this->setMode($mode);
+        }
+
+        $this->container['broker_slug'] = null;
+
+        if ($brokerSlug !== null) {
+            $this->setBrokerSlug($brokerSlug);
+        }
+
+        $this->container['platform_broker_slug'] = null;
+
+        if ($platformBrokerSlug !== null) {
+            $this->setPlatformBrokerSlug($platformBrokerSlug);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['channels'] = null;
+
+        if ($channels !== null) {
+            $this->setChannels($channels);
+        }
+
     }
 
     /**
@@ -363,7 +393,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getConnectionAccountId(): ?string
     {
-        return $this->container['connection_account_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connection_account_id'] ?? null);
     }
 
     /**
@@ -379,7 +409,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($connection_account_id)) {
             throw new InvalidArgumentException('non-nullable connection_account_id cannot be null');
         }
-        $this->container['connection_account_id'] = $connection_account_id;
+        $this->container['connection_account_id'] = $this->held('connection_account_id', $connection_account_id);
 
         return $this;
     }
@@ -391,7 +421,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMode(): ?\TradersPost\Model\TradingMode
     {
-        return $this->container['mode'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mode'] ?? null);
     }
 
     /**
@@ -407,7 +437,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($mode)) {
             throw new InvalidArgumentException('non-nullable mode cannot be null');
         }
-        $this->container['mode'] = $mode;
+        $this->container['mode'] = $this->held('mode', $mode);
 
         return $this;
     }
@@ -419,7 +449,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBrokerSlug(): ?string
     {
-        return $this->container['broker_slug'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker_slug'] ?? null);
     }
 
     /**
@@ -435,7 +465,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($broker_slug)) {
             throw new InvalidArgumentException('non-nullable broker_slug cannot be null');
         }
-        $this->container['broker_slug'] = $broker_slug;
+        $this->container['broker_slug'] = $this->held('broker_slug', $broker_slug);
 
         return $this;
     }
@@ -447,7 +477,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPlatformBrokerSlug(): ?string
     {
-        return $this->container['platform_broker_slug'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['platform_broker_slug'] ?? null);
     }
 
     /**
@@ -463,7 +493,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($platform_broker_slug)) {
             throw new InvalidArgumentException('non-nullable platform_broker_slug cannot be null');
         }
-        $this->container['platform_broker_slug'] = $platform_broker_slug;
+        $this->container['platform_broker_slug'] = $this->held('platform_broker_slug', $platform_broker_slug);
 
         return $this;
     }
@@ -475,7 +505,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -491,7 +521,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -503,7 +533,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getChannels(): ?array
     {
-        return $this->container['channels'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['channels'] ?? null);
     }
 
     /**
@@ -519,7 +549,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($channels)) {
             throw new InvalidArgumentException('non-nullable channels cannot be null');
         }
-        $this->container['channels'] = $channels;
+        $this->container['channels'] = $this->held('channels', $channels);
 
         return $this;
     }
@@ -545,7 +575,7 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -556,12 +586,12 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -590,15 +620,60 @@ class StreamingAccount implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

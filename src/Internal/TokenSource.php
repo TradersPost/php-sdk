@@ -8,6 +8,7 @@ use Amp\CancelledException;
 use Closure;
 use Throwable;
 use TradersPost\Exception\TokenProviderException;
+use WeakMap;
 
 /**
  * Where the access token of a call comes from: a fixed one, or the application's `tokenProvider`, asked each time and never cached.
@@ -16,24 +17,31 @@ use TradersPost\Exception\TokenProviderException;
  */
 final class TokenSource
 {
-    private function __construct(private readonly ?string $fixed, private readonly ?Closure $provider)
+    /** @var WeakMap<self, string>|null fixed tokens, held outside the objects: `var_export` and a dumper show every property */
+    private static ?WeakMap $fixed = null;
+
+    private function __construct(private readonly ?Closure $provider)
     {
     }
 
     public static function fixed(#[\SensitiveParameter] string $token): self
     {
-        return new self($token, null);
+        $source = new self(null);
+        self::$fixed ??= new WeakMap();
+        self::$fixed[$source] = $token;
+
+        return $source;
     }
 
     public static function provided(callable $provider): self
     {
-        return new self(null, Closure::fromCallable($provider));
+        return new self(Closure::fromCallable($provider));
     }
 
-    /** A token with a line break or another control character cannot be a header, and the HTTP library's error would print it. */
+    /** Whether a value can be a header: printable ASCII only. A line break would end the header, and the HTTP library's error would print it. */
     public static function sendable(#[\SensitiveParameter] string $token): bool
     {
-        return preg_match('/[\x00-\x1F\x7F]/', $token) !== 1;
+        return preg_match('/[^\x20-\x7E]/', $token) !== 1;
     }
 
     /**
@@ -42,12 +50,12 @@ final class TokenSource
      */
     public function token(): string
     {
-        if ($this->fixed !== null) {
-            return $this->fixed;
+        if ($this->provider === null) {
+            return self::$fixed[$this] ?? throw new TokenProviderException('There is no token.');
         }
 
         try {
-            $token = ($this->provider ?? throw new TokenProviderException('There is no token provider.'))();
+            $token = ($this->provider)();
         } catch (CancelledException $e) {
             throw $e;
         } catch (Throwable $e) {
@@ -66,6 +74,6 @@ final class TokenSource
     /** @return array<string, string> */
     public function __debugInfo(): array
     {
-        return ['token' => $this->fixed === null ? 'provider' : '***'];
+        return ['token' => $this->provider === null ? '***' : 'provider'];
     }
 }

@@ -43,6 +43,7 @@ use TradersPost\Resource\SubscriptionsResourceInterface;
 use TradersPost\Resource\TickersResourceInterface;
 use TradersPost\Resource\TradesResourceInterface;
 use TradersPost\Streaming\SessionSettings;
+use TradersPost\Streaming\StreamOptions;
 
 /**
  * The TradersPost API: `new Client($token)`, then one method per group of operations (`$client->strategies()->list()`). Not final, so a
@@ -51,7 +52,7 @@ use TradersPost\Streaming\SessionSettings;
 class Client implements ClientInterface
 {
     /** The version of this SDK, as the User-Agent says. */
-    public const VERSION = '0.4.0';
+    public const VERSION = '0.5.0';
 
     private ?AccountResource $account = null;
     private ?BrokersResource $brokers = null;
@@ -85,12 +86,15 @@ class Client implements ClientInterface
      * @throws ConfigurationException when there is no token, both a token and a provider, or an option is out of range
      */
     public function __construct(
+        #[\SensitiveParameter]
         ?string $token = null,
+        #[\SensitiveParameter]
         ?string $baseUrl = null,
         float $timeout = 30.0,
         ?HttpClient $httpClient = null,
         ?string $userAgentSuffix = null,
         ?callable $onResponse = null,
+        #[\SensitiveParameter]
         ?string $gatewayUrl = null,
         ?callable $tokenProvider = null,
         ?string $caFile = null,
@@ -106,6 +110,9 @@ class Client implements ClientInterface
                 throw new ConfigurationException('No token: pass one to the client or set the environment variable TRADERSPOST_TOKEN.');
             }
 
+            // a token read from a file or a variable often ends in a line break: dropped, as the token of a provider is
+            $token = trim($token);
+
             if (! TokenSource::sendable($token)) {
                 throw new ConfigurationException('The token holds a line break or another character that cannot be sent.');
             }
@@ -113,16 +120,26 @@ class Client implements ClientInterface
 
         $caFile = CaFile::check($caFile);
 
-        if ($timeout <= 0) {
+        if (is_nan($timeout) || $timeout <= 0) {
             throw new ConfigurationException('timeout must be positive.');
         }
 
         $baseUrl ??= 'https://api.traderspost.io';
+        $url = parse_url($baseUrl);
 
+        if (isset($url['user']) || isset($url['pass'])) {
+            throw new ConfigurationException('baseUrl must not hold a user name or password.');
+        }
+
+        if (! in_array(strtolower($url['scheme'] ?? ''), ['http', 'https'], true) || ($url['host'] ?? '') === '' || strpbrk($baseUrl, '?#') !== false) {
+            throw new ConfigurationException('baseUrl must be an http or https address with a host and no query or fragment, such as https://api.traderspost.io.');
+        }
+
+        // the token is not put in the configuration: every resource object would show it in a dump; the transport adds the header
         $configuration = (new Configuration())->setHost(rtrim($baseUrl, '/'));
 
-        if ($token !== null) {
-            $configuration->setAccessToken($token);
+        if ($userAgentSuffix !== null && ! TokenSource::sendable($userAgentSuffix)) {
+            throw new ConfigurationException('The userAgentSuffix holds a line break or another character that cannot be sent.');
         }
 
         if ($userAgentSuffix !== null && $userAgentSuffix !== '') {
@@ -130,15 +147,22 @@ class Client implements ClientInterface
         }
 
         $tokens = $tokenProvider === null ? TokenSource::fixed((string) $token) : TokenSource::provided($tokenProvider);
+        if ($gatewayUrl !== null && trim($gatewayUrl) !== '' && ! StreamOptions::isGatewayUrl($gatewayUrl)) {
+            throw new ConfigurationException('gatewayUrl must be a ws, wss, http or https address with a host and no user name or password.');
+        }
+
         $this->streamingSession = new SessionSettings(rtrim($baseUrl, '/'), $tokens, $configuration->getUserAgent(), $gatewayUrl === null || trim($gatewayUrl) === '' ? null : $gatewayUrl, $caFile);
 
         // the resources are made when first asked for: a process that calls two groups of the API loads two of them
         $this->configuration = $configuration;
+        // a day at most: a huge or infinite timeout would overflow into an immediate one
+        $timeout             = min($timeout, 86400.0);
         $guzzle              = ['timeout' => $timeout, 'connect_timeout' => min($timeout, 10.0)] + ($caFile === null ? [] : ['verify' => $caFile]);
         $this->transport     = new Transport(
             $httpClient ?? new \GuzzleHttp\Client($guzzle),
             $onResponse === null ? null : $onResponse(...),
-            $tokenProvider === null ? null : $tokens,
+            $tokens,
+            $httpClient === null,
         );
     }
 
@@ -162,12 +186,15 @@ class Client implements ClientInterface
      * @throws ConfigurationException when there is no token or an option is out of range
      */
     public static function fromEnv(
+        #[\SensitiveParameter]
         ?string $token = null,
+        #[\SensitiveParameter]
         ?string $baseUrl = null,
         float $timeout = 30.0,
         ?HttpClient $httpClient = null,
         ?string $userAgentSuffix = null,
         ?callable $onResponse = null,
+        #[\SensitiveParameter]
         ?string $gatewayUrl = null,
         ?callable $tokenProvider = null,
         ?string $caFile = null,
@@ -191,7 +218,7 @@ class Client implements ClientInterface
         );
     }
 
-    /** What `Streaming\Stream` opens its sessions with, on the event loop and not through the blocking HTTP client: the base URL, token and retry count of this client. @internal */
+    /** What `Streaming\Stream` opens its sessions with, on the event loop and not through the blocking HTTP client: the base URL and token of this client. @internal */
     public function streamingSession(): SessionSettings
     {
         return $this->streamingSession;

@@ -8,7 +8,7 @@ read and change your account, strategies, subscriptions, orders and positions fr
 | Package | `traderspost/sdk` (Packagist) |
 | Requires | PHP 8.1 or newer, any PSR-18 HTTP client (Guzzle is the default) |
 | API | `https://api.traderspost.io`, version 1 (`/v1`) |
-| Status | **Preview.** Version 0.4.0 is published to Packagist. |
+| Status | **Preview.** Version 0.5.0 is published to Packagist. |
 
 ## Install
 
@@ -55,22 +55,28 @@ token for [Authentication](#authentication): the account of the person who appro
    comes from the authorization server you asked (the `iss` of RFC 9207). A redirect that repeats `state`, `iss` or `code` is refused.
    When the person said no, or anything is wrong, it raises `OAuthException`, and the code is not used.
 5. **Trade the code for tokens** with `$oauth->exchange($code, $redirectUri, $codeVerifier)` and the code verifier. A code works once: using it twice is an
-   `invalid_grant` that also revokes the tokens it gave. If the call ends in a connection or timeout error, the server may already have
+   `invalid_grant` that also revokes the tokens it gave. If the call ends without an answer (a connection or timeout error, or a call
+   you cancelled or aborted), or with an answer that cannot be used (a proxy's 5xx, not JSON, too large), the server may already have
    spent the code: start the sign-in again rather than send it twice.
 6. **Use the access token** as the token of the client, where you would pass a personal API token ([Authentication](#authentication)).
 7. **Renew it** with `$oauth->refresh($refreshToken)` before it ends (`$tokens->expired($marginSeconds)`, the margin in seconds says when). The refresh token changes at each renewal:
    **store the new one**, and keep the tokens like passwords. A renewal may ask for fewer scopes than the approval gave, never more.
-   After a connection or timeout error the old refresh token may already be spent, and sending a spent one again revokes the whole
-   grant: if the renewal fails that way, sign the person in again instead of retrying with it.
+   A renewal that ends without an answer (a connection or timeout error, or a call you cancelled or aborted), or with an answer that
+   cannot be used (a proxy's 5xx, not JSON, too large), may already have spent the old refresh token, and sending a spent one again
+   revokes the whole grant: sign the person in again instead of retrying with it.
    A program that renews by itself (a token provider) therefore forgets the refresh token before it sends it, and keeps the new tokens in
-   memory before it stores them, so a failure of either step never sends a spent token.
+   memory before it stores them, so a failure of either step never sends a spent token. It lets a renewal that has started finish and
+   keeps its tokens, also when the caller that needed them gives up or the program is about to end.
+   Programs that share one stored token need a lock that all of them take. Under it, each reads the stored tokens again and renews only
+   if those have expired. It stores them **without** the refresh token before it sends it, so none is there to be sent twice, and stores
+   the new tokens before it lets the lock go. If the renewal fails, it leaves the refresh token out of the store: every request is a program of its own, so nothing would remember that the token was tried. A program that finds no refresh token signs the person in again.
 
 The tokens come back as `TokenSet`. The SDK does not store them, does not renew them by itself and does not listen for the
 redirect: your app does, in the way its kind of app does it (a web page, a command line tool on a loopback address, a private-use
-address scheme on a phone). Printing a `TokenSet` or turning it into JSON (`json_encode`, `JSON.stringify`) leaves the
+address scheme on a phone). Printing a `TokenSet` or turning it into JSON leaves the
 tokens out on purpose (`serialize()` refuses it too), so store the access token, the refresh token, the expiry and the scopes yourself
 (in an encrypted store, like a password) and rebuild the `TokenSet` from them with `new TokenSet($accessToken, 'Bearer', $refreshToken, $scopes, $expiresAt)`.
-The default client uses curl (`ext-curl`, now a requirement of the package), so the timeout covers the whole call, headers included, and an answer over 1 MiB is refused as it arrives. PHP 8.2 and later hide the arguments that carry secrets from stack traces; PHP 8.1 ignores that, so keep `zend.exception_ignore_args=On` (the production default) there.
+The default client uses curl (`ext-curl`, now a requirement of the package), so the timeout covers the whole request, headers included (not a `tokenProvider`), and an answer over 1 MiB is refused as it arrives. PHP 8.2 and later hide the arguments that carry secrets from stack traces; PHP 8.1 ignores that, so keep `zend.exception_ignore_args=On` (the production default) there.
 
 **A server-side app with a secret** (a confidential app) passes it to the helpers (`clientSecret: $secret` (sent in the body; add `clientAuth: ClientAuthMethod::CLIENT_SECRET_BASIC` for HTTP Basic)), which send it in the body of the
 token request, or as HTTP Basic when you choose that: never both. Keep the secret out of source control, as for a token. A public app (a program people
@@ -167,18 +173,26 @@ try {
 
 [`examples/oauth.php`](examples/oauth.php) runs against a fake HTTP client, so it sends nothing.
 
-**A token that changes while the program runs.** `tokenProvider:` takes the place of `token:`: the client calls it before every request and
-before every streaming session, keeps no value and refreshes nothing. Keep the `TokenSet`, refresh it when it has `expired()` and return
-`accessToken`. A refresh token works once, and sending a spent one revokes the grant: forget it before you send it (a refresh that fails
-may have spent it, so the person signs in again), and keep the new tokens in memory before you store them (a store that fails leaves the
-program with the good ones). Processes that share one token need a lock around these steps.
+**A token that changes while the program runs.** `tokenProvider:` takes the place of `token:`: the client calls it before every
+request and before every streaming session, keeps no value and refreshes nothing. Keep the `TokenSet`, refresh it when it has
+`expired()` and return `accessToken`. A refresh token works once, and sending a spent one revokes the grant: forget it before
+you send it (a refresh that fails may have spent it, so the person signs in again), and keep the new tokens in memory before you
+store them (a store that fails leaves the program with the good ones). Processes that share one token (the usual case with
+PHP-FPM) need more than the example below: a lock that all of them take, around these steps. Under the lock, read the stored
+tokens again, and refresh only if those have expired too. Save them without the refresh token, send it, save the new tokens,
+then let the lock go. Without the second read, a process that waited for the lock sends the token it loaded before, which
+revokes the grant. If the refresh fails, leave the token out of the store (nothing in PHP-FPM remembers that it was tried): the
+person signs in again.
 
 ```php
+use TradersPost\OAuth\TokenSet;
+
 $unsent = $tokens->refreshToken; // the refresh token that was never sent
 
 $client = new Client(tokenProvider: function () use ($oauth, &$tokens, &$unsent, $save): string {
     if ($tokens->expired(60)) {
         $spent  = $unsent ?? throw new RuntimeException('Sign in again: there is no refresh token that is safe to send.');
+        $save(new TokenSet($tokens->accessToken, $tokens->tokenType, null, $tokens->scopes, $tokens->expiresAt)); // stored without it
         $unsent = null; // never sent twice
         $tokens = $oauth->refresh($spent); // in memory first
         $unsent = $tokens->refreshToken;
@@ -194,10 +208,64 @@ $client = new Client(tokenProvider: function () use ($oauth, &$tokens, &$unsent,
 });
 ```
 
+With fibers (amphp, a stream) several of them can want a token at once, and the client above is not made for that: when `$save`
+waits on the event loop, they all send the same refresh token, and the grant is revoked. Programs with fibers use this one instead.
+Run one refresh in a fiber of its own and have every caller wait for it: a caller that is cancelled, or
+whose stream closes, stops waiting, and the refresh keeps running. Stopping to wait does not stop a call:
+a REST call still goes out once the token arrives, so do not take an order you gave up waiting for as one that was not placed.
+
+```php
+use TradersPost\OAuth\TokenSet;
+
+use function Amp\async;
+
+$unsent     = $tokens->refreshToken; // the refresh token that was never sent
+$refreshing = null;                  // the refresh that is running, which every caller waits for
+
+$client = new Client(tokenProvider: function () use ($oauth, &$tokens, &$unsent, &$refreshing, $save): string {
+    if ($tokens->expired(60)) {
+        $refreshing ??= async(function () use ($oauth, &$tokens, &$unsent, &$refreshing, $save): void {
+            try {
+                $spent  = $unsent ?? throw new RuntimeException('Sign in again: there is no refresh token that is safe to send.');
+                $save(new TokenSet($tokens->accessToken, $tokens->tokenType, null, $tokens->scopes, $tokens->expiresAt)); // stored without it
+                $unsent = null; // never sent twice
+                $tokens = $oauth->refresh($spent); // in memory first
+                $unsent = $tokens->refreshToken;
+
+                try {
+                    $save($tokens); // your storage
+                } catch (Throwable $error) {
+                    error_log('The new tokens are not stored: ' . $error->getMessage());
+                }
+            } finally {
+                $refreshing = null;
+            }
+        });
+        $refreshing->await();
+    }
+
+    return $tokens->accessToken;
+});
+```
+
+Before the program ends, a stream's `stop()` included, wait for a refresh that is still running: one cut off half way leaves your store
+without a refresh token, so the person signs in again.
+
+```php
+try {
+    $refreshing?->await();
+} catch (Throwable $error) {
+    error_log('The refresh failed, so the person signs in again: ' . $error->getMessage());
+}
+```
+
 A provider that throws or returns an empty token fails the call with a `TokenProviderException` (a `ConfigurationException`, with what your
 code threw as `getPrevious()`) before anything is sent, so a write is never of unknown outcome because of it. A stream that has never connected ends
 with that exception; once it has connected, a reconnect or a renewal asks the provider again after its back-off. A stream calls the provider on
-its event loop, so a provider that blocks for long holds the stream up.
+its event loop, so a provider that blocks for long holds the stream up. `timeout` does not bound a provider on a REST call either.
+
+**A client of your own** (`httpClient:`) must not reuse a connection for these calls (with curl, `CURLOPT_FRESH_CONNECT`): curl sends a
+request again when a kept connection dies, and a refresh token or code that arrives twice revokes the grant.
 
 **A private certificate authority.** `new OAuth(caFile: 'ca.pem')` takes the same option as the client.
 
@@ -241,7 +309,7 @@ $enabled = $client->strategies()->enable('strategy-id');
 ```
 
 Requests and responses are the models of `TradersPost\Model` (`StrategyList`, ...). A model is built with named arguments (a field left
-out is not sent) and every getter returns `null` for a field that is not there. Decimal amounts such as `quantity` and prices are
+out is not sent; to clear a setting in a change, such as `new UpdateStrategyInput(stopLossType: null)`, name it with `null`) and every getter returns `null` for a field that is not there. Decimal amounts such as `quantity` and prices are
 **strings**, so nothing is rounded on the way. `TradersPost\Client` and the resources (`TradersPost\Resource\StrategiesResource`, ...) are
 plain, non-final classes that implement `TradersPost\ClientInterface` and `TradersPost\Resource\StrategiesResourceInterface`, ...
 Everything under `TradersPost\Api`, `TradersPost\Internal`, `TradersPost\Configuration`, `TradersPost\ObjectSerializer` and
@@ -265,7 +333,15 @@ $client = new Client(
 
 - `httpClient` is any [PSR-18](https://www.php-fig.org/psr/psr-18/) client: your Guzzle client (with its proxy, TLS or middleware
   settings), Symfony's `Psr18Client`, or a test double. It keeps its own timeouts: `timeout` applies only to the default client.
+  It bounds the HTTP request, never your `tokenProvider`: give a provider that calls out its own timeout.
   `caFile` is used by the default client and by streams; a client you give keeps its own TLS settings.
+  A client you give must not follow redirects: a redirect could send a write, or your token, to another address (the default client
+  follows none). Symfony's client follows them unless you make it with `max_redirects: 0`.
+  It must not retry either (no Guzzle `Middleware::retry`, no `RetryableHttpClient`): it would repeat an order behind your back, and the
+  SDK sees only its last attempt. For the same reason a write that fails on a client you give is always of unknown outcome: only the
+  default client can say it was not sent.
+  `print_r()` and `var_dump()` of a client or a resource leave your HTTP client out; `var_export()` and an `(array)` cast still show what
+  it holds, such as a proxy password.
   The package still installs Guzzle, because it is the default client and the generated code builds on its interfaces.
 
 The same in every SDK:
@@ -288,7 +364,7 @@ later never fails reading an answer ([Versioning](#versioning)). How a request w
   `$model->rawValue('asset_class')` is the string the server sent.
 - Parameters that take a comma separated list (`symbols`, `assetClasses`) also take an array: `symbols: ['AAPL', 'MSFT']`. An empty
   list or string is refused with an `InvalidArgumentException` before anything is sent, so a filter that came out empty never
-  means everything: pass `null` to leave it out. The
+  means everything: pass `null` to leave a filter out. The
   `start` and `end` of a `dateRange: DateRange::CUSTOM` take a `DateTimeInterface` (sent as RFC 3339) or an RFC 3339 string. The
   `id` of an object that another one hangs on is named for it (`orders()->list($connectionAccountId)`). A body you leave out is sent as `{}`.
 - Types named `...Written`, `...Previewed` and `...Outcome` are the wrappers of a dry run: the client returns the result or the preview
@@ -334,7 +410,7 @@ $options = new StreamOptions(gatewayUrl: 'wss://stream.dev.example.test/tp');
 
 ## Pagination
 
-A list call answers one page: `getData()` holds the items and `getPagination()->getNextCursor()` the cursor of the next page. To walk every item without handling cursors, use the `listAll` twin of a list method (`$client->strategies()->listAll(...)`, `$client->subscriptions()->listAll(...)`, ...), which takes the same filters and returns a `Generator` over the items of every page. It requests a page only when the loop needs one, so you can stop early and the requests stop with you: nothing is read ahead, and no helper collects everything (each page is one request, so you decide how many to make). It keeps the filters you set, `limit` sets the size of a page, and the walk ends when the API says there is no next page or a page repeats its cursor. An error from the API throws from the loop.
+A list call answers one page: `getData()` holds the items and `getPagination()->getNextCursor()` the cursor of the next page. To walk every item without handling cursors, use the `listAll` twin of a list method (`$client->strategies()->listAll(...)`, `$client->subscriptions()->listAll(...)`, ...), which takes the same filters and returns a `Generator` over the items of every page. It requests a page only when the loop needs one, so you can stop early and the requests stop with you: nothing is read ahead, and no helper collects everything (each page is one request, so you decide how many to make). It keeps the filters you set, `limit` sets the size of a page, and the walk ends when the API says there is no next page or a page repeats its cursor. An error from the API throws from the loop. Quotes and the expirations and strikes of options are not paged, so there is no next page to ask for: a call quotes at most 25 symbols, and strikes are the 12 rows nearest the current price unless you ask for more (200 at most).
 
 ```php
 foreach ($client->strategies()->listAll(owned: true, limit: 100) as $strategy) {
@@ -352,7 +428,7 @@ The last argument of every operation, `options: new RequestOptions(...)`, sets w
 
 | Option | Meaning |
 |---|---|
-| `timeout:` | This call's deadline, for the headers **and** the body, instead of the client's. In seconds. It is enforced when the client sends through Guzzle (the default, or a Guzzle client you give); another PSR-18 client keeps its own timeouts. |
+| `timeout:` | This call's deadline, for the headers **and** the body, instead of the client's. In seconds. It is enforced when the client sends through Guzzle (the default, or a Guzzle client you give); another PSR-18 client keeps its own timeouts. It does not bound a `tokenProvider`: one that blocks holds the call up. |
 | `idempotencyKey:` | A write only: the key this call is sent with, instead of the random one. A read or a preview given one is an invalid-argument error, since a key means nothing there. A read or a preview refuses it with an `InvalidArgumentException`. |
 | `headers:` | Extra request headers for this call (a trace id). `Authorization`, `Content-Type`, `Accept`, `User-Agent` and `Idempotency-Key` are the SDK's (add to the User-Agent with the client's own option): naming one is an invalid-argument error, and nothing is sent. Naming one of them is an `InvalidArgumentException`. |
 | `onResponse:` | A callback that receives the status, the headers and the request id of the final answer, an error answer included. It receives the response and the request of this call, after the client's own `onResponse`. |
@@ -401,7 +477,7 @@ A preview takes no idempotency key: it sends none of its own, and a `RequestOpti
 
 Every failed call throws a subclass of `TradersPost\Exception\TradersPostException`; catch that one to catch them all.
 
-API errors share the branch `ApiErrorException`, with a subclass for each status in the table below; any other status is `ApiErrorException` itself, so no refusal is lost. Connection, timeout, configuration and invalid-argument errors are outside that branch: nothing answered, or nothing was sent.
+API errors share the branch `ApiErrorException`, with a subclass for each status in the table below; any other status is `ApiErrorException` itself, so no refusal is lost. Connection, timeout, configuration and invalid-argument errors are outside that branch: no whole answer arrived, or nothing was sent.
 
 | Status | Exception | When |
 |---|---|---|
@@ -415,7 +491,7 @@ API errors share the branch `ApiErrorException`, with a subclass for each status
 | 429 | `RateLimitException` | too many requests; `$retryAfter` says how long the API asks to wait |
 | 5xx | `ServerException` | the API or a broker behind it failed |
 | any other (405, 410, 413, ...) | `ApiErrorException` itself | a refusal without a kind of its own |
-| none | `ConnectionException` | no answer: refused, reset, DNS, TLS |
+| none | `ConnectionException` | no whole answer arrived: refused, reset, cut off, DNS, TLS |
 | none | `TimeoutException` | the deadline passed, before the headers or while the body was read |
 | none | `ConfigurationException` | the client was built without a token, or with an option that cannot work: nothing was sent |
 | none | `InvalidArgumentException` | an argument the client refuses before sending it: nothing was sent |
@@ -458,28 +534,37 @@ What an error holds (the status, the headers, the body and the problem only when
 | `$requestId` | the id to quote to TradersPost support (the problem's, else the `X-Request-Id` header) |
 | `$retryAfter` | how long the API asked to wait, from `Retry-After` as seconds or as an HTTP date (a float of seconds; `null` when absent) |
 | `$headers` | all the headers of the answer |
-| `$body` | the body of the answer exactly as it came |
-| `$idempotencyKey` | for a write, the `Idempotency-Key` it was sent with (yours, or the one the SDK made), also when no answer came; empty for a read |
+| `$body` | the body of the answer, not parsed |
+| `$idempotencyKey` | for a write, the `Idempotency-Key` it was sent with (yours, or the one the SDK made), also when no whole answer came; `null` for a read |
 | `isRetryable()` | advice: whether sending the same call again is safe (below) |
 | `$outcomeUnknown` | whether a write may have been applied (below) |
 
 `$status`, `$problemCode`, `$problem` (a `TradersPost\Model\Problem`), `$requestId`, `$retryAfter`, `$headers` and `$body` are on `ApiErrorException` and its subclasses; `$idempotencyKey` (`null` for a read), `isRetryable()` and `$outcomeUnknown` are on every exception, and `getPrevious()` is the cause of a `ConnectionException` or a `TimeoutException`. `ApiErrorException` also has `isKeyKept()`: true when the API kept the `Idempotency-Key` of the failed call: the same key is then refused with a `409`, so read the state first and only then send the call again, with a new key. `ValidationException::errors()` returns a `FieldError` (`getField()`, `getMessage()`) for each refused field and a `SignalError` for a refused signal; it is empty for a business refusal such as `order_refused`: see `$problemCode`. A `BadRequestException` (400) is, for example, an invalid cursor; `ValidationException` (422) is its sibling, not a subclass, so catch both when you want every refusal of a request.
 
+`$body` is the body of the answer as it came, with two exceptions: a success of `getWebhook()`, `rotateWebhook()` or a streaming session holds a secret, so no error keeps it (the message says it was left out), and an error answer that cannot be unpacked has an empty one. No message repeats body text of a success.
+
+What the SDK cannot hide from a dump: what your own code holds. The request your `onResponse` callback gets carries the `Authorization` header, so what the callback throws can hold the token in its trace; so can what your own functions were called with, and what your own HTTP client logs or raises (the SDK keeps only the class, message and cURL number of its errors, with the token masked). On PHP 8.1, which ignores `#[\SensitiveParameter]`, the trace of an exception holds the arguments of its calls, tokens and secrets among them, unless `zend.exception_ignore_args` is on.
+
+`ConnectionException` means that no whole answer arrived: an answer may have begun and been cut off. An error answer (a status from 300 on) that arrived whole and only cannot be unpacked is not one: it is the error of its status, with an empty `$body`, and after a write that answered `5xx` its outcome is unknown.
+
 `ConnectionException`, `TimeoutException`, `ConfigurationException` and `InvalidArgumentException` are not `ApiErrorException`s: they have no status. A `ConfigurationException` is raised by `new Client()` for a missing token, both a token and a `tokenProvider`, or an option out of range (its subclass `TokenProviderException` by a call, when the provider throws or gives no token), an `InvalidArgumentException` for an argument that is out of range or incomplete.
 
-`retryable` is advice only: the SDK never retries a call, you decide. **`outcome_unknown`** is true only for a write that may have been applied and for which there is no definitive answer: a problem body that says `outcome_unknown: true` marks a write so on any status, a `4xx` included, as is a write answered `409` `idempotency_in_progress`, and a read and a preview never are; [Retries and idempotency](#retries-and-idempotency) says when, and what to do then.
+`retryable` is advice only: the SDK never retries a call, you decide. **`outcome_unknown`** is true only for a write that may have been applied and for which there is no definitive answer: a problem body that says `outcome_unknown: true` marks a write so on any status, a `4xx` included, as is a write answered `409` `idempotency_in_progress` (or a `409` whose body names no code), and a read and a preview never are; [Retries and idempotency](#retries-and-idempotency) says when, and what to do then.
 
 ## Retries and idempotency
 
 **The SDK never retries a call: handle a failure yourself.** One call is one request: no repeat, no backoff, no sleeping on `Retry-After`, and no
 option to turn retries on. Whether to repeat a call, when and how many times is yours to decide. A timeout, a `429`, a `5xx` or a lost connection
-fails the call at once with an error (`TradersPostException`), and it holds what you need to decide (see [Errors](#errors)). A `ConnectionException` or a `TimeoutException` (no answer) has the cause in `getPrevious()`. The timeout covers
+fails the call at once with an error (`TradersPostException`), and it holds what you need to decide (see [Errors](#errors)). A `ConnectionException` or a `TimeoutException` (no whole answer arrived) has the cause in `getPrevious()`: a `TransportError` with the class, message and cURL error number of what the HTTP client threw, not that exception itself, which holds the request and your token. Whatever your HTTP client raises for a write before an answer, an error of its own or of this SDK, is such a `ConnectionException` (a `TimeoutException` when it says it timed out) with `$outcomeUnknown` true, unless the default client's cURL proves nothing was sent (a client you give cannot prove it). For a read or a preview `$outcomeUnknown` is false: a PSR-18 client's exception is the same two classes, and anything else it raises is not turned into a `ConnectionException`. The timeout covers
 the whole answer, headers and body.
 
 Every write (`POST`, `PUT`, `PATCH`, `DELETE`) carries an `Idempotency-Key`: a random UUID for each call, or yours (`enable($id, idempotencyKey: 'my-key')`). The error of a
 failed write names the key it was sent with (`$e->idempotencyKey`). To repeat a write, send it again with the **same** key: the API answers the first
 result if the call was applied and applies it once if not, so nothing is done twice. A new key is a new call. The API keeps a key for 24 hours and answers a
-repeated key with the first result and the header `Idempotent-Replayed: true`. A call that failed before anything was applied does not use its key up. When
+repeated key with the first result and the header `Idempotent-Replayed: true`. One answer is not repeated in full: the new URL of a rotated
+strategy webhook is a secret, so a repeated key of that call says the rotation was applied and leaves the URL out, and the SDK reports it as an
+error with the code `secret_not_replayed`. Read the URL with `$client->strategies()->getWebhook($id)`; do not
+rotate again with a new key, which replaces the URL again. A call that failed before anything was applied does not use its key up. When
 the answer says the key is kept (`Idempotency-Key-Kept: true`) the call may have been applied: the same key is refused with a `409`
 `idempotency_in_progress` until the first call is settled, so read the state first. A missed order is better than a duplicate one.
 
@@ -494,10 +579,12 @@ try {
 }
 ```
 
+Any answer to a rotation that holds no URL, a repeated key or not, is an `ApiErrorException` with `$problemCode` `secret_not_replayed`.
+
 `isRetryable()` is **advice only**, and the SDK never acts on it. It is true only where repeating the same call (a write: with the same idempotency key)
 is safe:
 
-- A read: after a `429`, `502`, `503` or `504`, and when no answer came (a timeout included).
+- A read: after a `429`, `502`, `503` or `504`, and when no whole answer came (a timeout included).
 - A write: only after a `429`, after a `503` that carries `Retry-After` and does not say `outcome_unknown` or `Idempotency-Key-Kept: true`, and after a
   connection that failed before the request was sent (host not found, connection refused).
 - A write that reaches a broker (placing, modifying or cancelling an order, cancelling all orders, closing a position, closing all positions, and the
@@ -507,24 +594,24 @@ is safe:
   state, then decide), and for every other `4xx`.
 
 `$outcomeUnknown` is true only for a **write** that may have been applied, with no definitive answer. A problem body that says
-`outcome_unknown: true` marks a write unknown on **any** status, a `422` included. It is also true for a write after a timeout, a lost connection or a
-stalled body once the request was sent, a success answer that cannot be read, a `408`, or a bare `502`, `503` or `504` (a `503` without `Retry-After`,
-or one that says `Idempotency-Key-Kept: true`); a `500` or any other `5xx` never counts on its own for a write that does not reach a broker. For a write
+`outcome_unknown: true`, or an answer with `Idempotency-Key-Kept: true`, marks a write unknown on **any** status, a `422` or a `500` included. It is also true for a write after a timeout, a lost connection or a
+stalled body once the request was sent, a success answer that cannot be read, a `408`, or a bare `502`, `503` or `504` (a `503` without `Retry-After`); a `500` or any other `5xx` never counts on its own for a write that does not reach a broker. For a write
 that reaches a broker (the list above) any `5xx` (`500`, `502`, `503` with or without `Retry-After`, `504`) and a `408` leave the outcome unknown,
-whatever `Retry-After` or the body say: the API cannot tell whether the order reached the broker. It is never true for a read or a preview (a dry run
-changes nothing), whatever the answer says, nor for a failure before the request was sent, nor for a `429` or another `4xx` whose body does not say it
+whatever `Retry-After` or the body say: the API cannot tell whether the order reached the broker. A `5xx` whose
+compressed body cannot be read leaves any write of unknown outcome, also with `Retry-After`: the unread body may have said so. It is never true for a read or a preview (a dry run
+changes nothing), whatever the answer says, nor for a failure before the request was sent, nor for a `429` or another `4xx` whose body and headers do not say it
 (one exception, below), and never together with the advice to retry. **When the
 outcome is unknown the call may have been applied: read the state, or repeat it with the same idempotency key; never repeat it with a new key.**
 
-The exception is a write answered `409` `idempotency_in_progress`: its outcome is unknown too, because the answer does not say whether the first
-call was applied. It comes when a key is used again while the first call is still running (also when the HTTP library underneath sent the same request
+The exception is a write answered `409` `idempotency_in_progress`, or a `409` whose body names no code: its outcome is unknown too, because the answer does not say whether the first
+call was applied. That code comes when a key is used again while the first call is still running (also when the HTTP library underneath sent the same request
 a second time over a connection that had died), or when the key was kept by a call that may have been applied. With `Retry-After` the first call is
 still running: wait that long and send the same request with the same key. Without `Retry-After` the same key is not run again: read the state, and
 only if the change did not happen send it with a new key.
 
 ## The HTTP answer
 
-A call answers the model, not the HTTP response. To read how the API answered (the status, the headers such as the rate limit, the request id to quote when you ask for help, and whether a repeated write was answered from its saved result by its `Idempotency-Key`), pass `onResponse` to the `Client` for every call, or in the `RequestOptions` of one call. It is called with every answer received, a success or not, and the request:
+A call answers the model, not the HTTP response. To read how the API answered (the status, the headers such as the rate limit, the request id to quote when you ask for help, and whether a repeated write was answered from its saved result by its `Idempotency-Key`), pass `onResponse` to the `Client` for every call, or in the `RequestOptions` of one call. It is called with every answer received, a success or not, and the request. What it throws after a write is raised as an `ApiErrorException` with the idempotency key and the outcome of the write (yours is `getPrevious()`, except after a webhook rotation or a streaming session, whose message only names its class):
 
 ```php
 $client = new Client(onResponse: fn ($response) => $log->info($response->getHeaderLine('Idempotent-Replayed')));
@@ -536,7 +623,7 @@ A call that fails gives you an error that carries the status, the headers and th
 
 ## Decimals
 
-Money, quantities and prices are decimal strings on the wire and stay strings in every answer, so no digit is rounded or lost (`"190.45"`). The API takes a plain decimal in a request: digits, an optional minus sign and a fraction, no exponent. A request takes the string with the exact digits (`'0.30000000000000004'`). A float or an integer is not accepted (a `TypeError`), and neither is anything but a plain decimal such as `1e3` or `1,5`, so no digit is lost on the way.
+Money, quantities and prices are decimal strings on the wire and stay strings in every answer, so no digit is rounded or lost (`"190.45"`). The API takes a plain decimal in a request: digits, an optional minus sign and a fraction, no exponent. A request takes the string with the exact digits (`'0.30000000000000004'`). Anything but a plain decimal such as `1e3` or `1,5` is refused, in the constructor and in a setter. In a file with `declare(strict_types=1)` a float or an integer is a `TypeError`; without it PHP turns the number into a string before the SDK sees it (`0.1 + 0.2` becomes `'0.3'`), so pass strings.
 
 Do not build an amount from a binary float: `0.1 + 0.2` is not `0.3`.
 
@@ -675,7 +762,12 @@ A subscription names what to watch:
 
 Every subscription is sent again after each reconnect, so you subscribe once. A subscription over the limits of your plan is refused.
 
+The gateway limits how fast commands may arrive, so the SDK paces what it sends: more than 15 subscriptions take a moment to start (100
+take about 11 seconds), and so they do again after a reconnect. Those already accepted deliver meanwhile.
+
 `Subscription::quotes()`, `orders()`, `positions()` and `trade()` (both) take the accounts, symbols and filters of the subscription, for example `Subscription::quotes(['AAPL', 'MSFT'], minIntervalMs: 250)`.
+
+Change what you follow while it runs: `$id = $stream->subscribe(Subscription::quotes(['TSLA']))` sends the subscription on the live socket (and connects its endpoint if the stream is not on it), repeats it after every reconnect and answers its request id. `$stream->unsubscribe($id)` ends it; the ones you opened the stream with are `s1`, `s2` ... in their order. When the session has no address for the endpoint a `subscribe` added (a token without `stream:trading`, or only TradersPost Paper accounts), an `ErrorMessage` with the code `no_endpoint` carries its request id and the rest of the stream goes on; with nothing else subscribed, the stream ends with a `StreamException` (`StopReason::NoScope`). Call both from inside your `foreach` or another callback of the event loop. A stream that has ended refuses `subscribe` with a `LogicException`: build another.
 
 ### TradersPost Paper accounts
 
@@ -704,7 +796,7 @@ You read messages; the stream does the rest, for each socket on its own:
   for each endpoint); a reconnect always opens a session of its own.
 - **It notices a dead connection**: a `ping` every 20 seconds, and 60 seconds with nothing received end the socket and reconnect.
 - **It renews the session** (about 15 minutes long) with `reauthorize` three minutes before it ends, using a new session's ticket, without
-  dropping the socket. A renewal that fails is not asked again at once: the socket ends with its session and the reconnect opens the next.
+  dropping the socket. A renewal whose session call fails keeps the socket: it is asked again after 30 seconds, then after twice as long each time, up to every 5 minutes (or after what `Retry-After` asks, an hour at most). One that is refused for good (a `4xx` other than `408` and `429`) is not asked again: the socket ends with its session and the reconnect opens the next.
 - **It reconnects with a back-off**: before attempt `n` it waits `min(30 s, 1 s * 2^n)` plus up to a second of jitter, and starts again
   from the first wait only after a connection stayed up for 30 seconds. It never waits less than one second, even after a clean
   close, a `goodbye` of 0 ms or a `Retry-After` of 0, so a server that closes at once cannot make a tight loop. `goodbye.reconnect_after_ms`
@@ -721,13 +813,15 @@ Connection state arrives as messages too, made by the SDK (all extend `StateMess
 
 The session calls (at each connection and renewal) go through amphp/http-client, so they never block the loop: pings, the silence watchdog and the other endpoint keep running while one is pending. They send your `Client`'s token, base URL and User-Agent, and follow the same exceptions. A failed session call is not retried by the call: the stream's own back-off opens the next session, under a new `Idempotency-Key`. A `Client` built with your own PSR-18 `httpClient` is not used for them: for a proxy or a private CA pass an `Amp\Http\Client\HttpClient` as the `httpClient` argument of `Stream::open()` (see below).
 
+After `access.changed` the stream goes on with the accounts that are left, and an account that comes back must be subscribed again.
+
 ### Close codes and refusals
 
 | Close | Means | The stream |
 |---|---|---|
 | `4403` | access removed (a revoked token, a lost scope) | stops with an error, no retry |
 | `4400` | protocol error | stops with an error, no retry |
-| `4410` | idle: nothing subscribed, or no ping answered | ends that endpoint for good |
+| `4410` | idle: nothing subscribed, or no ping answered | reconnects while you have a subscription there; otherwise ends that endpoint (a new subscribe opens it again, unless it was the last one and the stream has ended) |
 | `4409` | a newer connection of yours replaced this one | stops with an error (both endpoints, when one stream carries both), unless you ask to reconnect: two programs that share a token would otherwise replace each other for ever |
 | any other (`1006`, `4401`, `4408`, `4429`, `4500`, `4503`, `4509`...) | the connection ended | reconnects with the back-off, new session |
 
@@ -741,7 +835,7 @@ A subscription the server refuses (an `error` in answer to a subscribe) ends the
 accepted and no pending subscription. While another subscription is live, the refusal arrives as a message and the stream goes on. Either way the
 error says which subscription was refused.
 
-Close code 4410 (idle) ends the iteration. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection) throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A subscription the server refuses is an `ErrorMessage` while another one is accepted or waiting for its answer; when none is left, the stream throws a `StreamException` with `StopReason::SubscriptionRefused` and the `requestId` of the refused one (`s1`), after that message. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`.
+Close code 4410 (idle) reconnects an endpoint that has a subscription; one with none left (all refused or ended) ends, and a new `subscribe()` connects it again while the other endpoint keeps the stream running. When it was the last one the stream has ended: build another. 4403 (access removed), 4400 (protocol error) and 4409 (replaced by a newer connection) throw a `StreamException` with the `reason`, after the messages already read; `new StreamOptions(reconnectOnReplaced: true)` reconnects after 4409 instead. A session that cannot be opened for good (bad token, no scope, streaming not enabled) throws the `TradersPostException`. A subscription the server refuses is an `ErrorMessage` while another one is accepted or waiting for its answer; when none is left, the stream throws a `StreamException` with `StopReason::SubscriptionRefused` and the `requestId` of the refused one (`s1`), after that message. A WebSocket upgrade refused with a 4xx other than 408 and 429 throws a `StreamException` with `StopReason::Refused`.
 
 ### Slow readers
 
@@ -750,21 +844,21 @@ latest, and `minIntervalMs` paces them further). Between the socket and your cod
 Orders, positions and snapshots are never dropped silently. A reader that stays far behind is handled by the server, which sends only the latest quote
 of each symbol and, at a backlog of about 2 MiB, closes the socket with `4509`; the stream reconnects and the snapshots bring you up to date.
 
-The queue (`StreamOptions::$queueSize`, 1000) is bounded. A loop that cannot keep up stops the socket being read; the server then cuts the connection (4509) and the stream reconnects with fresh snapshots. Nothing is dropped without a `Reconnected`.
+The queue (`StreamOptions::$queueSize`, 1000) is bounded. A loop that cannot keep up stops the socket being read; the server then cuts the connection (4509) and the stream reconnects with fresh snapshots. While the stream runs, nothing is dropped without a `Reconnected`; `stop()` drops what is still queued (see Closing).
 
 ### Closing
 
-Close the stream when you are done: it closes the sockets with `1000`, ends every wait and releases its tasks or threads. Closing it twice
-is safe. A ticket or a token is never written to an error message, a message or a log.
+Close the stream when you are done: it closes the sockets, ends every wait and releases its tasks or threads. Closing it twice
+is safe. The SDK never writes a ticket or a token to an error message, a message or a log.
 
-`$stream->stop()` or the `Cancellation` you pass to `messages()` ends the loop, closes the sockets and interrupts any back-off at once.
+`$stream->stop()` or the `Cancellation` you pass to `messages()` ends the loop, closes the sockets and interrupts any back-off at once. The loop ends after the message in hand: messages still in the queue (up to `queueSize`) are dropped, order updates included, so read the state again if you need it.
 
 ### Messages
 
 | Class | `type` | Read with |
 |---|---|---|
 | `Hello` | `hello` | `sessionId()`, `expiresAt()`, `accounts()`, `sources()` |
-| `Subscribed` | `subscribed` | `requestId()` (`s1`, `s2` ... in the order of your subscriptions), `subscriptionId()`, `sources()`, `rejectedSymbols()` |
+| `Subscribed` | `subscribed` | `requestId()` (`s1`, `s2` ... in the order you made your subscriptions), `subscriptionId()`, `sources()`, `rejectedSymbols()` |
 | `Quote` | `quote` | `symbol()`, `bid()`, `ask()`, `last()`, `mark()`, `status()` (strings), `source()`, `data()` |
 | `OrderEvent` | `order` | `event()`, `orderId()`, `toOrder()` (a `TradersPost\Model\Order`), `order()` (the frame's array), `fill()`, `seq()`, `connectionAccountId()`, `mode()`, `brokerSlug()` |
 | `PositionEvent` | `position` | `toPosition()` (a `PositionChange`: `symbol`, `side`, `quantity`, `closed`, `averageEntryPrice`, null when the broker does not say), `position()` (the frame's `data` array), `closed()`, `seq()` and the account accessors |
@@ -828,6 +922,8 @@ use Amp\Socket\ConnectContext;
 
 $tls = (new ClientTlsContext(''))->withCaFile('/etc/ssl/internal-ca.pem');
 $amp = (new HttpClientBuilder())
+    ->followRedirects(0)
+    ->retry(0)
     ->usingPool(new UnlimitedConnectionPool(new DefaultConnectionFactory(connectContext: (new ConnectContext())->withTlsContext($tls))))
     ->build();
 
@@ -836,23 +932,28 @@ $stream = Stream::open($client, [Subscription::trade()], httpClient: $amp);
 
 - **A client on amphp or ReactPHP-style fibers.** The default HTTP client of the SDK is Guzzle, which blocks the event loop for the
   length of a call. On amphp pass amphp's own client, through the PSR-18 adapter (`composer require amphp/http-client-psr7`), and wait
-  with `Amp\delay` where you wait to repeat a call, so that does not block the loop either:
+  with `Amp\delay` where you wait to repeat a call, so that does not block the loop either. amphp's client follows redirects and
+  retries unless told not to, and these calls hold your token and orders, so turn both off:
 
 ```php
 use Amp\Http\Client\Psr7\PsrAdapter;
 use Amp\Http\Client\Psr7\PsrHttpClient;
+use Amp\Http\Client\HttpClientBuilder;
 use GuzzleHttp\Psr7\HttpFactory;
 
+$amp = (new HttpClientBuilder())->followRedirects(0)->retry(0)->build();
 $client = new Client(
     httpClient: new PsrHttpClient($amp, new PsrAdapter(new HttpFactory(), new HttpFactory())),
 );
 ```
 
   Call the client from inside a fiber (`Amp\async()`, or the main script of a loop run by Revolt). `tests/AmpClientTest.php` runs this.
-- **Which exceptions say a write was not sent.** `isRetryable()` of a `ConnectionException` is true for a write only when the client threw Guzzle's
-  `GuzzleHttp\Exception\ConnectException` with a curl error that says nothing was sent (connection refused, unresolved host, a TLS
-  handshake that failed, a connect timeout). Any other client, amphp's `PsrNetworkException` included, cannot say that, so for its failed
-  write `isRetryable()` is false: read the state of the order, or send it again with the same `idempotencyKey`, which is safe whatever happened.
+- **Which exceptions say a write was not sent.** `isRetryable()` of a `ConnectionException` is true for a write only when the default client threw Guzzle's
+  `GuzzleHttp\Exception\ConnectException` or `RequestException` with a curl error that says nothing was sent (connection refused,
+  unresolved host, a TLS handshake that failed, a certificate that cannot be verified, a connect timeout) and curl's figures prove that no connection of the call carried the request: it sends a request again when the
+  connection it reused dies unanswered, and such a write stays unknown even when the second connection is refused. With a libcurl whose
+  figures cannot tell (some report no request size), the write is unknown. A client you give cannot say that, a Guzzle client of yours
+  and amphp's included (it may retry, and reports its last attempt alone), so for its failed write `isRetryable()` is false: read the state of the order, or send it again with the same `idempotencyKey`, which is safe whatever happened.
   The SDK repeats nothing either way.
 
 ## Testing your code
@@ -923,6 +1024,8 @@ To test the SDK's own behavior (errors, `retryAfter`) with your code, give the r
 - **Decimal amounts (quantities, prices) are strings**, so nothing is rounded on the way; see [Decimals](#decimals).
 - **Errors are `application/problem+json`** (RFC 9457) with a stable `code` (`$e->problemCode`): switch on it, never on
   the message.
+- **Do not log webhook URLs or stream tickets.** The object you ask for holds the real value, and what your program logs is up to
+  it. Anyone with a webhook URL can send signals to the strategy.
 - **The SDK never retries a call.** It sends each call once; the `retryable` and `outcome_unknown` flags of an error are advice for you to act
   on, spelled as the language does (see [Retries and idempotency](#retries-and-idempotency)).
 

@@ -12,11 +12,11 @@ final class SessionSettings
     public readonly TokenSource $tokens;
 
     public function __construct(
-        public readonly string $baseUrl,
+        #[\SensitiveParameter] public readonly string $baseUrl,
         #[\SensitiveParameter]
         TokenSource|string $token,
         public readonly string $userAgent,
-        public readonly ?string $gatewayUrl = null,
+        #[\SensitiveParameter] public readonly ?string $gatewayUrl = null,
         public readonly ?string $caFile = null,
     ) {
         $this->tokens = is_string($token) ? TokenSource::fixed($token) : $token;

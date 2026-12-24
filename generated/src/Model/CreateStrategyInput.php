@@ -845,7 +845,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -1055,105 +1055,600 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         ?string $name = null,
         ?bool $enabled = null
     ) {
-        $this->container['sides'] = $sides;
-        $this->container['sides_swapping_enabled'] = $sidesSwappingEnabled;
-        $this->container['sides_isolated'] = $sidesIsolated;
-        $this->container['ignore_exits'] = $ignoreExits;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['option_type'] = $optionType;
-        $this->container['invert_puts'] = $invertPuts;
-        $this->container['intrinsic_value'] = $intrinsicValue;
-        $this->container['expiration_type'] = $expirationType;
-        $this->container['expiration'] = $expiration;
-        $this->container['strike_count'] = $strikeCount;
-        $this->container['strikes_away'] = $strikesAway;
-        $this->container['quantity_calculation_method'] = $quantityCalculationMethod;
-        $this->container['amount_per_position'] = $amountPerPosition;
-        $this->container['risk_per_position'] = $riskPerPosition;
-        $this->container['risk_percent_per_position'] = $riskPercentPerPosition;
-        $this->container['percent_of_buying_power'] = $percentOfBuyingPower;
-        $this->container['quantity'] = $quantity;
-        $this->container['signal_quantity_multiplier'] = $signalQuantityMultiplier;
-        $this->container['take_profit_value_type'] = $takeProfitValueType;
-        $this->container['take_profit_percent'] = $takeProfitPercent;
-        $this->container['take_profit_amount'] = $takeProfitAmount;
-        $this->container['take_profit_pnl_amount'] = $takeProfitPnlAmount;
-        $this->container['stop_loss_value_type'] = $stopLossValueType;
-        $this->container['stop_loss_percent'] = $stopLossPercent;
-        $this->container['stop_loss_amount'] = $stopLossAmount;
-        $this->container['stop_loss_pnl_amount'] = $stopLossPnlAmount;
-        $this->container['allow_add_to_position'] = $allowAddToPosition;
-        $this->container['allow_entry_extended_hours'] = $allowEntryExtendedHours;
-        $this->container['allow_exit_extended_hours'] = $allowExitExtendedHours;
-        $this->container['entry_trail_type'] = $entryTrailType;
-        $this->container['entry_trail_amount'] = $entryTrailAmount;
-        $this->container['entry_trail_percent'] = $entryTrailPercent;
-        $this->container['entry_bid_ask_spread_value_type'] = $entryBidAskSpreadValueType;
-        $this->container['entry_bid_ask_spread_filter'] = $entryBidAskSpreadFilter;
-        $this->container['entry_bid_ask_spread_filter_percent'] = $entryBidAskSpreadFilterPercent;
-        $this->container['use_signal_entry_bid_ask_spread_filter'] = $useSignalEntryBidAskSpreadFilter;
-        $this->container['entry_cancel_after'] = $entryCancelAfter;
-        $this->container['use_signal_entry_cancel_after'] = $useSignalEntryCancelAfter;
-        $this->container['entry_reject_after'] = $entryRejectAfter;
-        $this->container['use_signal_entry_reject_after'] = $useSignalEntryRejectAfter;
-        $this->container['exit_trail_type'] = $exitTrailType;
-        $this->container['exit_trail_amount'] = $exitTrailAmount;
-        $this->container['exit_trail_percent'] = $exitTrailPercent;
-        $this->container['exit_cancel_after'] = $exitCancelAfter;
-        $this->container['use_signal_exit_cancel_after'] = $useSignalExitCancelAfter;
-        $this->container['exit_bid_ask_spread_value_type'] = $exitBidAskSpreadValueType;
-        $this->container['exit_bid_ask_spread_filter'] = $exitBidAskSpreadFilter;
-        $this->container['exit_bid_ask_spread_filter_percent'] = $exitBidAskSpreadFilterPercent;
-        $this->container['use_signal_exit_bid_ask_spread_filter'] = $useSignalExitBidAskSpreadFilter;
-        $this->container['exit_reject_after'] = $exitRejectAfter;
-        $this->container['use_signal_exit_reject_after'] = $useSignalExitRejectAfter;
-        $this->container['cancel_enabled'] = $cancelEnabled;
-        $this->container['cancel_wait_timeout'] = $cancelWaitTimeout;
-        $this->container['exit_wait_timeout'] = $exitWaitTimeout;
-        $this->container['retry_failed_to_plan'] = $retryFailedToPlan;
-        $this->container['retry_max_retries'] = $retryMaxRetries;
-        $this->container['retry_delay_milliseconds'] = $retryDelayMilliseconds;
-        $this->container['retry_multiplier'] = $retryMultiplier;
-        $this->container['retry_max_delay_milliseconds'] = $retryMaxDelayMilliseconds;
-        $this->container['trade_locking_enabled'] = $tradeLockingEnabled;
-        $this->container['subtract_exit_quantity'] = $subtractExitQuantity;
-        $this->container['use_fractional_quantity'] = $useFractionalQuantity;
-        $this->container['timezone'] = $timezone;
-        $this->container['allow_exit_outside_trading_windows'] = $allowExitOutsideTradingWindows;
-        $this->container['entry_market_price_type'] = $entryMarketPriceType;
-        $this->container['exit_market_price_type'] = $exitMarketPriceType;
-        $this->container['exit_breakeven_offset'] = $exitBreakevenOffset;
-        $this->container['trading_windows'] = $tradingWindows;
-        $this->container['entry_order_type'] = $entryOrderType;
-        $this->container['exit_order_type'] = $exitOrderType;
-        $this->container['entry_time_in_force'] = $entryTimeInForce;
-        $this->container['exit_time_in_force'] = $exitTimeInForce;
-        $this->container['stop_loss_type'] = $stopLossType;
-        $this->container['use_signal_settings'] = $useSignalSettings;
-        $this->container['use_signal_contract'] = $useSignalContract;
-        $this->container['use_signal_quantity'] = $useSignalQuantity;
-        $this->container['use_signal_take_profit'] = $useSignalTakeProfit;
-        $this->container['use_signal_stop_loss'] = $useSignalStopLoss;
-        $this->container['use_signal_entry_order_type'] = $useSignalEntryOrderType;
-        $this->container['use_signal_exit_order_type'] = $useSignalExitOrderType;
-        $this->container['use_signal_entry_time_in_force'] = $useSignalEntryTimeInForce;
-        $this->container['use_signal_exit_time_in_force'] = $useSignalExitTimeInForce;
-        $this->container['use_signal_entry_price'] = $useSignalEntryPrice;
-        $this->container['use_signal_exit_price'] = $useSignalExitPrice;
-        $this->container['description'] = $description;
-        $this->container['style'] = $style;
-        $this->container['allow_auto_submit'] = $allowAutoSubmit;
-        $this->container['allow_live_trading'] = $allowLiveTrading;
-        $this->container['allow_batch_signals'] = $allowBatchSignals;
-        $this->container['allow_any_ticker'] = $allowAnyTicker;
-        $this->container['tickers'] = $tickers;
-        $this->container['allowed_sender'] = $allowedSender;
-        $this->container['limit_to_ip_addresses'] = $limitToIpAddresses;
-        $this->container['notifications_choice'] = $notificationsChoice;
-        $this->container['emails_to_notify'] = $emailsToNotify;
-        $this->container['defaults'] = $defaults;
-        $this->container['name'] = $name;
-        $this->container['enabled'] = $enabled;
+        $this->container['sides'] = null;
+
+        if ($sides !== null) {
+            $this->setSides($sides);
+        }
+
+        $this->container['sides_swapping_enabled'] = null;
+
+        if ($sidesSwappingEnabled !== null) {
+            $this->setSidesSwappingEnabled($sidesSwappingEnabled);
+        }
+
+        $this->container['sides_isolated'] = null;
+
+        if ($sidesIsolated !== null) {
+            $this->setSidesIsolated($sidesIsolated);
+        }
+
+        $this->container['ignore_exits'] = null;
+
+        if ($ignoreExits !== null) {
+            $this->setIgnoreExits($ignoreExits);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['option_type'] = null;
+
+        if ($optionType !== null) {
+            $this->setOptionType($optionType);
+        }
+
+        $this->container['invert_puts'] = null;
+
+        if ($invertPuts !== null) {
+            $this->setInvertPuts($invertPuts);
+        }
+
+        $this->container['intrinsic_value'] = null;
+
+        if ($intrinsicValue !== null) {
+            $this->setIntrinsicValue($intrinsicValue);
+        }
+
+        $this->container['expiration_type'] = null;
+
+        if ($expirationType !== null) {
+            $this->setExpirationType($expirationType);
+        }
+
+        $this->container['expiration'] = null;
+
+        if ($expiration !== null) {
+            $this->setExpiration($expiration);
+        }
+
+        $this->container['strike_count'] = null;
+
+        if ($strikeCount !== null) {
+            $this->setStrikeCount($strikeCount);
+        }
+
+        $this->container['strikes_away'] = null;
+
+        if ($strikesAway !== null) {
+            $this->setStrikesAway($strikesAway);
+        }
+
+        $this->container['quantity_calculation_method'] = null;
+
+        if ($quantityCalculationMethod !== null) {
+            $this->setQuantityCalculationMethod($quantityCalculationMethod);
+        }
+
+        $this->container['amount_per_position'] = null;
+
+        if ($amountPerPosition !== null) {
+            $this->setAmountPerPosition($amountPerPosition);
+        }
+
+        $this->container['risk_per_position'] = null;
+
+        if ($riskPerPosition !== null) {
+            $this->setRiskPerPosition($riskPerPosition);
+        }
+
+        $this->container['risk_percent_per_position'] = null;
+
+        if ($riskPercentPerPosition !== null) {
+            $this->setRiskPercentPerPosition($riskPercentPerPosition);
+        }
+
+        $this->container['percent_of_buying_power'] = null;
+
+        if ($percentOfBuyingPower !== null) {
+            $this->setPercentOfBuyingPower($percentOfBuyingPower);
+        }
+
+        $this->container['quantity'] = null;
+
+        if ($quantity !== null) {
+            $this->setQuantity($quantity);
+        }
+
+        $this->container['signal_quantity_multiplier'] = null;
+
+        if ($signalQuantityMultiplier !== null) {
+            $this->setSignalQuantityMultiplier($signalQuantityMultiplier);
+        }
+
+        $this->container['take_profit_value_type'] = null;
+
+        if ($takeProfitValueType !== null) {
+            $this->setTakeProfitValueType($takeProfitValueType);
+        }
+
+        $this->container['take_profit_percent'] = null;
+
+        if ($takeProfitPercent !== null) {
+            $this->setTakeProfitPercent($takeProfitPercent);
+        }
+
+        $this->container['take_profit_amount'] = null;
+
+        if ($takeProfitAmount !== null) {
+            $this->setTakeProfitAmount($takeProfitAmount);
+        }
+
+        $this->container['take_profit_pnl_amount'] = null;
+
+        if ($takeProfitPnlAmount !== null) {
+            $this->setTakeProfitPnlAmount($takeProfitPnlAmount);
+        }
+
+        $this->container['stop_loss_value_type'] = null;
+
+        if ($stopLossValueType !== null) {
+            $this->setStopLossValueType($stopLossValueType);
+        }
+
+        $this->container['stop_loss_percent'] = null;
+
+        if ($stopLossPercent !== null) {
+            $this->setStopLossPercent($stopLossPercent);
+        }
+
+        $this->container['stop_loss_amount'] = null;
+
+        if ($stopLossAmount !== null) {
+            $this->setStopLossAmount($stopLossAmount);
+        }
+
+        $this->container['stop_loss_pnl_amount'] = null;
+
+        if ($stopLossPnlAmount !== null) {
+            $this->setStopLossPnlAmount($stopLossPnlAmount);
+        }
+
+        $this->container['allow_add_to_position'] = null;
+
+        if ($allowAddToPosition !== null) {
+            $this->setAllowAddToPosition($allowAddToPosition);
+        }
+
+        $this->container['allow_entry_extended_hours'] = null;
+
+        if ($allowEntryExtendedHours !== null) {
+            $this->setAllowEntryExtendedHours($allowEntryExtendedHours);
+        }
+
+        $this->container['allow_exit_extended_hours'] = null;
+
+        if ($allowExitExtendedHours !== null) {
+            $this->setAllowExitExtendedHours($allowExitExtendedHours);
+        }
+
+        $this->container['entry_trail_type'] = null;
+
+        if ($entryTrailType !== null) {
+            $this->setEntryTrailType($entryTrailType);
+        }
+
+        $this->container['entry_trail_amount'] = null;
+
+        if ($entryTrailAmount !== null) {
+            $this->setEntryTrailAmount($entryTrailAmount);
+        }
+
+        $this->container['entry_trail_percent'] = null;
+
+        if ($entryTrailPercent !== null) {
+            $this->setEntryTrailPercent($entryTrailPercent);
+        }
+
+        $this->container['entry_bid_ask_spread_value_type'] = null;
+
+        if ($entryBidAskSpreadValueType !== null) {
+            $this->setEntryBidAskSpreadValueType($entryBidAskSpreadValueType);
+        }
+
+        $this->container['entry_bid_ask_spread_filter'] = null;
+
+        if ($entryBidAskSpreadFilter !== null) {
+            $this->setEntryBidAskSpreadFilter($entryBidAskSpreadFilter);
+        }
+
+        $this->container['entry_bid_ask_spread_filter_percent'] = null;
+
+        if ($entryBidAskSpreadFilterPercent !== null) {
+            $this->setEntryBidAskSpreadFilterPercent($entryBidAskSpreadFilterPercent);
+        }
+
+        $this->container['use_signal_entry_bid_ask_spread_filter'] = null;
+
+        if ($useSignalEntryBidAskSpreadFilter !== null) {
+            $this->setUseSignalEntryBidAskSpreadFilter($useSignalEntryBidAskSpreadFilter);
+        }
+
+        $this->container['entry_cancel_after'] = null;
+
+        if ($entryCancelAfter !== null) {
+            $this->setEntryCancelAfter($entryCancelAfter);
+        }
+
+        $this->container['use_signal_entry_cancel_after'] = null;
+
+        if ($useSignalEntryCancelAfter !== null) {
+            $this->setUseSignalEntryCancelAfter($useSignalEntryCancelAfter);
+        }
+
+        $this->container['entry_reject_after'] = null;
+
+        if ($entryRejectAfter !== null) {
+            $this->setEntryRejectAfter($entryRejectAfter);
+        }
+
+        $this->container['use_signal_entry_reject_after'] = null;
+
+        if ($useSignalEntryRejectAfter !== null) {
+            $this->setUseSignalEntryRejectAfter($useSignalEntryRejectAfter);
+        }
+
+        $this->container['exit_trail_type'] = null;
+
+        if ($exitTrailType !== null) {
+            $this->setExitTrailType($exitTrailType);
+        }
+
+        $this->container['exit_trail_amount'] = null;
+
+        if ($exitTrailAmount !== null) {
+            $this->setExitTrailAmount($exitTrailAmount);
+        }
+
+        $this->container['exit_trail_percent'] = null;
+
+        if ($exitTrailPercent !== null) {
+            $this->setExitTrailPercent($exitTrailPercent);
+        }
+
+        $this->container['exit_cancel_after'] = null;
+
+        if ($exitCancelAfter !== null) {
+            $this->setExitCancelAfter($exitCancelAfter);
+        }
+
+        $this->container['use_signal_exit_cancel_after'] = null;
+
+        if ($useSignalExitCancelAfter !== null) {
+            $this->setUseSignalExitCancelAfter($useSignalExitCancelAfter);
+        }
+
+        $this->container['exit_bid_ask_spread_value_type'] = null;
+
+        if ($exitBidAskSpreadValueType !== null) {
+            $this->setExitBidAskSpreadValueType($exitBidAskSpreadValueType);
+        }
+
+        $this->container['exit_bid_ask_spread_filter'] = null;
+
+        if ($exitBidAskSpreadFilter !== null) {
+            $this->setExitBidAskSpreadFilter($exitBidAskSpreadFilter);
+        }
+
+        $this->container['exit_bid_ask_spread_filter_percent'] = null;
+
+        if ($exitBidAskSpreadFilterPercent !== null) {
+            $this->setExitBidAskSpreadFilterPercent($exitBidAskSpreadFilterPercent);
+        }
+
+        $this->container['use_signal_exit_bid_ask_spread_filter'] = null;
+
+        if ($useSignalExitBidAskSpreadFilter !== null) {
+            $this->setUseSignalExitBidAskSpreadFilter($useSignalExitBidAskSpreadFilter);
+        }
+
+        $this->container['exit_reject_after'] = null;
+
+        if ($exitRejectAfter !== null) {
+            $this->setExitRejectAfter($exitRejectAfter);
+        }
+
+        $this->container['use_signal_exit_reject_after'] = null;
+
+        if ($useSignalExitRejectAfter !== null) {
+            $this->setUseSignalExitRejectAfter($useSignalExitRejectAfter);
+        }
+
+        $this->container['cancel_enabled'] = null;
+
+        if ($cancelEnabled !== null) {
+            $this->setCancelEnabled($cancelEnabled);
+        }
+
+        $this->container['cancel_wait_timeout'] = null;
+
+        if ($cancelWaitTimeout !== null) {
+            $this->setCancelWaitTimeout($cancelWaitTimeout);
+        }
+
+        $this->container['exit_wait_timeout'] = null;
+
+        if ($exitWaitTimeout !== null) {
+            $this->setExitWaitTimeout($exitWaitTimeout);
+        }
+
+        $this->container['retry_failed_to_plan'] = null;
+
+        if ($retryFailedToPlan !== null) {
+            $this->setRetryFailedToPlan($retryFailedToPlan);
+        }
+
+        $this->container['retry_max_retries'] = null;
+
+        if ($retryMaxRetries !== null) {
+            $this->setRetryMaxRetries($retryMaxRetries);
+        }
+
+        $this->container['retry_delay_milliseconds'] = null;
+
+        if ($retryDelayMilliseconds !== null) {
+            $this->setRetryDelayMilliseconds($retryDelayMilliseconds);
+        }
+
+        $this->container['retry_multiplier'] = null;
+
+        if ($retryMultiplier !== null) {
+            $this->setRetryMultiplier($retryMultiplier);
+        }
+
+        $this->container['retry_max_delay_milliseconds'] = null;
+
+        if ($retryMaxDelayMilliseconds !== null) {
+            $this->setRetryMaxDelayMilliseconds($retryMaxDelayMilliseconds);
+        }
+
+        $this->container['trade_locking_enabled'] = null;
+
+        if ($tradeLockingEnabled !== null) {
+            $this->setTradeLockingEnabled($tradeLockingEnabled);
+        }
+
+        $this->container['subtract_exit_quantity'] = null;
+
+        if ($subtractExitQuantity !== null) {
+            $this->setSubtractExitQuantity($subtractExitQuantity);
+        }
+
+        $this->container['use_fractional_quantity'] = null;
+
+        if ($useFractionalQuantity !== null) {
+            $this->setUseFractionalQuantity($useFractionalQuantity);
+        }
+
+        $this->container['timezone'] = null;
+
+        if ($timezone !== null) {
+            $this->setTimezone($timezone);
+        }
+
+        $this->container['allow_exit_outside_trading_windows'] = null;
+
+        if ($allowExitOutsideTradingWindows !== null) {
+            $this->setAllowExitOutsideTradingWindows($allowExitOutsideTradingWindows);
+        }
+
+        $this->container['entry_market_price_type'] = null;
+
+        if ($entryMarketPriceType !== null) {
+            $this->setEntryMarketPriceType($entryMarketPriceType);
+        }
+
+        $this->container['exit_market_price_type'] = null;
+
+        if ($exitMarketPriceType !== null) {
+            $this->setExitMarketPriceType($exitMarketPriceType);
+        }
+
+        $this->container['exit_breakeven_offset'] = null;
+
+        if ($exitBreakevenOffset !== null) {
+            $this->setExitBreakevenOffset($exitBreakevenOffset);
+        }
+
+        $this->container['trading_windows'] = null;
+
+        if ($tradingWindows !== null) {
+            $this->setTradingWindows($tradingWindows);
+        }
+
+        $this->container['entry_order_type'] = null;
+
+        if ($entryOrderType !== null) {
+            $this->setEntryOrderType($entryOrderType);
+        }
+
+        $this->container['exit_order_type'] = null;
+
+        if ($exitOrderType !== null) {
+            $this->setExitOrderType($exitOrderType);
+        }
+
+        $this->container['entry_time_in_force'] = null;
+
+        if ($entryTimeInForce !== null) {
+            $this->setEntryTimeInForce($entryTimeInForce);
+        }
+
+        $this->container['exit_time_in_force'] = null;
+
+        if ($exitTimeInForce !== null) {
+            $this->setExitTimeInForce($exitTimeInForce);
+        }
+
+        $this->container['stop_loss_type'] = null;
+
+        if ($stopLossType !== null) {
+            $this->setStopLossType($stopLossType);
+        }
+
+        $this->container['use_signal_settings'] = null;
+
+        if ($useSignalSettings !== null) {
+            $this->setUseSignalSettings($useSignalSettings);
+        }
+
+        $this->container['use_signal_contract'] = null;
+
+        if ($useSignalContract !== null) {
+            $this->setUseSignalContract($useSignalContract);
+        }
+
+        $this->container['use_signal_quantity'] = null;
+
+        if ($useSignalQuantity !== null) {
+            $this->setUseSignalQuantity($useSignalQuantity);
+        }
+
+        $this->container['use_signal_take_profit'] = null;
+
+        if ($useSignalTakeProfit !== null) {
+            $this->setUseSignalTakeProfit($useSignalTakeProfit);
+        }
+
+        $this->container['use_signal_stop_loss'] = null;
+
+        if ($useSignalStopLoss !== null) {
+            $this->setUseSignalStopLoss($useSignalStopLoss);
+        }
+
+        $this->container['use_signal_entry_order_type'] = null;
+
+        if ($useSignalEntryOrderType !== null) {
+            $this->setUseSignalEntryOrderType($useSignalEntryOrderType);
+        }
+
+        $this->container['use_signal_exit_order_type'] = null;
+
+        if ($useSignalExitOrderType !== null) {
+            $this->setUseSignalExitOrderType($useSignalExitOrderType);
+        }
+
+        $this->container['use_signal_entry_time_in_force'] = null;
+
+        if ($useSignalEntryTimeInForce !== null) {
+            $this->setUseSignalEntryTimeInForce($useSignalEntryTimeInForce);
+        }
+
+        $this->container['use_signal_exit_time_in_force'] = null;
+
+        if ($useSignalExitTimeInForce !== null) {
+            $this->setUseSignalExitTimeInForce($useSignalExitTimeInForce);
+        }
+
+        $this->container['use_signal_entry_price'] = null;
+
+        if ($useSignalEntryPrice !== null) {
+            $this->setUseSignalEntryPrice($useSignalEntryPrice);
+        }
+
+        $this->container['use_signal_exit_price'] = null;
+
+        if ($useSignalExitPrice !== null) {
+            $this->setUseSignalExitPrice($useSignalExitPrice);
+        }
+
+        $this->container['description'] = null;
+
+        if ($description !== null) {
+            $this->setDescription($description);
+        }
+
+        $this->container['style'] = null;
+
+        if ($style !== null) {
+            $this->setStyle($style);
+        }
+
+        $this->container['allow_auto_submit'] = null;
+
+        if ($allowAutoSubmit !== null) {
+            $this->setAllowAutoSubmit($allowAutoSubmit);
+        }
+
+        $this->container['allow_live_trading'] = null;
+
+        if ($allowLiveTrading !== null) {
+            $this->setAllowLiveTrading($allowLiveTrading);
+        }
+
+        $this->container['allow_batch_signals'] = null;
+
+        if ($allowBatchSignals !== null) {
+            $this->setAllowBatchSignals($allowBatchSignals);
+        }
+
+        $this->container['allow_any_ticker'] = null;
+
+        if ($allowAnyTicker !== null) {
+            $this->setAllowAnyTicker($allowAnyTicker);
+        }
+
+        $this->container['tickers'] = null;
+
+        if ($tickers !== null) {
+            $this->setTickers($tickers);
+        }
+
+        $this->container['allowed_sender'] = null;
+
+        if ($allowedSender !== null) {
+            $this->setAllowedSender($allowedSender);
+        }
+
+        $this->container['limit_to_ip_addresses'] = null;
+
+        if ($limitToIpAddresses !== null) {
+            $this->setLimitToIpAddresses($limitToIpAddresses);
+        }
+
+        $this->container['notifications_choice'] = null;
+
+        if ($notificationsChoice !== null) {
+            $this->setNotificationsChoice($notificationsChoice);
+        }
+
+        $this->container['emails_to_notify'] = null;
+
+        if ($emailsToNotify !== null) {
+            $this->setEmailsToNotify($emailsToNotify);
+        }
+
+        $this->container['defaults'] = null;
+
+        if ($defaults !== null) {
+            $this->setDefaults($defaults);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['enabled'] = null;
+
+        if ($enabled !== null) {
+            $this->setEnabled($enabled);
+        }
+
     }
 
     /**
@@ -1365,7 +1860,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSides(): ?\TradersPost\Model\AllowedSides
     {
-        return $this->container['sides'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sides'] ?? null);
     }
 
     /**
@@ -1388,7 +1883,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['sides'] = $sides;
+        $this->container['sides'] = $this->held('sides', $sides);
 
         return $this;
     }
@@ -1400,7 +1895,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSidesSwappingEnabled(): ?bool
     {
-        return $this->container['sides_swapping_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sides_swapping_enabled'] ?? null);
     }
 
     /**
@@ -1416,7 +1911,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($sides_swapping_enabled)) {
             throw new InvalidArgumentException('non-nullable sides_swapping_enabled cannot be null');
         }
-        $this->container['sides_swapping_enabled'] = $sides_swapping_enabled;
+        $this->container['sides_swapping_enabled'] = $this->held('sides_swapping_enabled', $sides_swapping_enabled);
 
         return $this;
     }
@@ -1428,7 +1923,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSidesIsolated(): ?bool
     {
-        return $this->container['sides_isolated'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sides_isolated'] ?? null);
     }
 
     /**
@@ -1444,7 +1939,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($sides_isolated)) {
             throw new InvalidArgumentException('non-nullable sides_isolated cannot be null');
         }
-        $this->container['sides_isolated'] = $sides_isolated;
+        $this->container['sides_isolated'] = $this->held('sides_isolated', $sides_isolated);
 
         return $this;
     }
@@ -1456,7 +1951,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getIgnoreExits(): ?bool
     {
-        return $this->container['ignore_exits'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ignore_exits'] ?? null);
     }
 
     /**
@@ -1472,7 +1967,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($ignore_exits)) {
             throw new InvalidArgumentException('non-nullable ignore_exits cannot be null');
         }
-        $this->container['ignore_exits'] = $ignore_exits;
+        $this->container['ignore_exits'] = $this->held('ignore_exits', $ignore_exits);
 
         return $this;
     }
@@ -1484,7 +1979,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAssetClass(): ?\TradersPost\Model\AssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -1507,7 +2002,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -1519,7 +2014,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getOptionType(): ?\TradersPost\Model\OptionTypeFilter
     {
-        return $this->container['option_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['option_type'] ?? null);
     }
 
     /**
@@ -1542,7 +2037,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['option_type'] = $option_type;
+        $this->container['option_type'] = $this->held('option_type', $option_type);
 
         return $this;
     }
@@ -1554,7 +2049,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getInvertPuts(): ?bool
     {
-        return $this->container['invert_puts'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['invert_puts'] ?? null);
     }
 
     /**
@@ -1570,7 +2065,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($invert_puts)) {
             throw new InvalidArgumentException('non-nullable invert_puts cannot be null');
         }
-        $this->container['invert_puts'] = $invert_puts;
+        $this->container['invert_puts'] = $this->held('invert_puts', $invert_puts);
 
         return $this;
     }
@@ -1582,7 +2077,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getIntrinsicValue(): ?\TradersPost\Model\IntrinsicValue
     {
-        return $this->container['intrinsic_value'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['intrinsic_value'] ?? null);
     }
 
     /**
@@ -1605,7 +2100,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['intrinsic_value'] = $intrinsic_value;
+        $this->container['intrinsic_value'] = $this->held('intrinsic_value', $intrinsic_value);
 
         return $this;
     }
@@ -1617,7 +2112,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExpirationType(): ?\TradersPost\Model\ExpirationType
     {
-        return $this->container['expiration_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration_type'] ?? null);
     }
 
     /**
@@ -1640,7 +2135,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration_type'] = $expiration_type;
+        $this->container['expiration_type'] = $this->held('expiration_type', $expiration_type);
 
         return $this;
     }
@@ -1652,7 +2147,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExpiration(): ?string
     {
-        return $this->container['expiration'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['expiration'] ?? null);
     }
 
     /**
@@ -1675,7 +2170,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['expiration'] = $expiration;
+        $this->container['expiration'] = $this->held('expiration', $expiration);
 
         return $this;
     }
@@ -1687,7 +2182,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStrikeCount(): ?int
     {
-        return $this->container['strike_count'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strike_count'] ?? null);
     }
 
     /**
@@ -1717,7 +2212,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $strike_count when calling CreateStrategyInput., must be bigger than or equal to 2.');
         }
 
-        $this->container['strike_count'] = $strike_count;
+        $this->container['strike_count'] = $this->held('strike_count', $strike_count);
 
         return $this;
     }
@@ -1729,7 +2224,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStrikesAway(): ?int
     {
-        return $this->container['strikes_away'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['strikes_away'] ?? null);
     }
 
     /**
@@ -1756,7 +2251,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $strikes_away when calling CreateStrategyInput., must be smaller than or equal to 10.');
         }
 
-        $this->container['strikes_away'] = $strikes_away;
+        $this->container['strikes_away'] = $this->held('strikes_away', $strikes_away);
 
         return $this;
     }
@@ -1768,7 +2263,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getQuantityCalculationMethod(): ?\TradersPost\Model\QuantityCalculationMethod
     {
-        return $this->container['quantity_calculation_method'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity_calculation_method'] ?? null);
     }
 
     /**
@@ -1791,7 +2286,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['quantity_calculation_method'] = $quantity_calculation_method;
+        $this->container['quantity_calculation_method'] = $this->held('quantity_calculation_method', $quantity_calculation_method);
 
         return $this;
     }
@@ -1803,7 +2298,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAmountPerPosition(): ?string
     {
-        return $this->container['amount_per_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['amount_per_position'] ?? null);
     }
 
     /**
@@ -1831,7 +2326,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$amount_per_position when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['amount_per_position'] = $amount_per_position;
+        $this->container['amount_per_position'] = $this->held('amount_per_position', $amount_per_position);
 
         return $this;
     }
@@ -1843,7 +2338,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRiskPerPosition(): ?string
     {
-        return $this->container['risk_per_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['risk_per_position'] ?? null);
     }
 
     /**
@@ -1871,7 +2366,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$risk_per_position when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['risk_per_position'] = $risk_per_position;
+        $this->container['risk_per_position'] = $this->held('risk_per_position', $risk_per_position);
 
         return $this;
     }
@@ -1883,7 +2378,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRiskPercentPerPosition(): ?string
     {
-        return $this->container['risk_percent_per_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['risk_percent_per_position'] ?? null);
     }
 
     /**
@@ -1911,7 +2406,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$risk_percent_per_position when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['risk_percent_per_position'] = $risk_percent_per_position;
+        $this->container['risk_percent_per_position'] = $this->held('risk_percent_per_position', $risk_percent_per_position);
 
         return $this;
     }
@@ -1923,7 +2418,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getPercentOfBuyingPower(): ?string
     {
-        return $this->container['percent_of_buying_power'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['percent_of_buying_power'] ?? null);
     }
 
     /**
@@ -1951,7 +2446,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$percent_of_buying_power when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['percent_of_buying_power'] = $percent_of_buying_power;
+        $this->container['percent_of_buying_power'] = $this->held('percent_of_buying_power', $percent_of_buying_power);
 
         return $this;
     }
@@ -1963,7 +2458,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getQuantity(): ?string
     {
-        return $this->container['quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quantity'] ?? null);
     }
 
     /**
@@ -1991,7 +2486,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$quantity when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['quantity'] = $quantity;
+        $this->container['quantity'] = $this->held('quantity', $quantity);
 
         return $this;
     }
@@ -2003,7 +2498,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSignalQuantityMultiplier(): ?string
     {
-        return $this->container['signal_quantity_multiplier'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['signal_quantity_multiplier'] ?? null);
     }
 
     /**
@@ -2031,7 +2526,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$signal_quantity_multiplier when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['signal_quantity_multiplier'] = $signal_quantity_multiplier;
+        $this->container['signal_quantity_multiplier'] = $this->held('signal_quantity_multiplier', $signal_quantity_multiplier);
 
         return $this;
     }
@@ -2043,7 +2538,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitValueType(): ?\TradersPost\Model\ProfitLossValueType
     {
-        return $this->container['take_profit_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_value_type'] ?? null);
     }
 
     /**
@@ -2066,7 +2561,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['take_profit_value_type'] = $take_profit_value_type;
+        $this->container['take_profit_value_type'] = $this->held('take_profit_value_type', $take_profit_value_type);
 
         return $this;
     }
@@ -2078,7 +2573,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitPercent(): ?string
     {
-        return $this->container['take_profit_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_percent'] ?? null);
     }
 
     /**
@@ -2106,7 +2601,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$take_profit_percent when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['take_profit_percent'] = $take_profit_percent;
+        $this->container['take_profit_percent'] = $this->held('take_profit_percent', $take_profit_percent);
 
         return $this;
     }
@@ -2118,7 +2613,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitAmount(): ?string
     {
-        return $this->container['take_profit_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_amount'] ?? null);
     }
 
     /**
@@ -2146,7 +2641,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$take_profit_amount when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['take_profit_amount'] = $take_profit_amount;
+        $this->container['take_profit_amount'] = $this->held('take_profit_amount', $take_profit_amount);
 
         return $this;
     }
@@ -2158,7 +2653,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTakeProfitPnlAmount(): ?string
     {
-        return $this->container['take_profit_pnl_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['take_profit_pnl_amount'] ?? null);
     }
 
     /**
@@ -2186,7 +2681,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$take_profit_pnl_amount when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['take_profit_pnl_amount'] = $take_profit_pnl_amount;
+        $this->container['take_profit_pnl_amount'] = $this->held('take_profit_pnl_amount', $take_profit_pnl_amount);
 
         return $this;
     }
@@ -2198,7 +2693,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossValueType(): ?\TradersPost\Model\ProfitLossValueType
     {
-        return $this->container['stop_loss_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_value_type'] ?? null);
     }
 
     /**
@@ -2221,7 +2716,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_loss_value_type'] = $stop_loss_value_type;
+        $this->container['stop_loss_value_type'] = $this->held('stop_loss_value_type', $stop_loss_value_type);
 
         return $this;
     }
@@ -2233,7 +2728,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossPercent(): ?string
     {
-        return $this->container['stop_loss_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_percent'] ?? null);
     }
 
     /**
@@ -2261,7 +2756,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$stop_loss_percent when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_loss_percent'] = $stop_loss_percent;
+        $this->container['stop_loss_percent'] = $this->held('stop_loss_percent', $stop_loss_percent);
 
         return $this;
     }
@@ -2273,7 +2768,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossAmount(): ?string
     {
-        return $this->container['stop_loss_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_amount'] ?? null);
     }
 
     /**
@@ -2301,7 +2796,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$stop_loss_amount when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_loss_amount'] = $stop_loss_amount;
+        $this->container['stop_loss_amount'] = $this->held('stop_loss_amount', $stop_loss_amount);
 
         return $this;
     }
@@ -2313,7 +2808,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossPnlAmount(): ?string
     {
-        return $this->container['stop_loss_pnl_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_pnl_amount'] ?? null);
     }
 
     /**
@@ -2341,7 +2836,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$stop_loss_pnl_amount when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['stop_loss_pnl_amount'] = $stop_loss_pnl_amount;
+        $this->container['stop_loss_pnl_amount'] = $this->held('stop_loss_pnl_amount', $stop_loss_pnl_amount);
 
         return $this;
     }
@@ -2353,7 +2848,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowAddToPosition(): ?bool
     {
-        return $this->container['allow_add_to_position'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_add_to_position'] ?? null);
     }
 
     /**
@@ -2369,7 +2864,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_add_to_position)) {
             throw new InvalidArgumentException('non-nullable allow_add_to_position cannot be null');
         }
-        $this->container['allow_add_to_position'] = $allow_add_to_position;
+        $this->container['allow_add_to_position'] = $this->held('allow_add_to_position', $allow_add_to_position);
 
         return $this;
     }
@@ -2381,7 +2876,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowEntryExtendedHours(): ?bool
     {
-        return $this->container['allow_entry_extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_entry_extended_hours'] ?? null);
     }
 
     /**
@@ -2397,7 +2892,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_entry_extended_hours)) {
             throw new InvalidArgumentException('non-nullable allow_entry_extended_hours cannot be null');
         }
-        $this->container['allow_entry_extended_hours'] = $allow_entry_extended_hours;
+        $this->container['allow_entry_extended_hours'] = $this->held('allow_entry_extended_hours', $allow_entry_extended_hours);
 
         return $this;
     }
@@ -2409,7 +2904,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowExitExtendedHours(): ?bool
     {
-        return $this->container['allow_exit_extended_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_exit_extended_hours'] ?? null);
     }
 
     /**
@@ -2425,7 +2920,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_exit_extended_hours)) {
             throw new InvalidArgumentException('non-nullable allow_exit_extended_hours cannot be null');
         }
-        $this->container['allow_exit_extended_hours'] = $allow_exit_extended_hours;
+        $this->container['allow_exit_extended_hours'] = $this->held('allow_exit_extended_hours', $allow_exit_extended_hours);
 
         return $this;
     }
@@ -2437,7 +2932,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['entry_trail_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_trail_type'] ?? null);
     }
 
     /**
@@ -2460,7 +2955,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_trail_type'] = $entry_trail_type;
+        $this->container['entry_trail_type'] = $this->held('entry_trail_type', $entry_trail_type);
 
         return $this;
     }
@@ -2472,7 +2967,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTrailAmount(): ?string
     {
-        return $this->container['entry_trail_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_trail_amount'] ?? null);
     }
 
     /**
@@ -2500,7 +2995,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_trail_amount when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_trail_amount'] = $entry_trail_amount;
+        $this->container['entry_trail_amount'] = $this->held('entry_trail_amount', $entry_trail_amount);
 
         return $this;
     }
@@ -2512,7 +3007,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTrailPercent(): ?string
     {
-        return $this->container['entry_trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_trail_percent'] ?? null);
     }
 
     /**
@@ -2540,7 +3035,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_trail_percent when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_trail_percent'] = $entry_trail_percent;
+        $this->container['entry_trail_percent'] = $this->held('entry_trail_percent', $entry_trail_percent);
 
         return $this;
     }
@@ -2552,7 +3047,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryBidAskSpreadValueType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['entry_bid_ask_spread_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_bid_ask_spread_value_type'] ?? null);
     }
 
     /**
@@ -2575,7 +3070,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_bid_ask_spread_value_type'] = $entry_bid_ask_spread_value_type;
+        $this->container['entry_bid_ask_spread_value_type'] = $this->held('entry_bid_ask_spread_value_type', $entry_bid_ask_spread_value_type);
 
         return $this;
     }
@@ -2587,7 +3082,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryBidAskSpreadFilter(): ?string
     {
-        return $this->container['entry_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -2615,7 +3110,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_bid_ask_spread_filter when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_bid_ask_spread_filter'] = $entry_bid_ask_spread_filter;
+        $this->container['entry_bid_ask_spread_filter'] = $this->held('entry_bid_ask_spread_filter', $entry_bid_ask_spread_filter);
 
         return $this;
     }
@@ -2627,7 +3122,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryBidAskSpreadFilterPercent(): ?string
     {
-        return $this->container['entry_bid_ask_spread_filter_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_bid_ask_spread_filter_percent'] ?? null);
     }
 
     /**
@@ -2655,7 +3150,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$entry_bid_ask_spread_filter_percent when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['entry_bid_ask_spread_filter_percent'] = $entry_bid_ask_spread_filter_percent;
+        $this->container['entry_bid_ask_spread_filter_percent'] = $this->held('entry_bid_ask_spread_filter_percent', $entry_bid_ask_spread_filter_percent);
 
         return $this;
     }
@@ -2667,7 +3162,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryBidAskSpreadFilter(): ?bool
     {
-        return $this->container['use_signal_entry_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -2683,7 +3178,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_bid_ask_spread_filter)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_bid_ask_spread_filter cannot be null');
         }
-        $this->container['use_signal_entry_bid_ask_spread_filter'] = $use_signal_entry_bid_ask_spread_filter;
+        $this->container['use_signal_entry_bid_ask_spread_filter'] = $this->held('use_signal_entry_bid_ask_spread_filter', $use_signal_entry_bid_ask_spread_filter);
 
         return $this;
     }
@@ -2695,7 +3190,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryCancelAfter(): ?int
     {
-        return $this->container['entry_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_cancel_after'] ?? null);
     }
 
     /**
@@ -2725,7 +3220,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $entry_cancel_after when calling CreateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['entry_cancel_after'] = $entry_cancel_after;
+        $this->container['entry_cancel_after'] = $this->held('entry_cancel_after', $entry_cancel_after);
 
         return $this;
     }
@@ -2737,7 +3232,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryCancelAfter(): ?bool
     {
-        return $this->container['use_signal_entry_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_cancel_after'] ?? null);
     }
 
     /**
@@ -2753,7 +3248,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_cancel_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_cancel_after cannot be null');
         }
-        $this->container['use_signal_entry_cancel_after'] = $use_signal_entry_cancel_after;
+        $this->container['use_signal_entry_cancel_after'] = $this->held('use_signal_entry_cancel_after', $use_signal_entry_cancel_after);
 
         return $this;
     }
@@ -2765,7 +3260,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryRejectAfter(): ?int
     {
-        return $this->container['entry_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_reject_after'] ?? null);
     }
 
     /**
@@ -2795,7 +3290,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $entry_reject_after when calling CreateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['entry_reject_after'] = $entry_reject_after;
+        $this->container['entry_reject_after'] = $this->held('entry_reject_after', $entry_reject_after);
 
         return $this;
     }
@@ -2807,7 +3302,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryRejectAfter(): ?bool
     {
-        return $this->container['use_signal_entry_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_reject_after'] ?? null);
     }
 
     /**
@@ -2823,7 +3318,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_reject_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_reject_after cannot be null');
         }
-        $this->container['use_signal_entry_reject_after'] = $use_signal_entry_reject_after;
+        $this->container['use_signal_entry_reject_after'] = $this->held('use_signal_entry_reject_after', $use_signal_entry_reject_after);
 
         return $this;
     }
@@ -2835,7 +3330,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTrailType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['exit_trail_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_trail_type'] ?? null);
     }
 
     /**
@@ -2858,7 +3353,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_trail_type'] = $exit_trail_type;
+        $this->container['exit_trail_type'] = $this->held('exit_trail_type', $exit_trail_type);
 
         return $this;
     }
@@ -2870,7 +3365,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTrailAmount(): ?string
     {
-        return $this->container['exit_trail_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_trail_amount'] ?? null);
     }
 
     /**
@@ -2898,7 +3393,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_trail_amount when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_trail_amount'] = $exit_trail_amount;
+        $this->container['exit_trail_amount'] = $this->held('exit_trail_amount', $exit_trail_amount);
 
         return $this;
     }
@@ -2910,7 +3405,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTrailPercent(): ?string
     {
-        return $this->container['exit_trail_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_trail_percent'] ?? null);
     }
 
     /**
@@ -2938,7 +3433,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_trail_percent when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_trail_percent'] = $exit_trail_percent;
+        $this->container['exit_trail_percent'] = $this->held('exit_trail_percent', $exit_trail_percent);
 
         return $this;
     }
@@ -2950,7 +3445,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitCancelAfter(): ?int
     {
-        return $this->container['exit_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_cancel_after'] ?? null);
     }
 
     /**
@@ -2980,7 +3475,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $exit_cancel_after when calling CreateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['exit_cancel_after'] = $exit_cancel_after;
+        $this->container['exit_cancel_after'] = $this->held('exit_cancel_after', $exit_cancel_after);
 
         return $this;
     }
@@ -2992,7 +3487,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitCancelAfter(): ?bool
     {
-        return $this->container['use_signal_exit_cancel_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_cancel_after'] ?? null);
     }
 
     /**
@@ -3008,7 +3503,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_cancel_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_cancel_after cannot be null');
         }
-        $this->container['use_signal_exit_cancel_after'] = $use_signal_exit_cancel_after;
+        $this->container['use_signal_exit_cancel_after'] = $this->held('use_signal_exit_cancel_after', $use_signal_exit_cancel_after);
 
         return $this;
     }
@@ -3020,7 +3515,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBidAskSpreadValueType(): ?\TradersPost\Model\AmountOrPercent
     {
-        return $this->container['exit_bid_ask_spread_value_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_bid_ask_spread_value_type'] ?? null);
     }
 
     /**
@@ -3043,7 +3538,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_bid_ask_spread_value_type'] = $exit_bid_ask_spread_value_type;
+        $this->container['exit_bid_ask_spread_value_type'] = $this->held('exit_bid_ask_spread_value_type', $exit_bid_ask_spread_value_type);
 
         return $this;
     }
@@ -3055,7 +3550,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBidAskSpreadFilter(): ?string
     {
-        return $this->container['exit_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -3083,7 +3578,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_bid_ask_spread_filter when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_bid_ask_spread_filter'] = $exit_bid_ask_spread_filter;
+        $this->container['exit_bid_ask_spread_filter'] = $this->held('exit_bid_ask_spread_filter', $exit_bid_ask_spread_filter);
 
         return $this;
     }
@@ -3095,7 +3590,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBidAskSpreadFilterPercent(): ?string
     {
-        return $this->container['exit_bid_ask_spread_filter_percent'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_bid_ask_spread_filter_percent'] ?? null);
     }
 
     /**
@@ -3123,7 +3618,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_bid_ask_spread_filter_percent when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_bid_ask_spread_filter_percent'] = $exit_bid_ask_spread_filter_percent;
+        $this->container['exit_bid_ask_spread_filter_percent'] = $this->held('exit_bid_ask_spread_filter_percent', $exit_bid_ask_spread_filter_percent);
 
         return $this;
     }
@@ -3135,7 +3630,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitBidAskSpreadFilter(): ?bool
     {
-        return $this->container['use_signal_exit_bid_ask_spread_filter'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_bid_ask_spread_filter'] ?? null);
     }
 
     /**
@@ -3151,7 +3646,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_bid_ask_spread_filter)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_bid_ask_spread_filter cannot be null');
         }
-        $this->container['use_signal_exit_bid_ask_spread_filter'] = $use_signal_exit_bid_ask_spread_filter;
+        $this->container['use_signal_exit_bid_ask_spread_filter'] = $this->held('use_signal_exit_bid_ask_spread_filter', $use_signal_exit_bid_ask_spread_filter);
 
         return $this;
     }
@@ -3163,7 +3658,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitRejectAfter(): ?int
     {
-        return $this->container['exit_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_reject_after'] ?? null);
     }
 
     /**
@@ -3193,7 +3688,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $exit_reject_after when calling CreateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['exit_reject_after'] = $exit_reject_after;
+        $this->container['exit_reject_after'] = $this->held('exit_reject_after', $exit_reject_after);
 
         return $this;
     }
@@ -3205,7 +3700,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitRejectAfter(): ?bool
     {
-        return $this->container['use_signal_exit_reject_after'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_reject_after'] ?? null);
     }
 
     /**
@@ -3221,7 +3716,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_reject_after)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_reject_after cannot be null');
         }
-        $this->container['use_signal_exit_reject_after'] = $use_signal_exit_reject_after;
+        $this->container['use_signal_exit_reject_after'] = $this->held('use_signal_exit_reject_after', $use_signal_exit_reject_after);
 
         return $this;
     }
@@ -3233,7 +3728,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getCancelEnabled(): ?bool
     {
-        return $this->container['cancel_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel_enabled'] ?? null);
     }
 
     /**
@@ -3249,7 +3744,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($cancel_enabled)) {
             throw new InvalidArgumentException('non-nullable cancel_enabled cannot be null');
         }
-        $this->container['cancel_enabled'] = $cancel_enabled;
+        $this->container['cancel_enabled'] = $this->held('cancel_enabled', $cancel_enabled);
 
         return $this;
     }
@@ -3261,7 +3756,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getCancelWaitTimeout(): ?int
     {
-        return $this->container['cancel_wait_timeout'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['cancel_wait_timeout'] ?? null);
     }
 
     /**
@@ -3291,7 +3786,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $cancel_wait_timeout when calling CreateStrategyInput., must be bigger than or equal to 60.');
         }
 
-        $this->container['cancel_wait_timeout'] = $cancel_wait_timeout;
+        $this->container['cancel_wait_timeout'] = $this->held('cancel_wait_timeout', $cancel_wait_timeout);
 
         return $this;
     }
@@ -3303,7 +3798,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitWaitTimeout(): ?int
     {
-        return $this->container['exit_wait_timeout'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_wait_timeout'] ?? null);
     }
 
     /**
@@ -3333,7 +3828,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $exit_wait_timeout when calling CreateStrategyInput., must be bigger than or equal to 60.');
         }
 
-        $this->container['exit_wait_timeout'] = $exit_wait_timeout;
+        $this->container['exit_wait_timeout'] = $this->held('exit_wait_timeout', $exit_wait_timeout);
 
         return $this;
     }
@@ -3345,7 +3840,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryFailedToPlan(): ?bool
     {
-        return $this->container['retry_failed_to_plan'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_failed_to_plan'] ?? null);
     }
 
     /**
@@ -3361,7 +3856,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($retry_failed_to_plan)) {
             throw new InvalidArgumentException('non-nullable retry_failed_to_plan cannot be null');
         }
-        $this->container['retry_failed_to_plan'] = $retry_failed_to_plan;
+        $this->container['retry_failed_to_plan'] = $this->held('retry_failed_to_plan', $retry_failed_to_plan);
 
         return $this;
     }
@@ -3373,7 +3868,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryMaxRetries(): ?int
     {
-        return $this->container['retry_max_retries'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_max_retries'] ?? null);
     }
 
     /**
@@ -3403,7 +3898,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $retry_max_retries when calling CreateStrategyInput., must be bigger than or equal to 1.');
         }
 
-        $this->container['retry_max_retries'] = $retry_max_retries;
+        $this->container['retry_max_retries'] = $this->held('retry_max_retries', $retry_max_retries);
 
         return $this;
     }
@@ -3415,7 +3910,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryDelayMilliseconds(): ?int
     {
-        return $this->container['retry_delay_milliseconds'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_delay_milliseconds'] ?? null);
     }
 
     /**
@@ -3445,7 +3940,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $retry_delay_milliseconds when calling CreateStrategyInput., must be bigger than or equal to 1000.');
         }
 
-        $this->container['retry_delay_milliseconds'] = $retry_delay_milliseconds;
+        $this->container['retry_delay_milliseconds'] = $this->held('retry_delay_milliseconds', $retry_delay_milliseconds);
 
         return $this;
     }
@@ -3457,7 +3952,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryMultiplier(): ?string
     {
-        return $this->container['retry_multiplier'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_multiplier'] ?? null);
     }
 
     /**
@@ -3485,7 +3980,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$retry_multiplier when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['retry_multiplier'] = $retry_multiplier;
+        $this->container['retry_multiplier'] = $this->held('retry_multiplier', $retry_multiplier);
 
         return $this;
     }
@@ -3497,7 +3992,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getRetryMaxDelayMilliseconds(): ?int
     {
-        return $this->container['retry_max_delay_milliseconds'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['retry_max_delay_milliseconds'] ?? null);
     }
 
     /**
@@ -3527,7 +4022,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException('invalid value for $retry_max_delay_milliseconds when calling CreateStrategyInput., must be bigger than or equal to 1000.');
         }
 
-        $this->container['retry_max_delay_milliseconds'] = $retry_max_delay_milliseconds;
+        $this->container['retry_max_delay_milliseconds'] = $this->held('retry_max_delay_milliseconds', $retry_max_delay_milliseconds);
 
         return $this;
     }
@@ -3539,7 +4034,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTradeLockingEnabled(): ?bool
     {
-        return $this->container['trade_locking_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trade_locking_enabled'] ?? null);
     }
 
     /**
@@ -3555,7 +4050,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($trade_locking_enabled)) {
             throw new InvalidArgumentException('non-nullable trade_locking_enabled cannot be null');
         }
-        $this->container['trade_locking_enabled'] = $trade_locking_enabled;
+        $this->container['trade_locking_enabled'] = $this->held('trade_locking_enabled', $trade_locking_enabled);
 
         return $this;
     }
@@ -3567,7 +4062,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSubtractExitQuantity(): ?bool
     {
-        return $this->container['subtract_exit_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['subtract_exit_quantity'] ?? null);
     }
 
     /**
@@ -3583,7 +4078,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($subtract_exit_quantity)) {
             throw new InvalidArgumentException('non-nullable subtract_exit_quantity cannot be null');
         }
-        $this->container['subtract_exit_quantity'] = $subtract_exit_quantity;
+        $this->container['subtract_exit_quantity'] = $this->held('subtract_exit_quantity', $subtract_exit_quantity);
 
         return $this;
     }
@@ -3595,7 +4090,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseFractionalQuantity(): ?bool
     {
-        return $this->container['use_fractional_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_fractional_quantity'] ?? null);
     }
 
     /**
@@ -3611,7 +4106,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_fractional_quantity)) {
             throw new InvalidArgumentException('non-nullable use_fractional_quantity cannot be null');
         }
-        $this->container['use_fractional_quantity'] = $use_fractional_quantity;
+        $this->container['use_fractional_quantity'] = $this->held('use_fractional_quantity', $use_fractional_quantity);
 
         return $this;
     }
@@ -3623,7 +4118,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTimezone(): ?string
     {
-        return $this->container['timezone'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['timezone'] ?? null);
     }
 
     /**
@@ -3646,7 +4141,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['timezone'] = $timezone;
+        $this->container['timezone'] = $this->held('timezone', $timezone);
 
         return $this;
     }
@@ -3658,7 +4153,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowExitOutsideTradingWindows(): ?bool
     {
-        return $this->container['allow_exit_outside_trading_windows'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_exit_outside_trading_windows'] ?? null);
     }
 
     /**
@@ -3674,7 +4169,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_exit_outside_trading_windows)) {
             throw new InvalidArgumentException('non-nullable allow_exit_outside_trading_windows cannot be null');
         }
-        $this->container['allow_exit_outside_trading_windows'] = $allow_exit_outside_trading_windows;
+        $this->container['allow_exit_outside_trading_windows'] = $this->held('allow_exit_outside_trading_windows', $allow_exit_outside_trading_windows);
 
         return $this;
     }
@@ -3686,7 +4181,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryMarketPriceType(): ?\TradersPost\Model\MarketPriceType
     {
-        return $this->container['entry_market_price_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_market_price_type'] ?? null);
     }
 
     /**
@@ -3709,7 +4204,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_market_price_type'] = $entry_market_price_type;
+        $this->container['entry_market_price_type'] = $this->held('entry_market_price_type', $entry_market_price_type);
 
         return $this;
     }
@@ -3721,7 +4216,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitMarketPriceType(): ?\TradersPost\Model\MarketPriceType
     {
-        return $this->container['exit_market_price_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_market_price_type'] ?? null);
     }
 
     /**
@@ -3744,7 +4239,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_market_price_type'] = $exit_market_price_type;
+        $this->container['exit_market_price_type'] = $this->held('exit_market_price_type', $exit_market_price_type);
 
         return $this;
     }
@@ -3756,7 +4251,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitBreakevenOffset(): ?string
     {
-        return $this->container['exit_breakeven_offset'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_breakeven_offset'] ?? null);
     }
 
     /**
@@ -3784,7 +4279,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$exit_breakeven_offset when calling CreateStrategyInput., must conform to the pattern /^-?[0-9]+(\\.[0-9]+)?$/.");
         }
 
-        $this->container['exit_breakeven_offset'] = $exit_breakeven_offset;
+        $this->container['exit_breakeven_offset'] = $this->held('exit_breakeven_offset', $exit_breakeven_offset);
 
         return $this;
     }
@@ -3796,7 +4291,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTradingWindows(): ?array
     {
-        return $this->container['trading_windows'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trading_windows'] ?? null);
     }
 
     /**
@@ -3819,7 +4314,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trading_windows'] = $trading_windows;
+        $this->container['trading_windows'] = $this->held('trading_windows', $trading_windows);
 
         return $this;
     }
@@ -3831,7 +4326,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryOrderType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['entry_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_order_type'] ?? null);
     }
 
     /**
@@ -3854,7 +4349,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_order_type'] = $entry_order_type;
+        $this->container['entry_order_type'] = $this->held('entry_order_type', $entry_order_type);
 
         return $this;
     }
@@ -3866,7 +4361,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitOrderType(): ?\TradersPost\Model\OrderType
     {
-        return $this->container['exit_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_order_type'] ?? null);
     }
 
     /**
@@ -3889,7 +4384,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_order_type'] = $exit_order_type;
+        $this->container['exit_order_type'] = $this->held('exit_order_type', $exit_order_type);
 
         return $this;
     }
@@ -3901,7 +4396,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEntryTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
-        return $this->container['entry_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['entry_time_in_force'] ?? null);
     }
 
     /**
@@ -3924,7 +4419,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['entry_time_in_force'] = $entry_time_in_force;
+        $this->container['entry_time_in_force'] = $this->held('entry_time_in_force', $entry_time_in_force);
 
         return $this;
     }
@@ -3936,7 +4431,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getExitTimeInForce(): ?\TradersPost\Model\TimeInForce
     {
-        return $this->container['exit_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['exit_time_in_force'] ?? null);
     }
 
     /**
@@ -3959,7 +4454,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['exit_time_in_force'] = $exit_time_in_force;
+        $this->container['exit_time_in_force'] = $this->held('exit_time_in_force', $exit_time_in_force);
 
         return $this;
     }
@@ -3971,7 +4466,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStopLossType(): ?\TradersPost\Model\StopLossOrderType
     {
-        return $this->container['stop_loss_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['stop_loss_type'] ?? null);
     }
 
     /**
@@ -3994,7 +4489,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['stop_loss_type'] = $stop_loss_type;
+        $this->container['stop_loss_type'] = $this->held('stop_loss_type', $stop_loss_type);
 
         return $this;
     }
@@ -4006,7 +4501,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalSettings(): ?bool
     {
-        return $this->container['use_signal_settings'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_settings'] ?? null);
     }
 
     /**
@@ -4022,7 +4517,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_settings)) {
             throw new InvalidArgumentException('non-nullable use_signal_settings cannot be null');
         }
-        $this->container['use_signal_settings'] = $use_signal_settings;
+        $this->container['use_signal_settings'] = $this->held('use_signal_settings', $use_signal_settings);
 
         return $this;
     }
@@ -4034,7 +4529,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalContract(): ?bool
     {
-        return $this->container['use_signal_contract'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_contract'] ?? null);
     }
 
     /**
@@ -4050,7 +4545,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_contract)) {
             throw new InvalidArgumentException('non-nullable use_signal_contract cannot be null');
         }
-        $this->container['use_signal_contract'] = $use_signal_contract;
+        $this->container['use_signal_contract'] = $this->held('use_signal_contract', $use_signal_contract);
 
         return $this;
     }
@@ -4062,7 +4557,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalQuantity(): ?bool
     {
-        return $this->container['use_signal_quantity'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_quantity'] ?? null);
     }
 
     /**
@@ -4078,7 +4573,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_quantity)) {
             throw new InvalidArgumentException('non-nullable use_signal_quantity cannot be null');
         }
-        $this->container['use_signal_quantity'] = $use_signal_quantity;
+        $this->container['use_signal_quantity'] = $this->held('use_signal_quantity', $use_signal_quantity);
 
         return $this;
     }
@@ -4090,7 +4585,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalTakeProfit(): ?bool
     {
-        return $this->container['use_signal_take_profit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_take_profit'] ?? null);
     }
 
     /**
@@ -4106,7 +4601,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_take_profit)) {
             throw new InvalidArgumentException('non-nullable use_signal_take_profit cannot be null');
         }
-        $this->container['use_signal_take_profit'] = $use_signal_take_profit;
+        $this->container['use_signal_take_profit'] = $this->held('use_signal_take_profit', $use_signal_take_profit);
 
         return $this;
     }
@@ -4118,7 +4613,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalStopLoss(): ?bool
     {
-        return $this->container['use_signal_stop_loss'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_stop_loss'] ?? null);
     }
 
     /**
@@ -4134,7 +4629,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_stop_loss)) {
             throw new InvalidArgumentException('non-nullable use_signal_stop_loss cannot be null');
         }
-        $this->container['use_signal_stop_loss'] = $use_signal_stop_loss;
+        $this->container['use_signal_stop_loss'] = $this->held('use_signal_stop_loss', $use_signal_stop_loss);
 
         return $this;
     }
@@ -4146,7 +4641,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryOrderType(): ?bool
     {
-        return $this->container['use_signal_entry_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_order_type'] ?? null);
     }
 
     /**
@@ -4162,7 +4657,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_order_type)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_order_type cannot be null');
         }
-        $this->container['use_signal_entry_order_type'] = $use_signal_entry_order_type;
+        $this->container['use_signal_entry_order_type'] = $this->held('use_signal_entry_order_type', $use_signal_entry_order_type);
 
         return $this;
     }
@@ -4174,7 +4669,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitOrderType(): ?bool
     {
-        return $this->container['use_signal_exit_order_type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_order_type'] ?? null);
     }
 
     /**
@@ -4190,7 +4685,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_order_type)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_order_type cannot be null');
         }
-        $this->container['use_signal_exit_order_type'] = $use_signal_exit_order_type;
+        $this->container['use_signal_exit_order_type'] = $this->held('use_signal_exit_order_type', $use_signal_exit_order_type);
 
         return $this;
     }
@@ -4202,7 +4697,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryTimeInForce(): ?bool
     {
-        return $this->container['use_signal_entry_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_time_in_force'] ?? null);
     }
 
     /**
@@ -4218,7 +4713,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_time_in_force)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_time_in_force cannot be null');
         }
-        $this->container['use_signal_entry_time_in_force'] = $use_signal_entry_time_in_force;
+        $this->container['use_signal_entry_time_in_force'] = $this->held('use_signal_entry_time_in_force', $use_signal_entry_time_in_force);
 
         return $this;
     }
@@ -4230,7 +4725,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitTimeInForce(): ?bool
     {
-        return $this->container['use_signal_exit_time_in_force'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_time_in_force'] ?? null);
     }
 
     /**
@@ -4246,7 +4741,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_time_in_force)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_time_in_force cannot be null');
         }
-        $this->container['use_signal_exit_time_in_force'] = $use_signal_exit_time_in_force;
+        $this->container['use_signal_exit_time_in_force'] = $this->held('use_signal_exit_time_in_force', $use_signal_exit_time_in_force);
 
         return $this;
     }
@@ -4258,7 +4753,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalEntryPrice(): ?bool
     {
-        return $this->container['use_signal_entry_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_entry_price'] ?? null);
     }
 
     /**
@@ -4274,7 +4769,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_entry_price)) {
             throw new InvalidArgumentException('non-nullable use_signal_entry_price cannot be null');
         }
-        $this->container['use_signal_entry_price'] = $use_signal_entry_price;
+        $this->container['use_signal_entry_price'] = $this->held('use_signal_entry_price', $use_signal_entry_price);
 
         return $this;
     }
@@ -4286,7 +4781,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getUseSignalExitPrice(): ?bool
     {
-        return $this->container['use_signal_exit_price'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['use_signal_exit_price'] ?? null);
     }
 
     /**
@@ -4302,7 +4797,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($use_signal_exit_price)) {
             throw new InvalidArgumentException('non-nullable use_signal_exit_price cannot be null');
         }
-        $this->container['use_signal_exit_price'] = $use_signal_exit_price;
+        $this->container['use_signal_exit_price'] = $this->held('use_signal_exit_price', $use_signal_exit_price);
 
         return $this;
     }
@@ -4314,7 +4809,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getDescription(): ?string
     {
-        return $this->container['description'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['description'] ?? null);
     }
 
     /**
@@ -4337,7 +4832,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['description'] = $description;
+        $this->container['description'] = $this->held('description', $description);
 
         return $this;
     }
@@ -4349,7 +4844,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getStyle(): ?\TradersPost\Model\StrategyStyle
     {
-        return $this->container['style'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['style'] ?? null);
     }
 
     /**
@@ -4372,7 +4867,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['style'] = $style;
+        $this->container['style'] = $this->held('style', $style);
 
         return $this;
     }
@@ -4384,7 +4879,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowAutoSubmit(): ?bool
     {
-        return $this->container['allow_auto_submit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_auto_submit'] ?? null);
     }
 
     /**
@@ -4400,7 +4895,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_auto_submit)) {
             throw new InvalidArgumentException('non-nullable allow_auto_submit cannot be null');
         }
-        $this->container['allow_auto_submit'] = $allow_auto_submit;
+        $this->container['allow_auto_submit'] = $this->held('allow_auto_submit', $allow_auto_submit);
 
         return $this;
     }
@@ -4412,7 +4907,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowLiveTrading(): ?bool
     {
-        return $this->container['allow_live_trading'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_live_trading'] ?? null);
     }
 
     /**
@@ -4428,7 +4923,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_live_trading)) {
             throw new InvalidArgumentException('non-nullable allow_live_trading cannot be null');
         }
-        $this->container['allow_live_trading'] = $allow_live_trading;
+        $this->container['allow_live_trading'] = $this->held('allow_live_trading', $allow_live_trading);
 
         return $this;
     }
@@ -4440,7 +4935,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowBatchSignals(): ?bool
     {
-        return $this->container['allow_batch_signals'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_batch_signals'] ?? null);
     }
 
     /**
@@ -4456,7 +4951,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_batch_signals)) {
             throw new InvalidArgumentException('non-nullable allow_batch_signals cannot be null');
         }
-        $this->container['allow_batch_signals'] = $allow_batch_signals;
+        $this->container['allow_batch_signals'] = $this->held('allow_batch_signals', $allow_batch_signals);
 
         return $this;
     }
@@ -4468,7 +4963,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowAnyTicker(): ?bool
     {
-        return $this->container['allow_any_ticker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_any_ticker'] ?? null);
     }
 
     /**
@@ -4484,7 +4979,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($allow_any_ticker)) {
             throw new InvalidArgumentException('non-nullable allow_any_ticker cannot be null');
         }
-        $this->container['allow_any_ticker'] = $allow_any_ticker;
+        $this->container['allow_any_ticker'] = $this->held('allow_any_ticker', $allow_any_ticker);
 
         return $this;
     }
@@ -4496,7 +4991,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getTickers(): ?array
     {
-        return $this->container['tickers'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['tickers'] ?? null);
     }
 
     /**
@@ -4519,7 +5014,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['tickers'] = $tickers;
+        $this->container['tickers'] = $this->held('tickers', $tickers);
 
         return $this;
     }
@@ -4531,7 +5026,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getAllowedSender(): ?\TradersPost\Model\AllowedSender
     {
-        return $this->container['allowed_sender'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allowed_sender'] ?? null);
     }
 
     /**
@@ -4554,7 +5049,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['allowed_sender'] = $allowed_sender;
+        $this->container['allowed_sender'] = $this->held('allowed_sender', $allowed_sender);
 
         return $this;
     }
@@ -4566,7 +5061,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getLimitToIpAddresses(): ?array
     {
-        return $this->container['limit_to_ip_addresses'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['limit_to_ip_addresses'] ?? null);
     }
 
     /**
@@ -4589,7 +5084,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['limit_to_ip_addresses'] = $limit_to_ip_addresses;
+        $this->container['limit_to_ip_addresses'] = $this->held('limit_to_ip_addresses', $limit_to_ip_addresses);
 
         return $this;
     }
@@ -4601,7 +5096,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getNotificationsChoice(): ?\TradersPost\Model\NotificationChoice
     {
-        return $this->container['notifications_choice'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['notifications_choice'] ?? null);
     }
 
     /**
@@ -4624,7 +5119,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['notifications_choice'] = $notifications_choice;
+        $this->container['notifications_choice'] = $this->held('notifications_choice', $notifications_choice);
 
         return $this;
     }
@@ -4636,7 +5131,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEmailsToNotify(): ?array
     {
-        return $this->container['emails_to_notify'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['emails_to_notify'] ?? null);
     }
 
     /**
@@ -4659,7 +5154,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['emails_to_notify'] = $emails_to_notify;
+        $this->container['emails_to_notify'] = $this->held('emails_to_notify', $emails_to_notify);
 
         return $this;
     }
@@ -4671,7 +5166,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getDefaults(): ?bool
     {
-        return $this->container['defaults'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['defaults'] ?? null);
     }
 
     /**
@@ -4687,7 +5182,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($defaults)) {
             throw new InvalidArgumentException('non-nullable defaults cannot be null');
         }
-        $this->container['defaults'] = $defaults;
+        $this->container['defaults'] = $this->held('defaults', $defaults);
 
         return $this;
     }
@@ -4699,7 +5194,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -4722,7 +5217,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
             throw new InvalidArgumentException("invalid value for \$name when calling CreateStrategyInput., must conform to the pattern /\\S/.");
         }
 
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -4734,7 +5229,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getEnabled(): ?bool
     {
-        return $this->container['enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['enabled'] ?? null);
     }
 
     /**
@@ -4750,7 +5245,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($enabled)) {
             throw new InvalidArgumentException('non-nullable enabled cannot be null');
         }
-        $this->container['enabled'] = $enabled;
+        $this->container['enabled'] = $this->held('enabled', $enabled);
 
         return $this;
     }
@@ -4776,7 +5271,7 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -4787,12 +5282,12 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -4821,15 +5316,60 @@ class CreateStrategyInput implements ModelInterface, ArrayAccess, JsonSerializab
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

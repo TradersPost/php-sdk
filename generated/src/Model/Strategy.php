@@ -371,7 +371,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -423,26 +423,126 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         ?\DateTime $updatedAt = null,
         ?string $appUrl = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['owned'] = $owned;
-        $this->container['name'] = $name;
-        $this->container['description'] = $description;
-        $this->container['style'] = $style;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['enabled'] = $enabled;
-        $this->container['published'] = $published;
-        $this->container['defaults'] = $defaults;
-        $this->container['allow_auto_submit'] = $allowAutoSubmit;
-        $this->container['allow_live_trading'] = $allowLiveTrading;
-        $this->container['allow_any_ticker'] = $allowAnyTicker;
-        $this->container['tickers'] = $tickers;
-        $this->container['allow_batch_signals'] = $allowBatchSignals;
-        $this->container['trade_locking_enabled'] = $tradeLockingEnabled;
-        $this->container['webhook'] = $webhook;
-        $this->container['trade_configuration'] = $tradeConfiguration;
-        $this->container['created_at'] = $createdAt;
-        $this->container['updated_at'] = $updatedAt;
-        $this->container['app_url'] = $appUrl;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['owned'] = null;
+
+        if ($owned !== null) {
+            $this->setOwned($owned);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['description'] = null;
+
+        if ($description !== null) {
+            $this->setDescription($description);
+        }
+
+        $this->container['style'] = null;
+
+        if ($style !== null) {
+            $this->setStyle($style);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['enabled'] = null;
+
+        if ($enabled !== null) {
+            $this->setEnabled($enabled);
+        }
+
+        $this->container['published'] = null;
+
+        if ($published !== null) {
+            $this->setPublished($published);
+        }
+
+        $this->container['defaults'] = null;
+
+        if ($defaults !== null) {
+            $this->setDefaults($defaults);
+        }
+
+        $this->container['allow_auto_submit'] = null;
+
+        if ($allowAutoSubmit !== null) {
+            $this->setAllowAutoSubmit($allowAutoSubmit);
+        }
+
+        $this->container['allow_live_trading'] = null;
+
+        if ($allowLiveTrading !== null) {
+            $this->setAllowLiveTrading($allowLiveTrading);
+        }
+
+        $this->container['allow_any_ticker'] = null;
+
+        if ($allowAnyTicker !== null) {
+            $this->setAllowAnyTicker($allowAnyTicker);
+        }
+
+        $this->container['tickers'] = null;
+
+        if ($tickers !== null) {
+            $this->setTickers($tickers);
+        }
+
+        $this->container['allow_batch_signals'] = null;
+
+        if ($allowBatchSignals !== null) {
+            $this->setAllowBatchSignals($allowBatchSignals);
+        }
+
+        $this->container['trade_locking_enabled'] = null;
+
+        if ($tradeLockingEnabled !== null) {
+            $this->setTradeLockingEnabled($tradeLockingEnabled);
+        }
+
+        $this->container['webhook'] = null;
+
+        if ($webhook !== null) {
+            $this->setWebhook($webhook);
+        }
+
+        $this->container['trade_configuration'] = null;
+
+        if ($tradeConfiguration !== null) {
+            $this->setTradeConfiguration($tradeConfiguration);
+        }
+
+        $this->container['created_at'] = null;
+
+        if ($createdAt !== null) {
+            $this->setCreatedAt($createdAt);
+        }
+
+        $this->container['updated_at'] = null;
+
+        if ($updatedAt !== null) {
+            $this->setUpdatedAt($updatedAt);
+        }
+
+        $this->container['app_url'] = null;
+
+        if ($appUrl !== null) {
+            $this->setAppUrl($appUrl);
+        }
+
     }
 
     /**
@@ -531,7 +631,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -547,7 +647,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -559,7 +659,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getOwned(): ?bool
     {
-        return $this->container['owned'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['owned'] ?? null);
     }
 
     /**
@@ -575,7 +675,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($owned)) {
             throw new InvalidArgumentException('non-nullable owned cannot be null');
         }
-        $this->container['owned'] = $owned;
+        $this->container['owned'] = $this->held('owned', $owned);
 
         return $this;
     }
@@ -587,7 +687,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -603,7 +703,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -615,7 +715,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDescription(): ?string
     {
-        return $this->container['description'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['description'] ?? null);
     }
 
     /**
@@ -638,7 +738,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['description'] = $description;
+        $this->container['description'] = $this->held('description', $description);
 
         return $this;
     }
@@ -650,7 +750,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStyle(): ?\TradersPost\Model\StrategyStyle
     {
-        return $this->container['style'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['style'] ?? null);
     }
 
     /**
@@ -666,7 +766,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($style)) {
             throw new InvalidArgumentException('non-nullable style cannot be null');
         }
-        $this->container['style'] = $style;
+        $this->container['style'] = $this->held('style', $style);
 
         return $this;
     }
@@ -678,7 +778,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetClass(): ?\TradersPost\Model\AssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -694,7 +794,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -706,7 +806,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getEnabled(): ?bool
     {
-        return $this->container['enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['enabled'] ?? null);
     }
 
     /**
@@ -722,7 +822,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($enabled)) {
             throw new InvalidArgumentException('non-nullable enabled cannot be null');
         }
-        $this->container['enabled'] = $enabled;
+        $this->container['enabled'] = $this->held('enabled', $enabled);
 
         return $this;
     }
@@ -734,7 +834,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getPublished(): ?bool
     {
-        return $this->container['published'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['published'] ?? null);
     }
 
     /**
@@ -757,7 +857,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['published'] = $published;
+        $this->container['published'] = $this->held('published', $published);
 
         return $this;
     }
@@ -769,7 +869,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDefaults(): ?bool
     {
-        return $this->container['defaults'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['defaults'] ?? null);
     }
 
     /**
@@ -792,7 +892,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['defaults'] = $defaults;
+        $this->container['defaults'] = $this->held('defaults', $defaults);
 
         return $this;
     }
@@ -804,7 +904,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAllowAutoSubmit(): ?bool
     {
-        return $this->container['allow_auto_submit'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_auto_submit'] ?? null);
     }
 
     /**
@@ -820,7 +920,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($allow_auto_submit)) {
             throw new InvalidArgumentException('non-nullable allow_auto_submit cannot be null');
         }
-        $this->container['allow_auto_submit'] = $allow_auto_submit;
+        $this->container['allow_auto_submit'] = $this->held('allow_auto_submit', $allow_auto_submit);
 
         return $this;
     }
@@ -832,7 +932,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAllowLiveTrading(): ?bool
     {
-        return $this->container['allow_live_trading'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_live_trading'] ?? null);
     }
 
     /**
@@ -848,7 +948,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($allow_live_trading)) {
             throw new InvalidArgumentException('non-nullable allow_live_trading cannot be null');
         }
-        $this->container['allow_live_trading'] = $allow_live_trading;
+        $this->container['allow_live_trading'] = $this->held('allow_live_trading', $allow_live_trading);
 
         return $this;
     }
@@ -860,7 +960,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAllowAnyTicker(): ?bool
     {
-        return $this->container['allow_any_ticker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_any_ticker'] ?? null);
     }
 
     /**
@@ -876,7 +976,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($allow_any_ticker)) {
             throw new InvalidArgumentException('non-nullable allow_any_ticker cannot be null');
         }
-        $this->container['allow_any_ticker'] = $allow_any_ticker;
+        $this->container['allow_any_ticker'] = $this->held('allow_any_ticker', $allow_any_ticker);
 
         return $this;
     }
@@ -888,7 +988,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTickers(): ?array
     {
-        return $this->container['tickers'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['tickers'] ?? null);
     }
 
     /**
@@ -904,7 +1004,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($tickers)) {
             throw new InvalidArgumentException('non-nullable tickers cannot be null');
         }
-        $this->container['tickers'] = $tickers;
+        $this->container['tickers'] = $this->held('tickers', $tickers);
 
         return $this;
     }
@@ -916,7 +1016,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAllowBatchSignals(): ?bool
     {
-        return $this->container['allow_batch_signals'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['allow_batch_signals'] ?? null);
     }
 
     /**
@@ -939,7 +1039,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['allow_batch_signals'] = $allow_batch_signals;
+        $this->container['allow_batch_signals'] = $this->held('allow_batch_signals', $allow_batch_signals);
 
         return $this;
     }
@@ -951,7 +1051,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTradeLockingEnabled(): ?bool
     {
-        return $this->container['trade_locking_enabled'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trade_locking_enabled'] ?? null);
     }
 
     /**
@@ -974,7 +1074,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trade_locking_enabled'] = $trade_locking_enabled;
+        $this->container['trade_locking_enabled'] = $this->held('trade_locking_enabled', $trade_locking_enabled);
 
         return $this;
     }
@@ -986,7 +1086,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getWebhook(): ?\TradersPost\Model\Webhook
     {
-        return $this->container['webhook'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['webhook'] ?? null);
     }
 
     /**
@@ -1009,7 +1109,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['webhook'] = $webhook;
+        $this->container['webhook'] = $this->held('webhook', $webhook);
 
         return $this;
     }
@@ -1021,7 +1121,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTradeConfiguration(): ?\TradersPost\Model\TradeConfiguration
     {
-        return $this->container['trade_configuration'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['trade_configuration'] ?? null);
     }
 
     /**
@@ -1044,7 +1144,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['trade_configuration'] = $trade_configuration;
+        $this->container['trade_configuration'] = $this->held('trade_configuration', $trade_configuration);
 
         return $this;
     }
@@ -1056,7 +1156,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCreatedAt(): ?\DateTime
     {
-        return $this->container['created_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['created_at'] ?? null);
     }
 
     /**
@@ -1072,7 +1172,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($created_at)) {
             throw new InvalidArgumentException('non-nullable created_at cannot be null');
         }
-        $this->container['created_at'] = $created_at;
+        $this->container['created_at'] = $this->held('created_at', $created_at);
 
         return $this;
     }
@@ -1084,7 +1184,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getUpdatedAt(): ?\DateTime
     {
-        return $this->container['updated_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['updated_at'] ?? null);
     }
 
     /**
@@ -1100,7 +1200,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($updated_at)) {
             throw new InvalidArgumentException('non-nullable updated_at cannot be null');
         }
-        $this->container['updated_at'] = $updated_at;
+        $this->container['updated_at'] = $this->held('updated_at', $updated_at);
 
         return $this;
     }
@@ -1112,7 +1212,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAppUrl(): ?string
     {
-        return $this->container['app_url'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['app_url'] ?? null);
     }
 
     /**
@@ -1128,7 +1228,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($app_url)) {
             throw new InvalidArgumentException('non-nullable app_url cannot be null');
         }
-        $this->container['app_url'] = $app_url;
+        $this->container['app_url'] = $this->held('app_url', $app_url);
 
         return $this;
     }
@@ -1154,7 +1254,7 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -1165,12 +1265,12 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -1199,15 +1299,60 @@ class Strategy implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

@@ -353,7 +353,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -399,23 +399,108 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         ?string $logId = null,
         ?array $requiredScopes = null
     ) {
-        $this->container['type'] = $type;
-        $this->container['title'] = $title;
-        $this->container['status'] = $status;
-        $this->container['code'] = $code;
-        $this->container['detail'] = $detail;
-        $this->container['request_id'] = $requestId;
-        $this->container['docs_url'] = $docsUrl;
-        $this->container['errors'] = $errors;
-        $this->container['kind'] = $kind;
-        $this->container['broker'] = $broker;
-        $this->container['broker_status'] = $brokerStatus;
-        $this->container['broker_status_text'] = $brokerStatusText;
-        $this->container['next_step'] = $nextStep;
-        $this->container['support_email'] = $supportEmail;
-        $this->container['connection_id'] = $connectionId;
-        $this->container['log_id'] = $logId;
-        $this->container['required_scopes'] = $requiredScopes;
+        $this->container['type'] = null;
+
+        if ($type !== null) {
+            $this->setType($type);
+        }
+
+        $this->container['title'] = null;
+
+        if ($title !== null) {
+            $this->setTitle($title);
+        }
+
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['code'] = null;
+
+        if ($code !== null) {
+            $this->setCode($code);
+        }
+
+        $this->container['detail'] = null;
+
+        if ($detail !== null) {
+            $this->setDetail($detail);
+        }
+
+        $this->container['request_id'] = null;
+
+        if ($requestId !== null) {
+            $this->setRequestId($requestId);
+        }
+
+        $this->container['docs_url'] = null;
+
+        if ($docsUrl !== null) {
+            $this->setDocsUrl($docsUrl);
+        }
+
+        $this->container['errors'] = null;
+
+        if ($errors !== null) {
+            $this->setErrors($errors);
+        }
+
+        $this->container['kind'] = null;
+
+        if ($kind !== null) {
+            $this->setKind($kind);
+        }
+
+        $this->container['broker'] = null;
+
+        if ($broker !== null) {
+            $this->setBroker($broker);
+        }
+
+        $this->container['broker_status'] = null;
+
+        if ($brokerStatus !== null) {
+            $this->setBrokerStatus($brokerStatus);
+        }
+
+        $this->container['broker_status_text'] = null;
+
+        if ($brokerStatusText !== null) {
+            $this->setBrokerStatusText($brokerStatusText);
+        }
+
+        $this->container['next_step'] = null;
+
+        if ($nextStep !== null) {
+            $this->setNextStep($nextStep);
+        }
+
+        $this->container['support_email'] = null;
+
+        if ($supportEmail !== null) {
+            $this->setSupportEmail($supportEmail);
+        }
+
+        $this->container['connection_id'] = null;
+
+        if ($connectionId !== null) {
+            $this->setConnectionId($connectionId);
+        }
+
+        $this->container['log_id'] = null;
+
+        if ($logId !== null) {
+            $this->setLogId($logId);
+        }
+
+        $this->container['required_scopes'] = null;
+
+        if ($requiredScopes !== null) {
+            $this->setRequiredScopes($requiredScopes);
+        }
+
     }
 
     /**
@@ -456,7 +541,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getType(): ?string
     {
-        return $this->container['type'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['type'] ?? null);
     }
 
     /**
@@ -472,7 +557,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($type)) {
             throw new InvalidArgumentException('non-nullable type cannot be null');
         }
-        $this->container['type'] = $type;
+        $this->container['type'] = $this->held('type', $type);
 
         return $this;
     }
@@ -484,7 +569,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getTitle(): ?string
     {
-        return $this->container['title'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['title'] ?? null);
     }
 
     /**
@@ -500,7 +585,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($title)) {
             throw new InvalidArgumentException('non-nullable title cannot be null');
         }
-        $this->container['title'] = $title;
+        $this->container['title'] = $this->held('title', $title);
 
         return $this;
     }
@@ -512,7 +597,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?int
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -528,7 +613,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -540,7 +625,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getCode(): ?string
     {
-        return $this->container['code'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['code'] ?? null);
     }
 
     /**
@@ -556,7 +641,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($code)) {
             throw new InvalidArgumentException('non-nullable code cannot be null');
         }
-        $this->container['code'] = $code;
+        $this->container['code'] = $this->held('code', $code);
 
         return $this;
     }
@@ -568,7 +653,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDetail(): ?string
     {
-        return $this->container['detail'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['detail'] ?? null);
     }
 
     /**
@@ -584,7 +669,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($detail)) {
             throw new InvalidArgumentException('non-nullable detail cannot be null');
         }
-        $this->container['detail'] = $detail;
+        $this->container['detail'] = $this->held('detail', $detail);
 
         return $this;
     }
@@ -596,7 +681,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRequestId(): ?string
     {
-        return $this->container['request_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['request_id'] ?? null);
     }
 
     /**
@@ -612,7 +697,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($request_id)) {
             throw new InvalidArgumentException('non-nullable request_id cannot be null');
         }
-        $this->container['request_id'] = $request_id;
+        $this->container['request_id'] = $this->held('request_id', $request_id);
 
         return $this;
     }
@@ -624,7 +709,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getDocsUrl(): ?string
     {
-        return $this->container['docs_url'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['docs_url'] ?? null);
     }
 
     /**
@@ -640,7 +725,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($docs_url)) {
             throw new InvalidArgumentException('non-nullable docs_url cannot be null');
         }
-        $this->container['docs_url'] = $docs_url;
+        $this->container['docs_url'] = $this->held('docs_url', $docs_url);
 
         return $this;
     }
@@ -652,7 +737,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getErrors(): ?array
     {
-        return $this->container['errors'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['errors'] ?? null);
     }
 
     /**
@@ -668,7 +753,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($errors)) {
             throw new InvalidArgumentException('non-nullable errors cannot be null');
         }
-        $this->container['errors'] = $errors;
+        $this->container['errors'] = $this->held('errors', $errors);
 
         return $this;
     }
@@ -680,7 +765,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getKind(): ?\TradersPost\Model\BrokerFailureKind
     {
-        return $this->container['kind'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['kind'] ?? null);
     }
 
     /**
@@ -696,7 +781,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($kind)) {
             throw new InvalidArgumentException('non-nullable kind cannot be null');
         }
-        $this->container['kind'] = $kind;
+        $this->container['kind'] = $this->held('kind', $kind);
 
         return $this;
     }
@@ -708,7 +793,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBroker(): ?string
     {
-        return $this->container['broker'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker'] ?? null);
     }
 
     /**
@@ -724,7 +809,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($broker)) {
             throw new InvalidArgumentException('non-nullable broker cannot be null');
         }
-        $this->container['broker'] = $broker;
+        $this->container['broker'] = $this->held('broker', $broker);
 
         return $this;
     }
@@ -736,7 +821,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBrokerStatus(): ?int
     {
-        return $this->container['broker_status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker_status'] ?? null);
     }
 
     /**
@@ -759,7 +844,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['broker_status'] = $broker_status;
+        $this->container['broker_status'] = $this->held('broker_status', $broker_status);
 
         return $this;
     }
@@ -771,7 +856,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBrokerStatusText(): ?string
     {
-        return $this->container['broker_status_text'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['broker_status_text'] ?? null);
     }
 
     /**
@@ -794,7 +879,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['broker_status_text'] = $broker_status_text;
+        $this->container['broker_status_text'] = $this->held('broker_status_text', $broker_status_text);
 
         return $this;
     }
@@ -806,7 +891,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNextStep(): ?\TradersPost\Model\BrokerFailureNextStep
     {
-        return $this->container['next_step'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next_step'] ?? null);
     }
 
     /**
@@ -822,7 +907,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($next_step)) {
             throw new InvalidArgumentException('non-nullable next_step cannot be null');
         }
-        $this->container['next_step'] = $next_step;
+        $this->container['next_step'] = $this->held('next_step', $next_step);
 
         return $this;
     }
@@ -834,7 +919,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSupportEmail(): ?string
     {
-        return $this->container['support_email'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['support_email'] ?? null);
     }
 
     /**
@@ -857,7 +942,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['support_email'] = $support_email;
+        $this->container['support_email'] = $this->held('support_email', $support_email);
 
         return $this;
     }
@@ -869,7 +954,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getConnectionId(): ?string
     {
-        return $this->container['connection_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connection_id'] ?? null);
     }
 
     /**
@@ -892,7 +977,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['connection_id'] = $connection_id;
+        $this->container['connection_id'] = $this->held('connection_id', $connection_id);
 
         return $this;
     }
@@ -904,7 +989,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLogId(): ?string
     {
-        return $this->container['log_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['log_id'] ?? null);
     }
 
     /**
@@ -927,7 +1012,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['log_id'] = $log_id;
+        $this->container['log_id'] = $this->held('log_id', $log_id);
 
         return $this;
     }
@@ -939,7 +1024,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getRequiredScopes(): ?array
     {
-        return $this->container['required_scopes'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['required_scopes'] ?? null);
     }
 
     /**
@@ -955,7 +1040,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($required_scopes)) {
             throw new InvalidArgumentException('non-nullable required_scopes cannot be null');
         }
-        $this->container['required_scopes'] = $required_scopes;
+        $this->container['required_scopes'] = $this->held('required_scopes', $required_scopes);
 
         return $this;
     }
@@ -981,7 +1066,7 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -992,12 +1077,12 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -1026,15 +1111,60 @@ class Problem implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

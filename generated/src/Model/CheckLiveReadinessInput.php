@@ -263,7 +263,7 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -279,8 +279,18 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
         ?string $connectionId = null,
         ?string $connectionAccountId = null
     ) {
-        $this->container['connection_id'] = $connectionId;
-        $this->container['connection_account_id'] = $connectionAccountId;
+        $this->container['connection_id'] = null;
+
+        if ($connectionId !== null) {
+            $this->setConnectionId($connectionId);
+        }
+
+        $this->container['connection_account_id'] = null;
+
+        if ($connectionAccountId !== null) {
+            $this->setConnectionAccountId($connectionAccountId);
+        }
+
     }
 
     /**
@@ -317,7 +327,7 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getConnectionId(): ?string
     {
-        return $this->container['connection_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connection_id'] ?? null);
     }
 
     /**
@@ -345,7 +355,7 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException("invalid value for \$connection_id when calling CheckLiveReadinessInput., must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
 
-        $this->container['connection_id'] = $connection_id;
+        $this->container['connection_id'] = $this->held('connection_id', $connection_id);
 
         return $this;
     }
@@ -357,7 +367,7 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
      */
     public function getConnectionAccountId(): ?string
     {
-        return $this->container['connection_account_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connection_account_id'] ?? null);
     }
 
     /**
@@ -385,7 +395,7 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
             throw new InvalidArgumentException("invalid value for \$connection_account_id when calling CheckLiveReadinessInput., must conform to the pattern /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.");
         }
 
-        $this->container['connection_account_id'] = $connection_account_id;
+        $this->container['connection_account_id'] = $this->held('connection_account_id', $connection_account_id);
 
         return $this;
     }
@@ -411,7 +421,7 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -422,12 +432,12 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -456,15 +466,60 @@ class CheckLiveReadinessInput implements ModelInterface, ArrayAccess, JsonSerial
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

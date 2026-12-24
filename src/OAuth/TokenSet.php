@@ -5,14 +5,21 @@ declare(strict_types=1);
 namespace TradersPost\OAuth;
 
 use DateTimeImmutable;
+use TradersPost\Internal\Hidden;
 
 /**
  * What the token endpoint gives: store it, and use `$accessToken` as the token of the `Client`. Printing the object (`print_r`,
  * `var_dump`, string conversion, `json_encode`) never shows the tokens. To keep it between requests, store the access token, the refresh
  * token, `expiresAt` and `scopes` yourself and make it again with the constructor.
+ *
+ * @property-read string $accessToken
+ * @property-read string|null $refreshToken
  */
 final class TokenSet implements \JsonSerializable
 {
+    private readonly Hidden $access;
+    private readonly ?Hidden $refresh;
+
     /**
      * @param string               $tokenType    what the server said, `Bearer` when it said nothing
      * @param string|null          $refreshToken renews the access token; it is replaced at each renewal, so store the new one; null when the grant has none
@@ -21,13 +28,35 @@ final class TokenSet implements \JsonSerializable
      */
     public function __construct(
         #[\SensitiveParameter]
-        public readonly string $accessToken,
+        string $accessToken,
         public readonly string $tokenType = 'Bearer',
         #[\SensitiveParameter]
-        public readonly ?string $refreshToken = null,
+        ?string $refreshToken = null,
         public readonly array $scopes = [],
         public readonly ?DateTimeImmutable $expiresAt = null,
     ) {
+        $this->access = Hidden::of($accessToken);
+        $this->refresh = $refreshToken === null ? null : Hidden::of($refreshToken);
+    }
+
+    /** The secret is read as a property, and is none: no dumper, array cast or `var_export` finds it. */
+    public function __get(string $name): mixed
+    {
+        return match ($name) {
+            'accessToken' => $this->access->reveal(),
+            'refreshToken' => $this->refresh?->reveal(),
+            default => throw new \Error('Undefined property: ' . self::class . '::$' . $name),
+        };
+    }
+
+    public function __isset(string $name): bool
+    {
+        return $name === 'accessToken' || ($name === 'refreshToken' && $this->refresh !== null);
+    }
+
+    public function __set(string $name, #[\SensitiveParameter] mixed $value): void
+    {
+        throw new \Error('Cannot modify ' . self::class . '::$' . $name);
     }
 
     /**

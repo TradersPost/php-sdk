@@ -8,6 +8,7 @@ use PHPUnit\Framework\TestCase;
 use TradersPost\Model\OrderStatus;
 use TradersPost\Model\PositionSide;
 use TradersPost\Streaming\Endpoint;
+use TradersPost\Streaming\Message\AccessChanged;
 use TradersPost\Streaming\Message\AccountStatus;
 use TradersPost\Streaming\Message\ErrorMessage;
 use TradersPost\Streaming\Message\Hello;
@@ -135,6 +136,14 @@ final class TypedMessageTest extends TestCase
                 self::assertSame($entry['frame']['data']['limit_price'], $message->toOrder()->getLimitPrice());
             }
         }
+    }
+
+    public function testTheGrantVersionOfAChangeOfAccessIsTheIntegerTheGatewaySends(): void
+    {
+        $message = MessageFactory::make(Endpoint::Trading, ['type' => 'access.changed', 'ts' => '2026-01-02T15:04:05.482Z', 'added' => [], 'removed' => [], 'grant_version' => 7]);
+
+        self::assertInstanceOf(AccessChanged::class, $message);
+        self::assertSame(7, $message->grantVersion());
     }
 
     public function testSnapshotsHoldTheModelsOfTheirStream(): void

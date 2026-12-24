@@ -25,7 +25,7 @@ final class Outcome
      *
      * @throws TradersPostException when the answer is not that model
      */
-    public static function model(mixed $answer, string $class): object
+    public static function model(#[\SensitiveParameter] mixed $answer, string $class): object
     {
         if (! $answer instanceof $class) {
             throw Guard::unreadable('The API answered something else than the ' . $class . ' it should have.');

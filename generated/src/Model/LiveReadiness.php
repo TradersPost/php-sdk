@@ -311,7 +311,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -343,16 +343,66 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\LiveAccount $liveAccount = null,
         ?array $next = null
     ) {
-        $this->container['ready'] = $ready;
-        $this->container['blockers'] = $blockers;
-        $this->container['warnings'] = $warnings;
-        $this->container['connection_id'] = $connectionId;
-        $this->container['connection_account_id'] = $connectionAccountId;
-        $this->container['sizing'] = $sizing;
-        $this->container['asset_support'] = $assetSupport;
-        $this->container['market_hours'] = $marketHours;
-        $this->container['live_account'] = $liveAccount;
-        $this->container['next'] = $next;
+        $this->container['ready'] = null;
+
+        if ($ready !== null) {
+            $this->setReady($ready);
+        }
+
+        $this->container['blockers'] = null;
+
+        if ($blockers !== null) {
+            $this->setBlockers($blockers);
+        }
+
+        $this->container['warnings'] = null;
+
+        if ($warnings !== null) {
+            $this->setWarnings($warnings);
+        }
+
+        $this->container['connection_id'] = null;
+
+        if ($connectionId !== null) {
+            $this->setConnectionId($connectionId);
+        }
+
+        $this->container['connection_account_id'] = null;
+
+        if ($connectionAccountId !== null) {
+            $this->setConnectionAccountId($connectionAccountId);
+        }
+
+        $this->container['sizing'] = null;
+
+        if ($sizing !== null) {
+            $this->setSizing($sizing);
+        }
+
+        $this->container['asset_support'] = null;
+
+        if ($assetSupport !== null) {
+            $this->setAssetSupport($assetSupport);
+        }
+
+        $this->container['market_hours'] = null;
+
+        if ($marketHours !== null) {
+            $this->setMarketHours($marketHours);
+        }
+
+        $this->container['live_account'] = null;
+
+        if ($liveAccount !== null) {
+            $this->setLiveAccount($liveAccount);
+        }
+
+        $this->container['next'] = null;
+
+        if ($next !== null) {
+            $this->setNext($next);
+        }
+
     }
 
     /**
@@ -411,7 +461,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getReady(): ?bool
     {
-        return $this->container['ready'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ready'] ?? null);
     }
 
     /**
@@ -427,7 +477,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($ready)) {
             throw new InvalidArgumentException('non-nullable ready cannot be null');
         }
-        $this->container['ready'] = $ready;
+        $this->container['ready'] = $this->held('ready', $ready);
 
         return $this;
     }
@@ -439,7 +489,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBlockers(): ?array
     {
-        return $this->container['blockers'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['blockers'] ?? null);
     }
 
     /**
@@ -455,7 +505,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($blockers)) {
             throw new InvalidArgumentException('non-nullable blockers cannot be null');
         }
-        $this->container['blockers'] = $blockers;
+        $this->container['blockers'] = $this->held('blockers', $blockers);
 
         return $this;
     }
@@ -467,7 +517,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getWarnings(): ?array
     {
-        return $this->container['warnings'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['warnings'] ?? null);
     }
 
     /**
@@ -483,7 +533,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($warnings)) {
             throw new InvalidArgumentException('non-nullable warnings cannot be null');
         }
-        $this->container['warnings'] = $warnings;
+        $this->container['warnings'] = $this->held('warnings', $warnings);
 
         return $this;
     }
@@ -495,7 +545,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getConnectionId(): ?string
     {
-        return $this->container['connection_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connection_id'] ?? null);
     }
 
     /**
@@ -511,7 +561,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($connection_id)) {
             throw new InvalidArgumentException('non-nullable connection_id cannot be null');
         }
-        $this->container['connection_id'] = $connection_id;
+        $this->container['connection_id'] = $this->held('connection_id', $connection_id);
 
         return $this;
     }
@@ -523,7 +573,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getConnectionAccountId(): ?string
     {
-        return $this->container['connection_account_id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['connection_account_id'] ?? null);
     }
 
     /**
@@ -546,7 +596,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['connection_account_id'] = $connection_account_id;
+        $this->container['connection_account_id'] = $this->held('connection_account_id', $connection_account_id);
 
         return $this;
     }
@@ -558,7 +608,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSizing(): ?\TradersPost\Model\QuantitySetting
     {
-        return $this->container['sizing'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['sizing'] ?? null);
     }
 
     /**
@@ -574,7 +624,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($sizing)) {
             throw new InvalidArgumentException('non-nullable sizing cannot be null');
         }
-        $this->container['sizing'] = $sizing;
+        $this->container['sizing'] = $this->held('sizing', $sizing);
 
         return $this;
     }
@@ -586,7 +636,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetSupport(): ?\TradersPost\Model\AssetSupport
     {
-        return $this->container['asset_support'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_support'] ?? null);
     }
 
     /**
@@ -609,7 +659,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['asset_support'] = $asset_support;
+        $this->container['asset_support'] = $this->held('asset_support', $asset_support);
 
         return $this;
     }
@@ -621,7 +671,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMarketHours(): ?\TradersPost\Model\MarketHours
     {
-        return $this->container['market_hours'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['market_hours'] ?? null);
     }
 
     /**
@@ -637,7 +687,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($market_hours)) {
             throw new InvalidArgumentException('non-nullable market_hours cannot be null');
         }
-        $this->container['market_hours'] = $market_hours;
+        $this->container['market_hours'] = $this->held('market_hours', $market_hours);
 
         return $this;
     }
@@ -649,7 +699,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLiveAccount(): ?\TradersPost\Model\LiveAccount
     {
-        return $this->container['live_account'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['live_account'] ?? null);
     }
 
     /**
@@ -672,7 +722,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['live_account'] = $live_account;
+        $this->container['live_account'] = $this->held('live_account', $live_account);
 
         return $this;
     }
@@ -684,7 +734,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getNext(): ?array
     {
-        return $this->container['next'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['next'] ?? null);
     }
 
     /**
@@ -700,7 +750,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($next)) {
             throw new InvalidArgumentException('non-nullable next cannot be null');
         }
-        $this->container['next'] = $next;
+        $this->container['next'] = $this->held('next', $next);
 
         return $this;
     }
@@ -726,7 +776,7 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -737,12 +787,12 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -771,15 +821,60 @@ class LiveReadiness implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

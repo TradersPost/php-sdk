@@ -18,6 +18,9 @@ final class FakeConnection implements Connection
     /** @var (\Closure(array<string, mixed>, FakeConnection): void)|null the server's reaction to each command */
     public ?\Closure $onCommand = null;
 
+    /** @var (\Closure(): void)|null what happens while the client closes the socket: a real close waits for the server */
+    public ?\Closure $onClose = null;
+
     private ?int $code = null;
 
     /** @var Queue<string> */
@@ -73,6 +76,10 @@ final class FakeConnection implements Connection
 
     public function close(int $code = 1000): void
     {
+        if ($this->onClose !== null) {
+            ($this->onClose)();
+        }
+
         $this->serverClose($code);
     }
 

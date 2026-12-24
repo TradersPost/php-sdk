@@ -592,7 +592,7 @@ class ObjectSerializer
                 }
 
                 if (!isset($data->{$instance::attributeMap()[$property]})) {
-                    if ($instance::isNullable($property)) {
+                    if ($instance::isNullable($property) && (!str_ends_with($class, 'Input') || (is_object($data) && property_exists($data, $instance::attributeMap()[$property])))) {
                         $instance->$propertySetter(null);
                     }
 

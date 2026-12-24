@@ -4,11 +4,31 @@ declare(strict_types=1);
 
 namespace TradersPost\Tests\Streaming;
 
+use Amp\Cancellation;
+use Amp\Dns\DnsException;
+use Amp\Dns\DnsResolver;
+use Amp\Http\Client\Request;
+use Amp\Http\Client\SocketException;
+use Amp\Socket\ConnectContext;
+use Amp\Socket\ConnectException;
+use Amp\Socket\Socket;
+use Amp\Socket\SocketAddress;
+use Amp\Socket\SocketConnector;
+use Closure;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Revolt\EventLoop;
+use TradersPost\Client;
+use TradersPost\Exception\ConnectionException;
 use TradersPost\Model\StreamingSession;
+use TradersPost\Streaming\AmpTls;
+use TradersPost\Streaming\SessionOpener;
 use TradersPost\ObjectSerializer;
+use TradersPost\Tests\Dumps;
+use TradersPost\Streaming\Message\Reconnecting;
+use TradersPost\Streaming\ConnectFailed;
 use TradersPost\Streaming\AmpConnector;
+use TradersPost\Streaming\Clock;
 use TradersPost\Streaming\HandshakeFailed;
 use TradersPost\Streaming\Message\Message;
 use TradersPost\Streaming\Message\Quote;
@@ -18,6 +38,9 @@ use TradersPost\Streaming\Stream;
 use TradersPost\Streaming\StreamException;
 use TradersPost\Streaming\StreamOptions;
 use TradersPost\Streaming\Subscription;
+
+use function Amp\Dns\dnsResolver;
+use function Amp\Socket\socketConnector;
 
 /** The default transport (amphp/websocket-client) against a real WebSocket server on the loopback interface. */
 final class AmpTransportTest extends TestCase
@@ -102,6 +125,43 @@ final class AmpTransportTest extends TestCase
         }
     }
 
+    public function testARefusedUpgradeReadsARetryAfterThatIsADate(): void
+    {
+        try {
+            (new AmpConnector())->connect($this->gateway->url(), 'dated-1', 'traderspost.v1');
+            self::fail('Expected a HandshakeFailed.');
+        } catch (HandshakeFailed $e) {
+            self::assertEqualsWithDelta(120, $e->retryAfter, 5);
+        }
+    }
+
+    public function testASocketThatDropsInsideAFragmentedMessageEndsTheConnectionAndNothingIsThrown(): void
+    {
+        $server = \Amp\Socket\listen('127.0.0.1:0');
+        \Amp\async(static function () use ($server): void {
+            $socket = $server->accept();
+            \assert($socket !== null);
+            $head = '';
+
+            while (!str_contains($head, "\r\n\r\n") && ($chunk = $socket->read()) !== null) {
+                $head .= $chunk;
+            }
+
+            preg_match('/sec-websocket-key: *(\S+)/i', $head, $key);
+            $accept = base64_encode(sha1($key[1] . '258EAFA5-E914-47DA-95CA-C5AB0DC85B11', true));
+            $socket->write("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: {$accept}\r\n\r\n");
+            $socket->write("\x01\x08{\"type\":"); // a text frame that is not the last one of its message
+            \Amp\delay(0.05);
+            $socket->close();
+        })->ignore();
+
+        $connection = (new AmpConnector())->connect('ws://127.0.0.1:' . $server->getAddress()->getPort() . '/stream/market', 'ok-1', 'traderspost.v1');
+
+        self::assertNull($connection->receive(), 'the loop reconnects when a connection ends');
+        self::assertSame(1006, $connection->closeCode());
+        $server->close();
+    }
+
     public function testTheHttpClientGivenToTheConnectorMakesTheUpgradeRequest(): void
     {
         $seen = [];
@@ -143,8 +203,113 @@ final class AmpTransportTest extends TestCase
         self::assertSame('ok-1', $this->gateway->connections[0]['ticket']);
     }
 
+    /** @return iterable<string, array{Closure(): mixed}> */
+    public static function ownClients(): iterable
+    {
+        yield 'the WebSocket upgrade' => [static fn () => (new AmpConnector())->connect('ws://gateway.invalid/stream', 'ok-1', 'traderspost.v1')];
+        yield 'the session call' => [static fn () => (new SessionOpener((new Client('token', baseUrl: 'https://api.invalid'))->streamingSession()))->open()];
+        yield 'the client of a private CA' => [static fn () => AmpTls::trusting(__FILE__)->request(new Request('https://gateway.invalid/'))];
+    }
+
+    /** @param Closure(): mixed $connect */
+    #[DataProvider('ownClients')]
+    public function testAFailureToConnectIsRaisedAfterOneAttempt(Closure $connect): void
+    {
+        // every attempt looks the name up first, so the lookups count the attempts
+        $resolver = new class () implements DnsResolver {
+            public int $lookups = 0;
+
+            public function resolve(string $name, ?int $typeRestriction = null, ?Cancellation $cancellation = null): array
+            {
+                ++$this->lookups;
+
+                throw new DnsException('no such host');
+            }
+
+            public function query(string $name, int $type, ?Cancellation $cancellation = null): array
+            {
+                return $this->resolve($name);
+            }
+        };
+        $before = dnsResolver();
+        dnsResolver($resolver);
+
+        try {
+            $connect();
+            self::fail('Expected the connection to fail.');
+        } catch (ConnectFailed | ConnectionException | SocketException) {
+            self::assertSame(1, $resolver->lookups);
+        } finally {
+            dnsResolver($before);
+        }
+    }
+
+    public function testAConnectorTheApplicationSetStillMakesTheConnection(): void
+    {
+        $own = new class () implements SocketConnector {
+            /** @var list<string> */
+            public array $asked = [];
+
+            public function connect(SocketAddress|string $uri, ?ConnectContext $context = null, ?Cancellation $cancellation = null): Socket
+            {
+                $this->asked[] = (string) $uri;
+
+                throw new ConnectException('the proxy says no');
+            }
+        };
+        $before = socketConnector();
+        socketConnector($own);
+
+        try {
+            (new AmpConnector())->connect('ws://gateway.invalid/stream', 'ok-1', 'traderspost.v1');
+            self::fail('Expected a ConnectFailed.');
+        } catch (ConnectFailed) {
+            self::assertSame(['tcp://gateway.invalid:80'], $own->asked);
+        } finally {
+            socketConnector($before);
+        }
+    }
+
+    public function testARefusedHandshakeCarriesTheTicketNowhere(): void
+    {
+        if (PHP_VERSION_ID < 80200) {
+            self::markTestSkipped('PHP 8.1 has no #[\\SensitiveParameter]: a trace shows the arguments of `connect()`.');
+        }
+
+        $connector = new AmpConnector();
+
+        foreach ([[$this->gateway->url(), 'refused-secret-ticket'], ['ws://127.0.0.1:1/stream', 'unreachable-secret-ticket']] as [$url, $ticket]) {
+            try {
+                $connector->connect($url, $ticket, 'traderspost.v1');
+                self::fail('Expected the connection to fail.');
+            } catch (HandshakeFailed | ConnectFailed $e) {
+                self::assertStringNotContainsString('secret-ticket', Dumps::of($e));
+            }
+        }
+    }
+
+    public function testAStreamEndedByARefusedHandshakeCarriesTheTicketNowhere(): void
+    {
+        if (PHP_VERSION_ID < 80200) {
+            self::markTestSkipped('PHP 8.1 has no #[\\SensitiveParameter]: a trace shows the arguments of `connect()`.');
+        }
+
+        $stream = $this->stream('refused-secret-ticket', [Subscription::quotes(['AAPL'])], new StreamOptions(maxAttempts: 1), clock: new FakeClock()); // the back-off takes no time
+        $this->guard(10.0, $stream->stop(...));
+        $seen = '';
+
+        try {
+            foreach ($stream as $message) {
+                $seen .= $message instanceof Reconnecting && $message->error() !== null ? Dumps::of($message->error()) : '';
+            }
+            self::fail('The iteration should have thrown.');
+        } catch (StreamException $e) {
+            self::assertStringNotContainsString('refused-secret-ticket', $seen . Dumps::of($e));
+        }
+    }
+
     /** @param list<Subscription> $subscriptions */
-    private function stream(string $ticketPrefix, array $subscriptions, StreamOptions $options, ?string $url = null): Stream
+    private function stream(string $ticketPrefix, array $subscriptions, StreamOptions $options, ?string $url = null, ?Clock $clock = null): Stream
     {
         $count = 0;
 
@@ -166,6 +331,7 @@ final class AmpTransportTest extends TestCase
             $subscriptions,
             $options,
             new AmpConnector(),
+            $clock,
         );
     }
 }

@@ -38,7 +38,7 @@ jobs:
         run: |
           version="${TAG#v}"
           for _ in $(seq 1 30); do
-            if curl -fsS https://repo.packagist.org/p2/traderspost/sdk.json | jq -e --arg v "$version" '.packages["traderspost/sdk"] | any(.version == $v)' > /dev/null; then exit 0; fi
+            if curl -fsS https://repo.packagist.org/p2/traderspost/sdk.json | jq -e --arg v "$version" '.packages["traderspost/sdk"] | any(.version | ltrimstr("v") == $v)' > /dev/null; then exit 0; fi
             sleep 30
           done
           echo "Packagist does not list traderspost/sdk $version: is the repository submitted, with its hook?" >&2

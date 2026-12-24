@@ -13,6 +13,7 @@ use Throwable;
 use TradersPost\Exception\ApiErrorException;
 use TradersPost\Exception\TokenProviderException;
 use TradersPost\Exception\TradersPostException;
+use TradersPost\Internal\Hidden;
 use TradersPost\Model\StreamingEndpoint;
 use TradersPost\Model\StreamingSession;
 use TradersPost\Streaming\Message\Fields;
@@ -21,6 +22,7 @@ use TradersPost\Streaming\Message\MessageFactory;
 use TradersPost\Streaming\Message\Closed;
 use TradersPost\Streaming\Message\Connected;
 use TradersPost\Streaming\Message\Connecting;
+use TradersPost\Streaming\Message\ErrorMessage;
 use TradersPost\Streaming\Message\Reconnected;
 use TradersPost\Streaming\Message\Reconnecting;
 
@@ -45,23 +47,110 @@ final class EndpointLoop
 
     private const MAX_RENEW_RETRY = 300.0;
 
+    /** The connection that has said `hello`, which takes a subscription as soon as it is made. */
+    private ?Connection $live = null;
+
+    /** What writes the commands of the connection that is open. */
+    private ?CommandPacer $pacer = null;
+
+    /** @var array<string, true> request ids written on this connection */
+    private array $written = [];
+
+    /** @var array<string, true> request ids ended by the caller before the server answered them on this connection */
+    private array $withdrawn = [];
+
+    private int $unsubscribes = 0;
+
+    /** A subscription was made after the last connection ended. */
+    private bool $added = false;
+
+    private bool $ended = false;
+
+    /** @var array<array-key, array<string, true>> the modes of each account the server lists, by connection account id */
+    private array $listed = [];
+
+    /** @var array<array-key, array<string, true>> every account and mode the server has listed to this endpoint */
+    private array $everListed = [];
+
+    /** @var array<string, true> request ids that have been sent on some connection */
+    private array $sentOnce = [];
+
+    /** @var array<string, true> subscriptions narrowed while unanswered: the server read them after the change */
+    private array $narrowed = [];
+
+    /** @var array<string, true> subscriptions of removed accounts only, sent once more so that the refusal tells, then forgotten */
+    private array $lost = [];
+
     /**
      * @param \Closure(?Cancellation): StreamingSession $openSession `POST /v1/streaming/sessions`
-     * @param list<Subscription>           $subscriptions sent after every `hello`: a subscription belongs to the connection that made it
+     * @param bool                                      $optional    added by `subscribe()`: a session without its address ends it alone
      */
     public function __construct(
         private readonly Endpoint $endpoint,
         private readonly \Closure $openSession,
-        private readonly array $subscriptions,
         private readonly Connector $connector,
         private readonly Clock $clock,
         private readonly StreamOptions $options,
         private readonly SubscriptionLedger $ledger,
+        private readonly bool $optional = false,
     ) {
     }
 
+    /** Whether it ended (idle, or an added endpoint the session lacks): the next subscription of the endpoint needs a new loop. */
+    public function hasEnded(): bool
+    {
+        return $this->ended;
+    }
+
+    /** A subscription was added to the ledger: send it, unless the next `hello` will. */
+    public function subscribed(string $requestId): void
+    {
+        $this->added = true;
+
+        if ($this->live !== null) {
+            $this->send($requestId);
+        }
+    }
+
+    /** A subscription was removed from the ledger: tell the server, now or when it answers. */
+    public function unsubscribed(string $requestId, ?string $subscriptionId, bool $pending): void
+    {
+        if ($this->live === null) {
+            return;
+        }
+
+        if ($subscriptionId !== null) {
+            $this->sendUnsubscribe($subscriptionId);
+        } elseif ($pending && isset($this->written[$requestId])) {
+            $this->withdrawn[$requestId] = true;
+        }
+    }
+
+    /** A subscription counts as sent once it is written; one removed while it waited is never written. */
+    private function send(string $requestId): void
+    {
+        $this->pacer?->send(function () use ($requestId): ?string {
+            $subscription = $this->ledger->subscriptions($this->endpoint)[$requestId] ?? null;
+
+            if ($subscription === null) {
+                return null;
+            }
+
+            $this->sentOnce[$requestId] = $this->written[$requestId] = true;
+
+            return json_encode($subscription->command($requestId), JSON_THROW_ON_ERROR);
+        });
+    }
+
+    private function sendUnsubscribe(string $subscriptionId): void
+    {
+        $text = json_encode(['op' => 'unsubscribe', 'id' => 'u' . ++$this->unsubscribes, 'subscription_id' => $subscriptionId], JSON_THROW_ON_ERROR);
+        $this->pacer?->send(static fn (): string => $text);
+    }
+
     /**
-     * Returns when cancelled, or when the server closed the endpoint as idle (4410).
+     * Returns when cancelled, when the server closed the endpoint as idle (4410) with no subscription of it left, or when an endpoint
+     * `subscribe()` added has no address in the session while another endpoint is still live.
      *
      * @param \Closure(Message): void $emit
      *
@@ -75,10 +164,10 @@ final class EndpointLoop
         $previousCode = null;
         $unauthorized = 0; // consecutive handshakes refused with 401
         $emitted = $emit;
-        $greeted = false; // some connection has said `hello`
-        $emit = static function (Message $m) use ($emitted, &$unauthorized, &$greeted): void {
+        $ledger = $this->ledger;
+        $emit = static function (Message $m) use ($emitted, &$unauthorized, $ledger): void {
             if ($m instanceof Connected) {
-                $greeted = true;
+                $ledger->greeted = true;
                 $unauthorized = 0; // the connection reached `hello`
             }
 
@@ -90,6 +179,7 @@ final class EndpointLoop
             $connected = false;
             $code = null;
             $wait = null;
+            $wanted = true; // whether a subscription was still to be served when the connection ended
             $reason = 'closed';
 
             $error = null;
@@ -101,15 +191,36 @@ final class EndpointLoop
                 $connection = $this->connector->connect($this->options->endpointUrl((string) $target->getUrl()), (string) $target->getTicket(), (string) $session->getSubprotocol(), $cancel);
                 $connected = true;
                 ++$connections;
-                [$code, $wait] = $this->serve($connection, $cancel, $emit, $connections, $previousCode);
+                [$code, $wait, $wanted] = $this->serve($connection, $cancel, $emit, $connections, $previousCode);
                 $previousCode = $code;
+                // said before the reader hears of the close: it may subscribe while this waits for it
+                // only ever set: the other endpoint's ordinary close must not take it back
+                if ($this->finalReason($code) !== null) {
+                    $this->ledger->over = true;
+                }
+
                 $emit(Closed::of($this->endpoint, $code));
                 $reason = $code === null ? 'the connection ended without a close code' : sprintf('closed (%d)', $code);
             } catch (CancelledException) {
                 return;
+            } catch (StreamException $e) {
+                // an endpoint `subscribe()` added ends alone, unless the stream would be left with no subscription
+                if ($e->reason !== StopReason::NoScope || !$this->optional || !$this->ledger->liveElsewhere($this->endpoint)) {
+                    throw $e;
+                }
+
+                $requestIds = array_keys($this->ledger->subscriptions($this->endpoint));
+                $this->ended = true;
+                $this->ledger->closed($this->endpoint);
+
+                foreach ($requestIds as $requestId) {
+                    $emit(new ErrorMessage($this->endpoint, ['type' => 'error', 'id' => $requestId, 'code' => 'no_endpoint', 'message' => $e->getMessage()]));
+                }
+
+                return;
             } catch (TradersPostException $e) {
                 // a provider that fails a stream that never connected ends it: once connected it is retried, like any other failure to connect
-                if ($e instanceof TokenProviderException && !$greeted) {
+                if ($e instanceof TokenProviderException && !$this->ledger->greeted) {
                     throw $e;
                 }
 
@@ -139,7 +250,7 @@ final class EndpointLoop
                     throw new StreamException(sprintf('%s: the WebSocket handshake was refused (HTTP %d).', $this->endpoint->value, $e->status), $this->endpoint, StopReason::Refused, null, $e);
                 }
 
-                $retry = in_array($e->status, [429, 503], true) ? $e->retryAfter : null;
+                $retry = in_array($e->status, [401, 429, 503], true) ? $e->retryAfter : null;
                 $wait = $retry === null ? null : Backoff::afterRetryAfter($retry, $this->options->random);
                 $reason = sprintf('the WebSocket handshake was refused (HTTP %d)', $e->status);
                 $error  = $e;
@@ -151,7 +262,9 @@ final class EndpointLoop
 
             $this->stopIfFinal($code);
 
-            if ($code === 4410) {
+            // idle: connect again while there is something to watch
+            if ($code === 4410 && ! $wanted && ! $this->added) {
+                $this->ended = true;
                 $this->ledger->closed($this->endpoint);
 
                 return;
@@ -182,16 +295,22 @@ final class EndpointLoop
 
     private function stopIfFinal(?int $code): void
     {
-        $reason = match (true) {
+        $reason = $this->finalReason($code);
+
+        if ($reason !== null) {
+            throw new StreamException(sprintf('%s: %s (close code %d).', $this->endpoint->value, $reason[1], (int) $code), $this->endpoint, $reason[0], $code);
+        }
+    }
+
+    /** @return array{StopReason, string}|null why a close with this code ends the stream */
+    private function finalReason(?int $code): ?array
+    {
+        return match (true) {
             $code === 4403 => [StopReason::AccessRemoved, 'access was removed'],
             $code === 4400 => [StopReason::ProtocolError, 'the server rejected a frame of this client'],
             $code === 4409 && !$this->options->reconnectOnReplaced => [StopReason::Replaced, 'a newer connection replaced this one'],
             default => null,
         };
-
-        if ($reason !== null) {
-            throw new StreamException(sprintf('%s: %s (close code %d).', $this->endpoint->value, $reason[1], (int) $code), $this->endpoint, $reason[0], $code);
-        }
     }
 
     /**
@@ -207,7 +326,10 @@ final class EndpointLoop
             return;
         }
 
-        $subscription = $this->subscriptions[(int) substr($requestId, 1) - 1]->command($requestId);
+        // the socket is closed before the stream hears of this, and closing waits
+        $this->ledger->over = true;
+
+        $subscription = $this->ledger->subscriptions($this->endpoint)[$requestId]->command($requestId);
         $what = implode(' and ', (array) ($subscription['channels'] ?? []));
         $symbols = (array) ($subscription['symbols'] ?? []);
 
@@ -238,7 +360,8 @@ final class EndpointLoop
     /**
      * @param \Closure(Message): void $emit
      *
-     * @return array{0: ?int, 1: ?float} the close code, and how long `goodbye.reconnect_after_ms` asked to wait
+     * @return array{0: ?int, 1: ?float, 2: bool} the close code, how long `goodbye.reconnect_after_ms` asked to wait, and whether a
+     *                                          subscription was still live
      */
     private function serve(Connection $connection, Cancellation $outer, \Closure $emit, int $number, ?int $previousCode): array
     {
@@ -249,6 +372,13 @@ final class EndpointLoop
         $renewal = null;
         $renewals = 0;
         $delivering = false;
+        $this->withdrawn = [];
+        $this->written = [];
+        $failure = null; // of a command written after a wait: it ends the stream, as one written at once would
+        $pacer = $this->pacer = new CommandPacer($connection, $this->clock, $cancel, static function (Throwable $e) use (&$failure, $connection): void {
+            $failure = $e;
+            $connection->close(1000);
+        });
 
         // A full queue makes `emit` wait for the reader: that time is not the socket being silent.
         $deliver = function (Message $message) use ($emit, &$delivering, &$lastSeen): void {
@@ -262,8 +392,13 @@ final class EndpointLoop
             }
         };
 
-        $schedule = function (string $expiresAt) use ($connection, $cancel, &$renewal, &$renewals): void {
+        $schedule = function (string $expiresAt) use ($connection, $pacer, $cancel, &$renewal, &$renewals): void {
             $renewal?->cancel();
+
+            // an empty one would read as now, and renew every ten seconds
+            if (trim($expiresAt) === '') {
+                return;
+            }
 
             try {
                 $expires = (float) (new DateTimeImmutable($expiresAt))->format('U.u');
@@ -271,28 +406,46 @@ final class EndpointLoop
                 return; // no readable expiry: the session ends with 4401 and the loop reconnects
             }
 
+            $left = $expires - $this->clock->now();
+
+            // one that is not ahead says nothing to renew before: the gateway closes at expiry and the loop reconnects
+            if ($left <= 0) {
+                return;
+            }
+
             $renewal = new DeferredCancellation();
             $stop = new CompositeCancellation($cancel, $renewal->getCancellation());
             // `renewLead` ahead of the end, but never sooner than half the time left or ten seconds from now: a session that lasts
             // less than `renewLead` (or a client clock that runs ahead) must not be renewed in a loop
-            $left = $expires - $this->clock->now();
             $wait = max($left - $this->options->renewLead, $left / 2, self::MIN_RENEW_WAIT);
             $id = 'r' . ++$renewals;
 
-            async(fn () => $this->renew($connection, $stop, $wait, $id))->ignore();
+            async(fn () => $this->renew($connection, $pacer, $stop, $wait, $id))->ignore();
         };
 
+        // its own timer: a ping interval longer than the silence timeout must not delay the sight of a dead connection
         async(function () use ($connection, $cancel, &$lastSeen, &$delivering): void {
             try {
                 while (true) {
-                    $this->clock->sleep($this->options->pingInterval, $cancel);
+                    $left = $delivering ? $this->options->silenceTimeout : $lastSeen + $this->options->silenceTimeout - $this->clock->now();
 
-                    if (!$delivering && $this->clock->now() - $lastSeen > $this->options->silenceTimeout) {
+                    if ($left <= 0) {
                         $connection->close(1000); // dead: receive() ends and the loop reconnects
 
                         return;
                     }
 
+                    $this->clock->sleep($left, $cancel);
+                }
+            } catch (CancelledException) {
+                // the connection ended
+            }
+        })->ignore();
+
+        async(function () use ($connection, $cancel): void {
+            try {
+                while (true) {
+                    $this->clock->sleep($this->options->pingInterval, $cancel);
                     $connection->send('{"op":"ping","id":"p"}');
                 }
             } catch (CancelledException) {
@@ -301,7 +454,8 @@ final class EndpointLoop
         })->ignore();
 
         try {
-            while (($text = $connection->receive($outer)) !== null) {
+            // checked before each message: a buffered one is received whatever the cancellation says
+            while (!$outer->isRequested() && ($text = $connection->receive($outer)) !== null) {
                 $lastSeen = $this->clock->now();
                 $data = json_decode($text, true);
 
@@ -326,8 +480,12 @@ final class EndpointLoop
                             $deliver(Reconnected::of($this->endpoint, $number, $previousCode));
                         }
 
-                        foreach ($this->subscriptions as $index => $subscription) {
-                            $connection->send(json_encode($subscription->command('s' . ($index + 1)), JSON_THROW_ON_ERROR));
+                        // one made from here on sends itself
+                        $this->live = $connection;
+                        $this->listAccounts(Fields::maps($data, 'accounts'), array_key_exists('accounts', $data));
+
+                        foreach (array_keys($this->ledger->subscriptions($this->endpoint)) as $requestId) {
+                            $this->send($requestId);
                         }
 
                         $schedule(Fields::string($data, 'expires_at') ?? '');
@@ -340,8 +498,34 @@ final class EndpointLoop
 
                         break;
 
+                    case 'access.changed':
+                        $this->changeAccess(Fields::maps($data, 'added'), Fields::maps($data, 'removed'));
+
+                        break;
+
+                    case 'error':
+                        $requestId = Fields::string($data, 'id') ?? '';
+
+                        // refused for the account that was just removed: sent again without it, and that is not news for the reader
+                        if (isset($this->narrowed[$requestId]) && Fields::string($data, 'code') === 'not_found') {
+                            unset($this->narrowed[$requestId]);
+                            $this->send($requestId);
+
+                            continue 2;
+                        }
+
+                        break;
+
                     case 'subscribed':
-                        $this->ledger->accepted($this->endpoint, Fields::string($data, 'id') ?? '', Fields::string($data, 'subscription_id'));
+                        $requestId = Fields::string($data, 'id') ?? '';
+                        $subscriptionId = Fields::string($data, 'subscription_id');
+                        $this->ledger->accepted($this->endpoint, $requestId, $subscriptionId);
+                        unset($this->narrowed[$requestId], $this->lost[$requestId]);
+
+                        if (isset($this->withdrawn[$requestId]) && $subscriptionId !== null) {
+                            unset($this->withdrawn[$requestId]);
+                            $this->sendUnsubscribe($subscriptionId);
+                        }
 
                         break;
 
@@ -358,16 +542,139 @@ final class EndpointLoop
 
                 if (Fields::string($data, 'type') === 'error') {
                     $this->stopIfNothingIsLeft($data);
+                    $this->forgetLost(Fields::string($data, 'id') ?? '');
                 }
             }
         } finally {
+            $this->live = null;
+            $this->pacer = null;
+            $this->added = false;
+            $wanted = $this->ledger->isLive($this->endpoint);
             $this->ledger->disconnected($this->endpoint);
+            $this->narrowed = [];
             $ended->cancel();
             $renewal?->cancel();
             $connection->close(1000);
         }
 
-        return [$connection->closeCode(), $reconnectAfter];
+        if ($failure !== null) {
+            throw $failure;
+        }
+
+        return [$connection->closeCode(), $reconnectAfter, $wanted];
+    }
+
+    /**
+     * The accounts `hello` lists. One listed before and not now was removed while no socket was open to say so: it is dropped from what
+     * was sent before. A subscription of such accounts only is sent as it was, so that its refusal tells the caller.
+     *
+     * @param list<array<string, mixed>> $accounts
+     */
+    private function listAccounts(array $accounts, bool $said): void
+    {
+        if (!$said) {
+            return;
+        }
+
+        $this->listed = [];
+        $this->list($accounts);
+        $gone = $this->gone($this->everListed);
+
+        foreach ($this->ledger->subscriptions($this->endpoint) as $requestId => $subscription) {
+            if (!isset($this->sentOnce[$requestId])) {
+                continue;
+            }
+
+            $left = $subscription->withoutAccounts($gone);
+
+            if ($left === null) {
+                $this->lost[$requestId] = true;
+            } else {
+                $this->ledger->replace($requestId, $left);
+            }
+        }
+    }
+
+    /**
+     * `access.changed`: a removed account leaves what is held, for good (one that comes back is subscribed again by the caller).
+     *
+     * @param list<array<string, mixed>> $added
+     * @param list<array<string, mixed>> $removed
+     */
+    private function changeAccess(array $added, array $removed): void
+    {
+        $this->list($added);
+        $dropped = [];
+
+        foreach ($removed as $account) {
+            $id = Fields::string($account, 'connection_account_id');
+
+            if ($id !== null) {
+                $mode = Fields::string($account, 'mode') ?? '';
+                $dropped[$id][$mode] = true;
+                unset($this->listed[$id][$mode]);
+            }
+        }
+
+        if ($dropped === []) {
+            return;
+        }
+
+        $gone = $this->gone($dropped);
+
+        foreach ($this->ledger->subscriptions($this->endpoint) as $requestId => $subscription) {
+            $left = $subscription->withoutAccounts($gone);
+
+            if ($left === null) {
+                $this->ledger->remove($requestId);
+                unset($this->withdrawn[$requestId]);
+            } elseif ($left !== $subscription) {
+                $this->ledger->replace($requestId, $left);
+
+                // one that still waits is written narrowed
+                if (isset($this->written[$requestId]) && $this->ledger->isPending($this->endpoint, $requestId)) {
+                    $this->narrowed[$requestId] = true;
+                }
+            }
+        }
+    }
+
+    /**
+     * Which entries of a filter are gone, of those that `$were` listed or removed. The server narrows by account and mode: an entry that
+     * names a mode is gone with that pair, one that names the account alone only when no mode of it is listed.
+     *
+     * @param array<array-key, array<string, true>> $were
+     *
+     * @return \Closure(string, ?string): bool
+     */
+    private function gone(array $were): \Closure
+    {
+        $listed = $this->listed;
+
+        return static fn (string $id, ?string $mode): bool => $mode === null
+            ? isset($were[$id]) && ($listed[$id] ?? []) === []
+            : isset($were[$id][$mode]) && !isset($listed[$id][$mode]);
+    }
+
+    /** @param list<array<string, mixed>> $accounts */
+    private function list(array $accounts): void
+    {
+        foreach ($accounts as $account) {
+            $id = Fields::string($account, 'connection_account_id');
+
+            if ($id !== null) {
+                $this->listed[$id][Fields::string($account, 'mode') ?? ''] = true;
+                $this->everListed[$id][Fields::string($account, 'mode') ?? ''] = true;
+            }
+        }
+    }
+
+    private function forgetLost(string $requestId): void
+    {
+        if (isset($this->lost[$requestId])) {
+            unset($this->lost[$requestId]);
+            $this->ledger->remove($requestId);
+        }
     }
 
     /**
@@ -375,7 +682,7 @@ final class EndpointLoop
      * again later (30 s, doubling to 5 minutes, or what `Retry-After` asks, an hour at most), unless no other try can change the answer,
      * when the session runs out and the reconnect meets it.
      */
-    private function renew(Connection $connection, Cancellation $stop, float $wait, string $id): void
+    private function renew(Connection $connection, CommandPacer $pacer, Cancellation $stop, float $wait, string $id): void
     {
         $retry = self::RENEW_RETRY;
 
@@ -405,7 +712,9 @@ final class EndpointLoop
             }
 
             if (!$connection->isClosed() && $ticket !== null) {
-                $connection->send(json_encode(['op' => 'reauthorize', 'id' => $id, 'ticket' => $ticket], JSON_THROW_ON_ERROR));
+                $text = json_encode(['op' => 'reauthorize', 'id' => $id, 'ticket' => $ticket], JSON_THROW_ON_ERROR);
+                $hidden = Hidden::of($text); // it holds the ticket, and may wait
+                $pacer->send(static fn (): string => (string) $hidden->reveal(), true);
             }
         } catch (CancelledException) {
             // renewed already, or the connection ended

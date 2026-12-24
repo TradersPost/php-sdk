@@ -305,7 +305,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -335,15 +335,60 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         ?\TradersPost\Model\QuoteStatus $status = null,
         ?string $source = null
     ) {
-        $this->container['symbol'] = $symbol;
-        $this->container['asset_class'] = $assetClass;
-        $this->container['bid'] = $bid;
-        $this->container['ask'] = $ask;
-        $this->container['last'] = $last;
-        $this->container['mark'] = $mark;
-        $this->container['quoted_at'] = $quotedAt;
-        $this->container['status'] = $status;
-        $this->container['source'] = $source;
+        $this->container['symbol'] = null;
+
+        if ($symbol !== null) {
+            $this->setSymbol($symbol);
+        }
+
+        $this->container['asset_class'] = null;
+
+        if ($assetClass !== null) {
+            $this->setAssetClass($assetClass);
+        }
+
+        $this->container['bid'] = null;
+
+        if ($bid !== null) {
+            $this->setBid($bid);
+        }
+
+        $this->container['ask'] = null;
+
+        if ($ask !== null) {
+            $this->setAsk($ask);
+        }
+
+        $this->container['last'] = null;
+
+        if ($last !== null) {
+            $this->setLast($last);
+        }
+
+        $this->container['mark'] = null;
+
+        if ($mark !== null) {
+            $this->setMark($mark);
+        }
+
+        $this->container['quoted_at'] = null;
+
+        if ($quotedAt !== null) {
+            $this->setQuotedAt($quotedAt);
+        }
+
+        $this->container['status'] = null;
+
+        if ($status !== null) {
+            $this->setStatus($status);
+        }
+
+        $this->container['source'] = null;
+
+        if ($source !== null) {
+            $this->setSource($source);
+        }
+
     }
 
     /**
@@ -399,7 +444,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSymbol(): ?string
     {
-        return $this->container['symbol'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['symbol'] ?? null);
     }
 
     /**
@@ -415,7 +460,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($symbol)) {
             throw new InvalidArgumentException('non-nullable symbol cannot be null');
         }
-        $this->container['symbol'] = $symbol;
+        $this->container['symbol'] = $this->held('symbol', $symbol);
 
         return $this;
     }
@@ -427,7 +472,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAssetClass(): ?\TradersPost\Model\TickerAssetClass
     {
-        return $this->container['asset_class'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['asset_class'] ?? null);
     }
 
     /**
@@ -443,7 +488,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($asset_class)) {
             throw new InvalidArgumentException('non-nullable asset_class cannot be null');
         }
-        $this->container['asset_class'] = $asset_class;
+        $this->container['asset_class'] = $this->held('asset_class', $asset_class);
 
         return $this;
     }
@@ -455,7 +500,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getBid(): ?string
     {
-        return $this->container['bid'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['bid'] ?? null);
     }
 
     /**
@@ -478,7 +523,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['bid'] = $bid;
+        $this->container['bid'] = $this->held('bid', $bid);
 
         return $this;
     }
@@ -490,7 +535,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getAsk(): ?string
     {
-        return $this->container['ask'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['ask'] ?? null);
     }
 
     /**
@@ -513,7 +558,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['ask'] = $ask;
+        $this->container['ask'] = $this->held('ask', $ask);
 
         return $this;
     }
@@ -525,7 +570,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getLast(): ?string
     {
-        return $this->container['last'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['last'] ?? null);
     }
 
     /**
@@ -548,7 +593,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['last'] = $last;
+        $this->container['last'] = $this->held('last', $last);
 
         return $this;
     }
@@ -560,7 +605,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getMark(): ?string
     {
-        return $this->container['mark'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['mark'] ?? null);
     }
 
     /**
@@ -583,7 +628,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['mark'] = $mark;
+        $this->container['mark'] = $this->held('mark', $mark);
 
         return $this;
     }
@@ -595,7 +640,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getQuotedAt(): ?\DateTime
     {
-        return $this->container['quoted_at'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['quoted_at'] ?? null);
     }
 
     /**
@@ -618,7 +663,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['quoted_at'] = $quoted_at;
+        $this->container['quoted_at'] = $this->held('quoted_at', $quoted_at);
 
         return $this;
     }
@@ -630,7 +675,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getStatus(): ?\TradersPost\Model\QuoteStatus
     {
-        return $this->container['status'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['status'] ?? null);
     }
 
     /**
@@ -646,7 +691,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
         if (is_null($status)) {
             throw new InvalidArgumentException('non-nullable status cannot be null');
         }
-        $this->container['status'] = $status;
+        $this->container['status'] = $this->held('status', $status);
 
         return $this;
     }
@@ -658,7 +703,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      */
     public function getSource(): ?string
     {
-        return $this->container['source'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['source'] ?? null);
     }
 
     /**
@@ -681,7 +726,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['source'] = $source;
+        $this->container['source'] = $this->held('source', $source);
 
         return $this;
     }
@@ -707,7 +752,7 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -718,12 +763,12 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -752,15 +797,60 @@ class Quote implements ModelInterface, ArrayAccess, JsonSerializable
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }

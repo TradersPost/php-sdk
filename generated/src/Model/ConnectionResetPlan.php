@@ -287,7 +287,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
             return $this->rawEnums[$property];
         }
 
-        $value = $this->container[$property] ?? null;
+        $value = \TradersPost\Internal\Hidden::shown($this->container[$property] ?? null);
 
         return $value instanceof \BackedEnum ? $value->value : $value;
     }
@@ -311,12 +311,42 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
         ?bool $resetOrders = null,
         ?string $suggestedResetAmount = null
     ) {
-        $this->container['id'] = $id;
-        $this->container['name'] = $name;
-        $this->container['reset_amount'] = $resetAmount;
-        $this->container['reset_positions'] = $resetPositions;
-        $this->container['reset_orders'] = $resetOrders;
-        $this->container['suggested_reset_amount'] = $suggestedResetAmount;
+        $this->container['id'] = null;
+
+        if ($id !== null) {
+            $this->setId($id);
+        }
+
+        $this->container['name'] = null;
+
+        if ($name !== null) {
+            $this->setName($name);
+        }
+
+        $this->container['reset_amount'] = null;
+
+        if ($resetAmount !== null) {
+            $this->setResetAmount($resetAmount);
+        }
+
+        $this->container['reset_positions'] = null;
+
+        if ($resetPositions !== null) {
+            $this->setResetPositions($resetPositions);
+        }
+
+        $this->container['reset_orders'] = null;
+
+        if ($resetOrders !== null) {
+            $this->setResetOrders($resetOrders);
+        }
+
+        $this->container['suggested_reset_amount'] = null;
+
+        if ($suggestedResetAmount !== null) {
+            $this->setSuggestedResetAmount($suggestedResetAmount);
+        }
+
     }
 
     /**
@@ -363,7 +393,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getId(): ?string
     {
-        return $this->container['id'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['id'] ?? null);
     }
 
     /**
@@ -379,7 +409,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($id)) {
             throw new InvalidArgumentException('non-nullable id cannot be null');
         }
-        $this->container['id'] = $id;
+        $this->container['id'] = $this->held('id', $id);
 
         return $this;
     }
@@ -391,7 +421,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getName(): ?string
     {
-        return $this->container['name'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['name'] ?? null);
     }
 
     /**
@@ -407,7 +437,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($name)) {
             throw new InvalidArgumentException('non-nullable name cannot be null');
         }
-        $this->container['name'] = $name;
+        $this->container['name'] = $this->held('name', $name);
 
         return $this;
     }
@@ -419,7 +449,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getResetAmount(): ?string
     {
-        return $this->container['reset_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reset_amount'] ?? null);
     }
 
     /**
@@ -435,7 +465,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($reset_amount)) {
             throw new InvalidArgumentException('non-nullable reset_amount cannot be null');
         }
-        $this->container['reset_amount'] = $reset_amount;
+        $this->container['reset_amount'] = $this->held('reset_amount', $reset_amount);
 
         return $this;
     }
@@ -447,7 +477,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getResetPositions(): ?bool
     {
-        return $this->container['reset_positions'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reset_positions'] ?? null);
     }
 
     /**
@@ -463,7 +493,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($reset_positions)) {
             throw new InvalidArgumentException('non-nullable reset_positions cannot be null');
         }
-        $this->container['reset_positions'] = $reset_positions;
+        $this->container['reset_positions'] = $this->held('reset_positions', $reset_positions);
 
         return $this;
     }
@@ -475,7 +505,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getResetOrders(): ?bool
     {
-        return $this->container['reset_orders'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['reset_orders'] ?? null);
     }
 
     /**
@@ -491,7 +521,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
         if (is_null($reset_orders)) {
             throw new InvalidArgumentException('non-nullable reset_orders cannot be null');
         }
-        $this->container['reset_orders'] = $reset_orders;
+        $this->container['reset_orders'] = $this->held('reset_orders', $reset_orders);
 
         return $this;
     }
@@ -503,7 +533,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      */
     public function getSuggestedResetAmount(): ?string
     {
-        return $this->container['suggested_reset_amount'] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container['suggested_reset_amount'] ?? null);
     }
 
     /**
@@ -526,7 +556,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
                 $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
             }
         }
-        $this->container['suggested_reset_amount'] = $suggested_reset_amount;
+        $this->container['suggested_reset_amount'] = $this->held('suggested_reset_amount', $suggested_reset_amount);
 
         return $this;
     }
@@ -552,7 +582,7 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
     #[ReturnTypeWillChange]
     public function offsetGet(mixed $offset): mixed
     {
-        return $this->container[$offset] ?? null;
+        return \TradersPost\Internal\Hidden::shown($this->container[$offset] ?? null);
     }
 
     /**
@@ -563,12 +593,12 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
      *
      * @return void
      */
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet(mixed $offset, #[\SensitiveParameter] mixed $value): void
     {
         if (is_null($offset)) {
             $this->container[] = $value;
         } else {
-            $this->container[$offset] = $value;
+            $this->container[$offset] = $this->held((string) $offset, $value);
         }
     }
 
@@ -597,15 +627,60 @@ class ConnectionResetPlan implements ModelInterface, ArrayAccess, JsonSerializab
        return ObjectSerializer::sanitizeForSerialization($this);
     }
 
+    /** What a string or a dump of a model masks, by model: the getter still answers it, and `json_encode()` keeps it. */
+    private const SECRETS = ['WebhookUrl' => 'url', 'StreamingEndpoint' => 'ticket'];
+
+    /** A secret is held where no array cast, `var_export` or dumper finds it; every other value as it is. */
+    private function held(string $property, #[\SensitiveParameter] mixed $value): mixed
+    {
+        return is_string($value) && (self::SECRETS[$this->getModelName()] ?? null) === $property ? \TradersPost\Internal\Hidden::of($value) : $value;
+    }
+
     /**
-     * Gets the string presentation of the object
+     * A copy of this model, and of the models it holds, with every secret replaced by `***`.
+     *
+     * @internal
+     */
+    public function masked(): static
+    {
+        $mask = static function (mixed $value) use (&$mask): mixed {
+            if (is_array($value)) {
+                return array_map($mask, $value);
+            }
+
+            return $value instanceof ModelInterface && method_exists($value, 'masked') ? $value->masked() : $value;
+        };
+
+        $copy            = clone $this;
+        $copy->container = array_map($mask, $this->container);
+        $secret          = self::SECRETS[$this->getModelName()] ?? null;
+
+        if ($secret !== null && isset($copy->container[$secret])) {
+            $copy->container[$secret] = '***';
+        }
+
+        return $copy;
+    }
+
+    /**
+     * What `var_dump()` and `print_r()` show, secrets masked.
+     *
+     * @return array<string, mixed>
+     */
+    public function __debugInfo(): array
+    {
+        return get_object_vars($this->masked());
+    }
+
+    /**
+     * Gets the string presentation of the object, secrets masked
      *
      * @return string
      */
     public function __toString(): string
     {
         return json_encode(
-            ObjectSerializer::sanitizeForSerialization($this),
+            ObjectSerializer::sanitizeForSerialization($this->masked()),
             JSON_PRETTY_PRINT
         );
     }
